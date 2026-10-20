@@ -1,0 +1,42 @@
+{
+  "scope": "首页移除身份、文字与凭证叙事区",
+  "baselineCommit": "fb6ed59",
+  "runtime": "@react-spectrum/s2@1.6.0",
+  "recordedAt": "2026-10-20T14:55:00+08:00",
+  "checks": [
+    "叙事区节点 .welcome-story 与 A voice. An author. A record. 文案均不存在",
+    "Hero 标题、说明与 Connect Wallet / Find identity 两个操作保留",
+    "1440×1000 与 320×568 无横向溢出；320 首屏两个按钮完整可见，图片加载完成",
+    "中文深色在 1440 与 320 均生效，无横向溢出",
+    "Escape 关闭授权弹窗后焦点回到 Connect Wallet；Find identity 打开 #/find 查询页",
+    "浏览器运行错误与控制台错误均为零",
+    "npm run build、build-prototype --check 与模型检查通过；双语词典 717/717 对齐，无残留键"
+  ],
+  "screens": [
+    {
+      "file": "welcome-1440-en-light.png",
+      "viewport": "1440x1000",
+      "locale": "en",
+      "theme": "light"
+    },
+    {
+      "file": "welcome-320-en-light.png",
+      "viewport": "320x568",
+      "locale": "en",
+      "theme": "light"
+    },
+    {
+      "file": "welcome-1440-zh-dark.png",
+      "viewport": "1440x1000",
+      "locale": "zh",
+      "theme": "dark"
+    },
+    {
+      "file": "welcome-320-zh-dark.png",
+      "viewport": "320x568",
+      "locale": "zh",
+      "theme": "dark"
+    }
+  ],
+  "notes": "首页移除叙事区后仅保留 Hero、分隔线与页脚，Hero 之后为页脚上推的留白；本轮未调整留白与页脚位置。"
+}

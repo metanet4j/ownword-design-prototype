@@ -5,17 +5,19 @@ import {createHash} from 'node:crypto';
 import {build,transform} from 'esbuild';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
-const pages=['components','content-editor','content-publication','content-reader','content','artifact-compose','artifact-components','artifact-operations','artifact-transfer','artifact-detail','artifact-find','artifact','welcome','homepage','app'].map(x=>x+'.jsx');
+const pages=['components','content-editor','content-publication','content-reader','content','artifact-compose','artifact-components','artifact-operations','artifact-transfer','artifact-detail','artifact-find','artifact','homepage','app'].map(x=>x+'.jsx');
 const models=['model.js','content-model.js','artifact-model.js','homepage-model.js','copy.js'];
 const css=['_ds/react-spectrum-s2/tokens/semantic.css','ownword-tokens.css','app.css','content.css','artifact.css','welcome.css','homepage.css','official-layout.css'];
 const tokens='_ds/react-spectrum-s2/tokens/s2-tokens.css';
-const inputs=['package.json','package-lock.json','build-prototype.mjs','official-s2.jsx','index.template.html','editor-tools.js','markdown-tools.mjs','visual-editor.js','_ds/react-spectrum-s2/tokens/page.css',tokens,...models,...pages,...css];
+const inputs=['package.json','package-lock.json','build-prototype.mjs','version.json','official-s2.jsx','index.template.html','editor-tools.js','markdown-tools.mjs','visual-editor.js','_ds/react-spectrum-s2/tokens/page.css',tokens,...models,...pages,...css];
 const outputs=['vendor/runtime.js','vendor/runtime.css','vendor/styles.css','vendor/markdown-tools.js','vendor/editor-tools.js','index.html'];
 const hash=p=>createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const hashes=ps=>Object.fromEntries(ps.map(p=>[p,hash(p)]));
 const manifest='vendor/build-manifest.json';
+const version=JSON.parse(fs.readFileSync('version.json','utf8'));
+assert.equal(version.prototypeVersion,'v'+JSON.parse(fs.readFileSync('package.json','utf8')).version,'version.json 与 package.json 版本不一致');
 if(process.argv.includes('--check')){
- const saved=JSON.parse(fs.readFileSync(manifest));assert.equal(saved.mode,'production');assert.deepEqual(saved.inputs,hashes(inputs));assert.deepEqual(saved.outputs,hashes(outputs));assert.ok(saved.officialInputs.some(p=>p.includes('@react-spectrum/s2/dist/')));assert.ok(!saved.officialInputs.some(p=>p.includes('_ds_bundle')));console.log('官方 S2 包来源及预编译产物与当前源码一致。');
+ const saved=JSON.parse(fs.readFileSync(manifest));assert.equal(saved.mode,'production');assert.deepEqual(saved.version,version,'构建版本与 version.json 不一致，请重新构建');assert.deepEqual(saved.inputs,hashes(inputs));assert.deepEqual(saved.outputs,hashes(outputs));assert.ok(saved.officialInputs.some(p=>p.includes('@react-spectrum/s2/dist/')));assert.ok(!saved.officialInputs.some(p=>p.includes('_ds_bundle')));console.log('官方 S2 包来源及预编译产物与当前源码一致。');
 }else{
  const {default:macros}=await import('unplugin-parcel-macros');
  const source="import React from 'react';\nimport * as ReactDOM from 'react-dom/client';\nimport {S2,officialIcons,fullWidth,mobileIconWidth} from './official-s2.jsx';\nwindow.React=React;\n"+models.map(p=>'(function(module){\n'+fs.readFileSync(p,'utf8')+'\n})(undefined);').join('\n')+'\n'+pages.map(p=>fs.readFileSync(p,'utf8')).join('\n');
@@ -32,6 +34,6 @@ if(process.argv.includes('--check')){
  fs.writeFileSync('vendor/styles.css',(await transform(styles,{loader:'css',minify:true,target:'chrome120'})).code);
  const integrity='sha384-'+createHash('sha384').update(fs.readFileSync('vendor/runtime.js')).digest('base64');
  fs.writeFileSync('index.html',fs.readFileSync('index.template.html','utf8').replaceAll('<!-- RUNTIME_INTEGRITY -->',integrity));
- fs.writeFileSync(manifest,JSON.stringify({mode:process.env.OWNWORD_DEBUG?'development':'production',runtime:'official @react-spectrum/s2@1.6.0',react:JSON.parse(fs.readFileSync('node_modules/react/package.json')).version,inputs:hashes(inputs),outputs:hashes(outputs),officialInputs:Object.keys(result.metafile.inputs).filter(p=>p.includes('@react-spectrum/s2/'))},null,2)+'\n');
+ fs.writeFileSync(manifest,JSON.stringify({mode:process.env.OWNWORD_DEBUG?'development':'production',version,runtime:'official @react-spectrum/s2@1.6.0',react:JSON.parse(fs.readFileSync('node_modules/react/package.json')).version,inputs:hashes(inputs),outputs:hashes(outputs),officialInputs:Object.keys(result.metafile.inputs).filter(p=>p.includes('@react-spectrum/s2/'))},null,2)+'\n');
  console.log('官方组件改造版构建完成；官方 S2 运行时与 CSS 已打包。');
 }

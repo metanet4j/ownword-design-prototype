@@ -216,7 +216,6 @@ function App() {
         <div className="welcome-action"><Button variant="accent" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button data-action="welcome-find" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
         <div className="horizon" aria-hidden="true"></div>
       </section>}
-      {state.page === 'welcome' && <WelcomeStory t={t} failCopy={failCopy} onIdentity={id => openArtifacts('identity-view', id)} onRead={id => contentRef.current?.go('read', id)}/>}
       {state.page === 'resolving' && <section className="center-state">{heading('resolving', 'resolvingBody', 'connected')}<LoadingMark label={t('resolving')} /><span aria-hidden="true"><S2.Skeleton isLoading><S2.Text>Loading identity…</S2.Text></S2.Skeleton></span><Button onClick={disconnect}>{t('disconnect')}</Button></section>}
       {state.page === 'resolve-error' && <section className="center-state">{heading('resolveFailed', 'resolveFailedBody', 'connected')}<div className="state-symbol error-symbol" aria-hidden="true">!</div><div className="action-row"><Button variant="accent" data-action="retry" onClick={resolveAgain}>{t('retry')}</Button><Button data-action="disconnect" onClick={disconnect}>{t('disconnect')}</Button></div></section>}
       {isFlow && <ol className="flow-steps" aria-label={t('setup')}>
