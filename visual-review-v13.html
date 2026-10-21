@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内容列表行右侧布局收拢 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.review{max-width:1200px;margin:auto;padding:32px;color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:16px;line-height:1.6}
+.review h1{font-size:28px;line-height:1.3;margin:0 0 12px}
+.review h2{font-size:20px;margin:0}
+.review p{max-width:80ch;margin:8px 0 16px;color:var(--s2d-text-muted)}
+.review a{color:var(--s2d-accent);text-underline-offset:3px}
+.review nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0}
+.review section{scroll-margin-top:24px;margin-block:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.stack{display:grid;gap:20px;max-width:980px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.review figure{margin:0;min-width:0}
+.review figcaption{margin-bottom:8px;font-weight:600}
+.review img{display:block;width:100%;height:auto;border:1px solid var(--s2d-border);border-radius:8px}
+.mobile-pair{max-width:800px}
+.diffs{margin:0;padding-left:20px;color:var(--s2d-text-muted)}
+.diffs li{margin:4px 0}
+.review a:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:4px}
+@media(max-width:700px){.review{padding:20px 16px}.review h1{font-size:24px}.pair{grid-template-columns:1fr}.mobile-pair{max-width:320px}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+<h1>内容列表行右侧布局收拢</h1>
+<p>按方向 A 调整“我的内容”列表。本改动属于设计文档 v0.2.0（C01 内容入口与工作台），在 v0.4.0 原型上交付。</p>
+<nav aria-label="审阅入口">
+<a href="./?review=content-list">打开当前原型</a>
+<a href="http://127.0.0.1:4316/">打开改前原型</a>
+<a href="visual-review.html">上一轮：任务标题左对齐</a>
+<a href="version.json">版本信息</a>
+<a href="evidence/official-s2/content-list-layout/verification.json">本轮定向验证记录</a>
+</nav>
+<p>同一数据、英文浅色、1440 × 1000 浏览器视口。改前为 v0.4.0-r1（9e2e950），改后为 v0.4.0-r2（fba4c38）。截图按列表区域原尺寸截取。</p>
+
+<section>
+<h2>草稿列表</h2>
+<ul class="diffs">
+<li>行右侧增加 56px 内边距，Continue writing 不再贴住行边界</li>
+<li>⋯ 菜单从行外单独一列移入行内右上，hover 覆盖整行</li>
+<li>状态与日期从两行合并为一行 Draft · Sep 17</li>
+</ul>
+<div class="stack">
+<figure>
+<figcaption>改前：操作贴边，⋯ 在行外</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/before-draft-list.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/before-draft-list.png" alt="草稿列表，改前：操作贴边，菜单在行外" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后：操作留白，⋯ 在行内</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/after-draft-list.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/after-draft-list.png" alt="草稿列表，改后：操作留白，菜单在行内" loading="lazy"></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>已发布列表</h2>
+<ul class="diffs">
+<li>Published、日期与 Read 从三行收成两行</li>
+<li>右端从 1188px 收到 1144px，与草稿列表一致</li>
+</ul>
+<div class="stack">
+<figure>
+<figcaption>改前：右端 1188px</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/before-published-list.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/before-published-list.png" alt="已发布列表，改前" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后：右端 1144px，与草稿对齐</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/after-published-list.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/after-published-list.png" alt="已发布列表，改后" loading="lazy"></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>手机 390px</h2>
+<p>改前状态与日期以空格分隔；改后以「·」分隔，并为 ⋯ 预留右侧空间。移动端元信息仍在标题之前。</p>
+<div class="pair mobile-pair">
+<figure>
+<figcaption>改前</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/before-draft-list-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/before-draft-list-390.png" alt="手机草稿列表，改前" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后</figcaption>
+<a href="evidence/official-s2/content-list-layout/before-after/after-draft-list-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-list-layout/before-after/after-draft-list-390.png" alt="手机草稿列表，改后" loading="lazy"></a>
+</figure>
+</div>
+</section>
+</main>
+</body>
+</html>
