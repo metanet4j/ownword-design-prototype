@@ -187,5 +187,5 @@ Object.assign(window, {ContentEditor, MarkdownBody, loadMarkdown});
 
 // Heading applies a command; compose the bound ActionMenu rather than a fake Picker.
 function EditorHeadingMenu({t,disabled,onCommand}) {
-  return <S2.MenuTrigger><S2.ActionButton isQuiet isDisabled={disabled} data-action="editor-heading"><S2.Text>{t('editorHeading')}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton><S2.Menu onAction={key=>onCommand(key)}>{['h1','h2','h3'].map((key,i)=><S2.MenuItem id={key} key={key}>{t('editorHeading')} {i+1}</S2.MenuItem>)}</S2.Menu></S2.MenuTrigger>;
+  return <S2.MenuTrigger><S2.ActionButton isQuiet isDisabled={disabled} data-action="editor-heading"><S2.Text>{t('editorHeading')}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton><S2.Menu UNSAFE_className="editor-heading-menu" onAction={key=>onCommand(key)}>{['h1','h2','h3'].map((key,i)=><S2.MenuItem id={key} key={key}><S2.Text>{t('editorHeading')} {i+1}</S2.Text></S2.MenuItem>)}</S2.Menu></S2.MenuTrigger>;
 }

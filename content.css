@@ -67,6 +67,7 @@
 .editor-tools, .editor-modes { display: flex; align-items: center; gap: var(--s2-spacing-50); }
 .editor-tools button { min-width: 44px; }
 .editor-heading-picker { position:relative; }
+.editor-heading-menu { min-width: 180px; }
 .editor-more, .editor-files { position: relative; }
 .editor-title { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2-spacing-200); min-width:0; }
 .editor-title h1 { margin:0; overflow-wrap:anywhere; }
