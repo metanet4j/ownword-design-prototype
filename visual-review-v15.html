@@ -74,7 +74,7 @@ table.accept td:first-child{white-space:nowrap;font-weight:600}
 <tbody>
 <tr><td>A1</td><td>顶栏全宽、64px 高、仅 1px 底边，去掉只在内容宽度内出现的灰条</td><td>顶栏宽度等于视口，高度 64px + 1px 底边，底色改为主题底色（浅色白、深色 #111）</td><td>顶栏对照、中文深色</td><td>通过</td></tr>
 <tr><td>A2</td><td>品牌图标 28px、字标 18/600/字距 −0.01em</td><td>图标 28px，字标 18px/600，字距 −0.01em</td><td>顶栏对照</td><td>通过</td></tr>
-<tr><td>A3</td><td>切换器改为 14/500、36px 高、圆角 10 的工具胶囊，去掉下拉箭头，焦点只在键盘时出现</td><td>36px 高、14px、圆角 10，左侧 2×2 工作区图标，无箭头；鼠标点击不再留焦点框</td><td>顶栏对照</td><td>通过</td></tr>
+<tr><td>A3</td><td>切换器改为 14/500、36px 高、圆角 10 的工具胶囊，去掉下拉箭头，焦点只在键盘时出现</td><td>36px 高、14px、圆角 10，左侧 2×2 工作区图标，无箭头；鼠标点击不再留焦点框；触控指针取 44px</td><td>顶栏对照</td><td>通过</td></tr>
 <tr><td>A4</td><td>菜单 280px，模块区与“查找 / 断开”分组，当前模块打勾</td><td>280px 宽、右缘对齐触发器，分组分隔线保留，当前模块在条目右端显示强调色勾选，各条左缘对齐</td><td>工作区菜单对照</td><td>通过</td></tr>
 <tr><td>A5</td><td>标题触发器显示当前级别（¶ / H1–H3），不再固定写 Heading，去掉箭头</td><td>触发器为「级别徽标 + 当前名称」，随光标所在块更新（正文 / 标题 1–3）</td><td>标题菜单对照</td><td>通过</td></tr>
 <tr><td>A6</td><td>标题菜单 224px，新增“正文”，当前项勾选，快捷键右对齐</td><td>224px、四档；当前项右侧勾选，快捷键右对齐；选择后正文与触发器同步</td><td>标题菜单对照</td><td>通过</td></tr>
@@ -186,6 +186,7 @@ table.accept td:first-child{white-space:nowrap;font-weight:600}
 <li><b>勾选方式</b>：S2 单选菜单的勾选会占位，把选中行文字顶开，故改为条目内右对齐勾选；当前项同时通过触发器可访问名称与读屏文案“当前”播报。</li>
 <li><b>hover / 展开底色</b>：沿用 S2 quiet 状态，不单独覆写为 gray-100，保持官方交互反馈与深色适配。</li>
 <li><b>36px 高度与 10px 圆角</b>：官方 <code>styles</code> 仅允许布局尺寸覆盖，圆角通过 <code>UNSAFE_style</code> 少量覆盖，已在验证脚本中逐项断言。</li>
+<li><b>触控尺寸</b>：顶栏控件高度走 <code>--ownword-header-control</code>，桌面 36px，<code>pointer: coarse</code> 时 44px，满足 v0.3.0 PRD 的“触控范围至少 44px”。</li>
 </ul>
 </section>
 

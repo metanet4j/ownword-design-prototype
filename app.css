@@ -5,6 +5,11 @@
   --ownword-font-title: min(var(--s2-font-size-600), 28px);
   --ownword-font-heading: min(var(--s2-font-size-400), 20px);
   --ownword-font-body: min(var(--s2-font-size-200), 16px);
+  /* 顶栏控件高度：桌面 36px；触控指针取 44px，满足 PRD 的触控范围要求。 */
+  --ownword-header-control: 36px;
+}
+@media (pointer: coarse) {
+  :root { --ownword-header-control: 44px; }
 }
 .app { font-size: var(--ownword-font-body); }
 .brand-wordmark { font-size: min(var(--s2-font-size-300), 18px); font-weight: 600; letter-spacing: -.01em; }
