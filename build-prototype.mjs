@@ -33,7 +33,14 @@ if(process.argv.includes('--check')){
  const styles='@layer ownword, _;\n@layer ownword {\n'+fs.readFileSync('_ds/react-spectrum-s2/tokens/page.css','utf8')+'\n'+tokenCss+'\n'+appCss+'\n}';
  fs.writeFileSync('vendor/styles.css',(await transform(styles,{loader:'css',minify:true,target:'chrome120'})).code);
  const integrity='sha384-'+createHash('sha384').update(fs.readFileSync('vendor/runtime.js')).digest('base64');
- fs.writeFileSync('index.html',fs.readFileSync('index.template.html','utf8').replaceAll('<!-- RUNTIME_INTEGRITY -->',integrity));
+ // 资源 URL 带构建指纹：旧 HTML 缓存不会指向新脚本，避免 SRI 与缓存内容不一致导致页面停在 Loading。
+ const buildId=createHash('sha256').update(fs.readFileSync('vendor/runtime.js')).update(fs.readFileSync('vendor/styles.css')).digest('hex').slice(0,10);
+ const html=fs.readFileSync('index.template.html','utf8')
+  .replaceAll('<!-- RUNTIME_INTEGRITY -->',integrity)
+  .replaceAll('href="vendor/styles.css"','href="vendor/styles.css?v='+buildId+'"')
+  .replaceAll('href="vendor/runtime.css"','href="vendor/runtime.css?v='+buildId+'"')
+  .replaceAll('src="vendor/runtime.js"','src="vendor/runtime.js?v='+buildId+'"');
+ fs.writeFileSync('index.html',html);
  fs.writeFileSync(manifest,JSON.stringify({mode:process.env.OWNWORD_DEBUG?'development':'production',version,runtime:'official @react-spectrum/s2@1.6.0',react:JSON.parse(fs.readFileSync('node_modules/react/package.json')).version,inputs:hashes(inputs),outputs:hashes(outputs),officialInputs:Object.keys(result.metafile.inputs).filter(p=>p.includes('@react-spectrum/s2/'))},null,2)+'\n');
  console.log('官方组件改造版构建完成；官方 S2 运行时与 CSS 已打包。');
 }

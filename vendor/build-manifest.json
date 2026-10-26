@@ -24,10 +24,10 @@
   "inputs": {
     "package.json": "722262c1b243036be0acc15b6f5490794345799e9cf9f2c8fe93d04a66eb6710",
     "package-lock.json": "7db65051e04b2996131e51dd534c29675f185f6edc9ff36f02e6e23ea5cae426",
-    "build-prototype.mjs": "e51d20a36d625ffb75cdc6d8ebc2b8821f27a8fc4e8b6b4767a1d9949f7a831e",
+    "build-prototype.mjs": "44139b0accd7e6ad247c15f5160d364ae129e52640231e5c2dc9b00d68855105",
     "version.json": "978ff699ec7eb4f909ac4e00caa754b8f5df0e458ba342ec8af89bef72dfe926",
     "official-s2.jsx": "dd7c3177c44377bd14f37692b99b8e206c719a4466f5999dc5626c5ba93ed56c",
-    "index.template.html": "6d2b2fa5c9fe1ed4be5b44d685c222eed9847347b0794e54b1d828f86bdf91e7",
+    "index.template.html": "cc16061aa3cff62ad2c24e51eb084d0943d25b36727dd8113d47a1d2f799a019",
     "editor-tools.js": "1cb211ea1ac2e77a002d881eed0b58735b5d436979b479ca660868a28f699ef8",
     "markdown-tools.mjs": "d3c75d613466e25673be92dea8c372de516082818f81fd0de6fe269d2e1bfe42",
     "visual-editor.js": "36cbf65b581163e2dbf588424fce8981e7778af2fa23618a58dc912504dbca37",
@@ -67,7 +67,7 @@
     "vendor/styles.css": "f5ad1fce374f82db015e4d1ad04404643f794c1f55c1579f08f9c41028657595",
     "vendor/markdown-tools.js": "a1a3cda7695a95e86bab077e30eec14fa7048f8097863c2535e4e91e892a7f22",
     "vendor/editor-tools.js": "26a4eb23b0a8fbeefbe55cb601b8017528bdef81c20495888cbad6fdf35ab078",
-    "index.html": "91fc2b39e94de03602789d4dda7ac1827886110bb91430f2755998cde94547cd"
+    "index.html": "354efbd7341405266e0fa473b332ede051a818d5cd78907ee38112955e680878"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",
