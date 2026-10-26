@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头部与标题菜单改造 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.review{max-width:1600px;margin:auto;padding:32px;color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:16px;line-height:1.6}
+.review h1{font-size:28px;line-height:1.3;margin:0 0 12px}
+.review h2{font-size:20px;margin:0 0 8px}
+.review h3{font-size:16px;margin:0 0 6px}
+.review p{max-width:84ch;margin:8px 0 16px;color:var(--s2d-text-muted)}
+.review a{color:var(--s2d-accent);text-underline-offset:3px}
+.review nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0}
+.review section{margin-block:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stack{display:grid;gap:20px}
+.review figure{margin:0;min-width:0}
+.review figcaption{margin-bottom:8px;font-weight:600}
+.shot{position:relative;overflow:hidden;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2d-layer)}
+.shot img{display:block;width:100%;height:auto}
+.shot.h240{aspect-ratio:1440/240}
+.shot.h360{aspect-ratio:1440/360}
+.shot.h440{aspect-ratio:1440/440}
+.pair.mobile{grid-template-columns:320px 320px;max-width:720px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.meta div{border:1px solid var(--s2d-border);border-radius:10px;padding:10px 12px}
+.meta dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s2d-text-muted);margin-bottom:4px}
+.meta dd{margin:0;font-size:14px;font-weight:500}
+table.accept{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+table.accept th,table.accept td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--s2d-border)}
+table.accept th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.accept td:first-child{white-space:nowrap;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--s2d-layer);border:1px solid var(--s2d-border);font-size:13px;font-weight:600}
+.status.ok{color:var(--s2-green-900);border-color:var(--s2-green-400)}
+.diffs{margin:0;padding-left:20px;color:var(--s2d-text-muted)}
+.diffs li{margin:6px 0}
+.diffs b{color:var(--s2d-text)}
+.review a:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:4px}
+@media(max-width:900px){.pair{grid-template-columns:1fr}.stack{gap:16px}.pair.mobile{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.review{padding:20px 16px}.review h1{font-size:24px}.pair.mobile{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+<h1>头部与标题菜单改造 · 前后对照</h1>
+<p>按已确认方案页（头部 H1「安静工具条」+ 标题菜单 M1「当前级别 + 勾选」）改造顶栏与编辑器标题下拉。信息架构、模块入口、身份/钱包/发布行为均未改动；只改呈现、分组与当前项反馈。</p>
+
+<nav aria-label="审阅入口">
+<a href="./?review=header-menu">打开当前原型</a>
+<a href="http://127.0.0.1:4318/">打开改前原型</a>
+<a href="design-proposal-header-menu-20261021.html">已确认方案页</a>
+<a href="visual-review-v14.html">上一轮：标题下拉修复</a>
+<a href="version.json">版本信息</a>
+<a href="evidence/official-s2/header-menu/verification.json">验证记录</a>
+<a href="evidence/official-s2/header-menu/">本轮截图目录</a>
+</nav>
+
+<dl class="meta">
+<div><dt>改前</dt><dd>v0.4.0-r3 · b37c231</dd></div>
+<div><dt>改后</dt><dd>v0.4.0-r4</dd></div>
+<div><dt>方案依据</dt><dd>design-proposal-header-menu-20261021</dd></div>
+<div><dt>状态</dt><dd><span class="status ok">已实现并验证 · 待用户验收</span></dd></div>
+</dl>
+
+<p>同一入口、同一数据（确定性模拟钱包与样例身份）、同一视口与语言主题；截图按桌面端 <code>--s2-scale: 1</code> 采集，与真实桌面浏览器一致（无头浏览器默认会把 S2 放大 1.25 倍）。</p>
+
+<section>
+<h2>验收对照</h2>
+<table class="accept">
+<thead><tr><th>编号</th><th>已确认目标</th><th>实际结果</th><th>证据</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>顶栏全宽、64px 高、仅 1px 底边，去掉只在内容宽度内出现的灰条</td><td>顶栏宽度等于视口，高度 64px + 1px 底边，底色改为主题底色（浅色白、深色 #111）</td><td>顶栏对照、中文深色</td><td>通过</td></tr>
+<tr><td>A2</td><td>品牌图标 28px、字标 18/600/字距 −0.01em</td><td>图标 28px，字标 18px/600，字距 −0.01em</td><td>顶栏对照</td><td>通过</td></tr>
+<tr><td>A3</td><td>切换器改为 14/500、36px 高、圆角 10 的工具胶囊，去掉下拉箭头，焦点只在键盘时出现</td><td>36px 高、14px、圆角 10，左侧 2×2 工作区图标，无箭头；鼠标点击不再留焦点框</td><td>顶栏对照</td><td>通过</td></tr>
+<tr><td>A4</td><td>菜单 280px，模块区与“查找 / 断开”分组，当前模块打勾</td><td>280px 宽、右缘对齐触发器，分组分隔线保留，当前模块在条目右端显示强调色勾选，各条左缘对齐</td><td>工作区菜单对照</td><td>通过</td></tr>
+<tr><td>A5</td><td>标题触发器显示当前级别（¶ / H1–H3），不再固定写 Heading，去掉箭头</td><td>触发器为「级别徽标 + 当前名称」，随光标所在块更新（正文 / 标题 1–3）</td><td>标题菜单对照</td><td>通过</td></tr>
+<tr><td>A6</td><td>标题菜单 224px，新增“正文”，当前项勾选，快捷键右对齐</td><td>224px、四档；当前项右侧勾选，快捷键右对齐；选择后正文与触发器同步</td><td>标题菜单对照</td><td>通过</td></tr>
+<tr><td>A7</td><td>中英文、浅深色、手机 390 正常；键盘可完整操作</td><td>中文与深色标签、底色正确；390 无横向溢出；Enter 展开、方向键移动、Escape 关闭并归还焦点；Ctrl+Alt+0–3 生效</td><td>中文深色、手机、操作验证</td><td>通过</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>顶栏</h2>
+<div class="stack">
+<figure>
+<figcaption>改前：1120px 灰条、切换器带箭头</figcaption>
+<a href="evidence/official-s2/header-menu/before/identity-1440.png" target="_blank" rel="noopener"><div class="shot h240"><img src="evidence/official-s2/header-menu/before/identity-1440.png" alt="改前顶栏"></div></a>
+</figure>
+<figure>
+<figcaption>改后：全宽白底、1px 底边、工作区胶囊</figcaption>
+<a href="evidence/official-s2/header-menu/after/identity-1440.png" target="_blank" rel="noopener"><div class="shot h240"><img src="evidence/official-s2/header-menu/after/identity-1440.png" alt="改后顶栏"></div></a>
+</figure>
+</div>
+<ul class="diffs">
+<li><b>全宽与内容轴</b>：顶栏铺满视口，内层与 main 共用 1120px 内容轴与 48px 内边距，右侧主题按钮与内容右缘对齐。</li>
+<li><b>层级</b>：切换器从 17px 级降到 14px/500，与工具控件同级；品牌字标 18/600 成为唯一强调项。</li>
+<li><b>可点性</b>：箭头改为左侧 2×2 工作区图标，展开态由 S2 的 quiet 底色表达；鼠标点击不再留下蓝色焦点框（只在键盘 focus-visible 时出现）。</li>
+</ul>
+</section>
+
+<section>
+<h2>工作区菜单</h2>
+<div class="stack">
+<figure>
+<figcaption>改前：无当前项标记、无分组</figcaption>
+<a href="evidence/official-s2/header-menu/before/workspace-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/before/workspace-menu-1440.png" alt="改前工作区菜单"></div></a>
+</figure>
+<figure>
+<figcaption>改后：280px、当前模块右端勾选、模块与操作分组</figcaption>
+<a href="evidence/official-s2/header-menu/after/workspace-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/after/workspace-menu-1440.png" alt="改后工作区菜单"></div></a>
+</figure>
+</div>
+<ul class="diffs">
+<li>菜单固定 280px 并向触发器右缘对齐；模块条目保留两行（名称 + 说明）。</li>
+<li>当前模块在条目右端显示强调色勾选；勾选不占位，所以各条目标题左缘保持一致。</li>
+<li>模块区与“查找身份 / 断开钱包”之间由 S2 <code>MenuSection</code> 自带分隔线分组。</li>
+</ul>
+</section>
+
+<section>
+<h2>标题菜单</h2>
+<div class="stack">
+<figure>
+<figcaption>改前：固定 Heading、无当前项、无“正文”</figcaption>
+<a href="evidence/official-s2/header-menu/before/heading-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/before/heading-menu-1440.png" alt="改前标题菜单"></div></a>
+</figure>
+<figure>
+<figcaption>改后：级别徽标 + 当前级别、勾选与快捷键</figcaption>
+<a href="evidence/official-s2/header-menu/after/heading-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/after/heading-menu-1440.png" alt="改后标题菜单"></div></a>
+</figure>
+</div>
+<ul class="diffs">
+<li>触发器显示「¶ / H1–H3 + 当前块名称」，随光标块类型实时更新；不再有下拉箭头。</li>
+<li>菜单 224px，顺序为正文、标题 1–3；当前项右侧勾选，快捷键右对齐。</li>
+<li>新增“正文”命令，可取消标题；可视化与源码视图都支持，快捷键 Ctrl+Alt+0–3（Mac 为 ⌘⌥0–3）与提示一致。</li>
+</ul>
+</section>
+
+<section>
+<h2>中文与深色</h2>
+<div class="stack">
+<figure>
+<figcaption>改前：中文深色下的同样的灰条与箭头</figcaption>
+<a href="evidence/official-s2/header-menu/before/zh-dark-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/before/zh-dark-menu-1440.png" alt="改前中文深色"></div></a>
+</figure>
+<figure>
+<figcaption>改后：主题底色顶栏、中文标签与勾选</figcaption>
+<a href="evidence/official-s2/header-menu/after/zh-dark-menu-1440.png" target="_blank" rel="noopener"><div class="shot h360"><img src="evidence/official-s2/header-menu/after/zh-dark-menu-1440.png" alt="改后中文深色"></div></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>手机 390px</h2>
+<div class="pair mobile">
+<figure>
+<figcaption>改前</figcaption>
+<a href="evidence/official-s2/header-menu/before/mobile-menu-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/header-menu/before/mobile-menu-390.png" alt="改前手机工作区菜单" style="border:1px solid var(--s2d-border);border-radius:8px;width:100%"></a>
+</figure>
+<figure>
+<figcaption>改后</figcaption>
+<a href="evidence/official-s2/header-menu/after/mobile-menu-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/header-menu/after/mobile-menu-390.png" alt="改后手机工作区菜单" style="border:1px solid var(--s2d-border);border-radius:8px;width:100%"></a>
+</figure>
+</div>
+<p>390px 下顶栏仍为一行：品牌 + 当前工作区胶囊 + 主题按钮；菜单 280px 完整落在视口内，页面无横向溢出。</p>
+</section>
+
+<section>
+<h2>操作验证</h2>
+<ul class="diffs">
+<li><code>npm run check</code> 通过：构建来源与预编译产物一致，十四组模型检查通过。</li>
+<li><code>node verify-header-menu.mjs</code> 19 项通过，覆盖 A1–A7 的布局、分组、勾选、键盘、快捷键、中文深色与 390 溢出；浏览器错误为 0。记录见 <a href="evidence/official-s2/header-menu/verification.json">verification.json</a>。</li>
+<li>键盘：Tab 到切换器 → Enter 展开 → 方向键移动 → Escape 关闭并归还焦点；标题菜单同样可 Enter 展开、方向键选择、Enter 应用、Escape 返回触发器。</li>
+<li>正文同步：选择“标题 1”后正文变 h1、触发器显示「H1 标题 1」；再按 Ctrl+Alt+2 变为「H2 标题 2」；源码视图输入前缀同样生效。</li>
+</ul>
+</section>
+
+<section>
+<h2>与方案页的差异</h2>
+<ul class="diffs">
+<li><b>菜单项高度</b>：沿用 S2 原生 32px（桌面 scale 1）。方案页写的 40px 来自无头浏览器 1.25 倍缩放的观感；不覆盖官方控件内部度量，以保持 S2 的密度与触达一致。</li>
+<li><b>勾选方式</b>：S2 单选菜单的勾选会占位，把选中行文字顶开，故改为条目内右对齐勾选；当前项同时通过触发器可访问名称与读屏文案“当前”播报。</li>
+<li><b>hover / 展开底色</b>：沿用 S2 quiet 状态，不单独覆写为 gray-100，保持官方交互反馈与深色适配。</li>
+<li><b>36px 高度与 10px 圆角</b>：官方 <code>styles</code> 仅允许布局尺寸覆盖，圆角通过 <code>UNSAFE_style</code> 少量覆盖，已在验证脚本中逐项断言。</li>
+</ul>
+</section>
+
+<section>
+<h2>验收步骤</h2>
+<ol class="diffs">
+<li>打开<a href="./?review=header-menu">当前原型</a>，点击 Connect Wallet → Approve，进入“我的身份”。观察顶栏是否全宽、白色（深色主题为 #111）且只有 1px 底边。</li>
+<li>点工作区胶囊：确认菜单 280px、当前模块有勾选、模块与查找/断开之间有分隔线。</li>
+<li>进入“我的内容” → 新建草稿 → 看工具栏左侧：触发器应显示「¶ Paragraph」；展开后有四档、当前项勾选、快捷键右对齐。</li>
+<li>选择“标题 1”，确认正文与触发器同步；用 Tab + Enter + 方向键再走一遍，并用 Escape 关闭。</li>
+<li>打开主题面板切到中文与深色，重复第 1–3 步；把窗口缩到 390px 确认无横向滚动。</li>
+</ol>
+<p>代理验证只说明“已实现并验证”，最终视觉与交互是否符合预期需要你确认；如有反馈我会按 A1–A7 编号修订并更新本页。</p>
+</section>
+</main>
+</body>
+</html>

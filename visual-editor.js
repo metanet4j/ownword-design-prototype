@@ -1,6 +1,6 @@
 // Markdown 原文仍由草稿持有；可视化文档只在用户实际修改后回写。
 import {Editor, rootCtx, defaultValueCtx, editorViewCtx, editorViewOptionsCtx, remarkStringifyOptionsCtx} from '@milkdown/kit/core';
-import {commonmark, remarkPreserveEmptyLinePlugin, imageSchema, linkSchema, toggleStrongCommand, toggleEmphasisCommand, toggleInlineCodeCommand, wrapInHeadingCommand, wrapInBlockquoteCommand, createCodeBlockCommand, insertHrCommand} from '@milkdown/kit/preset/commonmark';
+import {commonmark, remarkPreserveEmptyLinePlugin, imageSchema, linkSchema, toggleStrongCommand, toggleEmphasisCommand, toggleInlineCodeCommand, wrapInHeadingCommand, turnIntoTextCommand, wrapInBlockquoteCommand, createCodeBlockCommand, insertHrCommand} from '@milkdown/kit/preset/commonmark';
 import {gfm, extendListItemSchemaForTask, toggleStrikethroughCommand, insertTableCommand} from '@milkdown/kit/preset/gfm';
 import {history, undoCommand, redoCommand} from '@milkdown/kit/plugin/history';
 import {wrapInList} from '@milkdown/kit/prose/schema-list';
@@ -19,7 +19,7 @@ export async function createVisualEditor(parent, value, options) {
       const schema=prev(context);return {...schema,toDOM:node=>node.attrs.checked==null ? schema.toDOM(node) : ['li',{'data-item-type':'task','data-checked':String(node.attrs.checked)},['input',{type:'checkbox',...(node.attrs.checked ? {checked:''} : {}),contenteditable:'false','data-task-checkbox':'','aria-label':options.taskLabel}],['div',0]]};
     });
     ctx.update(editorViewOptionsCtx,prev=>({...prev,attributes:{...prev.attributes,class:'markdown-body visual-surface',role:'textbox','aria-multiline':'true','aria-label':options.label},
-      handleKeyDown(_view,event){if((event.ctrlKey||event.metaKey)&&event.altKey&&['7','8'].includes(event.key)){api.command(event.key==='7'?'ordered':'unordered');return true;}return false;},
+      handleKeyDown(_view,event){if((event.ctrlKey||event.metaKey)&&event.altKey){const shortcut={'0':'paragraph','1':'h1','2':'h2','3':'h3','7':'ordered','8':'unordered'}[event.key];if(shortcut){event.preventDefault();api.command(shortcut);return true;}}return false;},
       handleDOMEvents:{click(view,event){
         if(event.target.matches('[data-task-checkbox]')) {
           event.preventDefault();const li=event.target.closest('li');const pos=view.state.doc.resolve(view.posAtDOM(li,0));
@@ -40,6 +40,9 @@ export async function createVisualEditor(parent, value, options) {
   function selection() {
     const marks=view.state.storedMarks || view.state.selection.$from.marks();
     const state={};for(const [key,name] of Object.entries({bold:'strong',italic:'emphasis',link:'link'})){const mark=view.state.schema.marks[name];state[key]=!!mark && (marks.some(x=>x.type===mark) || (!view.state.selection.empty && view.state.doc.rangeHasMark(view.state.selection.from,view.state.selection.to,mark)));}
+    // 当前块类型回传工具栏：0 为正文，1–3 为标题级别。
+    const { $from }=view.state.selection;state.heading=0;
+    for(let depth=$from.depth;depth>0;depth--){const node=$from.node(depth);if(node.type.name==='heading'){state.heading=node.attrs.level;break;}}
     options.onSelection?.(state);
   }
   view.setProps({dispatchTransaction(transaction){
@@ -62,7 +65,8 @@ export async function createVisualEditor(parent, value, options) {
     command(key){
       if(view.composing)return;
       if(!['undo','redo'].includes(key))textSelection();
-      if(/^h[1-3]$/.test(key))instance.action(callCommand(wrapInHeadingCommand.key,Number(key[1])));
+      if(key==='paragraph')instance.action(callCommand(turnIntoTextCommand.key));
+      else if(/^h[1-3]$/.test(key))instance.action(callCommand(wrapInHeadingCommand.key,Number(key[1])));
       else if(['unordered','ordered','task'].includes(key)){
         // 通用 wrapIn 会把多段合并为一个条目；列表命令按段生成独立条目。
         wrapInList(view.state.schema.nodes[key==='ordered'?'ordered_list':'bullet_list'])(view.state,view.dispatch,view);

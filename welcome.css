@@ -1,5 +1,5 @@
 /* Ownword public storytelling; all UI and palette stay on the bound S2 system. */
-.page-welcome .topbar { min-height: 64px; padding-block: var(--s2-spacing-100); }
+.page-welcome .topbar-inner { min-height: 64px; }
 .page-welcome main { max-width: 1280px; }
 .welcome { padding-top: var(--s2-spacing-400); }
 .welcome h1 { margin-top: var(--s2-spacing-400); font-size: var(--ownword-font-title); text-wrap: balance; }
@@ -9,7 +9,7 @@
 .welcome-action > .s2d-button { min-height: 48px; font-size: var(--ownword-font-body); gap: var(--s2-spacing-200); padding-inline: var(--s2-spacing-400); white-space: nowrap; }
 .horizon { width: 100%; margin-top: var(--s2-spacing-500); padding-top: 0; border-color: var(--s2d-border); }
 @media (max-width: 650px) {
-  .page-welcome .topbar { min-height: 64px; }
+  .page-welcome .topbar-inner { min-height: 64px; }
   .welcome { padding-top: var(--s2-spacing-400); }
   .welcome h1 { font-size: var(--ownword-font-title); }
   .welcome-body { max-width: 31ch; font-size: var(--ownword-font-body); line-height: 1.7; }

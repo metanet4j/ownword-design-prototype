@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头部与标题菜单改造方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.proposal{max-width:1200px;margin:auto;padding:40px 32px 80px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.proposal h1{font:500 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:4px 0 10px}
+.proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.proposal .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.proposal .lead{max-width:72ch;color:var(--s2d-text-muted);line-height:1.7;margin:10px 0 0}
+.proposal section{margin-top:44px;padding-top:28px;border-top:1px solid var(--s2d-border)}
+.proposal .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.proposal .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.frames{display:grid;gap:22px;margin-top:20px}
+.frame{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.frame.pad{padding:18px 20px}
+.cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);margin:0 0 6px}
+.cap b{color:var(--s2d-text);font-weight:600}
+.notes{margin:16px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.8}
+.notes b{color:var(--s2d-text);font-weight:600}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.spec div{border:1px solid var(--s2d-border);border-radius:10px;padding:10px 12px}
+.spec dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0 0 4px}
+.spec dd{margin:0;font-size:14px;font-weight:500}
+
+/* current: crop of the real header with menu open */
+.crophdr{position:relative;width:1120px;max-width:100%;height:320px;overflow:hidden;margin:0 auto}
+.crophdr img{position:absolute;left:-160px;top:0;width:1440px;max-width:none}
+
+/* proposed header */
+.mockstage{position:relative;width:1120px;max-width:100%;height:320px;margin:0 auto;background:var(--s2d-background)}
+.mockbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px;border-bottom:1px solid var(--s2d-border)}
+.mockbrand{display:inline-flex;align-items:center;gap:8px;color:var(--s2d-text)}
+.mockbrand img{width:28px;height:28px}
+.mockbrand span{font:600 18px/1 var(--s2d-font-family);letter-spacing:-.01em}
+.mocktools{display:flex;align-items:center;gap:8px}
+.mockws{position:relative;display:inline-flex}
+.mockpill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--s2d-layer);color:var(--s2d-text);font:500 14px/1 var(--s2d-font-family);cursor:default;white-space:nowrap}
+.mockpill.open,.mockpill:hover{background:var(--s2-gray-100)}
+.mockpill svg{width:16px;height:16px;color:var(--s2d-text-muted)}
+.mockpill .av{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--s2-gray-200);color:var(--s2d-text);font:600 10px/1 var(--s2d-font-family)}
+.mockpill .lv{display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 4px;border-radius:4px;background:var(--s2-gray-200);font:600 10px/1 var(--s2d-font-family);letter-spacing:.02em}
+.mocksep{width:1px;height:20px;background:var(--s2d-border);margin:0 4px}
+.mockicon{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;color:var(--s2d-text-muted)}
+.mockicon:hover{background:var(--s2-gray-100)}
+.mockmenu{position:absolute;right:0;top:44px;width:280px;padding:8px;border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-layer-raised);box-shadow:0 12px 32px color-mix(in srgb, var(--s2-black) 12%, transparent);z-index:3}
+.mockmenu .mi{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:8px;padding:6px 10px;border-radius:8px;font:500 14px/1.35 var(--s2d-font-family);color:var(--s2d-text)}
+.mockmenu .mi small{grid-column:1;grid-row:2;font:400 12px/1.35 var(--s2d-font-family);color:var(--s2d-text-muted);margin-top:1px}
+.mockmenu .mi .tick{grid-column:2;grid-row:1 / span 2;color:var(--s2d-accent);font-size:14px}
+.mockmenu .mi:hover{background:var(--s2-gray-75)}
+.mockmenu .rule{height:1px;background:var(--s2d-border);margin:6px 4px}
+.mockmenu .plain{height:36px;border-radius:8px;padding:0 10px;display:flex;align-items:center;font:500 14px/1 var(--s2d-font-family)}
+.mockbody{padding:24px 40px;font-size:13px;color:var(--s2d-text-muted)}
+
+/* switcher variants */
+.variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.variants .frame{display:flex;align-items:center;justify-content:center;min-height:84px}
+
+/* heading menu comparison */
+.pair{display:grid;grid-template-columns:420px 420px;gap:24px;align-items:start;margin-top:18px}
+.crop{position:relative;width:420px;max-width:100%;height:270px;overflow:hidden;border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-background)}
+.crop img{position:absolute;left:-14px;top:-186px;width:900px;max-width:none}
+.stage{position:relative;width:420px;max-width:100%;height:270px;padding:24px;background:var(--s2d-layer);border:1px solid var(--s2d-border);border-radius:12px;box-sizing:border-box}
+.stage .mockpill{position:relative;z-index:2}
+.headmenu{position:absolute;left:24px;top:72px;width:224px;padding:8px;border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-layer-raised);box-shadow:0 12px 32px color-mix(in srgb, var(--s2-black) 12%, transparent)}
+.headmenu .mi{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 10px;border-radius:8px;font:500 14px/1 var(--s2d-font-family);color:var(--s2d-text)}
+.headmenu .mi:hover{background:var(--s2-gray-75)}
+.headmenu .mi kbd{font:400 11px/1 var(--s2d-font-family);color:var(--s2d-text-muted);font-variant-numeric:tabular-nums}
+.headmenu .mi .tick{color:var(--s2d-accent);width:14px;text-align:center}
+@media(max-width:900px){.pair{grid-template-columns:1fr}.variants{grid-template-columns:1fr}.crop,.stage{width:100%}.crophdr,.mockstage{height:auto;min-height:320px}.spec{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="proposal">
+<p class="eyebrow">Design proposal · v0.4.0-r3</p>
+<h1>头部与标题菜单改造方案</h1>
+<p class="lead">方向 H1「安静工具条」与 M1「当前级别 + 勾选」，并去掉下拉箭头。字体沿用页面同一套 S2 token，只调整字号与字重。确认后再改代码。</p>
+
+<section>
+  <div class="section-head"><h2>字体一致性与规格</h2><span>与页面共用同一字体与尺寸体系</span></div>
+  <dl class="spec">
+    <div><dt>字体</dt><dd>adobe-clean-spectrum-vf</dd></div>
+    <div><dt>品牌字标</dt><dd>18px / 600 / −0.01em</dd></div>
+    <div><dt>工具胶囊</dt><dd>14px / 500</dd></div>
+    <div><dt>菜单</dt><dd>14px / 500 · 描述 12px / 400</dd></div>
+  </dl>
+  <ul class="notes">
+    <li>字体族、中文回退、字重档位全部取自 <b>--s2d-font-family</b>，与页面其余部分一致，没有引入新字体。</li>
+    <li>当前头部切换器是 17px，明显大于 14px 的工具控件；提案统一到 14px，并让菜单沿用 14/12 的两级字号。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-head"><h2>头部</h2><span>影响所有页面 · 只改呈现，不改信息架构</span></div>
+  <div class="frames">
+    <div>
+      <p class="cap"><b>当前</b> · 灰色浮条、切换器 17px、菜单无当前项</p>
+      <div class="frame">
+        <div class="crophdr"><img src="evidence/official-s2/design-proposal/current-header-menu.png" alt="当前头部与菜单"></div>
+      </div>
+    </div>
+    <div>
+      <p class="cap"><b>H1 提案</b> · 无箭头：工作区图标 + 文本；菜单分组并打勾</p>
+      <div class="frame">
+        <div class="mockstage">
+          <div class="mockbar">
+            <span class="mockbrand"><img src="brand/ownword-small.svg" alt=""><span>ownword</span></span>
+            <span class="mocktools">
+              <span class="mockws">
+                <span class="mockpill open">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.2" fill="currentColor"/></svg>
+                  My content
+                </span>
+                <div class="mockmenu" role="presentation">
+                  <div class="mi"><span>My Identity</span><small>Profile and identifiers</small></div>
+                  <div class="mi"><span>My Artifacts</span><small>Digital ID and assets</small></div>
+                  <div class="mi"><span>My content</span><small>Drafts and publications</small><span class="tick">✓</span></div>
+                  <div class="rule"></div>
+                  <div class="plain">Find identity</div>
+                  <div class="plain">Disconnect wallet</div>
+                </div>
+              </span>
+              <span class="mocksep"></span>
+              <span class="mockicon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+              </span>
+            </span>
+          </div>
+          <div class="mockbody">页面内容保持现状（未改动）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:18px"><b>无箭头样式备选</b></p>
+  <div class="variants">
+    <div><div class="frame"><span class="mockpill"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.2" fill="currentColor"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.2" fill="currentColor"/></svg>My content</span></div><p class="cap">V1 · 工作区图标（推荐）</p></div>
+    <div><div class="frame"><span class="mockpill open">My content</span></div><p class="cap">V2 · 纯文本胶囊</p></div>
+    <div><div class="frame"><span class="mockpill"><span class="av">MC</span>My content</span></div><p class="cap">V3 · 身份徽标</p></div>
+  </div>
+  <ul class="notes">
+    <li>顶栏高 64px，全宽白底（深色为主题底色），仅 1px 底边；去掉只在内容宽度内出现的灰条。</li>
+    <li>切换器 14px/500、高 36px、圆角 10px；hover 与展开态用 <b>gray-100</b>，不再显示箭头。</li>
+    <li>主题按钮 36×36，与切换器同组，中间 8px + 1px 分隔线；右缘与内容网格对齐。</li>
+    <li>菜单 280px、项高 44px；当前模块打勾；模块区与“查找 / 断开”之间加分隔线。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-head"><h2>标题菜单</h2><span>只影响编辑器工具栏</span></div>
+  <div class="pair">
+    <div>
+      <p class="cap"><b>当前</b> · 触发器固定 Heading，带下箭头</p>
+      <div class="crop"><img src="evidence/official-s2/editor-heading-menu/after-en-900.png" alt="当前标题菜单"></div>
+    </div>
+    <div>
+      <p class="cap"><b>M1 提案</b> · 级别徽标 + 当前级别，无箭头</p>
+      <div class="stage">
+        <span class="mockpill open"><span class="lv">H1</span> Heading 1</span>
+        <div class="headmenu">
+          <div class="mi"><span>Paragraph</span><kbd>⌘⌥0</kbd></div>
+          <div class="mi"><span>Heading 1</span><span style="display:flex;gap:10px;align-items:center"><kbd>⌘⌥1</kbd><span class="tick">✓</span></span></div>
+          <div class="mi"><span>Heading 2</span><kbd>⌘⌥2</kbd></div>
+          <div class="mi"><span>Heading 3</span><kbd>⌘⌥3</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li>触发器左侧用 <b>H1/H2/H3/¶</b> 级别徽标代替箭头，右侧直接写当前级别名称。</li>
+    <li>菜单 224px、项高 40px；当前项打勾，快捷键右对齐、桌面显示。</li>
+    <li>新增“Paragraph”命令，可取消标题；需要编辑器把当前块类型报给工具栏。</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

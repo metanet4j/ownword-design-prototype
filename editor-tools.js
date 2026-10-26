@@ -41,6 +41,12 @@ export function format(view, command, placeholder = 'text') {
     const text = command === 'table' ? '\n| Heading | Heading |\n| --- | --- |\n| Text | Text |\n' : '\n\n---\n\n';
     insert(view, text, from, to, from + text.length); return true;
   }
+  // 正文命令只去掉标题标记，不叠加新的前缀。
+  if (command === 'paragraph') {
+    const first = view.state.doc.lineAt(from), last = view.state.doc.lineAt(to);
+    const text = view.state.sliceDoc(first.from, last.to).split(/\r?\n/).map(line => line.replace(/^#{1,6}\s+/, '')).join('\n');
+    insert(view, text, first.from, last.to, first.from, first.from + text.length); return true;
+  }
   const prefix = {h1: '# ', h2: '## ', h3: '### ', quote: '> ', unordered: '- ', ordered: '1. ', task: '- [ ] '}[command];
   if (!prefix) return false;
   const first = view.state.doc.lineAt(from), last = view.state.doc.lineAt(to);
@@ -58,7 +64,7 @@ export function createEditor(parent, value, options) {
   const view = new EditorView({parent, state: EditorState.create({doc: value, extensions: [
     labels.of(attributes(options.label, options.locale)), separator.of(EditorState.lineSeparator.of(value.includes('\r\n') ? '\r\n' : '\n')),
     history(), lineNumbers(), drawSelection(), highlightActiveLine(), indentOnInput(), markdown(), syntaxHighlighting(highlight), EditorView.lineWrapping,
-    keymap.of([{key: 'Mod-b', run: v => format(v, 'bold')}, {key: 'Mod-i', run: v => format(v, 'italic')}, {key: 'Mod-k', run: v => format(v, 'link')}, ...markdownKeymap, ...historyKeymap, ...searchKeymap, ...defaultKeymap]),
+    keymap.of([{key: 'Mod-b', run: v => format(v, 'bold')}, {key: 'Mod-i', run: v => format(v, 'italic')}, {key: 'Mod-k', run: v => format(v, 'link')}, ...['paragraph','h1','h2','h3'].map((cmd,i) => ({key: `Alt-Mod-${i}`, run: v => format(v, cmd)})), ...markdownKeymap, ...historyKeymap, ...searchKeymap, ...defaultKeymap]),
     EditorView.updateListener.of(update => {if (update.docChanged && !update.transactions.some(tr => tr.annotation(externalUpdate))) options.onChange(update.state.sliceDoc());}),
     EditorView.domEventHandlers({scroll: (_event, v) => {options.onScroll?.(v);}}),
     EditorView.theme({'&': {height: '100%', fontSize: 'var(--ownword-font-body)', color: 'var(--s2-gray-900)'}, '.cm-scroller': {fontFamily: 'var(--s2d-font-mono)', lineHeight: '1.85', overflow: 'auto'}, '.cm-content': {padding: '24px 0', caretColor: 'var(--s2d-accent)'}, '.cm-line': {padding: '0 20px 0 12px'}, '.cm-gutters': {background: 'transparent', color: 'var(--s2-gray-600)', border: 'none', padding: '0 4px 0 8px'}, '.cm-activeLine,.cm-activeLineGutter': {background: 'var(--s2-gray-75)'}, '.cm-cursor': {borderLeftColor: 'var(--s2d-accent)'}, '&.cm-focused': {outline: 'none'}, '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': {background: 'var(--s2-blue-200)'}, '.cm-panels': {background: 'var(--s2-gray-75)', color: 'var(--s2-gray-900)'},

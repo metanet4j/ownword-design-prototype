@@ -2,7 +2,7 @@
   "mode": "production",
   "version": {
     "schemaVersion": 2,
-    "prototypeVersion": "v0.4.0-r3",
+    "prototypeVersion": "v0.4.0-r4",
     "carrier": {
       "version": "v0.4.0",
       "baseline": "5b3cdf8",
@@ -12,30 +12,34 @@
       {
         "version": "v0.2.0",
         "doc": "v0.2.0_20260917-210556"
+      },
+      {
+        "version": "v0.3.0",
+        "doc": "v0.3.0_20260918-215142"
       }
     ]
   },
   "runtime": "official @react-spectrum/s2@1.6.0",
   "react": "19.3.0",
   "inputs": {
-    "package.json": "b6503ab51cf291d806c15f0677a57a5f181217541b3202e5f71b71bf785140ee",
+    "package.json": "722262c1b243036be0acc15b6f5490794345799e9cf9f2c8fe93d04a66eb6710",
     "package-lock.json": "7db65051e04b2996131e51dd534c29675f185f6edc9ff36f02e6e23ea5cae426",
     "build-prototype.mjs": "e51d20a36d625ffb75cdc6d8ebc2b8821f27a8fc4e8b6b4767a1d9949f7a831e",
-    "version.json": "73584f2785b7a0654458a1d686621f6a37523760efd8d3e4440c8b6b3f2ac52e",
-    "official-s2.jsx": "c2275a4064b28f6390e1380dd9458c3108c5c191a2090a0643212a1764b7d5dc",
+    "version.json": "978ff699ec7eb4f909ac4e00caa754b8f5df0e458ba342ec8af89bef72dfe926",
+    "official-s2.jsx": "dd7c3177c44377bd14f37692b99b8e206c719a4466f5999dc5626c5ba93ed56c",
     "index.template.html": "6d2b2fa5c9fe1ed4be5b44d685c222eed9847347b0794e54b1d828f86bdf91e7",
-    "editor-tools.js": "32b43e04abf8c625a321042bca687a702725ebf56cb03ff04df356eed4c7a05e",
+    "editor-tools.js": "1cb211ea1ac2e77a002d881eed0b58735b5d436979b479ca660868a28f699ef8",
     "markdown-tools.mjs": "d3c75d613466e25673be92dea8c372de516082818f81fd0de6fe269d2e1bfe42",
-    "visual-editor.js": "80cca750ea58443320a83425d5aeeab2ed03fafea6a879f4ac8e4fb30777aa1b",
+    "visual-editor.js": "36cbf65b581163e2dbf588424fce8981e7778af2fa23618a58dc912504dbca37",
     "_ds/react-spectrum-s2/tokens/page.css": "2616ec975232eff1f6c6820238bd3e4f85946c3735843e3b26aed0c47c9f5d83",
     "_ds/react-spectrum-s2/tokens/s2-tokens.css": "96d2c4d2884d375ccefb20cafe7f1d98b40c390440c42c82d15f33f366d021aa",
     "model.js": "947672d94d4ca6df756f7489d07bf91fe8e7f62c08f439a032b9894baed034f0",
     "content-model.js": "fd20215318732685c8b7a629b4ef20ff5e0546219b45aa71b4adbd699ea6d6e5",
     "artifact-model.js": "721751d33bdf504d8efdcbd2155afdacb8f14e56f5379aea0410ea083a986e7c",
     "homepage-model.js": "2b1ddb324bca421b8e6b1f54449d5c707bcedb76215e11b719b59a773a581133",
-    "copy.js": "1406b0a069f10d18eaf4fdbf317efd97d7556e6b091429fffe1b622baac36963",
+    "copy.js": "80a8089d808cbaf4a61c3f1bce3d4232e02dcd6a1824644c43ea95046319069c",
     "components.jsx": "21848dcd0ac1225cd0a1174381e03ab6ba95b66e7170a5dd3dcddc81463ef700",
-    "content-editor.jsx": "d596ea13e3af57717dd40542952c3330b5cdc0c758e7ee621fc57984d0d1f8ab",
+    "content-editor.jsx": "dc8c4daabbb1479a0725c37fe8bd7688dc632713ec2e6b8356a8aa5a5cd0ef4c",
     "content-publication.jsx": "2e669abe1bb91e9271e62db8da02e8dda5f2fc3ef95f18d031ab750bc1a4425d",
     "content-reader.jsx": "469270498a18c66abad23fed9524dc48156ea55dd93344eb6651285433503c4a",
     "content.jsx": "bfd05f841e6eafc248a5e4bd33db0c3718b4fdcf18144984e139ccff76b6fd76",
@@ -47,23 +51,23 @@
     "artifact-find.jsx": "8278a17ee1496b6fe50d29361fd848452f725e64d5ed2b682bd0fee60204a3be",
     "artifact.jsx": "a6b3f8201834af7bb64f35cdd2bebceee77039f6d6a874a719dbe7e56b99808d",
     "homepage.jsx": "0bf21e3a805551c113b1ed34ea8a37755bb4b1fe77ca8253df89d004ade7675d",
-    "app.jsx": "86345fdbe0fea239ae3aaac5ff47ba8f104bf8cd40eced3f27dd1f720317236f",
+    "app.jsx": "20482938385fe89d374b2e25ffd4ef094f0f9b329024a77505998a46af7d2488",
     "_ds/react-spectrum-s2/tokens/semantic.css": "dc79eb95039e3f091bcbf36289458b2b736a9d153d0551edf2d5b9a13153833f",
     "ownword-tokens.css": "b89fc63f133174f3d0c1f8b71df51855e6ba22e6a16e392c0f2a6dff5f3a50c5",
-    "app.css": "8eeab522d04e5864529f23221c4b42d9970f93ffb844c90cde8cf7b3418cd6da",
-    "content.css": "1fdaa00e2d425e220fe12eff80f777a4cd07390c7b406f1f0ad7ed03c5de6e6e",
+    "app.css": "26af3f7fa6edb1dccacc9b4779df4a9c9be69a4b133fa5b096d63e4c930112c1",
+    "content.css": "000ce0b403326714c0a0f7485ed11fea47eb932bf0e0d1b9effb4770aae3bb00",
     "artifact.css": "09f141888c2940957ee11eccf6801c3d4ce767e56716f7f67335291c1b07aa85",
-    "welcome.css": "5ca1c9817f0fae3469641924e8f04819392070e17380c79ba00c9c3b4f19d739",
+    "welcome.css": "7763e352e99fbe76c01d1bb4ee256278e8a817dd8578cb458ab667f0aa62c913",
     "homepage.css": "65f45ec3e9135d44ea0b0f84d1b26ecee12656ece45375aec20a886f790b1efa",
     "official-layout.css": "592bdd5524aa7149237a6b300d14058bfd2cf7483a9f62603e64a7a4980b183f"
   },
   "outputs": {
-    "vendor/runtime.js": "a3481c672f0d3785efa196f3a9cea44d0f176ba0f9f60e6397421da6a642792f",
-    "vendor/runtime.css": "8e40e014ed8340608001a66a3a9f032d0a9b092113709ef3740c7b73be48c0a2",
-    "vendor/styles.css": "6dded884e970ebedf0ba606763df0bd42c8442ab5472f23582407a95c5485047",
+    "vendor/runtime.js": "791cffb3369c94d48be0111f25b507f50f7f3bdce2bc0ed519af213643ce8c06",
+    "vendor/runtime.css": "245c34ec57981d4f3617b9f424126fb902326c4aea4cac3197be011d143b2df3",
+    "vendor/styles.css": "ffd783e880d46835dddd079ed8e4ddd9d23c849707e22a4c41f558c9b056e0ed",
     "vendor/markdown-tools.js": "a1a3cda7695a95e86bab077e30eec14fa7048f8097863c2535e4e91e892a7f22",
-    "vendor/editor-tools.js": "c8c9a2b7a313b69a5638914f174c361e6c00cfceec26039d90d16ece11585009",
-    "index.html": "ac56a3a539851091727c809b3e97edf6127b556e74d63119da1009bcac8411db"
+    "vendor/editor-tools.js": "26a4eb23b0a8fbeefbe55cb601b8017528bdef81c20495888cbad6fdf35ab078",
+    "index.html": "e22779aa1760573e486f119a5bd0569e6c77a09a522dabf940281d958a5a2ddc"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",
@@ -259,6 +263,7 @@
     "node_modules/@react-spectrum/s2/dist/private/RadioGroup.mjs",
     "node_modules/@react-spectrum/s2/dist/exports/RadioGroup.mjs",
     "node_modules/@react-spectrum/s2/icons/Add.mjs",
+    "node_modules/@react-spectrum/s2/icons/AppsAll.mjs",
     "node_modules/@react-spectrum/s2/icons/Checkmark.mjs",
     "node_modules/@react-spectrum/s2/icons/ChevronDown.mjs",
     "node_modules/@react-spectrum/s2/icons/ChevronRight.mjs",

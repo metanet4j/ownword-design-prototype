@@ -165,7 +165,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
     <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1>{savedState}</div><div className="editor-actions"><S2.MenuTrigger><S2.ActionButton data-action="editor-files"><S2.Text>{t('editorFiles')}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton><S2.Menu aria-label={t('editorFiles')}>{fileActions}</S2.Menu></S2.MenuTrigger>{actions}</div></div>
     <div className="editor-feedback" ref={feedbackRef} tabIndex="-1">{feedback}</div>
     <div className="editor-controls"><div className="editor-tools" role="group" aria-label={t('editorFormatting')}>
-      <EditorHeadingMenu t={t} disabled={formatBlocked} onCommand={command}/>
+      <EditorHeadingMenu t={t} disabled={formatBlocked} level={formats.heading||0} onCommand={command}/>
       {['bold','italic',...(wide?['link']:[])].map(key => <Button iconOnly key={key} variant="quiet" data-format={key} disabled={formatBlocked} aria-pressed={mode === 'visual' ? !!formats[key] : undefined} aria-label={t('editor-' + key)} onClick={() => command(key)}>{key === 'bold' ? <UiIcon name="TextBold"/> : key === 'italic' ? <UiIcon name="TextItalic"/> : <UiIcon name="Link"/>}</Button>)}
       <S2.MenuTrigger isOpen={more} onOpenChange={setMore}><S2.ActionButton isQuiet data-action="editor-more" isDisabled={visualBlocked}>{t('editorMore')}</S2.ActionButton><S2.Menu aria-label={t('editorMore')} onAction={command}>{[...(!wide?['link']:[]),'strike','quote','unordered','ordered','task','code','codeblock','table','rule','undo','redo','find'].map(key=><S2.MenuItem key={key} id={key} data-format={key} isDisabled={mode==='preview'&&key!=='find'}>{t('editor-'+key)}</S2.MenuItem>)}</S2.Menu></S2.MenuTrigger>
     </div><div className="editor-modes" role="group" aria-label={t('editorMode')}>{(wide ? ['visual','edit','split','preview'] : ['visual','edit','preview']).map(key => <Button key={key} variant="quiet" data-mode={key} aria-pressed={mode === key} onClick={() => setMode(key)}>{t('editor-' + key)}</Button>)}<ContextHelp label={t('editorModeHelp')}><p>{t('editorVisualHint')}</p></ContextHelp></div></div>
@@ -185,7 +185,15 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
 }
 Object.assign(window, {ContentEditor, MarkdownBody, loadMarkdown});
 
-// Heading applies a command; compose the bound ActionMenu rather than a fake Picker.
-function EditorHeadingMenu({t,disabled,onCommand}) {
-  return <S2.MenuTrigger><S2.ActionButton isQuiet isDisabled={disabled} data-action="editor-heading"><S2.Text>{t('editorHeading')}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton><S2.Menu UNSAFE_className="editor-heading-menu" onAction={key=>onCommand(key)}>{['h1','h2','h3'].map((key,i)=><S2.MenuItem id={key} key={key}><S2.Text>{t('editorHeading')} {i+1}</S2.Text></S2.MenuItem>)}</S2.Menu></S2.MenuTrigger>;
+// 标题菜单跟随当前块类型：官方单选菜单负责勾选，触发器用级别徽标替代下拉箭头。
+function EditorHeadingMenu({t,disabled,onCommand,level=0}) {
+  const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent);
+  const options=[{key:'paragraph',badge:'¶',label:t('editorParagraph'),shortcut:isMac?'⌘⌥0':'Ctrl+Alt+0'},...['h1','h2','h3'].map((key,i)=>({key,badge:'H'+(i+1),label:`${t('editorHeading')} ${i+1}`,shortcut:(isMac?'⌘⌥':'Ctrl+Alt+')+(i+1)}))];
+  const current=options[level]||options[0];
+  return <S2.MenuTrigger>
+    <S2.ActionButton isQuiet isDisabled={disabled} data-action="editor-heading" UNSAFE_className="editor-heading-picker" aria-label={current.label}><S2.Text><span className="editor-heading-badge" aria-hidden="true">{current.badge}</span>{current.label}</S2.Text></S2.ActionButton>
+    <S2.Menu UNSAFE_className="editor-heading-menu" aria-label={t('editorHeading')} onAction={key=>onCommand(key)}>
+      {options.map(o=><S2.MenuItem id={o.key} key={o.key} data-format={o.key}><S2.Text>{o.label}{o.key===current.key&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Keyboard>{o.shortcut}{o.key===current.key&&<span className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></span>}</S2.Keyboard></S2.MenuItem>)}
+    </S2.Menu>
+  </S2.MenuTrigger>;
 }

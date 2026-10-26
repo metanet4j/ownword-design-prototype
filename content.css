@@ -66,8 +66,11 @@
 .editor-controls { position:sticky; top:64px; z-index:3; background:var(--s2d-background); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2-spacing-200); border-block: 1px solid var(--s2d-border); padding: var(--s2-spacing-100) 0; }
 .editor-tools, .editor-modes { display: flex; align-items: center; gap: var(--s2-spacing-50); }
 .editor-tools button { min-width: 44px; }
+/* 标题触发器用级别徽标替代箭头；菜单宽度按方案固定，快捷键由 S2 Keyboard 右对齐。 */
 .editor-heading-picker { position:relative; }
-.editor-heading-menu { min-width: 180px; }
+.editor-heading-badge { display:inline-grid; place-items:center; min-width:22px; height:18px; margin-inline-end:6px; padding-inline:4px; border-radius:4px; background:var(--s2-gray-200); color:var(--s2-gray-900); font:600 11px/1 var(--s2d-font-family); letter-spacing:.02em; vertical-align:middle; }
+.editor-heading-menu { min-width: 224px; }
+.editor-heading-menu .menu-current { margin-inline-start: 8px; }
 .editor-more, .editor-files { position: relative; }
 .editor-title { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2-spacing-200); min-width:0; }
 .editor-title h1 { margin:0; overflow-wrap:anywhere; }

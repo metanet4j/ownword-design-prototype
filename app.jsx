@@ -172,6 +172,8 @@ function App() {
   const [navigationHash,setNavigationHash]=React.useState(location.hash);
   React.useEffect(()=>{const update=()=>setNavigationHash(location.hash);window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update);},[]);
   const currentModule = state.page==='homepage'?(/^#\/content\//.test(navigationHash)?'readerPublic':'publicIdentity'):state.page==='content'?(/^#\/(read|history)(\/|$)/.test(navigationHash)?'readerPublic':'myContent'):state.page==='artifacts'?(navigationHash.startsWith('#/find')?'artifactFind':navigationHash.startsWith('#/identity-view/')?'publicIdentity':navigationHash.startsWith('#/artifact/')?'artifactDetailTitle':'myArtifacts'):state.page==='welcome'?'startUsing':state.page==='public'?'publicIdentity':'myIdentity';
+  // 菜单勾选跟随当前模块；公开页与查找页不落在三个私有模块上。
+  const activeMenuItem = {myIdentity:'identity',publicIdentity:'identity',myArtifacts:'artifacts',artifactDetailTitle:'artifacts',myContent:'content',artifactFind:'find'}[currentModule] || null;
   const isFlow = ['setup', 'review', 'ready'].includes(state.page);
   const toastError = state.page !== 'resolve-error' ? state.error : '';
   const toastMessage = toastError || (storageError ? 'persistFailed' : state.notice);
@@ -181,28 +183,31 @@ function App() {
     ? {type: 'CONNECT'} : toastError === 'rotationFailed' ? {type:'ROTATION_REVIEW'} : {type: 'AUTHORIZE', operation: toastError === 'createFailed' ? 'create' : 'save'}) : undefined;
   return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${state.page}`}>
     <a className="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : '跳至正文'}</a>
-    <header className="topbar">
+    <header className="topbar"><div className="topbar-inner">
       <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
       <div className="header-tools"><div className="workspace-switcher">
-      <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}}>
-        <S2.ActionButton isQuiet id="navigation-toggle" aria-label={t('switchWorkspace')+' · '+t(currentModule)}><S2.Text>{t(currentModule)}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton>
-        <S2.Menu aria-label={t('navigationLabel')} onAction={key=>{if(key==='identity')navigate('identity');if(key==='artifacts')openArtifacts();if(key==='content')openContent();if(key==='find')openArtifacts('find');if(key==='disconnect')disconnect();}}>
-          {state.wallet&&state.published&&<>
-            <S2.MenuItem id="identity" data-action="nav-identity"><S2.Text>{t('myIdentity')}</S2.Text><S2.Text slot="description">{t('identityNavDescription')}</S2.Text></S2.MenuItem>
-            <S2.MenuItem id="artifacts" data-action="nav-artifacts"><S2.Text>{t('myArtifacts')}</S2.Text><S2.Text slot="description">{t('artifactNavDescription')}</S2.Text></S2.MenuItem>
-            <S2.MenuItem id="content" data-action="nav-content"><S2.Text>{t('myContent')}</S2.Text><S2.Text slot="description">{t('contentNavDescription')}</S2.Text></S2.MenuItem>
-          </>}
-          <S2.MenuItem id="find" data-action="nav-find">{t('artifactFind')}</S2.MenuItem>
-          {state.wallet&&<S2.MenuItem id="disconnect" data-action="disconnect">{t('disconnectWallet')}</S2.MenuItem>}
+      <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}} align="end">
+        <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{height:36,borderRadius:10}} aria-label={t('switchWorkspace')+' · '+t(currentModule)}><UiIcon name="AppsAll"/><S2.Text>{t(currentModule)}</S2.Text></S2.ActionButton>
+        <S2.Menu UNSAFE_className="workspace-menu" aria-label={t('navigationLabel')} onAction={key=>{if(key==='identity')navigate('identity');if(key==='artifacts')openArtifacts();if(key==='content')openContent();if(key==='find')openArtifacts('find');if(key==='disconnect')disconnect();}}>
+          {state.wallet&&state.published&&<S2.MenuSection aria-label={t('navigationLabel')}>
+            <S2.MenuItem id="identity" data-action="nav-identity"><S2.Text>{t('myIdentity')}{activeMenuItem==='identity'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('identityNavDescription')}</S2.Text>{activeMenuItem==='identity'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
+            <S2.MenuItem id="artifacts" data-action="nav-artifacts"><S2.Text>{t('myArtifacts')}{activeMenuItem==='artifacts'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('artifactNavDescription')}</S2.Text>{activeMenuItem==='artifacts'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
+            <S2.MenuItem id="content" data-action="nav-content"><S2.Text>{t('myContent')}{activeMenuItem==='content'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('contentNavDescription')}</S2.Text>{activeMenuItem==='content'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
+          </S2.MenuSection>}
+          <S2.MenuSection aria-label={t('workspaceActions')}>
+            <S2.MenuItem id="find" data-action="nav-find">{t('artifactFind')}</S2.MenuItem>
+            {state.wallet&&<S2.MenuItem id="disconnect" data-action="disconnect">{t('disconnectWallet')}</S2.MenuItem>}
+          </S2.MenuSection>
         </S2.Menu>
       </S2.MenuTrigger>
       </div>
+        <span className="header-divider" aria-hidden="true"></span>
         <S2.DialogTrigger isOpen={prefs} onOpenChange={open=>{setPrefs(open);if(open)setMenuOpen(false);}}>
-          <S2.ActionButton isQuiet aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
+          <S2.ActionButton isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:36,height:36}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
           <S2.Popover placement="bottom end" hideArrow><section role="dialog" aria-label={t('preferences')} className="ownword-preferences" tabIndex="-1"><h2>{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>setPrefs(false)}>{t('close')}</Button></section></S2.Popover>
         </S2.DialogTrigger>
     </div>
-    </header>
+    </div></header>
     {state.page==='welcome'&&<Dome label={t('domeLabel')} />}
     <main id="main" data-screen-label={state.page} data-modal={state.modal || ""} data-busy={state.busy || ""} data-incomplete={state.incomplete ? "true" : "false"} tabIndex="-1">
       <HomepageWorkspace resumeIntent={homepageResume} onResumeConsumed={()=>setHomepageResume(null)} connectionCancelled={state.notice==='connectCancelled'} onAccountEvent={action=>{setHomepageSettings(s=>({...s,relationshipAccount:'none'}));if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={intent=>{pendingHomepageTarget.current=intent;navigate('setup');}} artifactData={artifactStore.data} active={state.page==='homepage'||state.page!=='welcome'&&OwnwordHomepageModel.publicRoute(location.hash)} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile,transaction:state.transaction}:null} locale={locale} t={t} settings={homepageSettings} setSettings={setHomepageSettings} failCopy={failCopy}/>
