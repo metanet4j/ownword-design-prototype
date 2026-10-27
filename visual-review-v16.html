@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内容列表“继续写作”动作改为悬停显示 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.review{max-width:1600px;margin:auto;padding:32px;color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:16px;line-height:1.6}
+.review h1{font-size:28px;line-height:1.3;margin:0 0 12px}
+.review h2{font-size:20px;margin:0 0 8px}
+.review p{max-width:84ch;margin:8px 0 16px;color:var(--s2d-text-muted)}
+.review a{color:var(--s2d-accent);text-underline-offset:3px}
+.review nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0}
+.review section{margin-block:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.stack{display:grid;gap:20px}
+.review figure{margin:0;min-width:0}
+.review figcaption{margin-bottom:8px;font-weight:600}
+.shot{position:relative;overflow:hidden;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2d-layer)}
+.shot img{display:block;width:100%;height:auto}
+.shot.h560{aspect-ratio:1440/560}
+.pair.mobile{grid-template-columns:320px 320px;max-width:680px;display:grid;gap:20px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.meta div{border:1px solid var(--s2d-border);border-radius:10px;padding:10px 12px}
+.meta dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s2d-text-muted);margin-bottom:4px}
+.meta dd{margin:0;font-size:14px;font-weight:500}
+table.accept{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+table.accept th,table.accept td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--s2d-border)}
+table.accept th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--s2d-text-muted)}
+table.accept td:first-child{white-space:nowrap;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--s2d-layer);border:1px solid var(--s2-green-400);color:var(--s2-green-900);font-size:13px;font-weight:600}
+.diffs{margin:0;padding-left:20px;color:var(--s2d-text-muted)}
+.diffs li{margin:6px 0}
+.diffs b{color:var(--s2d-text)}
+.review a:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:4px}
+@media(max-width:900px){.meta{grid-template-columns:1fr 1fr}.pair.mobile{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.review{padding:20px 16px}.review h1{font-size:24px}.pair.mobile{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+<h1>内容列表“继续写作”动作改为悬停显示</h1>
+<p>按你的意见：默认不显示 Continue writing，鼠标移入该行或键盘聚焦时才出现；触控设备没有 hover，保持常显。顺带把动作从行底挪到元信息正下方，行高变化时不再漂移。</p>
+
+<nav aria-label="审阅入口">
+<a href="./?review=content-action">打开当前原型</a>
+<a href="design-proposal-content-action-20261027.html">方案页（V4）</a>
+<a href="visual-review-v15.html">上一轮：头部与标题菜单</a>
+<a href="version.json">版本信息</a>
+<a href="evidence/official-s2/content-action/">本轮截图目录</a>
+</nav>
+
+<dl class="meta">
+<div><dt>改前</dt><dd>v0.4.0-r4 · fa163f7</dd></div>
+<div><dt>改后</dt><dd>v0.4.0-r5</dd></div>
+<div><dt>方案依据</dt><dd>V4 悬停浮出（用户选定）</dd></div>
+<div><dt>状态</dt><dd><span class="status">已实现并验证 · 待用户验收</span></dd></div>
+</dl>
+
+<p>同一入口、同一数据、同一视口；桌面截图按 <code>--s2-scale: 1</code> 采集。手机截图走 <code>pointer: coarse</code> 分支（采集时以等效样式强制），即真机上的常显状态。</p>
+
+<section>
+<h2>验收对照</h2>
+<table class="accept">
+<thead><tr><th>编号</th><th>可观察结果</th><th>实际</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>默认不显示动作；鼠标移入行内才出现</td><td>默认 opacity 0；hover 后 160ms 淡入并轻微右移就位</td><td>通过</td></tr>
+<tr><td>A2</td><td>动作与元信息保持固定相对位置，不再贴行底</td><td>元信息距行顶 16px、动作 38px（改前为 71px），与摘要长短无关</td><td>通过</td></tr>
+<tr><td>A3</td><td>键盘聚焦行时同样显示动作；有可见焦点</td><td>Tab 到行时 <code>:focus-visible</code> 命中，动作显示，整行有焦点环</td><td>通过</td></tr>
+<tr><td>A4</td><td>触控设备没有 hover 时保持常显；390 不溢出</td><td><code>@media (pointer: coarse)</code> 常显；390 宽 scrollWidth = 390</td><td>通过</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>改前 / 改后（默认态）</h2>
+<div class="stack">
+<figure>
+<figcaption>改前：纯文字贴在行底，与 ⋯ 上下分列</figcaption>
+<a href="evidence/official-s2/content-action/before-drafts-1440.png" target="_blank" rel="noopener"><div class="shot h560"><img src="evidence/official-s2/content-action/before-drafts-1440.png" alt="改前内容列表"></div></a>
+</figure>
+<figure>
+<figcaption>改后默认：行内只留标题、摘要、状态与 ⋯</figcaption>
+<a href="evidence/official-s2/content-action/after-default-1440.png" target="_blank" rel="noopener"><div class="shot h560"><img src="evidence/official-s2/content-action/after-default-1440.png" alt="改后默认态"></div></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>hover 与键盘聚焦</h2>
+<div class="stack">
+<figure>
+<figcaption>鼠标移入：动作在状态下方淡入，行背景同时变浅灰</figcaption>
+<a href="evidence/official-s2/content-action/after-hover-1440.png" target="_blank" rel="noopener"><div class="shot h560"><img src="evidence/official-s2/content-action/after-hover-1440.png" alt="hover 状态"></div></a>
+</figure>
+<figure>
+<figcaption>键盘 Tab 到该行：动作同样显示，整行有焦点环</figcaption>
+<a href="evidence/official-s2/content-action/after-focus-1440.png" target="_blank" rel="noopener"><div class="shot h560"><img src="evidence/official-s2/content-action/after-focus-1440.png" alt="键盘聚焦状态"></div></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>手机 390px（触控分支）</h2>
+<div class="pair mobile">
+<figure>
+<figcaption>动作常显，跟随状态左对齐</figcaption>
+<a href="evidence/official-s2/content-action/after-mobile-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/content-action/after-mobile-390.png" alt="手机内容列表" style="border:1px solid var(--s2d-border);border-radius:8px;width:100%"></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>实现要点</h2>
+<ul class="diffs">
+<li>右列改为 <b>meta + action 的纵向容器</b>（<code>.content-row-side</code>），主轴顶部对齐：动作不再被栅格推到行底，位置由元信息高度决定，与摘要长短无关。</li>
+<li>动作默认 <code>opacity: 0</code> 并保留占位，hover / 键盘聚焦时淡入并右移 4px 就位；因为保留占位，出现时不会引起行高跳动。</li>
+<li>触控走 <code>@media (pointer: coarse)</code> 常显；<code>prefers-reduced-motion</code> 下关闭过渡。</li>
+<li>动作始终在无障碍树中，读屏仍能读到“Continue writing / Continue reading”，不因视觉隐藏而丢失语义。</li>
+<li>已发布的“Read”与草稿的“Continue writing”共用同一规则。</li>
+</ul>
+</section>
+
+<section>
+<h2>验收步骤</h2>
+<ol class="diffs">
+<li>打开<a href="./?review=content-action">当前原型</a>，Connect Wallet → Approve → 我的内容。</li>
+<li>鼠标放在空白处：行内只剩标题、摘要、Draft · 日期与 ⋯。</li>
+<li>鼠标移入该行：Continue writing 在日期下方淡入；移出后消失。</li>
+<li>用 Tab 走进列表行：动作同样出现，行有焦点环；Enter 可打开草稿。</li>
+<li>把窗口缩到 390px（或直接看上面的手机截图）：动作常显，页面无横向滚动。</li>
+</ol>
+<p>代理验证只代表“已实现并验证”，是否符合预期需要你确认；有偏差我按 A1–A4 修订并更新本页。</p>
+</section>
+</main>
+</body>
+</html>

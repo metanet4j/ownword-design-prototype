@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内容列表“继续写作”动作优化方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.proposal{max-width:1240px;margin:auto;padding:40px 32px 80px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.proposal h1{font:500 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:4px 0 10px}
+.proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.proposal .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.proposal .lead{max-width:80ch;color:var(--s2d-text-muted);line-height:1.7;margin:10px 0 0}
+.proposal section{margin-top:44px;padding-top:28px;border-top:1px solid var(--s2d-border)}
+.proposal .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.proposal .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);margin:14px 0 6px}
+.cap b{color:var(--s2d-text)}
+.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.8}
+.notes b{color:var(--s2d-text)}
+.shot{position:relative;overflow:hidden;border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-background);aspect-ratio:1440/600}
+.shot img{display:block;width:100%;height:auto}
+.stage{border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-background);padding:24px 40px}
+.stage .content-list{margin:0}
+.mock-more{position:absolute;inset-block-start:16px;inset-inline-end:8px;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:var(--s2-gray-100);color:var(--s2-gray-800);font:600 16px/1 var(--s2d-font-family);letter-spacing:.08em}
+.mock-row{position:relative;border-bottom:1px solid var(--s2d-border);list-style:none}
+.mock-row .content-row{grid-template-columns:minmax(0,1fr) auto;display:grid;padding:16px 56px 16px 0;gap:12px;text-decoration:none;color:inherit}
+.mock-row .content-row-main{display:grid;gap:12px;min-width:0;grid-row:span 2}
+.mock-row .content-row-title{font-family:var(--s2d-font-serif),"Songti SC",serif;font-size:20px;font-weight:600;line-height:1.4;color:var(--s2-gray-900)}
+.mock-row .content-summary{color:var(--s2-gray-700);font-size:14px;line-height:1.7}
+.mock-row .content-row-meta{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:12px;color:var(--s2-gray-700)}
+.mock-row .content-row-meta time::before{content:'·';margin-inline-end:8px;color:var(--s2-gray-500)}
+.mock-row .content-row-action{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--s2d-accent);font-size:14px;font-weight:600;white-space:nowrap}
+
+/* V1：右列顶部对齐 + 箭头 */
+.v1 .content-row{align-content:start;row-gap:6px}
+.v1 .arrow{display:inline-block;transition:transform .15s ease}
+.v1 .content-row:hover .arrow{transform:translateX(2px)}
+
+/* V2：中性胶囊 */
+.v2 .content-row{align-content:start;row-gap:8px}
+.v2 .content-row-action{justify-self:end;height:32px;padding:0 12px;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2-gray-75);color:var(--s2-gray-900);font-weight:500}
+.v2 .content-row:hover .content-row-action{background:var(--s2-gray-100)}
+
+/* V3：动作落在内容列，右列只留元信息与 ⋯ */
+.v3 .content-row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+.v3 .content-row-main{grid-row:auto}
+.v3 .content-row-action{grid-column:1;justify-content:flex-start;color:var(--s2d-accent)}
+.v3 .content-row-meta{grid-column:2;grid-row:1}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.spec div{border:1px solid var(--s2d-border);border-radius:10px;padding:10px 12px}
+.spec dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0 0 4px}
+.spec dd{margin:0;font-size:14px;font-weight:500}
+table.accept{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.accept th,table.accept td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--s2d-border)}
+table.accept th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--s2d-text-muted)}
+table.accept td:first-child{white-space:nowrap;font-weight:600}
+
+/* V4：默认只有元信息，hover/focus 才浮出动作 */
+.v4 .content-row{align-content:start}
+.v4 .content-row-action{opacity:0;transform:translateX(-4px);transition:opacity .15s ease,transform .15s ease}
+.v4 .content-row:hover .content-row-action,.v4 .content-row.is-hover .content-row-action{opacity:1;transform:none}
+/* V5：只留箭头 */
+.v5 .content-row{align-content:start;row-gap:6px}
+.v5 .content-row-action{font-size:16px;gap:0}
+/* V6：动作收进 ⋯ 菜单 */
+.menu-mock{position:absolute;inset-block-start:44px;inset-inline-end:8px;width:200px;padding:8px;border:1px solid var(--s2d-border);border-radius:12px;background:var(--s2d-layer-raised);box-shadow:0 12px 32px color-mix(in srgb,var(--s2-black) 12%,transparent);z-index:2}
+.menu-mock .mi{display:flex;align-items:center;height:36px;padding:0 10px;border-radius:8px;font-size:14px;color:var(--s2d-text)}
+.menu-mock .mi.on{background:var(--s2-gray-75)}
+.menu-mock .mi.danger{color:var(--s2-negative)}
+.state-note{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0 0 6px}
+
+@media(max-width:900px){.spec{grid-template-columns:1fr 1fr}.stage{padding:16px 20px}}
+</style>
+</head>
+<body class="s2">
+<main class="proposal">
+<p class="eyebrow">Design proposal · v0.4.0-r4</p>
+<h1>内容列表“继续写作”动作优化</h1>
+<p class="lead">列表行右侧的 Continue writing 目前是纯文字链接，贴在行底并与 ⋯ 分列上下，行高变化时位置还会漂移。下面给出三种收法，确认后我再改代码并出前后对照页。</p>
+
+<section>
+<h2>现状</h2>
+<div class="section-head"><h2 style="font-size:15px">问题与测量</h2><span>真实截图 · 1440 · 英文浅色</span></div>
+<div class="shot"><img src="evidence/official-s2/content-action/before-drafts-1440.png" alt="当前内容列表"></div>
+<ul class="notes">
+<li>动作是纯文本，没有箭头、底色或边框，读起来像正文里的一个普通链接，不像这一行的操作。</li>
+<li>右列实际是两段：元信息固定在顶部，动作被栅格推到行底；实测同一行里元信息距顶 16px、动作距顶 71px，行越高离得越远。</li>
+<li>⋯ 菜单也在右列顶部，于是右侧出现“上下两个控件”，层级和阅读顺序都不清楚。</li>
+<li>整行本身可点击进入草稿，动作文字只是提示，所以不该做成强调按钮，但需要位置稳定、指向明确。</li>
+</ul>
+</section>
+
+<section>
+<h2>方案</h2>
+<div class="section-head"><h2 style="font-size:15px">三种收法</h2><span>同一数据、同一视口，静态示意</span></div>
+
+<p class="cap"><b>V1 行尾箭头（推荐）</b> · 右列顶部对齐，动作跟在元信息下方，补一个 →；hover 箭头右移 2px</p>
+<div class="stage">
+<ul class="content-list">
+<li class="mock-row v1"><a class="content-row"><span class="content-row-main"><span class="content-row-title">Untitled</span><span class="content-summary">Start with a thought.</span></span><span class="content-row-meta"><span>Draft</span><time>Oct 26</time></span><span class="content-row-action">Continue writing <span class="arrow">→</span></span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+<li class="mock-row v1"><a class="content-row"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words. Make the author visible. Leave room for what comes next.</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span><span class="content-row-action">Continue writing <span class="arrow">→</span></span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+</div>
+<ul class="notes">
+<li>只改两处：右列 <b>align-content: start</b> 让元信息与动作贴在一起；动作补箭头并加 hover 位移。</li>
+<li>行高再变，动作与元信息的相对位置也不变；右侧从“两个控件”变成“一组信息 + 一个动作”。</li>
+<li>视觉重量仍然轻，不会和整行点击抢注意力。</li>
+</ul>
+
+<p class="cap"><b>V2 中性胶囊</b> · 同样顶部对齐，但动作做成 32px 高的浅灰胶囊，明确是按钮</p>
+<div class="stage">
+<ul class="content-list">
+<li class="mock-row v2"><a class="content-row"><span class="content-row-main"><span class="content-row-title">Untitled</span><span class="content-summary">Start with a thought.</span></span><span class="content-row-meta"><span>Draft</span><time>Oct 26</time></span><span class="content-row-action">Continue writing →</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+<li class="mock-row v2"><a class="content-row"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words. Make the author visible. Leave room for what comes next.</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span><span class="content-row-action">Continue writing →</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+</div>
+<ul class="notes">
+<li>可点性最强，和“New draft”同属按钮语汇；代价是右列重量上升，和 ⋯ 并列时略挤。</li>
+<li>整行已是链接，胶囊只是视觉强调，不新增第二个可点击控件。</li>
+</ul>
+
+<p class="cap"><b>V3 收进内容列</b> · 动作移到摘要下方、与正文左对齐；右列只保留元信息与 ⋯</p>
+<div class="stage">
+<ul class="content-list">
+<li class="mock-row v3"><a class="content-row"><span class="content-row-main"><span class="content-row-title">Untitled</span><span class="content-summary">Start with a thought.</span><span class="content-row-action">Continue writing →</span></span><span class="content-row-meta"><span>Draft</span><time>Oct 26</time></span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+<li class="mock-row v3"><a class="content-row"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words. Make the author visible. Leave room for what comes next.</span><span class="content-row-action">Continue writing →</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+</div>
+<ul class="notes">
+<li>右列彻底安静，只剩状态与 ⋯；动作跟着标题与摘要走，符合“读内容 → 继续写”的顺序。</li>
+<li>代价是行高增加约 26px，列表密度下降；已发布列表的 Read 也会同样下沉。</li>
+</ul>
+</section>
+
+
+<p class="cap"><b>V4 悬停浮出</b> · 默认只显示状态与 ⋯；鼠标悬停或键盘聚焦到行时才浮出「Continue writing →」，触屏保持常显</p>
+<div class="stage">
+<p class="state-note">默认</p>
+<ul class="content-list">
+<li class="mock-row v4"><a class="content-row"><span class="content-row-main"><span class="content-row-title">Untitled</span><span class="content-summary">Start with a thought.</span></span><span class="content-row-meta"><span>Draft</span><time>Oct 26</time></span><span class="content-row-action">Continue writing →</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+<p class="state-note" style="margin-top:18px">hover / focus</p>
+<ul class="content-list">
+<li class="mock-row v4"><a class="content-row is-hover"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words.</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span><span class="content-row-action">Continue writing →</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+</div>
+<ul class="notes">
+<li>列表默认极安静，扫读时只看标题、摘要、日期；动作在需要时出现。</li>
+<li>触屏没有 hover，因此 <b>@media (hover: none)</b> 下保持常显，否则手机上找不到入口。</li>
+<li>代价：可发现性依赖悬停，第一次使用的人可能不知道行里还能“继续写”。整行本身可点，功能不受影响。</li>
+</ul>
+
+<p class="cap"><b>V5 只留箭头</b> · 去掉文字，右列在元信息下方放一个 →（或 ›），靠整行 aria-label 说明去向</p>
+<div class="stage">
+<ul class="content-list">
+<li class="mock-row v5"><a class="content-row"><span class="content-row-main"><span class="content-row-title">Untitled</span><span class="content-summary">Start with a thought.</span></span><span class="content-row-meta"><span>Draft</span><time>Oct 26</time></span><span class="content-row-action" aria-label="Continue writing">→</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+<li class="mock-row v5"><a class="content-row"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words.</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span><span class="content-row-action" aria-label="Continue writing">→</span></a><span class="mock-more" aria-hidden="true">⋯</span></li>
+</ul>
+</div>
+<ul class="notes">
+<li>最省空间、最安静；右列缩小成一列“状态 + 指向”，不再出现两块文字。</li>
+<li>代价：失去 “Continue writing” 这个明确动词，新用户只能靠箭头推断；读屏靠行级可访问名称兜底。</li>
+<li>箭头只有 16px，命中区由整行承担，触控不受影响。</li>
+</ul>
+
+<p class="cap"><b>V6 收进 ⋯ 菜单</b> · 行内只保留状态与 ⋯；“继续写作 / 阅读”作为菜单首项</p>
+<div class="stage">
+<ul class="content-list">
+<li class="mock-row" style="padding-bottom:0"><a class="content-row"><span class="content-row-main"><span class="content-row-title">A space for unfinished thoughts</span><span class="content-summary">Some ideas need room before they need an audience. Keep the original words.</span></span><span class="content-row-meta"><span>Draft</span><time>Sep 17</time></span></a><span class="mock-more" aria-hidden="true">⋯</span></a>
+<div class="menu-mock" role="presentation"><div class="mi on">Continue writing</div><div class="mi danger">Delete draft</div></div>
+</li>
+</ul>
+</div>
+<ul class="notes">
+<li>行内控件最少，右列回到只有状态与 ⋯；主操作变成一次额外点击。</li>
+<li>代价：把一个高频动作藏进菜单，和“打开草稿”重复；移动端菜单项也要够大。不推荐作为主方案。</li>
+</ul>
+
+<section>
+<h2>规格</h2>
+<dl class="spec">
+<div><dt>对齐</dt><dd>右列顶部对齐（V1/V2）</dd></div>
+<div><dt>字号</dt><dd>14px / 600（沿用现行动作）</dd></div>
+<div><dt>间距</dt><dd>元信息与动作 6–8px</dd></div>
+<div><dt>触控</dt><dd>动作命中区随行高，不额外缩小</dd></div>
+</dl>
+<ul class="notes">
+<li>V1/V2 不改行高；V3 每行约 +26px。</li>
+<li>颜色继续用 <b>--s2d-accent</b>（V1/V3）或中性层（V2），不引入新色。</li>
+<li>已发布列表的 Read 动作按同一方案处理，保持两个 tab 一致。</li>
+</ul>
+</section>
+
+<section>
+<h2>验收项</h2>
+<table class="accept">
+<thead><tr><th>编号</th><th>可观察结果</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>同一列表里，短行与长行的动作都与各自元信息保持同一相对位置，不再贴行底</td></tr>
+<tr><td>A2</td><td>动作带明确指向（箭头或按钮形态），与行内 ⋯ 不重叠、不遮挡</td></tr>
+<tr><td>A3</td><td>hover / 键盘 focus 有可见反馈；390px 下不溢出，动作不与日期抢位</td></tr>
+<tr><td>A4</td><td>中文与英文、浅色与深色下文案与颜色正确；已发布 tab 的 Read 同步一致</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>需要你定</h2>
+<ul class="notes">
+<li>选 <b>V1</b>（行尾箭头，位置稳定，推荐）、<b>V2</b>（中性胶囊）、<b>V3</b>（动作进内容列）、<b>V4</b>（悬停浮出）、<b>V5</b>（只留箭头）还是 <b>V6</b>（收进 ⋯ 菜单）？</li>
+<li>已发布的 Read 是否按同一形态处理？（默认是）</li>
+</ul>
+<p class="lead" style="margin-top:14px">确认后我按选定方案改代码，并补改前/改后对照页与验证记录。<a href="./?review=content-action">打开当前原型</a> · <a href="visual-review-v15.html">上一轮对照页</a></p>
+</section>
+</main>
+</body>
+</html>
