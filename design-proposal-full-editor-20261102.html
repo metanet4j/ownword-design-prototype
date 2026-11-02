@@ -6,7 +6,7 @@
 :root{font-family:system-ui,"Noto Sans SC",sans-serif;color:#242424;background:#f5f5f5;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:32px 24px 64px}h1{font-size:28px;line-height:1.35;margin:8px 0 16px}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}p{max-width:80ch;margin:10px 0}a{color:#3155db}a:focus-visible,button:focus-visible{outline:3px solid #3155db;outline-offset:4px}.status{display:inline-block;background:#e7edff;padding:4px 10px;border-radius:4px;font-size:14px}.links{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 28px}.section{background:white;border:1px solid #ddd;border-radius:10px;padding:24px;margin:24px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.two figure{margin:0}img{display:block;width:100%;border:1px solid #ddd}figcaption{font-size:14px;color:#626262;margin:8px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:1px solid #ddd;padding:12px;text-align:left;vertical-align:top}th{font-weight:600}.recommended{border-left:3px solid #3155db;padding-left:18px}.preview{border:1px solid #ccc;border-radius:8px;overflow:hidden;margin:18px 0}.tabs{display:flex;gap:8px;padding:12px;background:#f7f7f7;border-bottom:1px solid #ddd}button{font:inherit;border:1px solid #bbb;border-radius:6px;background:white;color:#242424;padding:8px 16px;min-height:44px;cursor:pointer}button[aria-selected=true]{background:#3155db;color:white;border-color:#3155db}.mock{padding:24px;min-height:160px}.note{color:#626262;font-size:14px}@media(max-width:700px){main{padding:24px 16px}.two{grid-template-columns:1fr}.section{padding:18px}.tabs{flex-wrap:wrap}}
 </style>
 <main>
-<span class="status">功能已核对 · 接入方式待选择</span>
+<span class="status">已确认方案 · 使用完整原生编辑器</span>
 <h1>完整设计编辑器与真实交互原型</h1>
 <p>目标是使用新版的完整设计工具。上一轮的 4316 只接入了原生评论服务；文字、样式、多画板、绘图、历史、分享与导出仍属于新版画布编辑器。</p>
 <nav class="links"><a href="http://127.0.0.1:4316/">当前真实原型</a><a href="http://127.0.0.1:4720/design/DQx4unjt7wdMp8URFxlWf3s3gxWxxMlo/">现有原生编辑器（当前为截图画板）</a><a href="visual-review-live-comments-20261102.html">上一轮评论验证</a></nav>
@@ -31,13 +31,13 @@
 <div class="recommended"><h3>复用完整原生编辑器（推荐）</h3><p>保留 React 原型，另接入可编辑的设计副本，提供“设计编辑”与“交互预览”两个明确入口。原生编辑器提供全部既有工具，后续原型沿用同一接入方法。</p><p>画布中的编辑保存到设计副本；回到 React 工程实施时，再按确认结果修改可维护源码。不会宣称画布编辑已经自动回写 React。</p></div>
 <div><h3>在真实原型上开发完整工作台</h3><p>继续沿用当前 DOM 评论层，新增元素与样式编辑、持久覆盖、历史与撤销、画板组织、分享和导出等能力。这些功能需要单独开发，不能直接启用新版画布工具来获得。</p><p>还需确定 React 重渲染、路由状态和源码回写方式；这会显著扩大工具开发范围。</p></div>
 </div>
-<div class="preview"><div class="tabs" role="tablist" aria-label="推荐方案入口示意"><button role="tab" aria-selected="true" aria-controls="mode" id="design">设计编辑</button><button role="tab" aria-selected="false" aria-controls="mode" id="live">交互预览</button></div><div class="mock" id="mode" role="tabpanel" aria-labelledby="design"><h3>完整原生画布编辑器</h3><p>编辑设计元素、调整样式、组织画板，使用评论、历史、分享与导出。</p><p class="note">入口与行为的方案示意，尚未实施新的原型接入。</p></div></div>
-<p class="note">本页用于确定接入方式。当前产品版本 v0.4.0-r5，业务源码基线 5500f7b；当前工具提交 9a08ede。此方案不替换项目的 Spectrum S2 1.6.0。可编辑副本的组件来源、可还原范围与真实交互边界需如实记录。</p>
+<div class="preview"><div class="tabs" role="tablist" aria-label="推荐方案入口示意"><button role="tab" aria-selected="true" aria-controls="mode" id="design">设计编辑</button><button role="tab" aria-selected="false" aria-controls="mode" id="live">交互预览</button></div><div class="mock" id="mode" role="tabpanel" aria-labelledby="design"><h3>完整原生画布编辑器</h3><p>编辑设计元素、调整样式、组织画板，使用评论、历史、分享与导出。</p><p class="note">入口与行为的方案示意，实际交付见本页的验收对照链接。</p></div></div>
+<p class="note">用户已明确选择“复用完整原生编辑器，保留原型交互预览”。本页保留确认方案；实际交付见 <a href="visual-review-full-editor-20261102.html">验收对照</a>。当前产品版本 v0.4.0-r5，业务源码基线 5500f7b；提案基线工具提交 9a08ede；当前工具提交 01a9ace。此方案不替换项目的 Spectrum S2 1.6.0。可编辑副本的组件来源、可还原范围与真实交互边界需如实记录。</p>
 </section>
-<section class="section"><h2>方案自评</h2><p>入口区分设计与交互任务，按实际能力组织功能；使用既有页面证据，避免把截图或静态设计稿表述为可运行的业务源码。界面沿用紧凑字级、左对齐和清晰分组；只在接入方式确定后实施相关改动。</p><p>需要确定的唯一事项：使用完整原生画布编辑器，还是在当前真实原型上继续开发完整工作台。</p></section>
+<section class="section"><h2>方案自评</h2><p>入口区分设计与交互任务，按实际能力组织功能；使用既有页面证据，避免把截图或静态设计稿表述为可运行的业务源码。界面沿用紧凑字级、左对齐和清晰分组；只在接入方式确定后实施相关改动。</p><p>已确认的方式：复用完整原生画布编辑器，并保留真实原型预览；独立开发工作台的备选不实施。</p></section>
 </main>
 <script>
 const mode=document.getElementById('mode');
-for(const button of document.querySelectorAll('[role=tab]'))button.onclick=()=>{for(const item of document.querySelectorAll('[role=tab]'))item.setAttribute('aria-selected',String(item===button));mode.setAttribute('aria-labelledby',button.id);mode.innerHTML=button.id==='design'?'<h3>完整原生画布编辑器</h3><p>编辑设计元素、调整样式、组织画板，使用评论、历史、分享与导出。</p><p class="note">入口与行为的方案示意，尚未实施新的原型接入。</p>':'<h3>现有 React 原型</h3><p>运行原有页面、路由、模拟授权和业务编辑器，继续使用直接评论。</p><p class="note">入口与行为的方案示意，尚未实施新的原型接入。</p>';};
+for(const button of document.querySelectorAll('[role=tab]'))button.onclick=()=>{for(const item of document.querySelectorAll('[role=tab]'))item.setAttribute('aria-selected',String(item===button));mode.setAttribute('aria-labelledby',button.id);mode.innerHTML=button.id==='design'?'<h3>完整原生画布编辑器</h3><p>编辑设计元素、调整样式、组织画板，使用评论、历史、分享与导出。</p><p class="note">入口与行为的方案示意，实际交付见本页的验收对照链接。</p>':'<h3>现有 React 原型</h3><p>运行原有页面、路由、模拟授权和业务编辑器，继续使用直接评论。</p><p class="note">入口与行为的方案示意，实际交付见本页的验收对照链接。</p>';};
 </script>
 </html>
