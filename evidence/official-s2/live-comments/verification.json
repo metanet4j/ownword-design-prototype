@@ -1,0 +1,77 @@
+{
+  "verifiedAt": "2026-11-02T07:50:27.627292+00:00",
+  "sourcePrototypeVersion": "v0.4.0-r5",
+  "sourcePrototypeCommit": "5500f7b",
+  "scope": "独立、可复用的静态原型评论预览工具；未改动业务原型源码或构建产物。",
+  "preview": "http://127.0.0.1:4316/",
+  "proposal": "../../../design-proposal-live-comments-20261102.html",
+  "tool": "/home/haodev/ownword/.agents/skills/claude-design/scripts/prototype-review/server.mjs",
+  "serviceTests": {
+    "result": "passed",
+    "tests": 5,
+    "failures": 0,
+    "evidence": "service-tests.tap"
+  },
+  "acceptance": {
+    "A1": {
+      "result": "passed",
+      "checks": [
+        "真实页面与既有资源正常加载，原型构建来源检查通过",
+        "正常模式下连接按钮打开原有模拟授权，完成后进入身份页面",
+        "内容页通过原有导航访问，评论按 / 与 /#/content 区分"
+      ]
+    },
+    "A2": {
+      "result": "passed",
+      "checks": [
+        "点选 Connect Wallet 进入评论，没有打开业务对话框",
+        "真实鼠标拖动完成标题与说明区域框选，记录非零区域宽高",
+        "Esc 退出标注和关闭面板，焦点返回评论入口"
+      ]
+    },
+    "A3": {
+      "result": "passed",
+      "checks": [
+        "保存 URL、CSS 选择器、相对区域、视口、语言、主题与原型版本",
+        "对同 URL、同 CSS 元素但页面状态不同的受控记录验证：原元素存在、面板打开、意见保留、可见定位标记为 0",
+        "用户文字作为纯文本显示，测试脚本内容没有执行"
+      ]
+    },
+    "A4": {
+      "result": "passed",
+      "checks": [
+        "保存后新版代理命令可读取意见",
+        "回复、解决与重新打开通过",
+        "刷新后评论保留",
+        "中断一次保存请求时保留原文并给出重试说明，恢复请求后保存成功",
+        "原生评论服务重启后数据恢复，其他原型使用独立存储"
+      ]
+    },
+    "A5": {
+      "result": "passed",
+      "checks": [
+        "同一命令按原型目录复用，无产品 React 依赖或页面迁移",
+        "390×844 中文深色：文档宽度 390，评论面板位于视口内，主题为 dark，语言为 zh-CN",
+        "Alt+Shift+C 进入标注，Esc 返回焦点；已核对源码只使用组合快捷键，不拦截单字母 C。"
+      ]
+    }
+  },
+  "screenshots": {
+    "before": "before.png",
+    "after": "after.png",
+    "retry": "retry.png",
+    "mobile": "mobile-zh-dark.png"
+  },
+  "designSystem": {
+    "businessUi": "既有官方 @react-spectrum/s2@1.6.0；build-prototype --check 通过",
+    "reviewTool": "框架独立的预览辅助层，使用原生语义表单和 Shadow DOM，不宣称为官方 S2 组件。"
+  },
+  "testComments": "仅删除本次带明确验证标记的测试线程，其他用户意见保留。",
+  "notVerified": [
+    "未运行整站全量回归",
+    "未进行实机或读屏认证",
+    "不支持开发服务器启动、HMR 或生产发布"
+  ],
+  "reviewStatus": "needs-review",
+  "sharedToolCommit": "9a08ede"
+}
