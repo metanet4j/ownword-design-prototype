@@ -117,6 +117,17 @@ function App() {
   function resolveAgain() {operationScenario.current = scenario === 'missing' ? 'new' : scenario; dispatch({type: 'RETRY_RESOLVE'});}
   function switchAccount(forced = false) {pendingHomepageTarget.current=null;setHomepageResume(null);const perform = () => {operationScenario.current = 'existing'; setPrefs(false); dispatch({type: 'SWITCH'});}; if (forced === true) perform(); else if(state.page==='artifacts')artifactRef.current?.leave(perform);else contentRef.current?.leave(perform);}
   function disconnect(forced = false) {pendingHomepageTarget.current=null;setHomepageResume(null);closeNavigation();const perform = () => {setPrefs(false); dispatch({type: 'DISCONNECT'});}; if (forced === true) perform(); else if(state.page==='artifacts')artifactRef.current?.leave(perform);else contentRef.current?.leave(perform);}
+  // 首屏穹顶被主栏覆盖，点击经这里转发给 Dome；不拦截选择与默认行为。
+  function pulseHero(event) {
+    if (state.page !== 'welcome' || event.button !== 0) return;
+    if (event.target.closest?.('button,a,input,textarea,select,label,summary,[role=dialog],[role=menu],.topbar,.scenario-panel,.footer')) return;
+    const dome = document.querySelector('.dome');
+    if (!dome) return;
+    const rect = dome.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+    window.dispatchEvent(new CustomEvent('ownword-vault', {detail: {x, y}}));
+  }
   // 演练配置只决定下一次操作，不进入产品状态或签名输入。
   function confirmConnection() {
     operationScenario.current = scenario;
@@ -209,13 +220,12 @@ function App() {
     </div>
     </div></header>
     {state.page==='welcome'&&<Dome label={t('domeLabel')} />}
-    <main id="main" data-screen-label={state.page} data-modal={state.modal || ""} data-busy={state.busy || ""} data-incomplete={state.incomplete ? "true" : "false"} tabIndex="-1">
+    <main id="main" data-screen-label={state.page} data-modal={state.modal || ""} data-busy={state.busy || ""} data-incomplete={state.incomplete ? "true" : "false"} tabIndex="-1" onPointerDown={pulseHero}>
       <HomepageWorkspace resumeIntent={homepageResume} onResumeConsumed={()=>setHomepageResume(null)} connectionCancelled={state.notice==='connectCancelled'} onAccountEvent={action=>{setHomepageSettings(s=>({...s,relationshipAccount:'none'}));if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={intent=>{pendingHomepageTarget.current=intent;navigate('setup');}} artifactData={artifactStore.data} active={state.page==='homepage'||state.page!=='welcome'&&OwnwordHomepageModel.publicRoute(location.hash)} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile,transaction:state.transaction}:null} locale={locale} t={t} settings={homepageSettings} setSettings={setHomepageSettings} failCopy={failCopy}/>
       <ArtifactWorkspace resolveIdentity={id=>OwnwordModel.resolveIdentity(id,state.published?{bapId,profile:state.profile,transaction:state.transaction}:null)} onAccountEvent={action=>{if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} ref={artifactRef} active={state.page==='artifacts'} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile}:null} locale={locale} t={t} store={artifactStore} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={()=>navigate(state.wallet?(state.published&&!state.incomplete?'identity':'setup'):'welcome')} failCopy={failCopy}/>
       <ContentWorkspace connected={state.wallet} published={state.published} resolving={state.busy==='resolving'} onAccountEvent={action=>{setContentSettings(s=>({...s,account:"none"}));if(action==="switch")switchAccount(true);else disconnect(true);}} failCopy={failCopy} ref={contentRef} active={state.page === 'content' && markdownState === 'ready'} identity={state.wallet && state.published && !state.incomplete ? {bapId, profile: state.profile} : null} locale={locale} t={t} settings={contentSettings} setSettings={setContentSettings} onConnect={() => dispatch({type: 'CONNECT'})} onIdentity={() => navigate(state.wallet ? (state.published && !state.incomplete ? 'identity' : 'setup') : 'welcome')} />
       {state.page === 'content' && markdownState !== 'ready' && <section className="content-gate" data-content-load={markdownState}><h1 className="task-title" tabIndex="-1">{t('myContent')}</h1>{markdownState === 'error' ? <><p role="alert">{t('readerLoadFailed')}</p><Button data-action="reader-load-retry" onClick={() => setMarkdownAttempt(value => value + 1)}>{t('retry')}</Button></> : <LoadingMark small label={t('readerLoading')}/>}</section>}
       {state.page === 'welcome' && <section className="welcome">
-        <p className="eyebrow">{t('independent')}</p>
         <h1 tabIndex="-1"><span>{t('headlineOne')}</span><em>{t('headlineTwo')}</em></h1>
         <p className="welcome-body">{t('welcomeDiscoveryBody')}</p>
         <div className="welcome-action"><Button variant="accent" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button data-action="welcome-find" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
@@ -248,10 +258,10 @@ function App() {
       </section>}
       {state.page === 'ready' && <section className="center-state ready-state"><div className="ready-seal" aria-hidden="true"><UiIcon name="Checkmark"/></div>{heading('ready', 'readyBody')}<Identifier id={bapId} t={t} failCopy={failCopy} /><Button variant="accent" data-action="go-identity" onClick={() => dispatch({type: 'GO', page: 'identity'})}>{t('goIdentity')}</Button></section>}
       {state.page === 'identity' && <section className="identity-page">
-        <div className="identity-heading"><h1 className="task-title" tabIndex="-1">{t('myIdentity')}</h1><div className="action-row"><Button variant="quiet" data-action="identity-security" onClick={()=>dispatch({type:'GO',page:'security'})}>{t('identitySecurity')}</Button><Button data-action="edit" onClick={()=>dispatch({type:'EDIT'})}>{t('editProfile')}</Button></div></div>
+        <div className="identity-heading"><h1 className="task-title" tabIndex="-1">{t('myIdentity')}</h1><div className="action-row"><Button variant="secondary" fillStyle="outline" UNSAFE_style={{minHeight:44}} data-action="identity-security" onClick={()=>dispatch({type:'GO',page:'security'})}>{t('identitySecurity')}</Button><Button data-action="edit" UNSAFE_style={{minHeight:44}} onClick={()=>dispatch({type:'EDIT'})}>{t('editProfile')}</Button></div></div>
         <div className="identity-layout">
           <section className="identity-profile" aria-label={t('profileDetails')}>
-            <div className="identity-profile-top"><div className="person-row"><Portrait profile={state.profile} large/><div className="identity-person"><h2>{state.profile.name||t('complete')}</h2><div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div></div></div><Button variant="quiet" data-action="public" onClick={()=>openArtifacts('identity-view',bapId)}>{t('viewPublicIdentity')}</Button></div>
+            <div className="identity-profile-top"><div className="person-row"><Portrait profile={state.profile} large/><div className="identity-person"><h2>{state.profile.name||t('complete')}</h2><div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div></div></div><Button variant="secondary" fillStyle="outline" UNSAFE_style={{minHeight:44}} data-action="public" onClick={()=>openArtifacts('identity-view',bapId)}>{t('viewPublicIdentity')}</Button></div>
             <section className="profile-detail" aria-labelledby="identity-bio-heading"><h3 id="identity-bio-heading">{t('bio')}</h3><p className="bio">{state.profile.bio||t('noBio')}</p></section>
           </section>
           <section className="identity-identifiers" aria-label={t('identityIdentifiers')}>
@@ -287,11 +297,20 @@ function App() {
 }
 function IdentitySecurity({state,dispatch,bapId,t,failCopy}) {
   const review=state.page==='rotation-review',complete=state.page==='rotation-complete',rotating=state.busy==='rotate';
-  return <section className="identity-security" data-rotation-phase={rotating?'processing':complete?'completed':review?'review':'security'}>
-    <BackButton data-action="security-back" disabled={rotating} onClick={()=>dispatch({type:'GO',page:review?'security':'identity'})}>{t(review?'identitySecurity':'backIdentity')}</BackButton>
+  // 原型模拟：公钥由 BAP ID 与签名路径代次确定性生成，不产生真实密钥。
+  const currentKey=bapId?OwnwordModel.signingPublicKey(bapId,state.keyVersion):'';
+  const nextKey=review&&bapId?OwnwordModel.signingPublicKey(bapId,state.keyVersion+1):'';
+  const shortKey=key=>`${key.slice(0,12)}…${key.slice(-10)}`;
+  return <section className="identity-security" data-rotation-phase={rotating?'processing':complete?'completed':review?'review':'security'} data-key-version={state.keyVersion}>
+    <BackButton data-action="security-back" disabled={rotating} UNSAFE_style={{minHeight:44}} onClick={()=>dispatch({type:'GO',page:review?'security':'identity'})}>{t(review?'identitySecurity':'backIdentity')}</BackButton>
     <h1 className="task-title" tabIndex="-1">{t(complete?'rotationCompleted':review?'rotationReview':'identitySecurity')}</h1>
     <p className="security-intro">{t(complete?'rotationCompletedBody':'rotationBody')}</p>
-    <div className="security-context"><div className="person-row"><Portrait profile={state.profile}/><div><h2>{state.profile.name}</h2><span className="profile-type">{t(state.profile.type)}</span></div></div><Identifier compact id={bapId} target="rotation-bap" t={t} failCopy={failCopy}/></div>
+    <div className="security-context"><div className="person-row"><Portrait profile={state.profile}/><div><h2>{state.profile.name}</h2><span className="profile-type">{t(state.profile.type)}</span></div></div><div className="security-id-row"><Identifier compact id={bapId} target="rotation-bap" t={t} failCopy={failCopy}/><span className="security-unchanged">{t('rotationUnchanged')}</span></div></div>
+    <div className="security-keys" aria-label={t('signingKey')} data-signing-key={currentKey}>
+      {currentKey?<Identifier id={currentKey} displayValue={shortKey(currentKey)} label={t('signingKeyCurrent')} copyLabel="copySigningKeyCurrent" target="signing-key-current" t={t} failCopy={failCopy}/>:<p className="security-key-unavailable" role="status">{t('signingKeyUnavailable')}</p>}
+      <p className="hint security-key-hint">{t('signingKeyHint')}</p>
+      {review&&<><p className="security-key-flow"><span aria-hidden="true">↓</span>{t('signingKeyFlow')}</p><Identifier id={nextKey} displayValue={shortKey(nextKey)} label={t('signingKeyNext')} copyLabel="copySigningKeyNext" target="signing-key-next" t={t} failCopy={failCopy}/></>}
+    </div>
     <div className="security-impact"><h2>{t('rotationStableId')}</h2><p>{t('rotationStableProfile')}</p><p>{t('rotationHistory')}</p></div>
     {rotating?<div className="processing" role="status"><LoadingMark small/><strong>{t('rotating')}</strong><p>{t('processingBody')}</p></div>:complete?<div className="form-footer"><S2.StatusLight variant="positive">{t('rotationCompleteStatus')}</S2.StatusLight><Button variant="accent" data-action="rotation-done" onClick={()=>dispatch({type:'GO',page:'identity'})}>{t('goIdentity')}</Button></div>:<div className="form-footer">{review?<Button data-action="rotation-cancel" onClick={()=>dispatch({type:'GO',page:'security'})}>{t('cancel')}</Button>:<span/>}<Button variant="accent" data-action={review?'rotation-authorize':'rotation-review'} onClick={()=>dispatch(review?{type:'AUTHORIZE',operation:'rotate'}:{type:'ROTATION_REVIEW'})}>{t('rotateKey')}</Button></div>}
   </section>;

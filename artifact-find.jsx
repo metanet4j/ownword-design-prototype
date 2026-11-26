@@ -13,11 +13,14 @@ function ArtifactFind({store,resolveIdentity,t,failCopy,go,query,setQuery}) {
   const asset=store.data.assets.find(a=>a.id===result.assetId),bapId=result.bapId,profile=resolveIdentity(bapId)?.profile;
   const busy=['asset','binding'].includes(result.status),invalid=result.status==='invalid';
   return <section className="artifact-page artifact-find" data-artifact-screen="find" data-lookup-state={result.status}>
-    <header className="artifact-find-heading"><h1 className="task-title" tabIndex="-1">{t('artifactFindTitle')}</h1><p>{t('artifactFindIntro')}</p></header>
-    <form className="artifact-search-form" role="search" aria-label={t('artifactFindTitle')} noValidate onSubmit={e=>{e.preventDefault();search();}}>
-      <div className="artifact-query-field"><Field id="artifact-query" label={t('artifactFindLabel')} value={input} onChange={edit} autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" aria-describedby="artifact-query-hint" error={invalid?t(result.issue):''} errorKey={result.issue}/><p id="artifact-query-hint" className="hint">{t('artifactFindHint')}</p></div>
-      <Button type="submit" variant="accent" data-action="artifact-find-submit" disabled={busy}>{t('artifactFindSubmit')}</Button>
-    </form>
+    <header className="page-heading artifact-find-heading"><h1 className="task-title" tabIndex="-1">{t('artifactFindTitle')}</h1><p>{t('artifactFindIntro')}</p></header>
+    <div className="artifact-search">
+      <form className="artifact-search-form" role="search" aria-label={t('artifactFindTitle')} noValidate onSubmit={e=>{e.preventDefault();search();}}>
+        <div className="artifact-query-field"><Field id="artifact-query" label={t('artifactFindLabel')} value={input} onChange={edit} autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" aria-describedby="artifact-query-hint" error={invalid?t(result.issue):''} errorKey={result.issue}/></div>
+        <Button type="submit" variant="accent" data-action="artifact-find-submit" disabled={busy}>{t('artifactFindSubmit')}</Button>
+      </form>
+      <p id="artifact-query-hint" className="hint">{t('artifactFindHint')}</p>
+    </div>
     {busy&&<div className="artifact-find-progress" role="status"><LoadingMark small/><p>{t('artifactFind-'+result.status)}</p></div>}
     {['not-found','error','unverified'].includes(result.status)&&<div className="artifact-find-message" role={result.status==='error'?'alert':'status'}><p>{t('artifactFind-'+result.status)}</p>{['error','unverified'].includes(result.status)&&<Button onClick={()=>search()}>{t('retry')}</Button>}</div>}
     {(result.status==='identity'||result.status==='found'&&asset)&&<div className="artifact-find-result" data-found-artifact={asset?.id}>

@@ -23,4 +23,4 @@
 .ownword-preferences h2 {font-size:var(--ownword-font-heading);}
 .ownword-preferences .choice-row {display:flex;gap:var(--s2-spacing-100);}
 
-.artifact-card-inner>.artifact-card-overview {padding:0;}
+.artifact-card-inner>.artifact-card-overview {padding:var(--s2-spacing-300);}

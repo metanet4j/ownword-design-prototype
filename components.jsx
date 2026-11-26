@@ -6,7 +6,7 @@ function UiIcon({name}) {
   return Icon ? <Icon/> : null;
 }
 window.UiIcon=UiIcon;
-function BackButton({children,className='',...props}) {return <Button variant="quiet" className={'back-button '+className} {...props}><UiIcon name="ArrowLeft"/>{children}</Button>;}
+function BackButton({children,className='',...props}) {return <Button variant="secondary" fillStyle="outline" className={'back-button '+className} {...props}><UiIcon name="ArrowLeft"/>{children}</Button>;}
 function ArtifactBack({onClick,t,label='artifactBack'}) {return <BackButton data-action="artifact-back" onClick={onClick}>{t(label)}</BackButton>;}
 
 // 公开页面的返回语义跟随浏览器历史；刷新后仍可回到实际入口。
@@ -67,8 +67,26 @@ function Dome({label}) {
   const [lit, setLit] = React.useState(false);
   const dome = React.useRef(null);
   const frame = React.useRef(0);
+  const glowTimer = React.useRef(0);
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  React.useEffect(() => {const play = () => setPulse(p => p + 1); window.addEventListener('ownword-vault', play); return () => window.removeEventListener('ownword-vault', play);}, []);
+  // 减少动效时用静态高光替代位移：反馈仍可见，线条不移动。
+  const pulseAt = (x, y) => {
+    setPulse(p => p + 1);
+    if (!reduced() || !dome.current) return;
+    if (Number.isFinite(x) && Number.isFinite(y)) {
+      dome.current.style.setProperty('--light-x', `${x}px`);
+      dome.current.style.setProperty('--light-y', `${y}px`);
+    }
+    setLit(true);
+    clearTimeout(glowTimer.current);
+    glowTimer.current = setTimeout(() => setLit(false), 700);
+  };
+  React.useEffect(() => {
+    // 页面级点击经事件转发到这里；主栏覆盖穹顶时仍能拨动。
+    const play = event => pulseAt(event?.detail?.x, event?.detail?.y);
+    window.addEventListener('ownword-vault', play);
+    return () => {window.removeEventListener('ownword-vault', play); clearTimeout(glowTimer.current);};
+  }, []);
   React.useEffect(() => {
     const leave = () => {cancelAnimationFrame(frame.current); setLit(false);};
     const move = e => {
@@ -90,7 +108,7 @@ function Dome({label}) {
     window.addEventListener('pointerleave', leave);
     return () => {window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame.current);};
   }, []);
-  return <button ref={dome} className="dome" aria-label={label} data-lit={lit ? 'true' : 'false'} onPointerDown={() => setPulse(p => p + 1)} onClick={e => {if (e.detail === 0) {setPulse(p => p + 1); if (reduced()) {dome.current.style.removeProperty('--light-x'); dome.current.style.removeProperty('--light-y'); setLit(true);}}}}>
+  return <button ref={dome} className="dome" aria-label={label} data-lit={lit ? 'true' : 'false'} onPointerDown={e => {const rect = dome.current?.getBoundingClientRect(); pulseAt(rect ? e.clientX - rect.left : NaN, rect ? e.clientY - rect.top : NaN);}} onClick={e => {if (e.detail === 0) pulseAt();}}>
     <span className="sky-glow" aria-hidden="true"></span>
     <span className="vault" key={pulse} data-pulse={pulse > 0} aria-hidden="true">
       {Array.from({length: 7}, (_, i) => <span key={i} className="vault-line" style={{'--line': i}}></span>)}

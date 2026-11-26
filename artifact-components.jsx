@@ -23,12 +23,14 @@ function ArtifactSummary({data,bapId,t,onManage,onOpen,readOnly=false}) {
   const b=OwnwordArtifactModel.current(data,bapId),asset=data.assets.find(a=>a.id===b?.assetId),validity=OwnwordArtifactModel.bindingState(data,b);
   return <section className="artifact-summary" aria-label={t('digitalId')}>
     {asset&&validity==='valid'?<NumberStatus asset={asset} t={t} compact/>:<div className="artifact-summary-empty"><p className="eyebrow">{t('digitalId')}</p><p className="artifact-summary-state">{t(b?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')}</p></div>}
-    {(asset||(!readOnly&&onManage))&&<Button variant="quiet" onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(readOnly||validity==='valid'?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>}
+    {(asset||(!readOnly&&onManage))&&<Button variant="secondary" fillStyle="outline" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(readOnly||validity==='valid'?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>}
   </section>;
 }
 function ArtifactCard({asset,data,bapId,t,onOpen,children}) {
   const b=OwnwordArtifactModel.binding(data,asset.id),isCurrent=b?.bapId===bapId;
-  return <S2.Card styles={fullWidth} variant="tertiary" UNSAFE_className="artifact-card" data-artifact-id={asset.id} data-current={isCurrent} density="compact"><div className="artifact-card-inner">
+  // 单一表面与一条细边界；当前项靠底色和标签区分，不叠加第二层线。
+  const surface={background:isCurrent?'var(--s2d-layer-raised)':'var(--s2d-layer)',border:'1px solid '+(isCurrent?'var(--s2d-border-strong)':'var(--s2d-border)'),borderRadius:'var(--s2d-radius)',overflow:'hidden',padding:0};
+  return <S2.Card styles={fullWidth} variant="quiet" UNSAFE_className="artifact-card" UNSAFE_style={surface} data-artifact-id={asset.id} data-current={isCurrent} density="compact"><div className="artifact-card-inner">
     <div className="artifact-card-overview">
       <div className="artifact-card-content"><div className="artifact-card-top"><NumberStatus asset={asset} t={t} compact/>{isCurrent&&<span className="artifact-current">{t('artifactCurrent')}</span>}</div><h2>{asset.name}</h2>{!isCurrent&&b&&<p className="hint">{t('artifactAssociated')}</p>}</div>
       {asset.content.kind!=='brand'&&<ArtifactArt asset={asset} compact t={t}/>}

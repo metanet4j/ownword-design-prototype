@@ -73,7 +73,22 @@
     const index = ids.indexOf(bapId);
     return index < 0 ? null : {bapId, profile: fixtures[index], transaction: transactions[index]};
   }
-  const api = {resolveIdentity, ids, fixtures, transactions, emptyProfile, initial, countGraphemes, validate, hasProfileChanges, reducer};
+  // 原型 fixture：由 BAP ID 与签名路径代次确定性生成 66 位压缩公钥。
+  // 只用于演示与复制，不是真实密钥；生产不得从 BAP ID 推导密钥材料。
+  function signingPublicKey(bapId, version = 1) {
+    const words = [];
+    for (let round = 0; round < 8; round++) {
+      const text = `${bapId}|${version}|${round}`;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+      }
+      words.push(hash.toString(16).padStart(8, '0'));
+    }
+    return '02' + words.join('');
+  }
+  const api = {resolveIdentity, ids, fixtures, transactions, emptyProfile, initial, countGraphemes, validate, hasProfileChanges, reducer, signingPublicKey};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

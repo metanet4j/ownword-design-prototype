@@ -8,8 +8,8 @@
 .artifact-author>div {min-width:0;}.artifact-author code{display:block;font-size:var(--s2-font-size-75);overflow-wrap:anywhere;margin-top:var(--s2-spacing-100);}
 
 .artifact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2-spacing-400);}
-.artifact-card {overflow:hidden;}
-.artifact-card-content {display:flex;flex-direction:column;flex:1;gap:var(--s2-spacing-200);padding:var(--s2-spacing-400);}.artifact-card-content h2{font-size:var(--s2-font-size-300);font-weight:500;}.artifact-card-content>.s2d-button{justify-self:start;}
+.artifact-card {display:flex;flex-direction:column;min-width:0;width:100%;max-width:none;overflow:hidden;}
+.artifact-card-content {display:flex;flex-direction:column;flex:1;gap:var(--s2-spacing-200);padding:var(--s2-spacing-400);}.artifact-card-content h2{font-size:var(--s2-font-size-300);font-weight:500;}.artifact-card-content>.ow-control{justify-self:start;}
 .artifact-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s2-spacing-200);}
 .artifact-art{position:relative;overflow:hidden;aspect-ratio:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--s2-gray-75);gap:var(--s2-spacing-300);}
 .artifact-art p{font-size:var(--s2-font-size-75);}.artifact-art.large{aspect-ratio:1;min-width:0;border-radius:var(--s2d-radius-xl);}
@@ -25,7 +25,6 @@
 @media(max-width:800px){.artifact-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.artifact-heading{align-items:flex-start;flex-direction:column;}.artifact-detail-grid{grid-template-columns:1fr;}.artifact-summary{align-items:flex-start;flex-direction:column;}}
 @media(max-width:480px){.artifact-grid{grid-template-columns:1fr;}.artifact-heading .action-row{flex-wrap:wrap;}.artifact-page{gap:var(--s2-spacing-400);}.artifact-card-top{gap:var(--s2-spacing-100);}}
 
-.artifact-card.s2d-card{display:flex;flex-direction:column;padding:0;min-width:0;width:100%;max-width:none;}
 
 .artifact-compose-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2-spacing-700);align-items:start;}
 .artifact-preview,.artifact-review-copy{display:grid;gap:var(--s2-spacing-400);}.artifact-preview .hint{line-height:1.65;}
@@ -63,7 +62,6 @@
 .artifact-page .hint{font-size:min(var(--s2-font-size-100),16px);line-height:1.6;}
 .artifact-author{padding-block:var(--s2-spacing-300);border-top:0;}
 
-.artifact-card[data-current="true"]{border-color:var(--s2-gray-400);background:var(--s2-gray-75);}
 
 .artifact-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100);margin-top:auto;padding-top:var(--s2-spacing-200);}
 .artifact-card-actions>.hint{flex-basis:100%;}
@@ -207,7 +205,7 @@
 .artifact-current-overview .artifact-number>strong{font-size:var(--ownword-font-title);}
 .artifact-current-overview .artifact-number.long-number>strong{font-size:var(--ownword-font-title);}
 .artifact-current-overview h2{font-size:var(--ownword-font-body);font-weight:400;color:var(--s2d-text-muted);}
-.artifact-current-overview>.s2d-button{flex-shrink:0;gap:var(--s2-spacing-100);}
+.artifact-current-overview>.ow-control{flex-shrink:0;gap:var(--s2-spacing-100);}
 .artifact-current-empty{display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200);padding-block:var(--s2-spacing-300);}
 .artifact-current-empty h2{font-size:var(--ownword-font-heading);margin-bottom:var(--s2-spacing-100);}
 
@@ -219,8 +217,8 @@
 .artifact-wallet-grid .artifact-number.compact>strong{font-size:var(--ownword-font-title);}
 .artifact-wallet-grid .artifact-number.long-number>strong{font-size:var(--ownword-font-heading);}
 .artifact-wallet-grid .artifact-card-content h2{font-size:var(--ownword-font-body);color:var(--s2d-text-muted);font-weight:400;}
-.artifact-wallet-grid .artifact-card-actions{padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);gap:var(--s2-spacing-200);}
-.artifact-card .s2d-button{white-space:normal;}
+.artifact-wallet-grid .artifact-card-actions{padding-top:var(--s2-spacing-300);gap:var(--s2-spacing-200);}
+.artifact-card .ow-control{white-space:normal;}
 
 .artifact-inventory-empty{padding:var(--s2-spacing-500) var(--s2-spacing-300);color:var(--s2d-text-muted);display:grid;justify-items:start;gap:var(--s2-spacing-300);}
 .artifact-history-list{list-style:none;padding:0;margin:0;}
@@ -282,41 +280,46 @@
  .artifact-history-marker{display:none;}
 }
 
-/* Lookup is one focused task; shared controls retain their bound S2 appearance. */
-.artifact-page.artifact-find { width:100%; max-width:640px; margin-inline:auto; padding-top:var(--s2-spacing-300); gap:var(--s2-spacing-300); }
-.artifact-find-heading { display:grid; gap:var(--s2-spacing-200); text-align:center; }
-.artifact-find-heading>p { color:var(--s2-gray-700); font-size:var(--ownword-font-body); line-height:1.65; }
-.artifact-search-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s2-spacing-300); align-items:start; }
+/* 查找页与作品页共用内容轴；搜索是单任务，结果按对象分组。 */
+.artifact-page.artifact-find { padding-top:var(--s2-spacing-300); gap:var(--s2-spacing-500); }
+.artifact-find-heading { display:grid; gap:var(--s2-spacing-200); max-width:640px; }
+.artifact-find-heading>p { color:var(--s2d-text-muted); font-size:var(--ownword-font-body); line-height:1.6; max-width:490px; }
+.artifact-search { display:grid; gap:var(--s2-spacing-100); max-width:640px; }
+.artifact-search-form { display:grid; grid-template-columns:minmax(0,480px) auto; gap:var(--s2-spacing-300); align-items:end; }
 .artifact-query-field { display:grid; gap:var(--s2-spacing-100); min-width:0; }
-.artifact-search-form>.s2d-button { margin-top:calc(var(--s2-font-size-75) * 1.45 + var(--s2-spacing-75) + var(--s2-spacing-50)); }
-.artifact-find-progress { display:flex; align-items:center; gap:var(--s2-spacing-200); color:var(--s2-gray-700); font-size:min(var(--s2-font-size-100),16px); }
-.artifact-find-message { display:grid; gap:var(--s2-spacing-300); border-top:1px solid var(--s2d-border); padding-top:var(--s2-spacing-400); line-height:1.65; }
-.artifact-find-message>.s2d-button { justify-self:start; }
-.artifact-find-result { display:grid; gap:var(--s2-spacing-400); border-top:1px solid var(--s2d-border); padding-top:var(--s2-spacing-500); }
-.artifact-find-person { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:var(--s2-spacing-300); row-gap:var(--s2-spacing-200); }
-.artifact-find-person>.s2d-button { align-self:end; }
-.artifact-find-person-heading { grid-column:1/-1; display:flex; align-items:center; gap:var(--s2-spacing-300); }
+.artifact-find-progress { display:flex; align-items:center; gap:var(--s2-spacing-200); color:var(--s2d-text-muted); font-size:min(var(--s2-font-size-100),16px); }
+.artifact-find-message { display:grid; gap:var(--s2-spacing-300); line-height:1.65; color:var(--s2d-text-muted); }
+.artifact-find-message>.ow-control { justify-self:start; }
+.artifact-find-result { display:grid; gap:var(--s2-spacing-500); border-top:1px solid var(--s2d-border); padding-top:var(--s2-spacing-500); }
+.artifact-find-person { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:var(--s2-spacing-400); row-gap:var(--s2-spacing-200); align-items:center; }
+.artifact-find-person>.ow-control { grid-column:2; grid-row:1; align-self:center; justify-self:end; }
+.artifact-find-person-heading { grid-column:1; grid-row:1; display:flex; align-items:center; gap:var(--s2-spacing-300); }
 .artifact-find-person-heading>div { min-width:0; display:grid; gap:var(--s2-spacing-50); }
 .artifact-find-person h2 { font-size:var(--ownword-font-heading); font-weight:600; line-height:1.3; }
 .artifact-find-person .portrait { width:48px; height:48px; background:var(--s2-gray-100); color:var(--s2-gray-800); box-shadow:none; }
 .artifact-find-person .portrait span { font:500 var(--ownword-font-heading)/1 var(--s2d-font-family); }
 .artifact-find-result .identifier { border:0; padding:0; }
+.artifact-find-person>.identifier { grid-column:1/-1; grid-row:2; }
 .artifact-find-result .identifier-value code { flex:initial; overflow-wrap:anywhere; white-space:normal; overflow:visible; }
 .artifact-find-asset { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s2-spacing-400); }
 .artifact-find-person+.artifact-find-asset { border-top:1px solid var(--s2d-border); padding-top:var(--s2-spacing-400); }
 .artifact-find-asset:has(>.artifact-art) { grid-template-columns:minmax(0,1fr) 128px; align-items:center; }
-.artifact-find-asset-facts { min-width:0; display:grid; grid-template-columns:minmax(120px,1fr) minmax(0,2fr); gap:var(--s2-spacing-400); align-items:center; }
-.artifact-find-asset-summary { display:grid; gap:var(--s2-spacing-200); }
-.artifact-find-asset-summary>.s2d-button { justify-self:start; }
+.artifact-find-asset-facts { min-width:0; display:grid; grid-template-columns:minmax(160px,auto) minmax(0,1fr); gap:var(--s2-spacing-500); align-items:center; }
+.artifact-find-asset-summary { display:grid; gap:var(--s2-spacing-200); justify-items:start; }
 .artifact-find-result .artifact-number-identifier .identifier-value code { font-size:var(--ownword-font-title); }
-.artifact-find-asset h2 { font-size:var(--ownword-font-body); font-weight:500; }
+.artifact-find-asset h2 { font-size:var(--ownword-font-heading); font-weight:600; }
+@media(min-width:980px) {
+  .artifact-find-result:has(>.artifact-find-asset) { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:var(--s2-spacing-700); }
+  .artifact-find-person+.artifact-find-asset { border-top:0; padding-top:0; border-inline-start:1px solid var(--s2d-border); padding-inline-start:var(--s2-spacing-700); }
+}
 @media(max-width:600px) {
-  .artifact-page.artifact-find { padding-top:var(--s2-spacing-300); gap:var(--s2-spacing-300); }
-  .artifact-find-heading { text-align:left; }
-  .artifact-search-form { grid-template-columns:minmax(0,1fr); gap:var(--s2-spacing-300); }
-  .artifact-search-form>.s2d-button { margin-top:0; width:100%; }
+  .artifact-page.artifact-find { gap:var(--s2-spacing-400); }
+  .artifact-search-form { grid-template-columns:minmax(0,1fr); gap:var(--s2-spacing-200); }
+  .artifact-search-form>.ow-control { width:100% !important; }
   .artifact-find-person { grid-template-columns:minmax(0,1fr); }
-  .artifact-find-person>.s2d-button { width:100%; }
+  .artifact-find-person-heading { grid-column:1; grid-row:1; }
+  .artifact-find-person>.identifier { grid-row:3; }
+  .artifact-find-person>.ow-control { grid-column:1; grid-row:2; justify-self:start; width:100% !important; }
   .artifact-find-asset-facts { grid-template-columns:minmax(0,1fr); gap:var(--s2-spacing-300); }
   .artifact-find-asset:has(>.artifact-art) { grid-template-columns:minmax(0,1fr); }
   .artifact-find-asset>.artifact-art { max-width:160px; }
