@@ -92,9 +92,11 @@ table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:
       <tr><td>A6</td><td>命中区 44×44、Tab 顺序、Enter/Space</td><td class="warn">部分</td><td>44×44 已核对；Tab 顺序与 Enter/Space 待人工复核</td></tr>
       <tr><td>A7</td><td>390 宽不换行、不遮挡</td><td class="ok">通过</td><td>§4 手机截图</td></tr>
       <tr><td>A8</td><td>中英切换正确</td><td class="ok">通过</td><td>§4 中文截图；提示与 aria-label 随 t() 切换</td></tr>
+      <tr><td>A9</td><td>次按钮文字在 44px 内垂直居中</td><td class="ok">通过</td><td>修复前上下 1/7（偏上 3px）→ 修复后 4/4；中文、手机、欢迎页同为 4/4 或 2/2（提交 <code>a1ac32d</code>）</td></tr>
     </table>
     <ul class="notes">
       <li><b>图标一致性</b>：所有返回入口共用同一个 <code>UiIcon ArrowLeft</code>（S2 ArrowSize400 掩膜）；身份安全统一用 S2 <code>Lock</code>，尺寸均为 20×20。</li>
+      <li><b>文字居中</b>：S2 按钮默认 <code>align-items:baseline</code>，字级覆盖为 15px 后文字上移 3px；已对 <code>.btn-soft</code> 改为 <code>align-items:center</code>，只影响垂直位置，不改描边、字号与宽度。</li>
       <li><b>未改</b>：工件页、内容页等身份闭环以外的同类按钮，等确认后再单独一轮。</li>
       <li><b>未验证</b>：读屏实际播报、320 宽、工作区以外的浏览器组合。</li>
     </ul>
