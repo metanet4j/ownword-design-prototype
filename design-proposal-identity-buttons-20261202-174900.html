@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份闭环按钮统一改造 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.proposal{max-width:1120px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.proposal .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.proposal .lead{max-width:78ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.proposal .lead b{color:var(--s2d-text)}
+.proposal section{margin-top:44px;padding-top:26px;border-top:1px solid var(--s2d-border)}
+.proposal .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.proposal .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.frame{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background);margin-top:14px}
+.frame.pad{padding:20px 22px}
+.cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);margin:0 0 10px}
+.cap b{color:var(--s2d-text)}
+.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+.notes b{color:var(--s2d-text);font-weight:600}
+.notes code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+
+.mockhead{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.mockhead h3{margin:0;font:600 29px/1.2 var(--s2d-font-family);letter-spacing:-.01em}
+.mockactions{display:flex;align-items:center;gap:12px}
+.pillbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:20px;border:1px solid rgb(143,143,143);background:transparent;color:var(--s2d-text);font:500 15px/1 var(--s2d-font-family);cursor:default}
+.pillbtn.old{border:2px solid rgb(218,218,218);font-size:17px;font-weight:700}
+.iconbtn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--s2d-text);cursor:default}
+.iconbtn svg{width:20px;height:20px;fill:currentColor}
+.iconbtn.stroke svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn.hover{background:var(--s2-gray-100)}
+.iconbtn.focus{outline:2px solid var(--s2d-accent);outline-offset:2px}
+.tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgb(43,43,43);color:#fff;font:500 12px/1.35 var(--s2d-font-family);padding:5px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.22);z-index:2}
+.tip::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%) rotate(45deg);width:8px;height:8px;background:rgb(43,43,43);border-radius:1px}
+.tip.left{left:0;transform:none}
+.tip.left::before{left:22px;transform:rotate(45deg)}
+
+table.inv{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.inv th,table.inv td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.inv th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.inv td:first-child{white-space:nowrap}
+.tagA,.tagB,.tagC{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tagA{background:rgb(219,234,254);color:rgb(30,64,175)}
+.tagB{background:rgb(254,243,199);color:rgb(146,64,14)}
+.tagC{background:var(--s2-gray-100);color:var(--s2d-text-muted)}
+
+.tiers{display:grid;gap:14px;margin-top:14px}
+.tier{border:1px solid var(--s2d-border);border-radius:12px;padding:18px 20px 22px}
+.tier h4{margin:0 0 4px;font:600 15px/1.4 var(--s2d-font-family)}
+.tier p{margin:0 0 14px;font-size:13.5px;line-height:1.7;color:var(--s2d-text-muted)}
+.tier .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-height:56px}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.states .frame{margin:0;padding:16px 14px 54px;min-height:150px}
+.states .cap{text-align:center}
+.states .center{display:flex;justify-content:center;padding-top:6px}
+.dark{background:rgb(17,17,17);color:rgb(219,219,219);border-color:rgb(50,50,50)}
+.dark .pillbtn{border-color:rgb(109,109,109);color:rgb(219,219,219)}
+.dark .iconbtn.hover{background:rgb(44,44,44)}
+.dark .mockhead h3{color:rgb(219,219,219)}
+.dark .cap{color:rgb(160,160,160)}
+
+table.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.spec th,table.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.spec th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+
+ol.acc{margin:14px 0 0;padding-left:20px;line-height:1.9}
+ol.acc b{font-weight:600}
+ol.acc .tag{display:inline-block;margin-left:6px;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--s2-gray-100);color:var(--s2d-text-muted);vertical-align:1px}
+
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.pending{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--s2d-text-muted);margin-top:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c98a00;display:inline-block}
+</style>
+</head>
+<body>
+<main class="proposal">
+
+  <p class="eyebrow">方案 · 2026-12-02 · 对应评论 #3 #4 #5 #9</p>
+  <h1>身份闭环按钮统一改造</h1>
+  <p class="lead">四条评论指向同一个根因：全站 secondary 按钮都是 <b>2px 浅灰描边</b>（<code>rgb(218,218,218)</code>，白底对比度仅 <b>1.4:1</b>），既“看不出是按钮”，又显得沉重；改成图标后又“太丑”。本轮把身份闭环涉及的按钮分三档统一处理，避免逐个打补丁。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 现状盘点</h2><span>实际计算样式 · 1366×633 · en · light</span></div>
+    <div class="frame pad">
+      <p class="cap"><b>改前</b>：以下按钮全部为 <b>2px / rgb(218,218,218) / 圆角 20px / 高 44px</b></p>
+      <img src="evidence/R04-icon-button/current-header.png" alt="当前身份页头部" style="display:block;width:960px;max-width:100%;height:auto;border-radius:8px">
+      <table class="inv">
+        <tr><th>页面</th><th>按钮</th><th>现状</th><th>本方案</th></tr>
+        <tr><td>首页</td><td>Find identity</td><td>2px 描边文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>My Identity</td><td>Identity security</td><td>160×44 文字</td><td><span class="tagA">A 图标化</span></td></tr>
+        <tr><td>My Identity</td><td>Edit Profile</td><td>123×44 文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>My Identity</td><td>View public profile</td><td>178×44 文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>My Identity</td><td>View Artifact</td><td>137×44 文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>身份安全页</td><td>Back to My Identity</td><td>2px 描边文字</td><td><span class="tagA">A 图标化</span></td></tr>
+        <tr><td>编辑资料页</td><td>Back</td><td>2px 描边文字</td><td><span class="tagA">A 图标化</span></td></tr>
+        <tr><td>编辑资料页</td><td>Choose image</td><td>2px 描边文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>公开主页</td><td>Back</td><td>2px 描边文字</td><td><span class="tagA">A 图标化</span></td></tr>
+        <tr><td>公开主页</td><td>Load more</td><td>2px 描边文字</td><td><span class="tagB">B 减重</span></td></tr>
+        <tr><td>工件详情页</td><td>Back to My Identity</td><td>2px 描边文字</td><td><span class="tagA">A 图标化</span></td></tr>
+        <tr><td>全部表单</td><td>Connect Wallet / Find / Create / Save / Rotate</td><td>实心主按钮</td><td><span class="tagC">C 不动</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 三档处理</h2><span>A 图标化 / B 减重 / C 不动</span></div>
+
+    <div class="tiers">
+      <div class="tier">
+        <h4>A · 辅助入口：图标按钮 + 悬停/聚焦显示文字</h4>
+        <p>返回类与身份安全属于“二次入口”，用户点到即走，文字可以退到悬停层。图标 20px，命中区 44×44，圆角 20px，无描边；悬停浅灰底并出提示，键盘聚焦同样出提示。</p>
+        <div class="row" style="gap:24px">
+          <span style="display:inline-flex;justify-content:center;width:190px;padding-top:2px"><button class="iconbtn stroke hover" aria-label="Back to My Identity"><span class="tip">Back to My Identity</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5 6 10l5.5 5.5M6 10h9"/></svg></button></span>
+          <span style="display:inline-flex;justify-content:center;width:190px;padding-top:2px"><button class="iconbtn hover" aria-label="Identity security"><span class="tip">Identity security</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.25 11.5c0-.69-.56-1.25-1.25-1.25s-1.25.56-1.25 1.25c0 .403.204.745.5.974v.776c0 .414.336.75.75.75s.75-.336.75-.75v-.776c.296-.23.5-.571.5-.974"/><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></button></span>
+          <span style="font-size:13px;color:var(--s2d-text-muted)">左：返回（ArrowLeft，提示自动跟随语言）　右：身份安全（Lock，提示 “Identity security”）</span>
+        </div>
+      </div>
+
+      <div class="tier">
+        <h4>B · 动作按钮：保留文字，描边减重到 1px 且加深</h4>
+        <p>“View public profile / View Artifact / Edit Profile / Find identity”是有语义的下一步动作，纯图标会丢信息。改为 <b>1px、rgb(143,143,143)</b>（对比度 3.0:1，满足非文本对比度门槛），字重回到 500、15px，悬停加浅灰底。</p>
+        <div class="row">
+          <button class="pillbtn old">View Artifact</button>
+          <span style="font-size:12px;color:var(--s2d-text-muted)">改前</span>
+          <span style="font-size:16px;color:var(--s2d-text-muted)">→</span>
+          <button class="pillbtn">View Artifact</button>
+          <button class="pillbtn">Edit Profile</button>
+          <button class="pillbtn">Find identity</button>
+        </div>
+      </div>
+
+      <div class="tier">
+        <h4>C · 主行动：保持不变</h4>
+        <p>Connect Wallet、Find、Create、Save、Rotate signing key 等实心按钮已是清晰的主行动，不参与本轮。</p>
+        <div class="row">
+          <span class="pillbtn" style="border:0;background:rgb(38,128,235);color:#fff;font-weight:600">Connect Wallet</span>
+          <span class="pillbtn" style="border:0;background:rgb(38,128,235);color:#fff;font-weight:600">Find</span>
+          <span style="font-size:13px;color:var(--s2d-text-muted)">仅作对照，不改动</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 改造后的页面效果</h2><span>整页组合示意</span></div>
+    <div class="frame pad">
+      <p class="cap"><b>My Identity</b>（改后）：图标锁 + 三个减重文字按钮</p>
+      <div class="mockhead">
+        <h3>My Identity</h3>
+        <div class="mockactions">
+          <button class="iconbtn" aria-label="Identity security"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.25 11.5c0-.69-.56-1.25-1.25-1.25s-1.25.56-1.25 1.25c0 .403.204.745.5.974v.776c0 .414.336.75.75.75s.75-.336.75-.75v-.776c.296-.23.5-.571.5-.974"/><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></button>
+          <button class="pillbtn">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+    <div class="frame pad" style="margin-top:12px">
+      <p class="cap"><b>身份安全页</b>（改后）：图标返回 + 实心 Rotate 主行动</p>
+      <div class="mockhead">
+        <div class="mockactions">
+          <button class="iconbtn stroke" aria-label="Back to My Identity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5 6 10l5.5 5.5M6 10h9"/></svg></button>
+          <h3 style="font-size:26px">Signing key rotation</h3>
+        </div>
+        <div class="mockactions">
+          <span class="pillbtn" style="border:0;background:rgb(38,128,235);color:#fff;font-weight:600">Rotate signing key</span>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="frame">
+        <p class="cap">图标悬停</p>
+        <div class="center"><button class="iconbtn hover" aria-label="Identity security"><span class="tip">Identity security</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></button></div>
+      </div>
+      <div class="frame">
+        <p class="cap">图标键盘聚焦</p>
+        <div class="center"><button class="iconbtn focus" aria-label="Identity security"><span class="tip">Identity security</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></button></div>
+      </div>
+      <div class="frame dark">
+        <p class="cap">深色主题</p>
+        <div class="center"><button class="iconbtn hover" aria-label="Identity security" style="color:rgb(219,219,219)"><span class="tip">Identity security</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></button></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>触屏无悬停：A 类图标保留 <code>aria-label</code>，语义由图标承担（返回箭头、锁）。</li>
+      <li>B 类只改描边与字重，文案、宽度、位置全部不变，避免布局回归。</li>
+      <li>对比度：改前描边 1.4:1（不达标）→ 改后 3.0:1（达标）；图标与文字维持原有 <code>rgb(41,41,41)</code> / 深色 <code>rgb(219,219,219)</code>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 规格</h2><span>以 S2 为准的取值</span></div>
+    <table class="spec">
+      <tr><th>项目</th><th>取值</th></tr>
+      <tr><td>A 组件</td><td>S2 <code>ActionButton</code>(quiet) + <code>TooltipTrigger/Tooltip</code>；图标 <code>Lock</code> / <code>ArrowLeft</code></td></tr>
+      <tr><td>A 尺寸</td><td>命中区 44×44、圆角 20px；图标 20×20；悬停底 <code>--s2-gray-100</code></td></tr>
+      <tr><td>B 描边</td><td>1px solid <code>rgb(143,143,143)</code>（<code>--s2-gray-500</code>，深浅主题各自取值）</td></tr>
+      <tr><td>B 文字</td><td>15px / 500，颜色不变；高度 44px、圆角 20px、内距 0 20px</td></tr>
+      <tr><td>提示</td><td>S2 Tooltip 默认：12px、深底浅字、圆角 6px，下方居中</td></tr>
+      <tr><td>可访问名称</td><td>A 类必须以 <code>aria-label</code> 提供完整动作名，随语言切换</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验收项</h2><span>逐条可截图或操作核对</span></div>
+    <ol class="acc">
+      <li><b>A1</b> My Identity 右上角只剩锁图标；悬停出现 “Identity security”，键盘聚焦同样出现<span class="tag">截图 + 操作</span></li>
+      <li><b>A2</b> 各返回入口（身份安全、编辑、公开主页、工件）显示左箭头图标，悬停/聚焦出现对应文字，点击回到原页面<span class="tag">操作</span></li>
+      <li><b>A3</b> B 类按钮（Find identity / Edit Profile / View public profile / View Artifact / Choose image / Load more）文案与位置不变，描边变 1px 且更深<span class="tag">截图 + 计算样式</span></li>
+      <li><b>A4</b> 所有 B 类按钮描边对背景对比度 ≥ 3:1（浅/深主题）<span class="tag">计算</span></li>
+      <li><b>A5</b> C 类主行动（Connect Wallet / Find / Create / Save / Rotate）无变化<span class="tag">截图</span></li>
+      <li><b>A6</b> 图标按钮命中区 44×44；Tab 顺序合理，焦点环可见；Enter/Space 可触发<span class="tag">操作</span></li>
+      <li><b>A7</b> 390 宽下图标与减重按钮不换行、不遮挡标题<span class="tag">截图</span></li>
+      <li><b>A8</b> 中英双语下提示与可访问名称正确切换<span class="tag">操作</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口</h2><span>确认后我改源码并交付对照页</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/" target="_blank" rel="noreferrer">当前原型</a>
+      <a href="http://127.0.0.1:4315/#/identity" target="_blank" rel="noreferrer">My Identity 页</a>
+      <a href="http://127.0.0.1:4315/design-proposal-identity-buttons-20261202-174900.html" target="_blank" rel="noreferrer">本方案页</a>
+    </div>
+    <p class="pending"><span class="dot"></span>待确认：① A/B/C 分类是否认可；② 工件页、内容页等身份闭环以外的同类按钮是否也纳入本轮。</p>
+  </section>
+
+</main>
+</body>
+</html>

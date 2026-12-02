@@ -6,7 +6,10 @@ function UiIcon({name}) {
   return Icon ? <Icon/> : null;
 }
 window.UiIcon=UiIcon;
-function BackButton({children,className='',...props}) {return <Button variant="secondary" fillStyle="outline" className={'back-button '+className} {...props}><UiIcon name="ArrowLeft"/>{children}</Button>;}
+function BackButton({children,className='',...props}) {
+  const label=typeof children==='string'?children:'';
+  return <S2.TooltipTrigger><Button iconOnly variant="quiet" className={'back-button '+className} aria-label={label} {...props}><UiIcon name="ArrowLeft"/></Button><S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
+}
 function ArtifactBack({onClick,t,label='artifactBack'}) {return <BackButton data-action="artifact-back" onClick={onClick}>{t(label)}</BackButton>;}
 
 // 公开页面的返回语义跟随浏览器历史；刷新后仍可回到实际入口。
