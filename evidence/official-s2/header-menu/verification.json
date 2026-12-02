@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-10-26T08:45:38.341Z",
+  "base": "http://127.0.0.1:4315/",
+  "scale": "--s2-scale:1（桌面端等效）",
+  "checks": [
+    {
+      "id": "A1",
+      "label": "顶栏占满视口且高 64px、有 1px 底边",
+      "result": "passed"
+    },
+    {
+      "id": "A1",
+      "label": "顶栏底色为主题底色（浅色为白）",
+      "result": "passed"
+    },
+    {
+      "id": "A2",
+      "label": "品牌图标 28px、字标 18px/600",
+      "result": "passed"
+    },
+    {
+      "id": "A3",
+      "label": "切换器 36px 高 / 14px / 圆角 10 / 带图标无箭头",
+      "result": "passed"
+    },
+    {
+      "id": "A3",
+      "label": "主题按钮 36×36 且与切换器同组",
+      "result": "passed"
+    },
+    {
+      "id": "A4",
+      "label": "工作区菜单 280px 且右缘对齐触发器",
+      "result": "passed"
+    },
+    {
+      "id": "A4",
+      "label": "当前模块有右对齐勾选标记",
+      "result": "passed"
+    },
+    {
+      "id": "A4",
+      "label": "模块区与查找/断开之间有分隔线",
+      "result": "passed"
+    },
+    {
+      "id": "A4",
+      "label": "菜单项左缘保持一致（勾选不顶开文字）",
+      "result": "passed"
+    },
+    {
+      "id": "A5",
+      "label": "标题触发器显示当前级别名称且无箭头",
+      "result": "passed"
+    },
+    {
+      "id": "A6",
+      "label": "标题菜单 224px、四档、快捷键与勾选齐备",
+      "result": "passed"
+    },
+    {
+      "id": "A6",
+      "label": "选择标题 1 后触发器与正文同步",
+      "result": "passed"
+    },
+    {
+      "id": "A6",
+      "label": "Ctrl+Alt+2 直接应用标题 2",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "键盘可进入菜单并移动焦点",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "Escape 关闭菜单并归还焦点",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "390px 无横向溢出",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "390px 标题触发器在视口内",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "中文与深色下标签正确且底色随主题",
+      "result": "passed"
+    },
+    {
+      "id": "A7",
+      "label": "控制台无页面错误",
+      "result": "passed",
+      "count": 0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+function useArtifactOperations({store,identity,onAccountEvent}) {
+  const M=OwnwordArtifactModel,identityRef=React.useRef(identity),[message,setMessage]=React.useState('');identityRef.current=identity;
+  const active=store.data.operations.find(op=>op.bapId===identity?.bapId&&M.pending(op));
+  function update(op){
+    try{store.persist(M.replaceOperation(store.dataRef.current,op));setMessage('');console.info('[Ownword artifact]',{operation:op.id,kind:op.kind,phase:op.phase,bapId:op.bapId});return true;}
+    catch{
+      const previous=store.dataRef.current.operations.find(x=>x.id===op.id);
+      const held={...previous,phase:['submitting','unknown'].includes(previous?.phase)?'unknown':'failed',issue:'artifactJournalFailed'};
+      const next=M.replaceOperation(store.dataRef.current,held);store.dataRef.current=next;store.setData(next);setMessage('artifactJournalFailed');return false;
+    }
+  }
+  function start(review){
+    if(review.bapId!==identityRef.current?.bapId)return setMessage('artifactReviewExpired');
+    try{const next=M.begin(store.dataRef.current,review,crypto.randomUUID(),['bind','remove'].includes(review.kind)?store.settingsRef.current.binding:store.settingsRef.current.outcome);store.persist(next);setMessage('');return next.operations[0];}
+    catch(error){setMessage(error.message==='artifactSaveFailed'?'artifactJournalFailed':error.message);return null;}
+  }
+  function approve(id){
+    const op=store.dataRef.current.operations.find(x=>x.id===id);
+    if(!op||op.phase!=='authorize'||op.bapId!==identityRef.current?.bapId)return;
+    const withoutSelf={...store.dataRef.current,operations:store.dataRef.current.operations.filter(x=>x.id!==id)};
+    const issue=M.reviewIssue(withoutSelf,op.review);if(issue){update({...op,phase:'failed',issue});return;}
+    update({...op,phase:'signing'});
+  }
+  function cancel(id){const op=store.dataRef.current.operations.find(x=>x.id===id);if(op?.phase==='authorize')update({...op,phase:'cancelled'});}
+  function complete(op){try{store.persist(M.accept(store.dataRef.current,op));setMessage('');}catch(error){update({...op,phase:'unknown',issue:error.message==='artifactSaveFailed'?'artifactJournalFailed':error.message});}}
+  function query(id){const op=store.dataRef.current.operations.find(x=>x.id===id);if(!op||op.phase!=='unknown'||op.bapId!==identityRef.current?.bapId)return;
+    if(store.settingsRef.current.query==='accepted')complete(op);
+    else update({...op,phase:store.settingsRef.current.query==='not-received'?'failed':'unknown',issue:store.settingsRef.current.query==='not-received'?'artifactNotReceived':'artifactStillUnknown'});
+  }
+  React.useEffect(()=>{
+    if(!active||!['signing','validating','submitting'].includes(active.phase)||!store.writer.canWrite.current)return;
+    const timer=setTimeout(()=>{
+      const op=store.dataRef.current.operations.find(x=>x.id===active.id);if(!op||op.phase!==active.phase||op.bapId!==identityRef.current?.bapId)return;
+      if(op.phase==='signing'){
+        const issue=M.signatureResult(op,identityRef.current?.bapId);
+        update(issue?{...op,phase:'failed',issue}:{...op,phase:'validating',signature:'valid',signerBapId:op.bapId,signer:M.signerFor(op.bapId),keyEpoch:'effective-at-signing'});
+      }else if(op.phase==='validating'){const issue=M.reviewIssue({...store.dataRef.current,operations:store.dataRef.current.operations.filter(x=>x.id!==op.id)},op.review);update(issue?{...op,phase:'failed',issue}:{...op,phase:'submitting'});}
+      else if(op.outcome==='reject')update({...op,phase:'failed',issue:'artifactRejected'});
+      else if(op.outcome==='unknown')update({...op,phase:'unknown'});
+      else complete(op);
+    },active.phase==='submitting'?1000:650);return()=>clearTimeout(timer);
+  },[active?.id,active?.phase,identity?.bapId,store.writer.state]);
+  React.useEffect(()=>{if(!store.writer.canWrite.current)return;for(const op of store.dataRef.current.operations){if(op.bapId!==identity?.bapId&&['authorize','signing','validating','submitting'].includes(op.phase))update({...op,phase:op.phase==='submitting'?'unknown':'cancelled'});}},[identity?.bapId,store.writer.state]);
+  React.useEffect(()=>{if(!active)return;const [phase,action]=store.settings.account.split('-');if(phase!==active.phase||!action)return;const timer=setTimeout(()=>{store.setSettings(s=>({...s,account:'none'}));onAccountEvent(action);},400);return()=>clearTimeout(timer);},[active?.id,active?.phase,store.settings.account]);
+  return {start,approve,cancel,query,message};
+}
+function ArtifactActionReview({review,data,t,failCopy,onSign,onBack,issue}) {
+  const asset=review?.assetSnapshot||data.assets.find(a=>a.id===review?.assetId);
+  const previous=data.assets.find(a=>a.id===OwnwordArtifactModel.current(data,review?.bapId)?.assetId);
+  if(!review||!asset)return <section className="artifact-page"><ArtifactBack t={t} onClick={onBack}/><h1 className="task-title" tabIndex="-1">{t('reviewExpired')}</h1></section>;
+  return <section className="artifact-page artifact-action-review" data-artifact-screen="action-review" data-review-kind={review.kind}>
+    <div className="page-heading title-with-help"><h1 className="task-title" tabIndex="-1">{t('artifactReview-'+review.kind)}</h1><ContextHelp label={t(review.kind==='bind'?'artifactAssociationHelp':'artifactActionHelp')}><p>{t('artifactImpact-'+review.kind)}</p>{review.kind==='bind'&&previous&&previous.id!==asset.id&&<p>{t('artifactOldCurrent')} {previous.name}</p>}<p>{t('artifactSignatureScope')}</p></ContextHelp></div>
+    <div className={'artifact-compose-grid'+(asset.content.kind==='brand'?' artifact-compose-default':'')}>
+      {asset.content.kind!=='brand'&&<ArtifactArt asset={asset} large t={t}/>}
+      <div className="artifact-review-copy"><div className="artifact-review-object"><NumberStatus asset={asset} t={t} compact={['stable','assigned'].includes(OwnwordArtifactModel.numberState(asset))} copyable failCopy={failCopy}/><h2>{asset.name}</h2></div>
+        <div className="artifact-review-identifiers">
+          {review.kind==='transfer'&&<div className="artifact-review-recipient"><Identifier compact id={review.recipient} label={t('artifactRecipient')} copyLabel="artifactCopyFull" target="recipient" t={t} failCopy={failCopy}/><p className="hint">BSV Mainnet</p></div>}
+          <Identifier compact id={review.bapId} t={t} failCopy={failCopy}/>
+        </div>
+        {review.kind==='transfer'&&<p>{t('artifactTransferConsequence')}</p>}
+        {review.kind==='bind'&&previous&&previous.id!==asset.id&&<div className="artifact-replacement"><span>{t('artifactReplacing')}</span><strong>{previous.number??previous.name}</strong></div>}
+        {review.kind==='remove'&&<p>{t('artifactRemoveConsequence')}</p>}
+
+        <details className="artifact-proof artifact-review-details"><summary>{t('artifactTransactionDetails')}</summary><div className="artifact-proof-body"><Identifier id={asset.id} label="Inscription ID" copyLabel="artifactCopyFull" target="review-inscription" t={t} failCopy={failCopy}/>{review.kind==='transfer'&&<Identifier id={review.outpoint} label="Current Outpoint" copyLabel="artifactCopyFull" target="review-output" t={t} failCopy={failCopy}/>}</div></details>
+        {issue&&<p className="field-error" role="alert">{t(issue)}</p>}<div className="action-row"><BackButton onClick={onBack}>{t('back')}</BackButton><Button variant="accent" data-action="artifact-action-sign" onClick={onSign}>{t('artifactSign-'+review.kind)}</Button></div>
+      </div>
+    </div>
+  </section>;
+}
+function ArtifactOperation({op,data,t,failCopy,operations,onBind,onReview,onOpen,onBack,onVerify}) {
+  if(!op)return <section className="artifact-page"><ArtifactBack t={t} onClick={onBack}/><h1 className="task-title" tabIndex="-1">{t('artifactNotFound')}</h1></section>;
+  const M=OwnwordArtifactModel,asset=data.assets.find(a=>a.id===op.assetId),accepted=op.phase==='accepted',processing=['signing','validating','submitting'].includes(op.phase),canBind=asset&&!M.bindingEligibility(asset,op.bapId);
+  return <section className="artifact-page artifact-operation" data-artifact-screen="operation" data-artifact-phase={op.phase} data-operation-kind={op.kind}>
+    <ArtifactBack t={t} onClick={onBack}/>
+    <div className="operation-receipt">
+      <div className={'operation-seal '+(accepted?'is-complete':processing?'is-processing':'')} aria-hidden="true"><UiIcon name={accepted?'Checkmark':'InfoCircle'}/></div>
+      <div className="operation-heading"><h1 className="task-title" tabIndex="-1" aria-live="polite">{t(accepted?'artifactResult-'+op.kind:'artifactPhase-'+op.phase)}</h1><p>{op.review.draft?.name||asset?.name}</p></div>
+      <div className="operation-meta" data-signature={op.signature} data-phase={op.phase}>
+        {op.signature==='valid'&&<span className="status-with-help"><span>{t('artifactSigned')}</span><ContextHelp label={t('artifactSignatureHelp')}><p>{t('artifactSignatureScope')}</p></ContextHelp></span>}
+        {accepted&&<span className="status-with-help"><span>{t('artifactSubmitted')}</span><ContextHelp label={t('artifactConfirmationHelp')}><p>{t('artifactSubmissionMeaning')}</p></ContextHelp></span>}
+      </div>
+      {(op.issue||operations.message)&&<p className="field-error" role="alert">{t(op.issue||operations.message)}</p>}
+      {op.phase==='unknown'&&<p>{t('artifactUnknownBody')}</p>}
+      {['failed','cancelled'].includes(op.phase)&&<p>{t(op.kind==='create'?'artifactDraftKept':'artifactAssetKept')}</p>}
+      {accepted&&['create','bind'].includes(op.kind)&&asset&&<div className="operation-outcome">{['assigned','stable'].includes(M.numberState(asset))?<NumberStatus asset={asset} t={t} compact/>:<p>{t('artifactAwaitNumber')}</p>}{op.kind==='create'&&canBind&&<p>{t('artifactReadyToLink')}</p>}</div>}
+      {accepted&&op.kind==='remove'&&<p>{t('artifactRemovalComplete')}</p>}
+      {accepted&&op.kind==='transfer'&&<ArtifactTransferResult asset={asset} t={t} onVerify={()=>onVerify(asset.id)}/>}
+      <div className="action-row operation-actions">{op.phase==='unknown'?<Button variant="accent" onClick={()=>operations.query(op.id)}>{t('artifactQueryOperation')}</Button>:accepted&&op.kind==='create'&&canBind?<Button variant="accent" onClick={()=>onBind(op.assetId)}>{t('artifactContinueBinding')}</Button>:['failed','cancelled'].includes(op.phase)?<Button variant="accent" onClick={()=>onReview(op)}>{t('artifactReviewAgain')}</Button>:null}{asset&&<Button variant={accepted&&!(op.kind==='create'&&canBind)?'accent':'secondary'} onClick={()=>onOpen(asset.id)}>{t('artifactView')}</Button>}</div>
+      <details className="artifact-proof operation-record"><summary>{t('artifactTransactionDetails')}</summary><div className="artifact-proof-body"><Identifier id={op.bapId} t={t} failCopy={failCopy}/>{accepted&&<Identifier id={op.txid} label="Transaction ID" copyLabel="artifactCopyFull" target="operation-tx" t={t} failCopy={failCopy}/>}</div></details>
+    </div>
+    {op.phase==='authorize'&&<Modal title={t('artifactAuthorize')} context={t('walletAuthorization')} closeLabel={t('cancel')} onCancel={()=>operations.cancel(op.id)}><p>{t('artifactKind-'+op.kind)}</p><Identifier id={op.bapId} t={t} failCopy={failCopy} contextualHelp={<ContextHelp label={t('artifactSignatureHelp')}><p>{t('artifactSignatureScope')}</p></ContextHelp>}/><div className="action-row"><Button data-action="artifact-cancel" onClick={()=>operations.cancel(op.id)}>{t('cancel')}</Button><Button variant="accent" data-action="artifact-approve" onClick={()=>operations.approve(op.id)}>{t('approve')}</Button></div></Modal>}
+  </section>;
+}
+
+Object.assign(window,{useArtifactOperations,ArtifactActionReview,ArtifactOperation});

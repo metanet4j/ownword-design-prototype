@@ -1,0 +1,42 @@
+{
+  "scope": "内容列表行右侧布局收拢：草稿与已发布",
+  "baselineCommit": "9e2e950",
+  "runtime": "@react-spectrum/s2@1.6.0",
+  "recordedAt": "2026-10-21T14:28:00+08:00",
+  "checks": [
+    "行右侧留出 56px 内边距，操作文字不再与行右边界重合",
+    "⋯ 菜单按钮移入行内右上，hover 高亮覆盖整行，点击与键盘均可打开",
+    "右列状态与日期合并为一行（Draft · Sep 17 / 草稿 · 9月17日）",
+    "草稿与已发布行右端对齐：行 240–1200，操作右端 1144",
+    "390px 无横向溢出，⋯ 与元信息无重叠",
+    "中文深色正常；构建、构建来源核对与模型检查通过；浏览器错误为零"
+  ],
+  "screens": [
+    {
+      "file": "draft-1440-hover.png",
+      "viewport": "1440x1000",
+      "state": "drafts hover"
+    },
+    {
+      "file": "published-1440.png",
+      "viewport": "1440x1000",
+      "state": "published"
+    },
+    {
+      "file": "menu-1440.png",
+      "viewport": "1440x1000",
+      "state": "draft options open"
+    },
+    {
+      "file": "draft-390.png",
+      "viewport": "390x844",
+      "state": "drafts"
+    },
+    {
+      "file": "draft-390-zh-dark.png",
+      "viewport": "390x844",
+      "state": "drafts zh dark"
+    }
+  ],
+  "notes": "只调整列表行布局与右侧留白，未改动筛选、编辑、发布、删除流程；已发布行保留同样的右侧留白以保证两 tab 对齐。"
+}

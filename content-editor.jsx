@@ -1,9 +1,77 @@
-function MarkdownBody({source, t}) {
-  const result = React.useMemo(() => OwnwordEditorTools.renderMarkdown(source), [source]);
-  return <><div className="markdown-body" ref={node=>node?.querySelector("h1")?.setAttribute("tabindex","-1")} dangerouslySetInnerHTML={{__html: result.html}}></div>{result.unsupported && <p className="content-syntax-note">{t('markdownUnsupported')}</p>}</>;
+let markdownLoading;
+function loadMarkdown() {
+  if (window.OwnwordEditorTools?.renderMarkdown) return Promise.resolve();
+  if (!markdownLoading) markdownLoading = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'vendor/markdown-tools.js?v=030-quality-r23';
+    script.onload = () => {
+      if (window.OwnwordMarkdownTools?.renderMarkdown) {
+        Object.assign(window.OwnwordEditorTools ??= {}, window.OwnwordMarkdownTools);
+        resolve();
+      } else {script.remove(); markdownLoading = null; reject(new Error('Markdown bundle is incomplete'));}
+    };
+    script.onerror = () => {script.remove(); markdownLoading = null; reject(new Error('Markdown bundle could not load'));};
+    document.head.append(script);
+  });
+  return markdownLoading;
 }
-function ContentEditor({draft, onChange, t, locale, actions, savedState}) {
-  const host = React.useRef(null), editor = React.useRef(null), menuRef = React.useRef(null), latestChange = React.useRef(onChange);
+function MarkdownBody(props) {
+  const [state, setState] = React.useState(window.OwnwordEditorTools?.renderMarkdown ? 'ready' : 'loading');
+  const [attempt, setAttempt] = React.useState(0);
+  React.useEffect(() => {
+    if (window.OwnwordEditorTools?.renderMarkdown) return;
+    let active = true;
+    setState('loading');
+    loadMarkdown().then(() => {if (active) setState('ready');}, () => {if (active) setState('error');});
+    return () => {active = false;};
+  }, [attempt]);
+  if (state === 'ready') return <ReadyMarkdownBody {...props}/>;
+  return <div className="markdown-body" data-markdown-load={state}>{state === 'loading' ? <LoadingMark small label={props.t('readerLoading')}/> : <><p role="alert">{props.t('readerLoadFailed')}</p><Button data-action="reader-load-retry" onClick={() => setAttempt(value => value + 1)}>{props.t('retry')}</Button></>}</div>;
+}
+function ReadyMarkdownBody({source, t,media=false}) {
+  const result = React.useMemo(() => OwnwordEditorTools.renderMarkdown(source,{media}), [source,media]);
+  const [failedMedia,setFailedMedia]=React.useState(false);
+  React.useEffect(()=>setFailedMedia(false),[source]);
+  return <><div className="markdown-body" onErrorCapture={event=>{if(event.target.tagName==='IMG')setFailedMedia(true);}} ref={node=>node?.querySelector("h1")?.setAttribute("tabindex","-1")} dangerouslySetInnerHTML={{__html: result.html}}></div>{failedMedia&&<p className="content-syntax-note" role="alert" data-reader-media-error>{t('readerMediaFailed')}</p>}{result.unsupported && <p className="content-syntax-note">{t('markdownUnsupported')}</p>}</>;
+}
+let editorLoading;
+function loadEditor() {
+  if (window.OwnwordEditorTools?.createEditor) return Promise.resolve();
+  if (!editorLoading) editorLoading = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'vendor/editor-tools.js?v=030-quality-r23';
+    script.onload = () => {
+      if (window.OwnwordEditorTools.createEditor && window.OwnwordEditorTools.createVisualEditor) resolve();
+      else {script.remove(); editorLoading = null; reject(new Error('Editor bundle is incomplete'));}
+    };
+    script.onerror = () => {script.remove(); editorLoading = null; reject(new Error('Editor bundle could not load'));};
+    document.head.append(script);
+  });
+  return editorLoading;
+}
+function ContentEditor(props) {
+  const [state, setState] = React.useState(window.OwnwordEditorTools?.createEditor ? 'ready' : 'loading');
+  const [attempt, setAttempt] = React.useState(0);
+  React.useEffect(() => {
+    if (window.OwnwordEditorTools?.createEditor) return;
+    let active = true;
+    setState('loading');
+    loadEditor().then(() => {
+      if (active) {
+        setState('ready');
+        if (attempt) requestAnimationFrame(() => document.querySelector('[data-content-screen="write"] h1')?.focus({preventScroll:true}));
+      }
+    }, () => {if (active) setState('error');});
+    return () => {active = false;};
+  }, [attempt]);
+  if (state === 'ready') return <ReadyContentEditor {...props}/>;
+  return <div className="content-editor" data-editor-load={state}>
+    <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(props.draft.content) || props.t('contentUntitled')}</h1>{props.savedState}</div></div>
+    <div className="visual-fallback">{state === 'loading' ? <LoadingMark small label={props.t('editorBundleLoading')}/> : <><p role="alert">{props.t('editorBundleFailed')}</p><Button data-action="editor-load-retry" onClick={() => setAttempt(value => value + 1)}>{props.t('retry')}</Button></>}</div>
+  </div>;
+}
+function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, savedState, feedback, feedbackRef}) {
+  const host = React.useRef(null), editor = React.useRef(null), latestChange = React.useRef(onChange);
   latestChange.current = onChange;
   const visualHost = React.useRef(null), visual = React.useRef(null), latestDraft = React.useRef(draft), latestLabels = React.useRef({});
   latestDraft.current = draft; latestLabels.current = {label:t('editorVisualBody'),taskLabel:t('editorTaskToggle')};
@@ -36,8 +104,9 @@ function ContentEditor({draft, onChange, t, locale, actions, savedState}) {
   currentMode.current = mode;
   const [wide, setWide] = React.useState(() => matchMedia('(min-width:960px)').matches);
   const [more, setMore] = React.useState(false);
+
   const [preview, setPreview] = React.useState(draft.content);
-  useDismissable(more, () => setMore(false), menuRef);
+
   React.useEffect(() => {
     editor.current = OwnwordEditorTools.createEditor(host.current, draft.content, {label: t('editorSource'), locale, onChange: value => latestChange.current(value), onScroll: view => syncScroll('source', view)});
     return () => editor.current.destroy();
@@ -64,9 +133,17 @@ function ContentEditor({draft, onChange, t, locale, actions, savedState}) {
   React.useEffect(() => {editor.current?.setLabel(t('editorSource'), locale); visual.current?.setLabel(t('editorVisualBody'), t('editorTaskToggle'));}, [locale]);
   React.useEffect(() => {const query = matchMedia('(min-width:960px)'); const change = () => {setWide(query.matches); setMode(value => !query.matches && value === 'split' ? 'edit' : value);}; query.addEventListener('change', change); return () => query.removeEventListener('change', change);}, []);
   React.useEffect(() => {if (mode !== 'preview') editor.current?.view.requestMeasure();}, [mode]);
+  React.useEffect(() => {
+    if(mode!=='split')return;
+    const frame=requestAnimationFrame(()=>syncScroll(activeArea.current));
+    return()=>cancelAnimationFrame(frame);
+  }, [mode,preview]);
   const visualBlocked = mode === 'visual' && (unsupported || visualState !== 'ready');
+  const formatBlocked = visualBlocked || mode === 'preview';
   const command = key => {
     setMore(false);
+    // 预览只读；查找会明确进入源码，不在隐藏选区上执行格式命令。
+    if (mode === 'preview' && key !== 'find') return;
     if (mode === 'visual') {
       if (visualBlocked) return;
       if (key === 'link') {setLink({href:visual.current.selectedLink(),label:visual.current.selectedText(),error:false}); return;}
@@ -85,18 +162,18 @@ function ContentEditor({draft, onChange, t, locale, actions, savedState}) {
   }
   const bytes = new TextEncoder().encode(draft.content).length;
   return <div className="content-editor" data-editor-mode={mode}>
-    <div className="editor-topline"><div><span className="eyebrow">{t('contentDraft')}</span><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1></div><div className="editor-actions">{savedState}{actions}</div></div>
+    <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1>{savedState}</div><div className="editor-actions"><S2.MenuTrigger><S2.ActionButton data-action="editor-files"><S2.Text>{t('editorFiles')}</S2.Text><UiIcon name="ChevronDown"/></S2.ActionButton><S2.Menu aria-label={t('editorFiles')}>{fileActions}</S2.Menu></S2.MenuTrigger>{actions}</div></div>
+    <div className="editor-feedback" ref={feedbackRef} tabIndex="-1">{feedback}</div>
     <div className="editor-controls"><div className="editor-tools" role="group" aria-label={t('editorFormatting')}>
-      <label className="editor-heading-picker"><span className="sr-only">{t('editorHeading')}</span><select disabled={visualBlocked} aria-label={t('editorHeading')} value="" onChange={e => command(e.target.value)}><option value="" disabled>{t('editorHeading')}</option>{['h1','h2','h3'].map((v,i) => <option value={v} key={v}>{t('editorHeading')} {i+1}</option>)}</select></label>
-      {['bold','italic','link'].map(key => <Button key={key} variant="quiet" data-format={key} disabled={visualBlocked} aria-pressed={mode === 'visual' ? !!formats[key] : undefined} aria-label={t('editor-' + key)} onClick={() => command(key)}>{key === 'bold' ? <strong>B</strong> : key === 'italic' ? <em>I</em> : t('editor-link')}</Button>)}
-      <div className="editor-more" ref={menuRef}><Button variant="quiet" data-action="editor-more" disabled={visualBlocked} aria-expanded={more} onClick={() => setMore(!more)}>{t('editorMore')}</Button>{more && <div className="editor-menu" role="group" aria-label={t('editorMore')}>{[...(!wide ? ['link'] : []),'strike','quote','unordered','ordered','task','code','codeblock','table','rule','undo','redo','find'].map(key => <Button variant="quiet" key={key} data-format={key} onClick={() => command(key)}>{t('editor-' + key)}</Button>)}</div>}</div>
-    </div><div className="editor-modes" role="group" aria-label={t('editorMode')}>{(wide ? ['visual','edit','split','preview'] : ['visual','edit','preview']).map(key => <Button key={key} variant="quiet" data-mode={key} aria-pressed={mode === key} onClick={() => setMode(key)}>{t('editor-' + key)}</Button>)}</div></div>
+      <EditorHeadingMenu t={t} disabled={formatBlocked} level={formats.heading||0} onCommand={command}/>
+      {['bold','italic',...(wide?['link']:[])].map(key => <Button iconOnly key={key} variant="quiet" data-format={key} disabled={formatBlocked} aria-pressed={mode === 'visual' ? !!formats[key] : undefined} aria-label={t('editor-' + key)} onClick={() => command(key)}>{key === 'bold' ? <UiIcon name="TextBold"/> : key === 'italic' ? <UiIcon name="TextItalic"/> : <UiIcon name="Link"/>}</Button>)}
+      <S2.MenuTrigger isOpen={more} onOpenChange={setMore}><S2.ActionButton isQuiet data-action="editor-more" isDisabled={visualBlocked}>{t('editorMore')}</S2.ActionButton><S2.Menu aria-label={t('editorMore')} onAction={command}>{[...(!wide?['link']:[]),'strike','quote','unordered','ordered','task','code','codeblock','table','rule','undo','redo','find'].map(key=><S2.MenuItem key={key} id={key} data-format={key} isDisabled={mode==='preview'&&key!=='find'}>{t('editor-'+key)}</S2.MenuItem>)}</S2.Menu></S2.MenuTrigger>
+    </div><div className="editor-modes" role="group" aria-label={t('editorMode')}>{(wide ? ['visual','edit','split','preview'] : ['visual','edit','preview']).map(key => <Button key={key} variant="quiet" data-mode={key} aria-pressed={mode === key} onClick={() => setMode(key)}>{t('editor-' + key)}</Button>)}<ContextHelp label={t('editorModeHelp')}><p>{t('editorVisualHint')}</p></ContextHelp></div></div>
     <section className="editor-visual" hidden={mode !== 'visual'} aria-label={t('editor-visual')}>
-      <div className="editor-pane-label">{t('editorVisualHint')}</div>
       <div className="visual-editor-host" key={draft.id} ref={visualHost} hidden={unsupported || visualState !== 'ready'} data-visual-state={visualState}></div>
       {(unsupported || visualState === 'error') ? <div className="visual-fallback"><p>{t(unsupported ? 'editorVisualUnsupported' : 'editorVisualFailed')}</p><Button data-action="visual-source" onClick={() => setMode('edit')}>{t('editorOpenSource')}</Button></div> : visualState === 'loading' && <div className="visual-fallback"><LoadingMark small label={t('editorVisualLoading')} /></div>}
     </section>
-    <div className="editor-columns"><section className="editor-source" onPointerEnter={() => {activeArea.current = 'source';}} onFocusCapture={() => {activeArea.current = 'source';}} hidden={mode === 'preview' || mode === 'visual'} aria-label={t('editorSource')}><div className="editor-pane-label">Markdown</div><div className="editor-host" ref={host}></div></section><section className="editor-preview" hidden={mode === 'edit' || mode === 'visual'} aria-label={t('editor-preview')}><div className="editor-pane-label">{t('editor-preview')}</div><div className="editor-preview-scroll" ref={previewScroll} onPointerEnter={() => {activeArea.current = 'preview';}} onFocusCapture={() => {activeArea.current = 'preview';}} onScroll={() => syncScroll('preview')}><MarkdownBody source={preview} t={t} /></div></section></div>
+    <div className="editor-columns"><section className="editor-source" onWheelCapture={() => {activeArea.current = 'source';}} onPointerEnter={() => {activeArea.current = 'source';}} onFocusCapture={() => {activeArea.current = 'source';}} hidden={mode === 'preview' || mode === 'visual'} aria-label={t('editorSource')}><div className="editor-pane-label">Markdown</div><div className="editor-host" ref={host}></div></section><section className="editor-preview" hidden={mode === 'edit' || mode === 'visual'} aria-label={t('editor-preview')}><div className="editor-pane-label">{t('editor-preview')}</div><div className="editor-preview-scroll" ref={previewScroll} tabIndex="0" onWheelCapture={() => {activeArea.current = 'preview';}} onPointerEnter={() => {activeArea.current = 'preview';}} onFocusCapture={() => {activeArea.current = 'preview';}} onScroll={() => syncScroll('preview')}><MarkdownBody source={preview} t={t} /></div></section></div>
     <div className="editor-status"><span>{OwnwordModel.countGraphemes(draft.content.replace(/\s/g,''))} {t('editorCharacters')}<span aria-hidden="true"> · </span>{bytes.toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')} / 102,400 {t('editorBytes')}</span><span>{t('editorUtf8')}</span></div>
     {link && <Modal title={t('editor-link')} onCancel={() => setLink(null)} closeLabel={t('close')}><form onSubmit={applyLink}>
       <Field id="visual-link-label" label={t('editorLinkText')} value={link.label} onChange={label => setLink({...link,label})} />
@@ -106,4 +183,17 @@ function ContentEditor({draft, onChange, t, locale, actions, savedState}) {
     {bytes > 102400 && <p className="field-error" role="alert">{t('editorTooLong')}</p>}
   </div>;
 }
-Object.assign(window, {ContentEditor, MarkdownBody});
+Object.assign(window, {ContentEditor, MarkdownBody, loadMarkdown});
+
+// 标题菜单跟随当前块类型：官方单选菜单负责勾选，触发器用级别徽标替代下拉箭头。
+function EditorHeadingMenu({t,disabled,onCommand,level=0}) {
+  const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent);
+  const options=[{key:'paragraph',badge:'¶',label:t('editorParagraph'),shortcut:isMac?'⌘⌥0':'Ctrl+Alt+0'},...['h1','h2','h3'].map((key,i)=>({key,badge:'H'+(i+1),label:`${t('editorHeading')} ${i+1}`,shortcut:(isMac?'⌘⌥':'Ctrl+Alt+')+(i+1)}))];
+  const current=options[level]||options[0];
+  return <S2.MenuTrigger>
+    <S2.ActionButton isQuiet isDisabled={disabled} data-action="editor-heading" UNSAFE_className="editor-heading-picker" aria-label={current.label}><S2.Text><span className="editor-heading-badge" aria-hidden="true">{current.badge}</span>{current.label}</S2.Text></S2.ActionButton>
+    <S2.Menu UNSAFE_className="editor-heading-menu" aria-label={t('editorHeading')} onAction={key=>onCommand(key)}>
+      {options.map(o=><S2.MenuItem id={o.key} key={o.key} data-format={o.key}><S2.Text>{o.label}{o.key===current.key&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Keyboard>{o.shortcut}{o.key===current.key&&<span className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></span>}</S2.Keyboard></S2.MenuItem>)}
+    </S2.Menu>
+  </S2.MenuTrigger>;
+}

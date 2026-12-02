@@ -1,0 +1,116 @@
+{
+  "verifiedAt": "2026-11-02T10:56:41.798995+00:00",
+  "reviewStatus": "needs-review",
+  "approval": "用户明确选择：使用新版完整画布编辑器，保留原型交互预览入口（推荐）；并要求 /goal 持续执行。",
+  "sourcePrototypeVersion": "v0.4.0-r5",
+  "sourcePrototypeCommit": "5500f7b",
+  "preview": "http://127.0.0.1:4316/",
+  "editor": "http://127.0.0.1:4316/__prototype-review/editor",
+  "nativeStore": ".prototype-review/",
+  "serviceTests": {
+    "reportedTests": 6,
+    "failures": 0,
+    "evidence": "service-tests.tap"
+  },
+  "nativeFormatCheck": {
+    "boards": 6,
+    "pages": 5,
+    "problems": 0
+  },
+  "acceptance": {
+    "A1": {
+      "result": "passed",
+      "checks": [
+        "真实标题直接改字并保存到 .dc.html；验证文案通过撤销恢复。",
+        "字号 28→30 保存、撤销至 28、重做至 30 后恢复。",
+        "原生属性、Code、Theme 工具可用；Tweaks 按画板参数声明显示，导入稿默认声明预览尺寸。"
+      ]
+    },
+    "A2": {
+      "result": "passed",
+      "checks": [
+        "六画板、五页面：桌面首页、内容加载与就绪状态、业务编辑器、390px 中文深色首页及一份保留的旧导入。",
+        "原生 Rectangle 真实鼠标绘制后出现在 canvas.notes，撤销后测试图形为零。",
+        "原生多页切换、Hand 平移、缩放、文字、便签、形状与绘图入口可用。"
+      ]
+    },
+    "A3": {
+      "result": "passed",
+      "checks": [
+        "原生 HTTP 导入不覆盖人工修改，集成断言验证单画板恢复后内容等于原始版本、其他画板保留。",
+        "原生历史面板、差异与单画板恢复确认入口实际打开。",
+        "重启后设计、原型隔离与评论数据保留；固定 editor 入口跳转至当前运行实例。"
+      ]
+    },
+    "A4": {
+      "result": "passed",
+      "evidence": "sharing-verification.json",
+      "checks": [
+        "真实访客：viewer 编辑/评论均 403；commenter 编辑 403、评论 201；editor 空保存 200 且等待加载后的原生编辑工具可见。",
+        "测试访客、测试评论清理，LAN 分享关闭；用户现有意见保留。"
+      ]
+    },
+    "A5": {
+      "result": "passed",
+      "checks": [
+        "原生独立 HTML 实际下载。",
+        "内容就绪稿实际导出 1440×1000 PNG、一页 PDF、含资源与运行时的 HTML ZIP。",
+        "PNG 已目视核对，字体、命名网格与列表样式修正生效。"
+      ],
+      "exports": {
+        "content-ready.png": {
+          "bytes": 90773,
+          "sha256": "48515f414ace457d4532f62b72d6cd52aed49ff487f57e261ec05656405c0f4f"
+        },
+        "content-ready.pdf": {
+          "bytes": 283498,
+          "sha256": "38ccf0c3ae5c2683a5539b97ab12794e867b79a103eccfd2e5f3b578c3ff7475"
+        },
+        "content-ready-html.zip": {
+          "bytes": 1328286,
+          "sha256": "5815b99d461ee84494497af8b63db5400cac893a22af932acb56d51a3ee37663"
+        }
+      },
+      "htmlIndependentLoad": {
+        "http": "separate temporary server",
+        "heading": "My content",
+        "bodyReady": true,
+        "imagesLoaded": true,
+        "loadedFonts": 3,
+        "fontErrors": 0,
+        "horizontalOverflowObserved": true,
+        "layout": "原生 HTML 包保留 1440×1000 固定画板尺寸，不是响应式业务工程。"
+      }
+    },
+    "A6": {
+      "result": "passed",
+      "checks": [
+        "真实原型可连接钱包、等待身份解析、导航内容列表并打开草稿编辑器；断开后未连接状态正常，另行打开首页。",
+        "390×844 中文深色：文档宽 390，四个工具入口位于视口内。",
+        "业务 build-prototype --check 通过；最终原型与画布浏览器运行错误无输出。"
+      ]
+    }
+  },
+  "importValidation": {
+    "fonts": "使用原页面已加载 WOFF/WOFF2 文件，经原生上传成为设计稿字体。",
+    "geometry": "导入首页品牌图形坐标 x=223、y=15，与真实页面一致；保留命名 grid areas。",
+    "editor": "正文存在、图片加载通过，内联资源 URL 为零；资源样式放入 helmet。"
+  },
+  "dataPreservation": {
+    "userCommentThreads": 1,
+    "testCommentsRemaining": 0,
+    "testShapesRemaining": 0,
+    "retainedChangedImport": "先前导入（保留编辑）"
+  },
+  "boundary": {
+    "businessRuntime": "官方 @react-spectrum/s2@1.6.0 与原业务源码、构建产物。",
+    "canvas": "当前状态的可编辑 HTML/SVG 设计副本，使用捕获的样式值，不运行原 React/S2 业务组件；设计稿改动不自动回写 React。"
+  },
+  "notVerified": [
+    "未进行跨设备多人并发压力测试、实机或读屏认证。",
+    "未做整站全量回归。",
+    "Canvas、音视频和无法读取的资源使用占位或提示；运行中的业务交互由真实预览承接。",
+    "独立 HTML 设计稿保留固定画板尺寸，验证窗口中观察到横向滚动；未将其宣称为响应式业务源码。"
+  ],
+  "sharedToolCommit": "01a9ace"
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "编辑器标题级别下拉宽度与换行修复",
+  "baselineCommit": "982402f",
+  "runtime": "@react-spectrum/s2@1.6.0",
+  "recordedAt": "2026-10-21T17:30:00+08:00",
+  "checks": [
+    "菜单宽度从 40px 恢复到 180px，选项单行显示",
+    "英文 Heading 1/2/3 与中文 标题 1/2/3 均不换行",
+    "横向滚动条消失，scrollWidth 等于 clientWidth",
+    "点击菜单项应用对应标题级别；方向键选择 + Enter 生效",
+    "390px 下菜单宽 180px，位于视口内且无页面横向溢出",
+    "浏览器错误为零"
+  ],
+  "screens": [
+    {
+      "file": "before-en-900.png",
+      "viewport": "900x700",
+      "state": "改前 英文"
+    },
+    {
+      "file": "after-en-900.png",
+      "viewport": "900x700",
+      "state": "改后 英文"
+    },
+    {
+      "file": "before-zh-900.png",
+      "viewport": "900x700",
+      "state": "改前 中文"
+    },
+    {
+      "file": "after-zh-900.png",
+      "viewport": "900x700",
+      "state": "改后 中文"
+    },
+    {
+      "file": "before-zh-390.png",
+      "viewport": "390x844",
+      "state": "改前 手机"
+    },
+    {
+      "file": "after-zh-390.png",
+      "viewport": "390x844",
+      "state": "改后 手机"
+    }
+  ],
+  "notes": "菜单项改为 S2.Text 子元素并给菜单 180px 最小宽度；未改动其他菜单与编辑器正文行为。"
+}

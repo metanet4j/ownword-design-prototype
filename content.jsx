@@ -1,4 +1,4 @@
-const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, identity, locale, t, settings, setSettings, onConnect, onIdentity, failCopy, onAccountEvent}, ref) {
+const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, identity, connected, published, resolving, locale, t, settings, setSettings, onConnect, onIdentity, failCopy, onAccountEvent}, ref) {
   const M = window.OwnwordContentModel;
   const [data, reactSetData] = React.useState(() => M.load());
   const dataRef = React.useRef(data);
@@ -11,7 +11,6 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
   const [loading, setLoading] = React.useState(true);
   const [saveState, setSaveState] = React.useState(data.readFailure ? 'error' : 'saved');
   const [dialog, setDialog] = React.useState(null);
-  const [menu, setMenu] = React.useState(null);
   const [review, setReview] = React.useState(null);
   const [reviewIssue, setReviewIssue] = React.useState('');
   const upload = React.useRef(null);
@@ -21,10 +20,9 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
     const loaded=M.load(); setData(loaded);
     saved.current=new Map(loaded.drafts.map(d=>[d.id,d.content]));
     setSaveState(loaded.readFailure ? 'error' : 'saved'); setReview(null);
-  });
+  },'ownword-v020-content-writer',(active&&!!identity)||data.operations.some(op=>['signing','broadcasting'].includes(op.phase)));
   const publication=useContentPublication({dataRef,setData,identityRef,identity,settings,onAccountEvent,writer});
-  const menuRef = React.useRef(null), previousAuthor = React.useRef(identity?.bapId);
-  useDismissable(!!menu, () => setMenu(null), menuRef);
+  const previousAuthor = React.useRef(identity?.bapId);
   const ready = !!identity && writer.state==='ready';
   const currentDraft = () => dataRef.current.drafts.find(d => d.id === routeRef.current.id && d.authorBapId === identityRef.current?.bapId);
   const dirty = item => item && saved.current.get(item.id) !== item.content;
@@ -55,11 +53,15 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
     const replacement=item && recovered.find(d=>d.recoveredFrom===item.id && d.authorBapId===item.authorBapId);
     if (replacement) {lastHash.current='#/write/'+encodeURIComponent(replacement.id);history.replaceState(null,'',lastHash.current);setRoute({page:'write',id:replacement.id});}
   }
-  function go(page, id = '') {requestLeave(() => {location.hash = '/' + page + (id ? '/' + encodeURIComponent(id) : '');});}
+  function go(page, id = '') {requestLeave(() => {if(['read','history'].includes(page))openPublicRoute(page,id);else location.hash = '/' + page + (id ? '/' + encodeURIComponent(id) : '');});}
   React.useImperativeHandle(ref, () => ({go, leave: requestLeave}));
   const hashHandler = React.useRef(null);
-  hashHandler.current = () => {
+  hashHandler.current = event => {
       const incoming = location.hash;
+      if (window.OwnwordHomepageModel?.publicRoute(incoming)) {
+        if(dirty(currentDraft())){event?.stopImmediatePropagation();history.replaceState(history.state,'',lastHash.current||'#/content');requestLeave(()=>{history.pushState(null,'',incoming);window.dispatchEvent(new HashChangeEvent('hashchange'));});}
+        return;
+      }
       if (!/^#\/(content|write|review|publish|read|history)(\/|$)/.test(incoming)) return;
       const apply = () => {lastHash.current = incoming; setRoute(M.parseRoute(incoming));};
       if (dirty(currentDraft())) {
@@ -68,19 +70,19 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
       } else apply();
   };
   React.useEffect(() => {
-    const change = () => hashHandler.current();
+    const change = event => hashHandler.current(event);
     window.addEventListener('hashchange', change); return () => window.removeEventListener('hashchange', change);
   }, []);
   React.useEffect(() => {setLoading(true); const timer = setTimeout(() => setLoading(false), 350); return () => clearTimeout(timer);}, [identity?.bapId, settings.list, active]);
   React.useEffect(() => {
     if (active) {window.scrollTo({top:0, behavior:'instant'}); document.querySelector('[data-content-screen] h1')?.focus({preventScroll:true}); console.info('[Ownword content]', {page:route.page, identity:identity?.bapId || 'visitor'});}
-    setMenu(null); setFileError(''); setReviewIssue('');
+    setFileError(''); setReviewIssue('');
   }, [route.page, route.id, active, identity?.bapId]);
   React.useEffect(() => {
     const author = identity?.bapId;
     if (previousAuthor.current && previousAuthor.current !== author) {
-      setDialog(null); setMenu(null); setReview(null);
-      if (!['read','history'].includes(routeRef.current.page)) {lastHash.current = '#/content'; history.replaceState(null, '', '#/content'); setRoute({page:'content', id:''});}
+      setDialog(null); setReview(null);
+      if (active && !['read','history'].includes(routeRef.current.page)) {lastHash.current = '#/content'; history.replaceState(null, '', '#/content'); setRoute({page:'content', id:''});}
     }
     previousAuthor.current = author;
   }, [identity?.bapId]);
@@ -113,11 +115,14 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
       go('write',item.id);
     } catch {setMessage('reviewOutdated');}
   }
+  const editorFeedback=React.useRef(null);
+  const focusEditorFeedback=()=>requestAnimationFrame(()=>{editorFeedback.current?.focus();editorFeedback.current?.scrollIntoView({block:'nearest'});});
   function checkPublication() {
     const item=currentDraft(), issue=M.reviewError(item,dataRef.current.records); setReviewIssue(issue);
     console.info('[Ownword review]',{draft:item?.id,author:item?.authorBapId,bytes:item ? new TextEncoder().encode(item.content).length : 0,issue});
-    if (issue || !item || !identityRef.current) return;
-    if (!persist(item.authorBapId)) return;
+    if (issue) {focusEditorFeedback();return;}
+    if (!item || !identityRef.current) return;
+    if (!persist(item.authorBapId)) {focusEditorFeedback();return;}
     setReview({draftId:item.id,baseContentId:item.baseContentId,content:item.content,authorBapId:item.authorBapId,author:{...identityRef.current.profile}});
     go('review',item.id);
   }
@@ -132,7 +137,7 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
       console.info('[Ownword import] decoded',{draft:item.id,characters:source.length});
       setFileError('');
       requestLeave(() => {if (currentDraft()?.content) setDialog({type:'replace',source,itemId:item.id}); else edit(source);});
-    } catch(error) {console.warn('[Ownword import] rejected',error.message);setFileError(['importType','importSize','importEncoding'].includes(error.message) ? error.message : 'importReadError');}
+    } catch(error) {console.warn('[Ownword import] rejected',error.message);setFileError(['importType','importSize','importEncoding'].includes(error.message) ? error.message : 'importReadError');focusEditorFeedback();}
   }
   function exportFile(item) {
     const url=URL.createObjectURL(new Blob([item.content],{type:'text/markdown;charset=utf-8'}));
@@ -161,26 +166,27 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
   const itemTitle = item => M.title(item.content) || t('contentUntitled');
   const saveIndicator = <span className={'draft-save-state ' + saveState} role="status" data-save-state={saveState}>{t('draft-' + saveState)}</span>;
   function renderScreen() {
-    if (!identity && !['read','history'].includes(route.page)) return <section className="content-gate" data-content-screen="gate"><p className="eyebrow">{t('contentEyebrow')}</p><h1 tabIndex="-1">{t('contentGateTitle')}</h1><p>{t('contentGateBody')}</p><div className="action-row"><Button variant="accent" data-action="content-connect" onClick={onConnect}>{t('connect')}</Button><Button onClick={onIdentity}>{t('myIdentity')}</Button><Button variant="quiet" onClick={() => go('read','first-words')}>{t('contentReadSample')}</Button></div></section>;
-    if (!ready && !['read','history'].includes(route.page)) return <section className="content-gate" data-content-screen="writer-gate" data-writer-state={writer.state}><p className="eyebrow">{t('contentEyebrow')}</p><h1 tabIndex="-1">{t('writerTitle-'+writer.state)}</h1><p role="status">{t('writerBody-'+writer.state)}</p><div className="action-row">{writer.state!=='checking' && <Button variant="accent" data-action="writer-retry" onClick={writer.retry}>{t('retry')}</Button>}<Button variant="quiet" onClick={()=>go('read','first-words')}>{t('contentReadSample')}</Button></div></section>;
+    if (!identity && !['read','history'].includes(route.page)) return <section className="content-gate" data-content-screen="gate"><h1 className="task-title" tabIndex="-1">{t('contentGateTitle')}</h1><p>{t(connected?(published?'contentGateIncomplete':'contentGateUnpublished'):'contentGateBody')}</p><div className="action-row"><Button variant="accent" data-action="content-connect" disabled={resolving} onClick={connected?onIdentity:onConnect}>{t(resolving?'resolving':connected?(published?'contentCompleteProfile':'contentSetupIdentity'):'connect')}</Button><Button variant="quiet" onClick={() => go('read','first-words')}>{t('contentReadSample')}</Button></div></section>;
+    if (!ready && !['read','history'].includes(route.page)) return <section className="content-gate" data-content-screen="writer-gate" data-writer-state={writer.state}><h1 className="task-title" tabIndex="-1">{t('writerTitle-'+writer.state)}</h1><p role="status">{t('writerBody-'+writer.state)}</p><div className="action-row">{writer.state!=='checking' && <Button variant="accent" data-action="writer-retry" onClick={writer.retry}>{t('retry')}</Button>}<Button variant="quiet" onClick={()=>go('read','first-words')}>{t('contentReadSample')}</Button></div></section>;
     if (route.page==='publish' || (['write','review'].includes(route.page) && (M.unresolved(operation) || operation?.phase==='published'))) return <ContentPublication operation={operation && {...operation,confirmation:data.records.find(r=>r.id===operation.recordId)?.confirmation}} t={t} locale={locale} failCopy={failCopy} onApprove={publication.approve} onCancel={id=>{publication.cancel(id);setReview(null);setMessage('publishCancelled');go('write',route.id);}} onQuery={publication.query} onEdit={()=>{setReview(null);go(current ? 'write' : 'content',current?.id);}} onRead={id=>go('read',id)} onBack={()=>go('content')} />;
-    if (route.page === 'write') return <section data-content-screen="write"><Button variant="quiet" data-action="content-back" onClick={() => go('content')}>{t('contentBack')}</Button>{current ? <>{message && <p className="draft-message" role="status">{t(message)}</p>}<ContentEditor draft={current} t={t} locale={locale} onChange={edit} savedState={saveIndicator} actions={<><Button data-action="markdown-import" onClick={()=>upload.current.click()}>{t("markdownImport")}</Button><Button data-action="markdown-export" onClick={()=>exportFile(current)}>{t("markdownExport")}</Button><Button variant="accent" data-action="content-review" onClick={checkPublication}>{t("contentReview")}</Button></>} /><input type="file" accept=".md" hidden ref={upload} data-action="markdown-file" onChange={importFile} />{reviewIssue && <p className="field-error" role="alert" data-review-error={reviewIssue}>{t(reviewIssue)}</p>}{fileError && <p role="alert" className="field-error">{t(fileError)}</p>}{saveState === 'error' && <div className="draft-error" role="alert"><p>{t('draftSaveFailedBody')}</p><Button onClick={() => data.readFailure ? restoreStorage() : persist(current.authorBapId)}>{t('retry')}</Button></div>}</> : <h1 tabIndex="-1">{t('contentMissing')}</h1>}</section>;
-    if (route.page === 'review') return <section className="content-review" data-content-screen="review"><div className="page-heading"><p className="eyebrow">{t('reviewEyebrow')}</p><h1 tabIndex="-1">{t('contentReview')}</h1><p>{t(reviewValid ? 'reviewIntro' : 'reviewExpired')}</p></div>{reviewValid ? <><div className="review-author"><Portrait profile={review.author} /><div><span className="eyebrow">{t('contentWritingAs')}</span><strong>{review.author.name}</strong></div></div><Identifier id={review.authorBapId} t={t} failCopy={failCopy} /><article className="review-paper"><MarkdownBody source={review.content} t={t} /></article><aside className="publish-impact"><strong>{t('reviewImpactTitle')}</strong><p>{t('reviewImpact')}</p></aside><div className="review-footer"><Button data-action="review-edit" onClick={()=>go('write',current.id)}>{t('reviewEdit')}</Button><Button variant="accent" data-action="content-publish" onClick={()=>{if(reviewValid){publication.start(review);go('publish',current.id);}}}>{t('contentSignPublish')}</Button></div></> : <Button data-action="review-edit" onClick={()=>go(current ? 'write' : 'content',current?.id)}>{t('reviewEdit')}</Button>}</section>;
+    if (route.page === 'write') return <section data-content-screen="write"><BackButton data-action="content-back" onClick={() => go('content')}>{t('contentBack')}</BackButton>{current ? <>{message && <p className="draft-message" role="status">{t(message)}</p>}<ContentEditor feedbackRef={editorFeedback} feedback={<>{reviewIssue && <p className="field-error" role="alert" data-review-error={reviewIssue}>{t(reviewIssue)}</p>}{fileError && <p role="alert" className="field-error">{t(fileError)}</p>}{saveState === 'error' && <div className="draft-error" role="alert"><p>{t('draftSaveFailedBody')}</p><Button onClick={() => data.readFailure ? restoreStorage() : persist(current.authorBapId)}>{t('retry')}</Button></div>}</>} draft={current} t={t} locale={locale} onChange={edit} savedState={saveIndicator} fileActions={<><S2.MenuItem id="import" data-action="markdown-import" onAction={()=>upload.current.click()}>{t("markdownImport")}</S2.MenuItem><S2.MenuItem id="export" data-action="markdown-export" onAction={()=>exportFile(current)}>{t("markdownExport")}</S2.MenuItem></>} actions={<Button variant="accent" data-action="content-review" onClick={checkPublication}>{t("contentReview")}</Button>} /><input type="file" accept=".md" hidden ref={upload} data-action="markdown-file" onChange={importFile} /></> : <h1 className="task-title" tabIndex="-1">{t('contentMissing')}</h1>}</section>;
+    if (route.page === 'review') return <section className="content-review" data-content-screen="review"><div className="page-heading"><h1 className="task-title" tabIndex="-1">{t('contentReview')}</h1><p>{t(reviewValid ? 'reviewIntro' : 'reviewExpired')}</p></div>{reviewValid ? <><div className="review-author"><Portrait profile={review.author} /><div><span className="eyebrow">{t('contentWritingAs')}</span><strong>{review.author.name}</strong></div></div><Identifier id={review.authorBapId} t={t} failCopy={failCopy} /><article className="review-paper"><MarkdownBody source={review.content} t={t} /></article><p className="hint">{t('artifactIdentitySignature')}</p><aside className="publish-impact"><strong>{t('reviewImpactTitle')}</strong><p>{t('reviewImpact')}</p></aside><div className="review-footer"><BackButton data-action="review-edit" onClick={()=>go('write',current.id)}>{t('reviewEdit')}</BackButton><Button variant="accent" data-action="content-publish" onClick={()=>{if(reviewValid){publication.start(review);go('publish',current.id);}}}>{t('contentSignPublish')}</Button></div></> : <Button data-action="review-edit" onClick={()=>go(current ? 'write' : 'content',current?.id)}>{t('reviewEdit')}</Button>}</section>;
     if (route.page === 'read') return <ContentReader record={record} t={t} locale={locale} identity={ready ? identity : null} go={go} onExport={exportFile} failCopy={failCopy} settings={settings} operations={data.operations} records={data.records} drafts={data.drafts} onRevision={createRevision} />;
     if (route.page==='history') return <ContentHistory record={record} records={data.records} go={go} t={t} locale={locale} />;
     const latestRecords=data.records.filter(r=>M.versions(data.records,r)[0]?.id===r.id);
     const visible={drafts:data.drafts,records:latestRecords};
     const items = settings.list === 'empty' ? [] : visible[filter].filter(item => item.authorBapId === identity.bapId).sort((a,b) => (b.updatedAt || b.publishedAt).localeCompare(a.updatedAt || a.publishedAt));
     return <section className="content-workspace" data-content-screen="content">
-      <div className="content-heading"><div><p className="eyebrow">{t('contentEyebrow')}</p><h1 tabIndex="-1">{t('myContent')}</h1><p>{t('contentIntro')}</p></div><Button variant="accent" data-action="content-new" onClick={create}>{t('contentNew')}</Button></div>
-      <div className="content-author"><Portrait profile={identity.profile} /><div><span>{t('contentWritingAs')}</span><strong>{identity.profile.name}</strong></div><code title={identity.bapId}>{identity.bapId}</code></div>
+      <div className="content-heading"><div><h1 className="task-title" tabIndex="-1">{t('myContent')}</h1><p>{t('contentIntro')}</p></div><Button variant="accent" data-action="content-new" onClick={create}>{t('contentNew')}</Button></div>
+      <div className="content-author"><Portrait profile={identity.profile} /><div><span>{t('contentWritingAs')}</span><strong>{identity.profile.name}</strong></div><Identifier compact id={identity.bapId} t={t} failCopy={failCopy}/></div>
       {data.readFailure && <div className="draft-error" role="alert"><p>{t('draftReadFailed')}</p><Button data-action="storage-retry" onClick={restoreStorage}>{t('retry')}</Button></div>}
       {message && <p className="draft-message" role="status">{t(message)}</p>}
-      <div className="content-filters" role="group" aria-label={t('contentFilter')}>{['drafts','records'].map(key => <Button key={key} variant="quiet" data-action={'filter-'+key} aria-pressed={filter === key} onClick={() => setFilter(key)}>{t(key === 'drafts' ? 'contentDrafts' : 'contentPublished')}<span className="content-count">{settings.list === 'empty' ? 0 : visible[key].filter(item => item.authorBapId === identity.bapId).length}</span></Button>)}</div>
+      <SectionTabs className="content-tabs" label={t('contentFilter')} value={filter} onChange={setFilter} items={['drafts','records'].map(key=>({id:key,action:'filter-'+key,label:t(key==='drafts'?'contentDrafts':'contentPublished')+' '+(settings.list==='empty'?0:visible[key].filter(item=>item.authorBapId===identity.bapId).length)}))}>
       {loading ? <div className="content-empty" role="status"><LoadingMark small /><p>{t('contentLoading')}</p></div> : settings.list === 'failure' ? <div className="content-empty" role="alert"><h2>{t('contentLoadFailed')}</h2><p>{t('contentLoadFailedBody')}</p><Button onClick={() => setSettings(s=>({...s,list:'normal'}))}>{t('retry')}</Button></div> : !items.length ? <div className="content-empty"><div className="content-empty-rule" aria-hidden="true"></div><h2>{t(filter === 'drafts' ? 'contentEmptyDrafts' : 'contentEmptyPublished')}</h2><p>{t(filter === 'drafts' ? 'contentEmptyDraftsBody' : 'contentEmptyPublishedBody')}</p><Button onClick={create}>{t('contentNew')}</Button></div> : <ul className="content-list">{items.map(item => <li key={item.id}>
-        <Button variant="quiet" className="s2d-button s2d-button-quiet content-row" data-content-id={item.id} onClick={() => go(filter === 'drafts' ? 'write' : 'read',item.id)}><span className="content-row-main"><span className="content-row-title">{itemTitle(item)}</span><span className="content-summary">{M.summary(item.content) || t('contentStartWriting')}</span></span><span className="content-row-meta"><span>{t(filter === 'drafts' ? (item.recoveredFrom ? 'draftRecovered' : 'contentDraft') : 'contentPublishedOne')}</span><time dateTime={item.updatedAt || item.publishedAt}>{date(item.updatedAt || item.publishedAt)}</time><span>{t(filter === 'drafts' ? 'contentContinue' : 'contentRead')}</span></span></Button>
-        {filter === 'drafts' && <div className="draft-options" ref={menu===item.id ? menuRef : undefined}><Button variant="quiet" data-draft-options={item.id} aria-label={t('editorMore')+' · '+itemTitle(item)} aria-expanded={menu===item.id} onClick={()=>setMenu(menu===item.id ? null : item.id)}>{t('editorMore')}</Button>{menu===item.id && <div className="draft-options-menu"><Button variant="negative" data-action="draft-delete" onClick={()=>{setMenu(null);setMessage('');setDialog({type:'delete',itemId:item.id});}}>{t('draftDelete')}</Button></div>}</div>}
+        <ContentRowLink href={"#/"+(filter==='drafts'?'write':'read')+'/'+item.id} className="s2d-button s2d-button-quiet content-row" data-content-id={item.id} onClick={() => go(filter === 'drafts' ? 'write' : 'read',item.id)}><span className="content-row-main"><span className="content-row-title">{itemTitle(item)}</span><span className="content-summary">{M.summary(item.content) || t('contentStartWriting')}</span></span><span className="content-row-side"><span className="content-row-meta"><span>{t(filter === 'drafts' ? (item.recoveredFrom ? 'draftRecovered' : 'contentDraft') : 'contentPublishedOne')}</span><time dateTime={item.updatedAt || item.publishedAt}>{date(item.updatedAt || item.publishedAt)}</time></span><span className="content-row-action">{t(filter === 'drafts' ? 'contentContinue' : 'contentRead')}</span></span></ContentRowLink>
+        {filter === 'drafts' && <div className="content-row-options"><S2.ActionMenu aria-label={t('draftManage')+' · '+itemTitle(item)} data-draft-options={item.id}><S2.MenuItem id="delete" isDestructive data-action="draft-delete" onAction={()=>{setMessage('');setDialog({type:'delete',itemId:item.id});}}>{t('draftDelete')}</S2.MenuItem></S2.ActionMenu></div>}
       </li>)}</ul>}
+      </SectionTabs>
       <p className="content-local-note">{t('contentLocalNote')}</p>
     </section>;
   }
@@ -192,25 +198,26 @@ const ContentWorkspace = React.forwardRef(function ContentWorkspace({active, ide
     <div className="action-row"><Button data-action="draft-stay" onClick={()=>setDialog(null)}>{t(dialog.type==='delete' ? 'cancel' : 'keepEditing')}</Button>{dialog.type==='delete' ? <Button variant="negative" data-action="draft-confirm-delete" onClick={deleteDraft}>{t('draftDelete')}</Button> : <><Button variant="accent" data-action="draft-save-leave" onClick={saveAndLeave}>{t('draftSaveLeave')}</Button><Button variant="quiet" data-action="draft-discard-leave" onClick={discardAndLeave}>{t('draftDiscardLeave')}</Button></>}</div>
   </Modal>}</>;
 });
-function useContentWriter(onAcquired) {
-  const [state,setState]=React.useState('checking'), [attempt,retry]=React.useReducer(n=>n+1,0);
-  const canWrite=React.useRef(false), acquired=React.useRef(onAcquired); acquired.current=onAcquired;
+function useContentWriter(onAcquired,lockName='ownword-v020-content-writer',enabled=true) {
+  const [state,setState]=React.useState('checking'),[attempt,retry]=React.useReducer(n=>n+1,0);
+  const canWrite=React.useRef(false),acquired=React.useRef(onAcquired);acquired.current=onAcquired;
   React.useEffect(()=>{
-    let disposed=false, release;
-    const unavailable=()=>{if(!disposed){canWrite.current=false;setState('unavailable');}};
-    canWrite.current=false; setState('checking');
-    if (!navigator.locks) {unavailable();return;}
-    // 页面持锁期间独占草稿和发布日志；关闭后由浏览器释放，接手前重新加载。
-    navigator.locks.request('ownword-v020-content-writer',{ifAvailable:true},lock=>{
-      if(disposed) return;
-      if(!lock){setState('busy');return;}
-      acquired.current(); canWrite.current=true; setState('ready');
-      console.info('[Ownword content] writer acquired');
-      return new Promise(resolve=>{release=resolve;});
-    }).catch(unavailable);
-    return ()=>{disposed=true;canWrite.current=false;release?.();};
-  },[attempt]);
+    let disposed=false,release;const controller=new AbortController();canWrite.current=false;
+    if(!enabled){setState('idle');return;}
+    setState('checking');
+    if(!navigator.locks){setState('unavailable');return;}
+    const hold=()=>{if(disposed)return;acquired.current();canWrite.current=true;setState('ready');console.info('[Ownword writer] acquired',lockName);return new Promise(resolve=>{release=resolve;});};
+    navigator.locks.request(lockName,{ifAvailable:true},lock=>{
+      if(disposed)return;
+      if(lock)return hold();
+      setState('busy');
+      // Queue safely; never steal a lock from another editor. Re-read on acquisition.
+      return navigator.locks.request(lockName,{signal:controller.signal},hold);
+    }).catch(error=>{if(!disposed&&error.name!=='AbortError'){canWrite.current=false;setState('unavailable');}});
+    return()=>{disposed=true;canWrite.current=false;controller.abort();release?.();console.info('[Ownword writer] released',lockName);};
+  },[attempt,lockName,enabled]);
   return {state,canWrite,retry};
 }
+
 function ContentSettings({settings,setSettings,t}) {return <fieldset className="content-settings"><legend>{t('contentScenarios')}</legend><label>{t('contentListScenario')}<select data-scenario="content-list" value={settings.list} onChange={e=>setSettings(s=>({...s,list:e.target.value}))}>{['normal','empty','failure'].map(value=><option value={value} key={value}>{t('contentScenario-'+value)}</option>)}</select></label><label>{t('draftStorageScenario')}<select data-scenario="content-storage" value={settings.storage} onChange={e=>setSettings(s=>({...s,storage:e.target.value}))}><option value="normal">{t('contentScenario-normal')}</option><option value="failure">{t('draftStorageFailure')}</option></select></label>{[['publish',['success','sign-failed','broadcast-failed','unknown']],['query',['accepted','unknown','not-received']],['confirmation',['pending','confirmed']],['account',['none','authorize-switch','authorize-disconnect','broadcasting-switch','broadcasting-disconnect']],['proof',['record','valid','unverified','failed']],['proofConfirmation',['record','pending','confirmed']]].map(([key,values])=><label key={key}>{t('scenario-'+key)}<select data-scenario={'content-'+key} value={settings[key]} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))}>{values.map(value=><option key={value} value={value}>{t(({'authorize-switch':'switch-confirm','authorize-disconnect':'disconnect-confirm'})[value] || 'scenario-'+value)}</option>)}</select></label>)}</fieldset>;}
-Object.assign(window,{ContentWorkspace,ContentSettings});
+Object.assign(window,{ContentWorkspace,ContentSettings,useContentWriter});

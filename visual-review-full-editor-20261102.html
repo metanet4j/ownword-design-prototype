@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnWord 完整原生编辑器 · 验收对照</title>
+<style>
+:root{font-family:system-ui,"Noto Sans SC",sans-serif;line-height:1.65;color:#242424;background:#f5f5f5}*{box-sizing:border-box}body{margin:0}main{max-width:1240px;margin:auto;padding:32px 24px 64px}h1{font-size:28px;line-height:1.4;margin:8px 0 16px}h2{font-size:20px;margin:0 0 12px}p{max-width:88ch}a{color:#3155db}a:focus-visible{outline:3px solid #3155db;outline-offset:3px}.status{display:inline-block;padding:4px 10px;background:#e7edff;border-radius:4px;font-size:14px}.links{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 28px}.section{background:#fff;padding:24px;border:1px solid #ddd;border-radius:10px;margin:24px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0}img{display:block;width:100%;border:1px solid #ddd}figcaption,.note{font-size:14px;color:#626262;margin:8px 0}.table{overflow:auto}table{border-collapse:collapse;min-width:680px;width:100%}th,td{text-align:left;padding:12px;border-bottom:1px solid #ddd;vertical-align:top}th:first-child,td:first-child{width:58px}.mobile{max-width:320px;margin:auto}.guide{border-left:3px solid #3155db;padding-left:18px}@media(max-width:700px){main{padding:24px 16px}.section{padding:18px}.two{grid-template-columns:1fr}.links{gap:16px}}
+</style>
+<main>
+<span class="status">已实现并验证 · 待用户验收</span>
+<h1>完整原生画布接入真实原型</h1>
+<p>按已确认方案，使用新版原生编辑器，保留真实交互预览。页面以文字、HTML/SVG 与计算样式生成可编辑设计副本；已有业务源码仍为 v0.4.0-r5 / 5500f7b，设计稿的修改分别保存，不自动回写 React。</p>
+<nav class="links"><a href="http://127.0.0.1:4316/__prototype-review/editor">打开完整编辑器</a><a href="http://127.0.0.1:4316/">打开真实原型</a><a href="design-proposal-full-editor-20261102.html">已确认方案</a><a href="evidence/official-s2/full-editor/verification.json">实际验证记录</a></nav>
+<div class="guide"><p>真实原型右下角：“编辑当前页”添加一张设计稿并打开原生编辑器；“完整画布”打开已保存的设计。文字、样式、布局、绘图、历史、分享和导出由原生编辑器提供，评论继续可在真实原型上使用。</p></div>
+<section class="section"><h2>真实预览入口前后对照</h2><div class="two">
+<figure><a href="evidence/official-s2/live-comments/after.png"><img src="evidence/official-s2/live-comments/after.png" alt="上一轮真实原型只有评论工具的实际画面"></a><figcaption>改前：工具提交 9a08ede，仅评论入口；截图中的面板已展开，带验证标记的线程已清理。</figcaption></figure>
+<figure><a href="evidence/official-s2/full-editor/preview-after.png"><img src="evidence/official-s2/full-editor/preview-after.png" alt="真实原型右下角新增编辑当前页和完整画布"></a><figcaption>改后：当前真实预览，面板收起，新增两个设计入口；1440×1000、英文浅色、未连接钱包的同一业务首页。</figcaption></figure>
+</div><p class="note">本轮调整的是工具入口与设计稿接入。两图评论面板的展开状态已在图注标明；业务页面没有进行视觉改版。</p></section>
+<section class="section"><h2>新增可编辑画板</h2><div class="two">
+<figure><a href="evidence/official-s2/full-editor/canvas-after.png"><img src="evidence/official-s2/full-editor/canvas-after.png" alt="首页设计元素在原生完整画布中的实际截图"></a><figcaption>首页由可编辑元素承接，字体与命名网格保留；原生完整工具栏可用。</figcaption></figure>
+<figure><a href="evidence/official-s2/full-editor/editor-after.png"><img src="evidence/official-s2/full-editor/editor-after.png" alt="业务编辑器界面的可编辑设计副本"></a><figcaption>业务编辑器界面的设计稿，正文与图片正常；运行中的业务编辑仍在真实预览中使用。</figcaption></figure>
+</div><p>当前有 6 个画板、5 个页面，包含桌面首页、内容列表加载/就绪状态、编辑器和手机首页。一份检测到已有变更的旧导入保存在“先前导入（保留编辑）”，未被自动覆盖。</p></section>
+<section class="section"><h2>按确认范围验收</h2><div class="table"><table><thead><tr><th>编号</th><th>实际结果与证据</th><th>结论</th></tr></thead><tbody>
+<tr><td>A1</td><td>标题直接改字并落盘；字号 28→30 保存，撤销、重做后恢复。属性、Code 与 Theme 为原生工具；Tweaks 按画板声明的参数显示，导入稿默认声明预览尺寸。</td><td>已验证</td></tr>
+<tr><td>A2</td><td>多页面、多画板及不同屏宽共存；原生 Hand 平移、缩放与选择使用通过。真实鼠标绘制矩形并保存，撤销后测试图形为零；文本、便签、钢笔及形状工具沿用原生编辑器。</td><td>已接入；矩形实测</td></tr>
+<tr><td>A3</td><td>实际修改持久保存；集成测试调用原生单画板历史恢复，验证原文恢复且其他画板保留。历史、差异与恢复确认界面实际打开；重启后设计与评论仍在。</td><td>已验证</td></tr>
+<tr><td>A4</td><td>真实访客权限：viewer 编辑/评论均 403；commenter 编辑 403、评论 201；editor 空保存 200 且编辑工具可见。测试访客和评论已清理，用户意见保留；局域网分享当前关闭，可由 Share 开启。</td><td>已验证</td></tr>
+<tr><td>A5</td><td>实际下载独立 HTML、PNG、PDF 和含运行时/资源的 HTML ZIP；就绪内容稿的 PNG 已目视核对。HTML 资源包在独立 HTTP 服务中完成正文、3 个字体与图片加载；它保留固定画板尺寸，独立窗口中观察到横向滚动。下方提供本轮真实导出文件。</td><td>已验证</td></tr>
+<tr><td>A6</td><td>原型连接、身份解析、内容导航、草稿编辑器及断开连接可用；390px 中文深色工具栏不溢出。官方 S2 构建来源检查通过，6 项 Node 统计测试通过、格式检查 0 问题。</td><td>已验证</td></tr>
+</tbody></table></div></section>
+<section class="section"><h2>实际导出与手机入口</h2><nav class="links"><a href="evidence/official-s2/full-editor/content-ready.png" download>下载 PNG</a><a href="evidence/official-s2/full-editor/content-ready.pdf" download>下载 PDF</a><a href="evidence/official-s2/full-editor/content-ready-html.zip" download>下载 HTML 资源包</a><a href="evidence/official-s2/full-editor/service-tests.tap">测试输出</a><a href="evidence/official-s2/full-editor/sharing-verification.json">分享权限结果</a></nav><div class="two">
+<figure><a href="evidence/official-s2/full-editor/content-ready.png"><img src="evidence/official-s2/full-editor/content-ready.png" alt="从就绪内容画板实际导出的 PNG"></a><figcaption>原生 1× PNG 导出，1440×1000，已加载真实样例草稿；保留字体、列表和按钮布局。</figcaption></figure>
+<figure class="mobile"><a href="evidence/official-s2/full-editor/mobile-zh-dark.png"><img src="evidence/official-s2/full-editor/mobile-zh-dark.png" alt="390px 中文深色真实预览中四个工具入口均在视口内"></a><figcaption>390×844 中文深色真实预览，四个入口均在视口内；已另存手机设计画板。</figcaption></figure>
+</div></section>
+<section class="section"><h2>保存位置与验证边界</h2><p>设计稿与原生历史保存在原型目录的 <code>.prototype-review/</code>；同一工具更换构建目录即可复用。原产品仍使用官方 Spectrum S2 1.6.0。设计副本保存捕获的样式与页面状态，不运行原 React/S2 业务组件；业务修改在确认设计后回到可维护源码实施。</p><p>本轮未做整站全量回归、跨设备多人并发压力测试、实机或读屏认证。Canvas、音视频及无法读取的资源按工具能力使用占位或提示。用户视觉验收仍待反馈。</p></section>
+</main></html>

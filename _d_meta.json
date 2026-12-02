@@ -4,14 +4,18 @@
     {
       "name": "React Spectrum 2 / S2 Design System",
       "slug": "react-spectrum-s2",
-      "namespace": "ReactSpectrumS2_ad4872",
       "dsFolder": "_ds/react-spectrum-s2",
-      "sourcePath": "designs/react-spectrum-s2"
+      "sourcePath": "node_modules/@react-spectrum/s2",
+      "package": "@react-spectrum/s2",
+      "version": "1.6.0",
+      "runtime": "official",
+      "entry": "official-s2.jsx",
+      "tokenSource": "_ds/react-spectrum-s2/tokens/s2-tokens.css"
     }
   ],
   "primaryDesignSystem": "react-spectrum-s2",
   "createdAt": "2026-09-05T14:25:19.554Z",
-  "updatedAt": "2026-09-18T00:45:21.608Z",
+  "updatedAt": "2026-10-14T01:32:58.914982+00:00",
   "assets": {
     "Ownword — Dome and Horizon": {
       "versions": [
@@ -77,8 +81,178 @@
           }
         }
       ]
+    },
+    "Ownword v0.3.0 — Identity Artifact": {
+      "versions": [
+        {
+          "path": "index.html",
+          "createdAt": "2026-09-18T16:48:18.239Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "Ownword v0.4.0 — Identity Homepage": {
+      "versions": [
+        {
+          "path": "index.html",
+          "createdAt": "2026-10-12",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        }
+      ]
+    },
+    "OwnWord — 官方组件改造版": {
+      "versions": [
+        {
+          "path": "index.html",
+          "createdAt": "2026-10-13T06:56:58.275202+00:00",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "evidence": "evidence/official-s2/task-alignment/verification.json"
+        }
+      ]
+    },
+    "官方组件改造版 · 视觉对照": {
+      "versions": [
+        {
+          "path": "visual-review.html",
+          "createdAt": "2026-10-13T07:42:47.595478+00:00",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 身份与作品层级对照": {
+      "versions": [
+        {
+          "path": "visual-review-v2.html",
+          "createdAt": "2026-10-13T08:27:03.636Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 筛选与手机列表对照": {
+      "versions": [
+        {
+          "path": "visual-review-v3.html",
+          "createdAt": "2026-10-13T08:57:47.266Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 阅读与详情对照": {
+      "versions": [
+        {
+          "path": "visual-review-v4.html",
+          "createdAt": "2026-10-13T09:44:11.507Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 中文字体对照": {
+      "versions": [
+        {
+          "path": "visual-review-v6.html",
+          "createdAt": "2026-10-13T11:42:47.491Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 编辑器逐动作验收": {
+      "versions": [
+        {
+          "path": "editor-review.html",
+          "createdAt": "2026-10-13T11:42:47.566Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 编辑器修复对照": {
+      "versions": [
+        {
+          "path": "visual-review-v7.html",
+          "createdAt": "2026-10-13T12:11:40.380Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 身份安全与轮换": {
+      "versions": [
+        {
+          "path": "visual-review-v8.html",
+          "createdAt": "2026-10-13T12:55:20.231Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 整站验收总览": {
+      "versions": [
+        {
+          "path": "acceptance-review.html",
+          "createdAt": "2026-10-13T13:24:08.098Z",
+          "status": "needs-review",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      ]
+    },
+    "官方组件改造版 · 手机首屏对照": {
+      "versions": [
+        {
+          "path": "visual-review-v11.html",
+          "createdAt": "2026-10-13T16:17:19.437421+00:00",
+          "status": "needs-review",
+          "viewport": {
+            "width": 320,
+            "height": 720
+          }
+        }
+      ]
     }
   },
-  "title": "Ownword v0.2.0 — Content",
-  "prompt": "PRD v0.2.0：文字内容高保真原型，xLog 式 Markdown 写作、模拟身份签名与发布、版本阅读；继承 React Spectrum S2。"
+  "title": "OwnWord — 官方组件改造版",
+  "prompt": "按用户反馈恢复身份任务、内容确认与Artifact任务标题、说明及帮助组的原有左对齐；保留阅读正文中轴与编辑器比例。"
 }

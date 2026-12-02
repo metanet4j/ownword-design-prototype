@@ -1,0 +1,318 @@
+{
+  "session": "ownword-security-1791896332298",
+  "checkedAt": "2026-10-13T12:58:52.298Z",
+  "scope": "身份安全与模拟轮换；真实点击／键盘／演练配置，DOM eval 只读。",
+  "actions": [
+    {
+      "key": "desktop-entry-back",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-review-back-cancel",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-copy-full-id",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-authorization-cancel",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-authorization-escape",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-failure-retry",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-success-identity-invariants",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-en-light",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-en-dark",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-zh-light",
+      "result": "passed"
+    },
+    {
+      "key": "desktop-zh-dark",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-entry-back",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-review-back-cancel",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-copy-full-id",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-authorization-cancel",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-authorization-escape",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-failure-retry",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-success-identity-invariants",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-en-light",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-en-dark",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-zh-light",
+      "result": "passed"
+    },
+    {
+      "key": "mobile-zh-dark",
+      "result": "passed"
+    },
+    {
+      "key": "switch-confirm-rejects-old-operation",
+      "result": "passed"
+    },
+    {
+      "key": "switch-process-rejects-old-operation",
+      "result": "passed"
+    },
+    {
+      "key": "disconnect-confirm-rejects-old-operation",
+      "result": "passed"
+    },
+    {
+      "key": "disconnect-process-rejects-old-operation",
+      "result": "passed"
+    }
+  ],
+  "screenshots": [
+    "after-identity-desktop",
+    "security-desktop",
+    "review-desktop",
+    "authorization-desktop",
+    "processing-desktop",
+    "completed-desktop",
+    "review-desktop-en-light",
+    "review-desktop-en-dark",
+    "review-desktop-zh-light",
+    "review-desktop-zh-dark",
+    "after-identity-mobile",
+    "security-mobile",
+    "review-mobile",
+    "authorization-mobile",
+    "processing-mobile",
+    "completed-mobile",
+    "review-mobile-en-light",
+    "review-mobile-en-dark",
+    "review-mobile-zh-light",
+    "review-mobile-zh-dark"
+  ],
+  "audits": [
+    {
+      "name": "after-identity-desktop",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "security-desktop",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-desktop",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "authorization-desktop",
+      "counts": {
+        "inapplicable": 56,
+        "incomplete": 1,
+        "passes": 33,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "completed-desktop",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-desktop-en-light",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-desktop-en-dark",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-desktop-zh-light",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-desktop-zh-dark",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "after-identity-mobile",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "security-mobile",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-mobile",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "authorization-mobile",
+      "counts": {
+        "inapplicable": 55,
+        "incomplete": 1,
+        "passes": 34,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "completed-mobile",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-mobile-en-light",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-mobile-en-dark",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-mobile-zh-light",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    },
+    {
+      "name": "review-mobile-zh-dark",
+      "counts": {
+        "inapplicable": 50,
+        "incomplete": 0,
+        "passes": 39,
+        "violations": 0
+      },
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "result": "passed"
+}

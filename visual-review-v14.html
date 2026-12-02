@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>编辑器标题级别下拉修复 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+.review{max-width:1600px;margin:auto;padding:32px;color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:16px;line-height:1.6}
+.review h1{font-size:28px;line-height:1.3;margin:0 0 12px}
+.review h2{font-size:20px;margin:0}
+.review p{max-width:80ch;margin:8px 0 16px;color:var(--s2d-text-muted)}
+.review a{color:var(--s2d-accent);text-underline-offset:3px}
+.review nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:24px 0}
+.review section{scroll-margin-top:24px;margin-block:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.review figure{margin:0;min-width:0}
+.review figcaption{margin-bottom:8px;font-weight:600}
+.review img{display:block;width:100%;height:auto;border:1px solid var(--s2d-border);border-radius:8px}
+.mobile-pair{max-width:780px}
+.diffs{margin:0;padding-left:20px;color:var(--s2d-text-muted)}
+.diffs li{margin:4px 0}
+.review a:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:4px}
+@media(max-width:700px){.review{padding:20px 16px}.review h1{font-size:24px}.pair{grid-template-columns:1fr}.mobile-pair{max-width:320px}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+<h1>编辑器标题级别下拉修复</h1>
+<p>编辑器工具栏的“标题级别”菜单在展开后宽度塌成 40px，选项文字换行并出现横向滚动条。本次修正菜单项标签结构并给出舒适最小宽度。</p>
+<nav aria-label="审阅入口">
+<a href="./?review=heading-menu">打开当前原型</a>
+<a href="http://127.0.0.1:4317/">打开改前原型</a>
+<a href="visual-review-v13.html">上一轮：内容列表行布局</a>
+<a href="version.json">版本信息</a>
+<a href="evidence/official-s2/editor-heading-menu/">本轮截图目录</a>
+</nav>
+<p>同一草稿、同一视口。改前为 v0.4.0-r2（982402f），改后为 v0.4.0-r3。本改动属于设计文档 v0.2.0（编辑器与草稿管理）。</p>
+
+<section>
+<h2>原因</h2>
+<ul class="diffs">
+<li>菜单项把标签直接写成文本节点，S2 MenuItem 的 subgrid 把它放进窄列，文字被压成两三行</li>
+<li>弹层按最小内容宽度收缩到 40px，只能横向滚动</li>
+<li>修正：标签包进 S2.Text，并给菜单 180px 最小宽度</li>
+</ul>
+</section>
+
+<section>
+<h2>英文 900px</h2>
+<div class="pair">
+<figure>
+<figcaption>改前：文字换行，横向滚动</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/before-en-900.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/before-en-900.png" alt="英文标题菜单，改前" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后：单行菜单，180px</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/after-en-900.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/after-en-900.png" alt="英文标题菜单，改后" loading="lazy"></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>中文 900px</h2>
+<div class="pair">
+<figure>
+<figcaption>改前：逐字换行</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/before-zh-900.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/before-zh-900.png" alt="中文标题菜单，改前" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后：标题 1 / 2 / 3</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/after-zh-900.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/after-zh-900.png" alt="中文标题菜单，改后" loading="lazy"></a>
+</figure>
+</div>
+</section>
+
+<section>
+<h2>手机 390px</h2>
+<div class="pair mobile-pair">
+<figure>
+<figcaption>改前</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/before-zh-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/before-zh-390.png" alt="手机标题菜单，改前" loading="lazy"></a>
+</figure>
+<figure>
+<figcaption>改后</figcaption>
+<a href="evidence/official-s2/editor-heading-menu/after-zh-390.png" target="_blank" rel="noopener"><img src="evidence/official-s2/editor-heading-menu/after-zh-390.png" alt="手机标题菜单，改后" loading="lazy"></a>
+</figure>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,57 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" data-color-scheme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f8">
-  <title>Ownword — v0.2.0 内容原型</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ownword — 官方组件改造版</title>
   <link rel="icon" type="image/svg+xml" href="brand/ownword-small.svg">
-  <link rel="preload" as="image" href="brand/ownword-mark.svg">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/tokens/font-faces.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/tokens/page.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/tokens/s2-tokens.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/tokens/semantic.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/components/components.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/guidelines/cards.css">
-  <link rel="stylesheet" href="_ds/react-spectrum-s2/styles.css">
-  <link rel="stylesheet" href="app.css?v=020-r05-1">
-  <link rel="stylesheet" href="content.css?v=020-r05-2">
+  <link rel="stylesheet" href="vendor/styles.css?v=bfb648c8c4">
+  <link rel="stylesheet" href="vendor/runtime.css?v=bfb648c8c4">
 </head>
 <body class="s2">
-  <!-- Static branding paints while React and the prototype dependencies load. -->
-  <div id="root">
-    <main class="boot-screen" role="status" aria-live="polite" aria-label="Loading Ownword">
-      <div class="brand-loading" aria-hidden="true"><img class="brand-mark" src="brand/ownword-mark.svg" width="64" height="64" alt=""></div>
-      <span class="boot-wordmark">ownword</span>
-      <span class="boot-caption">Loading your space…</span>
-    </main>
-  </div>
-  <noscript><style>.boot-screen { display: none; }</style>Enable JavaScript to open the Ownword prototype.</noscript>
+  <div id="root" aria-busy="true"></div>
+  <div id="boot-status" role="status" class="boot-screen"><img src="brand/ownword-mark.svg" alt="" width="40" height="40"><p>Loading Ownword…</p></div>
+  <noscript>请启用 JavaScript 以使用原型。</noscript>
+  <script>try{const theme=localStorage.getItem('ownword-astra-theme')||'light';document.documentElement.dataset.colorScheme=theme;document.documentElement.style.colorScheme=theme;document.documentElement.style.setProperty('--s2-color-scheme',theme);if(localStorage.getItem('ownword-astra-locale')==='zh')document.documentElement.lang='zh-CN';}catch{}</script>
+  <script defer src="vendor/runtime.js?v=bfb648c8c4" integrity="sha384-WcfemIT1a1X8P/c8qIWtTOoafeI5fBfW8ZuMb3fQdadOYVleFadHWmIjKqQAeqn+" crossorigin="anonymous"></script>
   <script>
-    try {
-      if (localStorage.getItem('ownword-astra-theme') === 'dark') document.documentElement.dataset.colorScheme = 'dark';
-      if (localStorage.getItem('ownword-astra-locale') === 'zh') {
-        document.documentElement.lang = 'zh-CN';
-        document.querySelector('.boot-screen').setAttribute('aria-label', '正在加载 Ownword');
-        document.querySelector('.boot-caption').textContent = '正在载入你的空间…';
-      }
-    } catch (_) { /* Keep the default appearance when device storage is unavailable. */ }
+    // 资源被拦截、脚本异常或版本更新时给出可操作提示，不把页面永远停在 Loading。
+    setTimeout(function () {
+      var root = document.getElementById('root'), boot = document.getElementById('boot-status');
+      if (!root || root.children.length || !boot) return;
+      boot.innerHTML = '<p style="margin:0 0 12px">页面资源加载失败或版本已更新。</p><a href="" style="font-weight:600">重新加载页面</a>';
+    }, 8000);
   </script>
-  <script src="vendor/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="vendor/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="_ds/react-spectrum-s2/_ds_bundle.js"></script>
-  <script src="vendor/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-  <script src="model.js?v=20260917-feedback"></script>
-  <script src="vendor/editor-tools.js?v=020-r04"></script>
-  <script src="content-model.js?v=020"></script>
-  <script src="copy.js?v=20260917-feedback"></script>
-  <!-- Design-astra-001: a seven-line vault, an unmarked horizon, S2 controls.
-       Scope/authority and BDD mapping live in verification.md. Wallet actions are simulated. -->
-  <script type="text/babel" src="components.jsx?v=20260917-motion"></script>
-  <script type="text/babel" src="content-editor.jsx?v=020"></script>
-  <script type="text/babel" src="content-publication.jsx?v=020"></script>
-  <script type="text/babel" src="content-reader.jsx?v=020"></script>
-  <script type="text/babel" src="content.jsx?v=020"></script>
-  <script type="text/babel" src="app.jsx?v=20260917-feedback"></script>
 </body>
 </html>

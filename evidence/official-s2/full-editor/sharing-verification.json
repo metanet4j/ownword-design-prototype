@@ -1,0 +1,13 @@
+{
+  "viewerWrite": 403,
+  "viewerComment": 403,
+  "commenterWrite": 403,
+  "commenterComment": 201,
+  "editorWrite": 200,
+  "editorDrawingTools": true,
+  "testGuestRemoved": true,
+  "lanDisabled": true,
+  "testCommentsRemaining": 0,
+  "userComments": 1,
+  "editorUiWait": "waited-for-native-toolbar"
+}

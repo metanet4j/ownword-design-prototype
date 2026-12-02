@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真实原型评论层 · 实施方案</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#242424;font:14px/1.6 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:32px 24px}h1{font-size:26px;margin:0 0 8px}h2{font-size:18px}p{margin:8px 0 18px}a{color:#2856dd}.status{display:inline-block;padding:4px 10px;background:#e9efff;border-radius:4px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0}figcaption{margin:12px 0;font-weight:600}.screen{position:relative;border:1px solid #ddd;background:white;overflow:hidden;min-height:390px}.screen img{display:block;width:100%}.tool{position:absolute;right:12px;bottom:64px;padding:10px 16px;background:#2856dd;color:white;border-radius:8px}.panel{position:absolute;right:12px;top:90px;width:238px;max-width:75%;padding:16px;background:white;border:1px solid #ccc;border-radius:12px;box-shadow:0 6px 24px #0002}.panel strong{font-size:16px}.field{border:1px solid #aaa;border-radius:6px;padding:10px;margin:12px 0;min-height:70px}.actions{display:flex;gap:8px;justify-content:flex-end}.save{padding:6px 14px;background:#2856dd;color:white;border-radius:6px}.target{position:absolute;left:40%;top:16%;width:110px;height:50px;border:2px solid #2856dd;background:#2856dd12}.pin{position:absolute;left:39%;top:14%;border-radius:50%;background:#2856dd;color:white;width:24px;height:24px;text-align:center}.spec{background:#fff;padding:20px 24px;border:1px solid #ddd;margin-top:24px;border-radius:10px}li{margin:7px 0}@media(max-width:760px){.compare{grid-template-columns:1fr}}
+</style></head><body><main>
+<span class="status">已获范围授权 · 效果示意供复核</span><h1>在真实原型页面上评论</h1>
+<p>按本轮确认的“增加评论层，现有页面无需迁移”实施。使用同一个通用工具启动原型目录，复用新版评论服务；本页为拟议效果示意，评论入口将作用于实时页面。</p>
+<div class="compare"><figure><figcaption>当前：原型可交互，页面内没有评论入口</figcaption><div class="screen"><img src="evidence/official-s2/live-comments/before.png" alt="当前 v0.4.0-r5 首页真实截图"></div></figure>
+<figure><figcaption>拟议：原型照常运行，按需进入标注模式</figcaption><div class="screen"><img src="evidence/official-s2/live-comments/before.png" alt="以真实原型截图为底的评论层效果示意"><div class="target"></div><div class="pin">1</div><div class="panel"><strong>添加评论</strong><p>首页 · 已选择页面区域</p><div class="field">这里希望调整的内容……</div><div class="actions"><span>取消</span><span class="save">保存评论</span></div></div><div class="tool">评论</div></div></figure></div>
+<section class="spec"><h2>操作与验收</h2><ol>
+<li><strong>A1 正常浏览：</strong>评论工具默认收起，点击、菜单、输入和页面切换沿用原型实际行为。</li>
+<li><strong>A2 点选／框选：</strong>点击“评论”进入标注模式，单击选择元素，拖动选择区域；选取时不触发业务按钮。Esc 取消。</li>
+<li><strong>A3 记录与定位：</strong>保存当前页面、元素、区域、视口和版本；只在对应页面显示标记，滚动时跟随目标。</li>
+<li><strong>A4 保存与处理：</strong>刷新后可读取评论，支持回复、解决与重开；保存失败保留输入并给出重试说明。</li>
+<li><strong>A5 复用：</strong>共用一个预览工具，指定已构建原型目录即可启用；评论按原型目录隔离，代理通过新版评论命令读取。</li>
+</ol><p>工具面板使用原生语义表单和独立样式隔离；原型业务界面继续使用已绑定的 Spectrum S2 1.6.0。原型源码、资源引用和构建入口按现有工程延续。</p><p>依据：核心认知第 10.5 节、设计总指南、原型 v0.4.0-r5／5500f7b。状态：范围已由本轮“那你加一下”授权，拟议效果供复核；用户视觉验收待定。</p><a href="/">打开当前交互原型</a></section>
+</main></body></html>
