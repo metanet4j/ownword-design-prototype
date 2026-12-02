@@ -54,8 +54,8 @@ button { touch-action: manipulation; }
 @keyframes resonance { 0% { translate: 0 0; opacity: .8; } 30% { translate: 0 -14px; border-color: var(--s2-blue-600); opacity: 1; } 100% { translate: 0 0; opacity: 1; } }
 main { position: relative; width: 100%; max-width: var(--ownword-page-width); margin: 0 auto; padding: 0 var(--s2-spacing-700) var(--s2-spacing-700); flex: 1; }
 .app .back-button { justify-self:start; width:44px !important; min-width:44px !important; height:44px !important; padding:0 !important; border-radius:20px; }
-/* 动作类次按钮：描边减重到 1px 并加深到 3:1 对比度 */
-.app .btn-soft { border-width:1px !important; border-color:var(--s2-gray-500) !important; font-size:15px !important; font-weight:500 !important; }
+/* 动作类次按钮：描边减重到 1px 并加深到 3:1 对比度；官方按钮默认按基线对齐，这里改为垂直居中 */
+.app .btn-soft { align-items:center !important; border-width:1px !important; border-color:var(--s2-gray-500) !important; font-size:15px !important; font-weight:500 !important; }
 .app .back-button .ui-icon { width:var(--s2-arrow-icon-size-400); height:var(--s2-arrow-icon-size-400); }
 .welcome { position: relative; padding-top: 112px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .eyebrow { font-size: var(--s2-font-size-75); font-weight: 650; text-transform: none; letter-spacing: normal; color: var(--s2-gray-700); }
