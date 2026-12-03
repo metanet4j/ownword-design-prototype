@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份页次要按钮图标化 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.review{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.review .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.review .lead{max-width:82ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.review .lead b{color:var(--s2d-text)}
+.review section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.review .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.review .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot .cap em{font-style:normal;color:var(--s2d-text)}
+.shot img{display:block;width:100%;height:auto}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ul.notes code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+table.acc td:last-child{white-space:nowrap}
+.ok{color:rgb(22,120,60);font-weight:600}
+.warn{color:rgb(160,100,0);font-weight:600}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main class="review">
+
+  <p class="eyebrow">对照页 · 2026-12-03 · R06</p>
+  <h1>身份页次要按钮图标化</h1>
+  <p class="lead">本轮回应评论 <b>#10</b> 与 <b>#11</b>，并按“按钮如果可以用图标的尽可能使用图标”把身份页三处文字次要按钮改为官方 S2 图标按钮：<b>Edit Profile → Edit</b>、<b>View public profile → OpenIn</b>、<b>View Artifact → Preview</b>。改前为基线 <code>0.4.0-r6</code>（<code>7734d68</code>），改后为本分支工作区。方案：<a href="design-proposal-identity-icons-20261203-151800.html">design-proposal-identity-icons-20261203-151800.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 身份页整体</h2><span>1366×900 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：Edit Profile / View public profile / View Artifact 为文字胶囊</p><img src="evidence/R06-icon-buttons/before-identity-1366.png" alt="改前身份页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：铅笔、打开、查看三个 44×44 图标按钮，锁与复制保持不变</p><img src="evidence/R06-icon-buttons/after-identity-1366.png" alt="改后身份页"></div>
+    </div>
+    <ul class="notes">
+      <li>头部由「锁 + Edit Profile 文字」变为「锁 + 铅笔」；资料区右侧由文字胶囊变为打开图标；Digital ID 卡由 View Artifact 文字变为查看图标。</li>
+      <li>三处均沿用官方 <code>ActionButton</code>（quiet），<code>UNSAFE_style</code> 仅给 44×44 命中区与 20px 圆角，未改官方组件内部结构。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 悬停提示</h2><span>悬停 3s 后截图</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>Edit Profile</em>：铅笔</p><img src="evidence/R06-icon-buttons/after-hover-edit-1366.png" alt="Edit Profile 悬停提示"></div>
+      <div class="shot"><p class="cap"><em>View public profile</em>：打开</p><img src="evidence/R06-icon-buttons/after-hover-public-1366.png" alt="View public profile 悬停提示"></div>
+      <div class="shot"><p class="cap"><em>View Artifact</em>：查看</p><img src="evidence/R06-icon-buttons/after-hover-artifact-1366.png" alt="View Artifact 悬停提示"></div>
+    </div>
+    <ul class="notes">
+      <li>Tooltip 文案与 <code>aria-label</code> 同源（<code>t('editProfile')</code>、<code>t('viewPublicIdentity')</code>、<code>t('artifactView')</code>），中文界面分别显示“编辑资料 / 查看公开身份 / 查看 Artifact”。</li>
+      <li>提示为官方 S2 Tooltip 默认延迟与样式，悬停与键盘聚焦均可触发；图标自身 <code>aria-hidden</code>，按钮名称由 <code>aria-label</code> 提供。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 手机与窄屏</h2><span>390 / 320 · touch 目标 44px</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>390×844</em>：图标行不换行溢出，Digital ID 图标贴右</p><img src="evidence/R06-icon-buttons/after-mobile-390.png" alt="390 宽身份页"></div>
+      <div class="shot"><p class="cap"><em>320×700</em>：五处图标按钮均在视口内，页面无横向滚动</p><img src="evidence/R06-icon-buttons/after-320.png" alt="320 宽身份页"></div>
+    </div>
+    <p class="status">实测：<code>scrollWidth</code> 分别为 390 与 320，与视口一致；所有按钮 <code>outside=false</code>，命中区 44×44（复制按钮沿用 40×40）。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 中文与深色</h2><span>1366×900 · zh-CN · dark</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>中文深色</em>：图标随 <code>currentColor</code> 反白；名称显示“编辑资料 / 查看公开身份 / 查看 Artifact”</p><img src="evidence/R06-icon-buttons/after-zh-dark-1366.png" alt="中文深色身份页"></div>
+      <div class="shot"><p class="cap"><em>编辑页</em>：本轮未改表单，底部返回仍为图标，Review / Save 保留文字</p><img src="evidence/R06-icon-buttons/after-edit-1366.png" alt="编辑页"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 目标核验</h2><span>A1–A5</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>证据</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>三处为官方 ActionButton，44×44，无可见文字，图标来自官方包</td><td>三个按钮 <code>data-rac</code> 存在，<code>44×44</code>，各自含 1 个官方 SVG；文字为空，名称在 <code>aria-label</code></td><td>DOM 断言、第 1 节截图</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>aria-label 与 Tooltip 同源，中英文随界面切换</td><td>悬停依次出现 “Edit Profile / View public profile / View Artifact”；中文下为“编辑资料 / 查看公开身份 / 查看 Artifact”</td><td>第 2、4 节截图</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>点击进入编辑页、公开身份页、Artifact 详情；键盘可达可触发</td><td>点击后分别到 <code>#/edit</code>、<code>#/identity/2Ff…</code>、<code>#/artifact/…a5_0</code>；Tab 聚焦铅笔后 Enter 进入编辑页</td><td>浏览器实测记录</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>1366 / 390 / 320 无溢出，深色与中文可见</td><td><code>scrollWidth</code> 等于视口；按钮均在视口内；深色下图标为浅色</td><td>第 3、4 节截图</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>既有图标按钮与主 CTA 不变</td><td>锁、复制、返回未改；Connect Wallet、Rotate signing key、Follow 等仍为文字</td><td>第 1 节截图、源码差异</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 操作验证与未验证项</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；构建清单哈希、四模块模型检查、官方 S2 来源核对均通过。</li>
+      <li><b>浏览器：</b>首页连接钱包 → 身份页；三处图标点击、悬停提示、Tab/Enter、390/320、中文深色均实测；控制台无 error，仅既有 info 日志。</li>
+      <li><b>未验证：</b>读屏软件实际播报、Safari / Firefox、触屏长按提示；320 下 Tooltip 的屏幕边缘避让未单独截图。</li>
+      <li><b>未实施：</b>评论 #12（Artifact 前缀文案）、#13（返回位置统一）、#14（品牌标识重设计）需先确认口径，见方案页第 6 节。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/">当前原型</a>
+      <a href="design-proposal-identity-icons-20261203-151800.html">本轮方案</a>
+      <a href="evidence/R06-icon-buttons/">截图证据</a>
+      <a href="visual-review-buttons-20261202-180900.html">上一轮按钮对照</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。按验收项 A1–A5 反馈；不在本轮范围内的事项请另列。</p>
+  </section>
+
+</main>
+</body>
+</html>

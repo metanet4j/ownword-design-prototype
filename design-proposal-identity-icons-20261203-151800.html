@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份页次要按钮图标化 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.proposal{max-width:1120px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.proposal .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.proposal .lead{max-width:80ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.proposal .lead b{color:var(--s2d-text)}
+.proposal section{margin-top:44px;padding-top:26px;border-top:1px solid var(--s2d-border)}
+.proposal .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.proposal .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background);margin-top:14px}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot img{display:block;width:100%;height:auto}
+.frame{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background);margin-top:14px}
+.frame.pad{padding:26px 28px}
+.cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);margin:0 0 10px}
+.cap b{color:var(--s2d-text)}
+.mock-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mock-title{font:600 28px/1.2 var(--s2d-font-family);letter-spacing:-.01em;margin:0 20px 0 0}
+.iconbtn{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--s2d-text);cursor:default}
+.iconbtn svg{width:20px;height:20px;fill:currentColor}
+.iconbtn.hover{background:var(--s2-gray-100)}
+.iconbtn.focus{outline:2px solid var(--s2d-accent);outline-offset:2px}
+.tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgb(43,43,43);color:#fff;font:500 12px/1.35 var(--s2d-font-family);padding:5px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.22);z-index:2}
+.tip::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%) rotate(45deg);width:8px;height:8px;background:rgb(43,43,43);border-radius:1px}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.states .frame{margin:0;padding:18px 16px 62px}
+.states .cap{text-align:center}
+.states .center{display:flex;justify-content:center;padding-top:4px}
+table.inv{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.inv th,table.inv td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.inv th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.inv td:first-child{white-space:nowrap}
+table.inv code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ol.acc{margin:14px 0 0;padding-left:20px;line-height:1.9;color:var(--s2d-text-muted);font-size:14px}
+ol.acc b{color:var(--s2d-text)}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.pending{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--s2d-text-muted);margin-top:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c98a00;display:inline-block}
+</style>
+</head>
+<body>
+<main class="proposal">
+
+  <p class="eyebrow">方案 · 2026-12-03 · R06</p>
+  <h1>身份页次要按钮图标化</h1>
+  <p class="lead">回应评论 <b>#10 Edit Profile</b>、<b>#11 View public profile</b> 及“按钮如果可以用图标的尽可能使用图标”。本轮把身份页三处文字次要按钮改为 <b>官方 S2 图标按钮</b>：编辑资料、查看公开主页、查看 Artifact；主操作与表单提交仍保留文字。用户已明确指示直接执行，本页保留方案依据、规格与验收口径。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 目标与范围</h2><span>身份闭环 · 1366 / 390 / 320</span></div>
+    <ul class="notes">
+      <li><b>改为图标：</b>身份页头部的 Edit Profile、资料区的 View public profile、Digital ID 卡片的 View Artifact；公开身份页共用同一 ArtifactSummary，跟随同步。</li>
+      <li><b>保持文字：</b>Connect Wallet、Find identity、Rotate signing key、Follow / Add friend 等主行动，以及 Review / Save、Cancel 等表单确认动作。文字承担决策与对象信息，图标化会降低可读性。</li>
+      <li><b>不改：</b>导航入口、页签、筛选和内容列表操作；本轮不涉及品牌标识与返回位置，见第 6 节待决项。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 当前效果</h2><span>改前 · 0.4.0-r6</span></div>
+    <div class="shot">
+      <p class="cap"><em>改前</em>：三个文字胶囊按钮各占 109–157px，与已图标化的锁和复制按钮并排</p>
+      <img src="evidence/R06-icon-buttons/before-identity-1366.png" alt="改前身份页：Edit Profile、View public profile、View Artifact 为文字按钮">
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 拟议效果</h2><span>44×44 · quiet · 官方图标</span></div>
+    <div class="frame pad">
+      <p class="cap"><b>身份页头部</b>：My Identity + 锁 + 编辑铅笔</p>
+      <div class="mock-row">
+        <p class="mock-title">My Identity</p>
+        <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1.75A4.25 4.25 0 0 0 5.75 6v2.25H5.5A1.75 1.75 0 0 0 3.75 10v5.5c0 .966.784 1.75 1.75 1.75h9c.966 0 1.75-.784 1.75-1.75V10a1.75 1.75 0 0 0-1.75-1.75h-.25V6A4.25 4.25 0 0 0 10 1.75m2.75 6.5h-5.5V6a2.75 2.75 0 1 1 5.5 0ZM10 11a1.25 1.25 0 0 1 .75 2.25v1.25a.75.75 0 0 1-1.5 0v-1.25A1.25 1.25 0 0 1 10 11"/></svg></span>
+        <span class="iconbtn hover" aria-hidden="true" style="position:relative">
+          <svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg>
+          <span class="tip">Edit Profile</span>
+        </span>
+      </div>
+      <p class="cap" style="margin-top:26px"><b>资料区</b>：姓名 + 查看公开主页（OpenIn）</p>
+      <div class="mock-row">
+        <p class="mock-title" style="font-size:22px">Maya Chen</p>
+        <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M18 15.75V4.25C18 3.01 16.99 2 15.75 2H4.25C3.01 2 2 3.01 2 4.25v3.718c0 .414.336.75.75.75s.75-.336.75-.75V4.25c0-.414.336-.75.75-.75h11.5c.414 0 .75.336.75.75v11.5c0 .414-.336.75-.75.75h-3.811c-.414 0-.75.336-.75.75s.336.75.75.75h3.811c1.24 0 2.25-1.01 2.25-2.25"/><path d="M11 9.75v4.243c0 .414-.336.75-.75.75s-.75-.336-.75-.75V11.56l-6.47 6.47c-.146.146-.338.219-.53.219s-.384-.073-.53-.22c-.293-.293-.293-.767 0-1.06l6.47-6.47H6.006c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.243c.414 0 .75.336.75.75"/></svg></span>
+      </div>
+      <p class="cap" style="margin-top:26px"><b>Digital ID 卡</b>：编号 + 查看 Artifact（Preview）</p>
+      <div class="mock-row">
+        <p class="mock-title" style="font-size:22px">165 · Stable</p>
+        <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m19.28 18.222-1.973-1.974c.436-.64.693-1.414.693-2.246 0-2.206-1.794-4-4-4s-4 1.794-4 4 1.794 4 4 4c.833 0 1.605-.257 2.246-.693l1.974 1.973c.146.147.338.22.53.22s.384-.073.53-.22c.293-.293.293-.767 0-1.06m-7.78-4.22c0-1.379 1.121-2.5 2.5-2.5s2.5 1.121 2.5 2.5-1.121 2.5-2.5 2.5-2.5-1.121-2.5-2.5"/><path d="m16.34 5.28-3.62-3.62c-.418-.42-.998-.66-1.591-.66H5.25C4.01 1 3 2.01 3 3.25v12.5C3 16.99 4.01 18 5.25 18H9c.414 0 .75-.336.75-.75s-.336-.75-.75-.75H5.25c-.413 0-.75-.337-.75-.75V3.25c0-.413.337-.75.75-.75H10v3.25C10 6.99 11.01 8 12.25 8h3.25v.5c0 .414.336.75.75.75s.75-.336.75-.75V6.871c0-.592-.24-1.172-.66-1.59m-4.84.47V2.614c.055.032.113.06.158.106l3.622 3.62c.046.046.074.105.106.16H12.25c-.413 0-.75-.337-.75-.75"/></svg></span>
+      </div>
+    </div>
+    <div class="states">
+      <div class="frame"><p class="cap">默认</p><div class="center"><span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg></span></div></div>
+      <div class="frame"><p class="cap">悬停 / 提示</p><div class="center"><span class="iconbtn hover" style="position:relative"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg><span class="tip">Edit Profile</span></span></div></div>
+      <div class="frame"><p class="cap">键盘焦点</p><div class="center"><span class="iconbtn focus"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 图标映射与规格</h2><span>官方 @react-spectrum/s2@1.6.0</span></div>
+    <table class="inv">
+      <thead><tr><th>位置</th><th>动作</th><th>官方图标</th><th>可访问名称</th><th>规格</th></tr></thead>
+      <tbody>
+        <tr><td>身份页头部</td><td>编辑资料</td><td><code>Edit</code></td><td>Edit Profile / 编辑资料</td><td>ActionButton quiet，44×44，圆角 20</td></tr>
+        <tr><td>资料区</td><td>查看公开主页</td><td><code>OpenIn</code></td><td>View public profile / 查看公开身份</td><td>同上</td></tr>
+        <tr><td>Digital ID 卡 · 公开身份页</td><td>查看 Artifact</td><td><code>Preview</code></td><td>View Artifact / 查看 Artifact</td><td>同上</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>状态：</b>默认无描边；悬停显示中性表面；键盘焦点显示 2px accent 焦点环；<b>Tooltip</b> 使用官方默认延迟，悬停与键盘聚焦均可出现；图标本身 <code>aria-hidden</code>，名称由 <code>aria-label</code> 提供。</li>
+      <li><b>为什么不加回文字：</b>三个动作分别有锁、铅笔、打开、查看的通用图形语义，且与页面既有的锁、复制、返回图标按钮同一档；Tooltip 补齐名称。</li>
+      <li><b>主行动保留文字：</b>Connect Wallet、Rotate signing key、Follow 等会改变状态或涉及签名，文字与图标并置的阅读成本低于纯图标。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验收项</h2><span>代理验证 · 用户视觉复核</span></div>
+    <ol class="acc">
+      <li><b>A1 组件与尺寸：</b>三处按钮为官方 ActionButton（DOM 带 <code>data-rac</code>），44×44，无可见文字，图标来自官方包。</li>
+      <li><b>A2 名称与提示：</b>每处 <code>aria-label</code> 与 Tooltip 文案一致，中英文随界面语言切换。</li>
+      <li><b>A3 行为：</b>点击分别进入编辑页、公开身份页、Artifact 详情；键盘 Tab 可达，Enter / Space 可触发。</li>
+      <li><b>A4 布局：</b>1366 桌面、390 与 320 手机均无横向溢出，控件不越界；深色与中文下图标可见。</li>
+      <li><b>A5 无回归：</b>锁、复制、返回等既有图标按钮不变；主 CTA 文案与行为不变。</li>
+    </ol>
+    <p class="pending"><span class="dot"></span>状态：已按用户 2026-12-03 的明确指示直接执行；完成后交付对照页用于视觉复核。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 待决项（本轮未实施）</h2><span>需要用户确认</span></div>
+    <ul class="notes">
+      <li><b>#12 Digital ID 前缀：</b>“前面加上 Artifact”可理解为 “Artifact ID” 或 “Artifact · Digital ID”，两种读法含义不同，待确认后再改文案。</li>
+      <li><b>#13 返回位置：</b>建议页面级返回统一在页头左侧（安全页、公开身份页已如此），编辑与复核表单保留底部左侧、与主操作同组；待确认是否照此统一。</li>
+      <li><b>#14 品牌标识：</b>属于品牌层改动，需单独立项与多尺寸方案，不并入本轮图标化。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 审阅入口</h2><span>本机预览</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/">当前原型</a>
+      <a href="visual-review-identity-icons-20261203-151800.html">本轮对照页</a>
+      <a href="evidence/R06-icon-buttons/">截图证据目录</a>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
