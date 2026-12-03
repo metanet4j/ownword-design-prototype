@@ -44,6 +44,12 @@ function App() {
   const currentState = React.useRef(state);
   currentState.current = state;
   const t = key => (words[locale][key] || words.en[key] || key);
+  const baseTitle = React.useRef(document.title);
+  React.useEffect(() => {
+    document.title = state.page === 'identity'
+      ? `${state.profile.name || t('myIdentity')} · ${t('myIdentity')}`
+      : baseTitle.current;
+  }, [state.page, state.profile.name, locale]);
   const bapId = ids[state.account];
   const formPage = state.page === 'setup' || state.page === 'edit';
   const editing = state.page === 'edit';
@@ -198,7 +204,7 @@ function App() {
       <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
       <div className="header-tools"><div className="workspace-switcher">
       <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}} align="end">
-        <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{height:'var(--ownword-header-control)',borderRadius:10}} aria-label={t('switchWorkspace')+' · '+t(currentModule)}><UiIcon name="AppsAll"/><S2.Text>{t(currentModule)}</S2.Text></S2.ActionButton>
+        <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{minHeight:44,borderRadius:10}} aria-label={t('switchWorkspace')+' · '+t(currentModule)}><UiIcon name="AppsAll"/><S2.Text>{t(currentModule)}</S2.Text></S2.ActionButton>
         <S2.Menu UNSAFE_className="workspace-menu" aria-label={t('navigationLabel')} onAction={key=>{if(key==='identity')navigate('identity');if(key==='artifacts')openArtifacts();if(key==='content')openContent();if(key==='find')openArtifacts('find');if(key==='disconnect')disconnect();}}>
           {state.wallet&&state.published&&<S2.MenuSection aria-label={t('navigationLabel')}>
             <S2.MenuItem id="identity" data-action="nav-identity"><S2.Text>{t('myIdentity')}{activeMenuItem==='identity'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('identityNavDescription')}</S2.Text>{activeMenuItem==='identity'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
@@ -214,7 +220,7 @@ function App() {
       </div>
         <span className="header-divider" aria-hidden="true"></span>
         <S2.DialogTrigger isOpen={prefs} onOpenChange={open=>{setPrefs(open);if(open)setMenuOpen(false);}}>
-          <S2.ActionButton isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:'var(--ownword-header-control)',height:'var(--ownword-header-control)'}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
+          <S2.ActionButton isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
           <S2.Popover placement="bottom end" hideArrow><section role="dialog" aria-label={t('preferences')} className="ownword-preferences" tabIndex="-1"><h2>{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>setPrefs(false)}>{t('close')}</Button></section></S2.Popover>
         </S2.DialogTrigger>
     </div>
@@ -258,10 +264,24 @@ function App() {
       </section>}
       {state.page === 'ready' && <section className="center-state ready-state"><div className="ready-seal" aria-hidden="true"><UiIcon name="Checkmark"/></div>{heading('ready', 'readyBody')}<Identifier id={bapId} t={t} failCopy={failCopy} /><Button variant="accent" data-action="go-identity" onClick={() => dispatch({type: 'GO', page: 'identity'})}>{t('goIdentity')}</Button></section>}
       {state.page === 'identity' && <section className="identity-page">
-        <div className="identity-heading"><h1 className="task-title" tabIndex="-1">{t('myIdentity')}</h1><div className="action-row"><S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-security-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="identity-security" aria-label={t('identitySecurity')} onClick={()=>dispatch({type:'GO',page:'security'})}><UiIcon name="Lock"/></Button><S2.Tooltip>{t('identitySecurity')}</S2.Tooltip></S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-edit-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="edit" aria-label={t('editProfile')} onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/></Button></div></div>
+        <header className="identity-hero">
+          <div className="identity-hero-main">
+            <p className="eyebrow identity-eyebrow">{t('myIdentity')}</p>
+            <a className="identity-link" data-action="public" href={'#/identity/' + encodeURIComponent(bapId)} aria-label={t('viewPublicIdentity')} onClick={event => {event.preventDefault(); openArtifacts('identity-view', bapId);}}>
+              <div className="identity-portrait" aria-hidden="true"><Portrait profile={state.profile} large/></div>
+              <div className="identity-link-copy">
+                <h1 className="identity-name" tabIndex="-1"><span className="identity-name-text">{state.profile.name||t('complete')}</span><span className="identity-chevron" aria-hidden="true"><UiIcon name="ChevronRight"/></span></h1>
+                <div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div>
+              </div>
+            </a>
+          </div>
+          <div className="identity-hero-actions">
+            <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-security-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="identity-security" aria-label={t('identitySecurity')} onClick={()=>dispatch({type:'GO',page:'security'})}><UiIcon name="Key"/></Button><S2.Tooltip>{t('identitySecurity')}</S2.Tooltip></S2.TooltipTrigger>
+            <Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} data-action="edit" onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/>{t('editProfile')}</Button>
+          </div>
+        </header>
         <div className="identity-layout">
           <section className="identity-profile" aria-label={t('profileDetails')}>
-            <div className="identity-profile-top"><div className="person-row"><Portrait profile={state.profile} large/><div className="identity-person"><h2>{state.profile.name||t('complete')}</h2><div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div></div></div><Button iconOnly variant="quiet" className="identity-public-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="public" aria-label={t('viewPublicIdentity')} onClick={()=>openArtifacts('identity-view',bapId)}><UiIcon name="OpenIn"/></Button></div>
             <section className="profile-detail" aria-labelledby="identity-bio-heading"><h3 id="identity-bio-heading">{t('bio')}</h3><p className="bio">{state.profile.bio||t('noBio')}</p></section>
           </section>
           <section className="identity-identifiers" aria-label={t('identityIdentifiers')}>
@@ -276,7 +296,7 @@ function App() {
       if (storageError && !toastError) setStorageError(false);
       if (!toastError && !storageError) dispatch({type: 'CLEAR_NOTICE', notice: state.notice, epoch: state.epoch});
     }} />}
-    <footer className="footer"><p>{t('footer')}</p><div className="footer-controls">{state.wallet && <span className="wallet-connected"><S2.StatusLight variant="positive">{t('connected')}</S2.StatusLight></span>}<Button variant="quiet" data-action="prototype-settings" onClick={() => setLab(!lab)} aria-expanded={lab}>{t('prototype')}<span className="prototype-dot" aria-hidden="true"></span></Button></div></footer>
+    <footer className="footer"><p>{t('footer')}</p><div className="footer-controls">{state.wallet && <span className="wallet-connected"><S2.StatusLight variant="positive">{t('connected')}</S2.StatusLight></span>}<Button variant="quiet" data-action="prototype-settings" UNSAFE_style={{minHeight:44}} onClick={() => setLab(!lab)} aria-expanded={lab}>{t('prototype')}<span className="prototype-dot" aria-hidden="true"></span></Button></div></footer>
     {lab && <section ref={labRef} className="scenario-panel" aria-label={t('scenarios')} onPointerEnter={()=>clearTimeout(labLeave.current)} onPointerLeave={e=>{if(e.pointerType==='mouse'&&e.relatedTarget&&!document.querySelector('[role=dialog][aria-modal=true]'))labLeave.current=setTimeout(()=>setLab(false),250);}}><div className="panel-title"><h2>{t('scenarios')}</h2><Button variant="quiet" onClick={() => setLab(false)}>{t('close')}</Button></div><p>{t('simulatorNote')}</p><p>{t('sampleDataNote')}</p><p>{t('artifactNoFees')}</p><p>{t('proofSimulation')}</p><p>{t('readerLocalScope')}</p><label>{t('scenario')}<select data-scenario="identity" value={scenario} onChange={e => setScenario(e.target.value)}>{['new', 'existing', 'incomplete', 'resolveFail', 'missing'].map(key => <option value={key} key={key}>{t(key)}</option>)}</select></label><p className="hint">{t('simulatorHint')}</p>
       <label>{t('nextResult')}<select data-scenario="result" value={nextResult} onChange={e => setNextResult(e.target.value)}><option value="success">{t('resultSuccess')}</option><option value="failure">{t('simulateFailure')}</option></select></label>
       <p className="hint">{t('nextResultHint')}</p>

@@ -13,7 +13,7 @@ window.NumberStatusLight=NumberStatusLight;
 function NumberStatus({asset,t,compact=false,copyable=false,failCopy=false,label,children}) {
   const state=OwnwordArtifactModel.numberState(asset),known=['assigned','stable'].includes(state),number=known?asset.number:'—';
   return <div className={'artifact-number '+(compact?'compact':'')+(number.length>8?' long-number':'')} data-number-status={state}>
-    {known&&copyable?<Identifier className="artifact-number-identifier" id={asset.number} displayValue={number} label={label||t('digitalId')} copyLabel="artifactCopyNumber" target="number" t={t} failCopy={failCopy}/>:<><p className="eyebrow">{label||t('digitalId')}</p><strong>{number}</strong></>}
+    {known&&copyable?<Identifier className="artifact-number-identifier" id={asset.number} displayValue={number} label={label||t('inscriptionNumber')} copyLabel="artifactCopyNumber" target="number" t={t} failCopy={failCopy}/>:<><p className="eyebrow">{label||t('inscriptionNumber')}</p><strong>{number}</strong></>}
     <div className="artifact-number-state"><NumberStatusLight state={state} t={t}/>{known&&state==='assigned'&&<span className="hint">{asset.confirmations}/6 {t('artifactConfirmations')}</span>}{children&&<span className="artifact-number-tools">{children}</span>}</div>
     {!compact&&['reorg','unverified'].includes(state)&&<p className="hint">{t('artifactLastNumber')}: {asset.number??t('artifactUnknownOrdinal')} · <time dateTime={asset.observedAt}>{artifactTime(asset.observedAt,t)}</time></p>}
     {!compact&&asset.previousNumber&&known&&asset.previousNumber!==asset.number&&<p role="status">{t('artifactNumberChanged')}: {asset.previousNumber} → {asset.number}</p>}
@@ -21,9 +21,9 @@ function NumberStatus({asset,t,compact=false,copyable=false,failCopy=false,label
 }
 function ArtifactSummary({data,bapId,t,onManage,onOpen,readOnly=false}) {
   const b=OwnwordArtifactModel.current(data,bapId),asset=data.assets.find(a=>a.id===b?.assetId),validity=OwnwordArtifactModel.bindingState(data,b);
-  return <section className="artifact-summary" aria-label={t('artifactId')}>
-    {asset&&validity==='valid'?<NumberStatus asset={asset} t={t} compact label={t('artifactId')}/>:<div className="artifact-summary-empty"><p className="eyebrow">{t('artifactId')}</p><p className="artifact-summary-state">{t(b?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')}</p></div>}
-    {asset&&validity==='valid'?<Button iconOnly variant="quiet" className="artifact-summary-view" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} onClick={()=>onOpen(asset.id)} aria-label={t('artifactView')}><UiIcon name="Preview"/></Button>:(asset||(!readOnly&&onManage))&&<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(readOnly?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>}
+  return <section className="artifact-summary" aria-label={t('inscriptionNumber')}>
+    {asset&&validity==='valid'?<NumberStatus asset={asset} t={t} compact label={t('inscriptionNumber')}/>:<div className="artifact-summary-empty"><p className="eyebrow">{t('inscriptionNumber')}</p><p className="artifact-summary-state">{t(b?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')}</p></div>}
+    {asset&&validity==='valid'?<Button variant="secondary" fillStyle="outline" className="btn-soft artifact-summary-view" UNSAFE_style={{minHeight:44}} onClick={()=>onOpen(asset.id)}><UiIcon name="FileText"/>{t('artifactView')}</Button>:(asset||(!readOnly&&onManage))&&<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(readOnly?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>}
   </section>;
 }
 function ArtifactCard({asset,data,bapId,t,onOpen,children}) {

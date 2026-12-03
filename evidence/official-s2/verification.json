@@ -1,14 +1,20 @@
 {
   "runtime": "@react-spectrum/s2@1.6.0",
-  "session": "ownword-s2-check-1791874733032",
-  "checkedAt": "2026-10-13T06:59:14.238Z",
+  "session": "ownword-s2-check-1796295038084",
+  "checkedAt": "2026-12-03T10:50:58.613Z",
   "checks": [
     "授权弹窗有可访问名称",
     "弹窗键盘焦点保留在弹窗内",
     "Escape 关闭授权",
+    "身份页以姓名为主标题",
+    "姓名与头像是进入公开身份页的单一链接",
+    "编辑与安全入口使用图标且安全入口为 44px",
+    "身份页使用 Inscription Number 且无 Digital ID",
     "官方字段显示错误并获得焦点",
     "文件菜单使用官方菜单语义",
+    "Artifacts 使用 Current Inscription Number 且无 Digital ID",
     "取消 Artifact 授权保留草稿",
+    "公开身份页姓名与身份页同字号",
     "复制控件为官方 ActionButton",
     "详情关闭后焦点返回入口",
     "官方 Tabs 支持方向键切换",
@@ -97,21 +103,5 @@
   ],
   "errors": [],
   "warnings": [],
-  "scope": "四模块主要流程、相关错误边界、双语深色、320px 移动端；未穷举原 PRD 全部 BDD。",
-  "supplemental": {
-    "checkedAt": "2026-10-13T07:04:25.476132+00:00",
-    "reason": "最终手机工具栏收纳与只读构建检查调整",
-    "checks": [
-      "320px 工具栏完整显示 Heading 与 More，页面宽度 320px",
-      "链接格式操作收纳于官方 More 菜单，菜单条目可达",
-      "手机编辑器浏览器错误为零",
-      "官方作品标题链接进入正文并可返回个人主页",
-      "最终 ../init.sh 通过"
-    ],
-    "screenshots": [
-      "editor-mobile-final.png",
-      "preview-zh.png"
-    ],
-    "runtimeSha256": "d20e144340f421e82fc6dc5345ade975709123f689453637f5e3d17453c0d2f9"
-  }
+  "scope": "四模块主要流程、相关错误边界、双语深色、320px 移动端；未穷举原 PRD 全部 BDD。"
 }

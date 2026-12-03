@@ -182,7 +182,7 @@ function Toast({message, body, error, notice, storageError, t, onRetry, onDismis
 }
 // 复制入口共享同一种 ActionButton 和反馈周期，布局不改变操作类型。
 function CopyButton({label,feedback,t,...props}) {
-  return <Button iconOnly variant="quiet" className="copy-button" aria-label={label} title={feedback==='copied'?t('copied'):label} {...props}><UiIcon name={feedback==='copied'?'Checkmark':'Copy'}/></Button>;
+  return <Button iconOnly variant="quiet" className="copy-button" aria-label={label} title={feedback==='copied'?t('copied'):label} UNSAFE_style={{minWidth:44,minHeight:44}} {...props}><UiIcon name={feedback==='copied'?'Checkmark':'Copy'}/></Button>;
 }
 function useCopyValue(value,failCopy) {
   const [feedback,setFeedback]=React.useState(''),timer=React.useRef(0),epoch=React.useRef(0);
