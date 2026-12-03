@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份页改造对照 · 待审阅</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.cmp{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.cmp h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.cmp h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.cmp .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.cmp .lead{max-width:82ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.cmp .lead b{color:var(--s2d-text)}
+.cmp section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.cmp .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.cmp .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot .cap em{font-style:normal;color:var(--s2d-text)}
+.shot img{display:block;width:100%;height:auto}
+.stack{display:grid;gap:18px;margin-top:12px}
+table.cmp-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.cmp-t th,table.cmp-t td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp-t th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.cmp-t td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+table.cmp-t code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+.old{color:var(--s2d-text-muted)}
+.new{color:var(--s2d-text);font-weight:600}
+ol.acc{margin:12px 0 0;padding-left:20px;line-height:1.9;color:var(--s2d-text-muted);font-size:14px}
+ol.acc b{color:var(--s2d-text)}
+.note{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+.pending{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c98a00;display:inline-block}
+
+/* 改后预览：按真实页面比例复刻，宽度 1120 → 内容 960 */
+.mock{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background);margin-top:12px}
+.mock-page{padding:26px 80px 36px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.mock-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.mock-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.mock-name-row{display:flex;align-items:center;gap:18px;margin-top:10px}
+.cmp .mock-name{font-family:var(--s2d-font-serif);font-size:40px;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0}
+.mock-meta{display:flex;align-items:center;gap:10px;margin-top:6px;color:var(--s2d-text-muted);font-size:15px}
+.mock-meta .ok{width:9px;height:9px;border-radius:50%;background:rgb(22,120,60);display:inline-block}
+.portrait{width:72px;height:72px;border-radius:50%;background:var(--s2-gray-200);display:grid;place-items:center;font-family:var(--s2d-font-serif);font-size:26px;color:var(--s2d-text-muted)}
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--s2d-text)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:20px;border:1px solid var(--s2d-border-strong);background:transparent;font:600 15px/1 var(--s2d-font-family);color:var(--s2d-text)}
+.btn.quiet{border-color:transparent;font-weight:500}
+.btn svg,.icon-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.mock-bio{margin:22px 0 0;max-width:56ch;font-size:16px;line-height:1.6;color:var(--s2d-text)}
+.mock-sub{display:flex;align-items:center;gap:8px;margin-top:10px}
+.mock-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;background:var(--s2-gray-75);border-radius:12px;padding:20px 22px}
+.mock-card .label{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0 0 10px}
+.mock-card .value{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.mock-card code{font-size:16px;font-weight:500;letter-spacing:0}
+.mock-card .status{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--s2d-text-muted);font-weight:400}
+.mock-card .status .ok{width:9px;height:9px;border-radius:50%;background:rgb(22,120,60);display:inline-block}
+.mock-card .card-foot{display:flex;justify-content:flex-end;margin-top:14px}
+.mock-copy{margin-left:2px}
+.hint{font-size:12.5px;color:var(--s2d-text-muted);margin:8px 0 0}
+
+/* 动作形态：真实尺寸对照 */
+.actions-demo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.actions-demo .box{border:1px solid var(--s2d-border);border-radius:12px;padding:18px 20px}
+.actions-demo .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);margin:0 0 12px}
+.actions-demo .cap em{font-style:normal;color:var(--s2d-text)}
+.actions-demo .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body class="s2">
+<main class="cmp">
+
+  <p class="eyebrow">改造对照 · 2026-12-03 · 待审阅</p>
+  <h1>身份页：术语、动作形态、层级与命中区</h1>
+  <p class="lead">这批四项改动都先只出对照，不动原型。改前为当前提交 <code>d29257c</code> 的真实截图；改后是按真实 Token 与组件规格复刻的效果预览。请您按第 6 节的 A1–A5 逐项看，确认后我再实施。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 本轮改什么</h2><span>四项</span></div>
+    <table class="cmp-t">
+      <thead><tr><th>项</th><th>改前</th><th>改后</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td>术语</td><td>Artifact ID / Digital ID / 数字 ID 混用</td><td>统一 Inscription Number / 铭文编号；Artifact 只指链上物件，Inscription ID 只指 <code>txid_vout</code></td><td>ord / 1Sat 术语表；核心认知第 2 节</td></tr>
+        <tr><td>动作形态</td><td>编辑、查看公开主页、查看 Artifact 为纯图标，无文字、无边界</td><td>图标 + 文字；quiet 图标只留给锁、返回、复制、主题</td><td>craft 可发现性；此前“看不出来是按钮”的反馈</td></tr>
+        <tr><td>层级</td><td>页标题 “My Identity” 与姓名同为 28px/600</td><td>姓名作主视觉（衬线 40px），页标题降为眉标</td><td>公开身份页的品牌表达；首屏焦点</td></tr>
+        <tr><td>命中区</td><td>顶部切换 36px、外观 40×36、复制 40×40</td><td>统一 ≥44×44</td><td>设计系统 README 的 44px 规则</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 身份页整体</h2><span>1366×900 · en · light</span></div>
+    <div class="stack">
+      <div class="shot">
+        <p class="cap"><em>改前</em>：页标题与姓名同级；三个动作是纯图标；卡片写 Artifact ID；数字下方浮着一个查看图标</p>
+        <img src="evidence/design-review-20261203/02-identity-1366.png" alt="改前身份页">
+      </div>
+      <div class="mock">
+        <div class="mock-page">
+          <div class="mock-head">
+            <div>
+              <p class="mock-eyebrow">My identity</p>
+              <div class="mock-name-row">
+                <div class="portrait" aria-hidden="true">MC</div>
+                <div>
+                  <h2 class="mock-name">Maya Chen</h2>
+                  <div class="mock-meta"><span>Person</span><span class="ok" aria-hidden="true"></span><span>Published</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="actions">
+              <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11.25 11.5c0-.69-.56-1.25-1.25-1.25s-1.25.56-1.25 1.25c0 .403.204.745.5.974v.776c0 .414.336.75.75.75s.75-.336.75-.75v-.776c.296-.23.5-.571.5-.974"/><path d="M15 7.025V6.5c0-2.757-2.243-5-5-5s-5 2.243-5 5v.525c-1.122.127-2 1.07-2 2.225v6.5C3 16.99 4.01 18 5.25 18h9.5c1.24 0 2.25-1.01 2.25-2.25v-6.5c0-1.155-.878-2.098-2-2.225M10 3c1.93 0 3.5 1.57 3.5 3.5V7h-7v-.5C6.5 4.57 8.07 3 10 3m5.5 12.75c0 .413-.337.75-.75.75h-9.5c-.413 0-.75-.337-.75-.75v-6.5c0-.413.337-.75.75-.75h9.5c.413 0 .75.337.75.75z"/></svg></span>
+              <span class="btn"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg>Edit profile</span>
+            </div>
+          </div>
+          <p class="mock-bio">Thinking in systems. Writing with intention. Building a more human internet.</p>
+          <div class="mock-sub"><span class="btn quiet"><svg viewBox="0 0 20 20"><path d="M18 15.75V4.25C18 3.01 16.99 2 15.75 2H4.25C3.01 2 2 3.01 2 4.25v3.718c0 .414.336.75.75.75s.75-.336.75-.75V4.25c0-.414.336-.75.75-.75h11.5c.414 0 .75.336.75.75v11.5c0 .414-.336.75-.75.75h-3.811c-.414 0-.75.336-.75.75s.336.75.75.75h3.811c1.24 0 2.25-1.01 2.25-2.25"/><path d="M11 9.75v4.243c0 .414-.336.75-.75.75s-.75-.336-.75-.75V11.56l-6.47 6.47c-.146.146-.338.219-.53.219s-.384-.073-.53-.22c-.293-.293-.293-.767 0-1.06l6.47-6.47H6.006c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.243c.414 0 .75.336.75.75"/></svg>View public profile</span></div>
+          <div class="mock-cards">
+            <div class="mock-card">
+              <p class="label">BAP ID</p>
+              <div class="value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><span class="mock-copy"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="fill:currentColor"><path d="M11.75 18h-7.5C3.01 18 2 16.99 2 15.75v-7.5C2 7.01 3.01 6 4.25 6c.414 0 .75.336.75.75s-.336.75-.75.75c-.413 0-.75.337-.75.75v7.5c0 .413.337.75.75.75h7.5c.413 0 .75-.337.75-.75 0-.414.336-.75.75-.75s.75.336.75.75c0 1.24-1.01 2.25-2.25 2.25M6.75 5C6.336 5 6 4.664 6 4.25 6 3.01 7.01 2 8.25 2c.414 0 .75.336.75.75s-.336.75-.75.75c-.413 0-.75.337-.75.75 0 .414-.336.75-.75.75"/></svg></span></div>
+            </div>
+            <div class="mock-card">
+              <p class="label">Inscription Number</p>
+              <div class="value">165 <span class="status"><span class="ok" aria-hidden="true"></span>Stable</span></div>
+              <div class="card-foot"><span class="btn quiet"><svg viewBox="0 0 20 20"><path d="m19.28 18.222-1.973-1.974c.436-.64.693-1.414.693-2.246 0-2.206-1.794-4-4-4s-4 1.794-4 4 1.794 4 4 4c.833 0 1.605-.257 2.246-.693l1.974 1.973c.146.147.338.22.53.22s.384-.073.53-.22c.293-.293.293-.767 0-1.06m-7.78-4.22c0-1.379 1.121-2.5 2.5-2.5s2.5 1.121 2.5 2.5-1.121 2.5-2.5 2.5-2.5-1.121-2.5-2.5"/><path d="m16.34 5.28-3.62-3.62c-.418-.42-.998-.66-1.591-.66H5.25C4.01 1 3 2.01 3 3.25v12.5C3 16.99 4.01 18 5.25 18H9c.414 0 .75-.336.75-.75s-.336-.75-.75-.75H5.25c-.413 0-.75-.337-.75-.75V3.25c0-.413.337-.75.75-.75H10v3.25C10 6.99 11.01 8 12.25 8h3.25v.5c0 .414.336.75.75.75s.75-.336.75-.75V6.871c0-.592-.24-1.172-.66-1.59m-4.84.47V2.614c.055.032.113.06.158.106l3.622 3.62c.046.046.074.105.106.16H12.25c-.413 0-.75-.337-.75-.75"/></svg>View Artifact</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">改后要点：姓名成为首屏主视觉；Edit profile 与 View public profile 带文字；Inscription Number 动作在卡片内右对齐；锁保持图标（工具类动作）。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 动作形态细节</h2><span>真实尺寸 · 44px</span></div>
+    <div class="actions-demo">
+      <div class="box">
+        <p class="cap"><em>改前</em>：quiet 图标，无文字、无边界，悬停约 1.5s 才出提示</p>
+        <div class="row">
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg></span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M18 15.75V4.25C18 3.01 16.99 2 15.75 2H4.25C3.01 2 2 3.01 2 4.25v3.718c0 .414.336.75.75.75s.75-.336.75-.75V4.25c0-.414.336-.75.75-.75h11.5c.414 0 .75.336.75.75v11.5c0 .414-.336.75-.75.75h-3.811c-.414 0-.75.336-.75.75s.336.75.75.75h3.811c1.24 0 2.25-1.01 2.25-2.25"/><path d="M11 9.75v4.243c0 .414-.336.75-.75.75s-.75-.336-.75-.75V11.56l-6.47 6.47c-.146.146-.338.219-.53.219s-.384-.073-.53-.22c-.293-.293-.293-.767 0-1.06l6.47-6.47H6.006c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.243c.414 0 .75.336.75.75"/></svg></span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m19.28 18.222-1.973-1.974c.436-.64.693-1.414.693-2.246 0-2.206-1.794-4-4-4s-4 1.794-4 4 1.794 4 4 4c.833 0 1.605-.257 2.246-.693l1.974 1.973c.146.147.338.22.53.22s.384-.073.53-.22c.293-.293.293-.767 0-1.06m-7.78-4.22c0-1.379 1.121-2.5 2.5-2.5s2.5 1.121 2.5 2.5-1.121 2.5-2.5 2.5-2.5-1.121-2.5-2.5"/><path d="m16.34 5.28-3.62-3.62c-.418-.42-.998-.66-1.591-.66H5.25C4.01 1 3 2.01 3 3.25v12.5C3 16.99 4.01 18 5.25 18H9c.414 0 .75-.336.75-.75s-.336-.75-.75-.75H5.25c-.413 0-.75-.337-.75-.75V3.25c0-.413.337-.75.75-.75H10v3.25C10 6.99 11.01 8 12.25 8h3.25v.5c0 .414.336.75.75.75s.75-.336.75-.75V6.871c0-.592-.24-1.172-.66-1.59m-4.84.47V2.614c.055.032.113.06.158.106l3.622 3.62c.046.046.074.105.106.16H12.25c-.413 0-.75-.337-.75-.75"/></svg></span>
+        </div>
+      </div>
+      <div class="box">
+        <p class="cap"><em>改后</em>：图标 + 文字，常显可读；工具类（锁、返回、复制）仍为图标</p>
+        <div class="row">
+          <span class="btn"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg>Edit profile</span>
+          <span class="btn quiet"><svg viewBox="0 0 20 20"><path d="M18 15.75V4.25C18 3.01 16.99 2 15.75 2H4.25C3.01 2 2 3.01 2 4.25v3.718c0 .414.336.75.75.75s.75-.336.75-.75V4.25c0-.414.336-.75.75-.75h11.5c.414 0 .75.336.75.75v11.5c0 .414-.336.75-.75.75h-3.811c-.414 0-.75.336-.75.75s.336.75.75.75h3.811c1.24 0 2.25-1.01 2.25-2.25"/><path d="M11 9.75v4.243c0 .414-.336.75-.75.75s-.75-.336-.75-.75V11.56l-6.47 6.47c-.146.146-.338.219-.53.219s-.384-.073-.53-.22c-.293-.293-.293-.767 0-1.06l6.47-6.47H6.006c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.243c.414 0 .75.336.75.75"/></svg>View public profile</span>
+          <span class="btn quiet"><svg viewBox="0 0 20 20"><path d="m19.28 18.222-1.973-1.974c.436-.64.693-1.414.693-2.246 0-2.206-1.794-4-4-4s-4 1.794-4 4 1.794 4 4 4c.833 0 1.605-.257 2.246-.693l1.974 1.973c.146.147.338.22.53.22s.384-.073.53-.22c.293-.293.293-.767 0-1.06m-7.78-4.22c0-1.379 1.121-2.5 2.5-2.5s2.5 1.121 2.5 2.5-1.121 2.5-2.5 2.5-2.5-1.121-2.5-2.5"/><path d="m16.34 5.28-3.62-3.62c-.418-.42-.998-.66-1.591-.66H5.25C4.01 1 3 2.01 3 3.25v12.5C3 16.99 4.01 18 5.25 18H9c.414 0 .75-.336.75-.75s-.336-.75-.75-.75H5.25c-.413 0-.75-.337-.75-.75V3.25c0-.413.337-.75.75-.75H10v3.25C10 6.99 11.01 8 12.25 8h3.25v.5c0 .414.336.75.75.75s.75-.336.75-.75V6.871c0-.592-.24-1.172-.66-1.59m-4.84.47V2.614c.055.032.113.06.158.106l3.622 3.62c.046.046.074.105.106.16H12.25c-.413 0-.75-.337-.75-.75"/></svg>View Artifact</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 术语落点</h2><span>Inscription Number / 铭文编号</span></div>
+    <table class="cmp-t">
+      <thead><tr><th>位置</th><th>改前</th><th>改后</th></tr></thead>
+      <tbody>
+        <tr><td>身份页卡片</td><td class="old">Artifact ID</td><td class="new">Inscription Number / 铭文编号</td></tr>
+        <tr><td>My Artifacts</td><td class="old">Current digital ID / Digital ID</td><td class="new">Current Inscription Number</td></tr>
+        <tr><td>Find identity</td><td class="old">Digital ID or BAP ID</td><td class="new">Inscription Number or BAP ID</td></tr>
+        <tr><td>公开身份页</td><td class="old">Digital ID #165</td><td class="new">Inscription Number #165</td></tr>
+        <tr><td>流程文案</td><td class="old">设为当前数字 ID</td><td class="new">设为当前铭文编号</td></tr>
+      </tbody>
+    </table>
+    <p class="note">术语对照：<b>Artifact</b> = 链上物件；<b>Inscription ID</b> = <code>txid_vout</code>；<b>Inscription Number</b> = 165 这类编号；<b>BAP ID</b> = 身份标识。“数字 ID”只作一次解释，不再作为并列标签。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 命中区</h2><span>目标 ≥44×44</span></div>
+    <table class="cmp-t">
+      <thead><tr><th>控件</th><th>改前</th><th>改后</th></tr></thead>
+      <tbody>
+        <tr><td>切换工作区</td><td class="old">139×36</td><td class="new">≥44 高</td></tr>
+        <tr><td>外观与语言</td><td class="old">40×36</td><td class="new">44×44</td></tr>
+        <tr><td>复制 BAP ID</td><td class="old">40×40</td><td class="new">44×44</td></tr>
+        <tr><td>交互原型入口</td><td class="old">191×40</td><td class="new">≥44 高</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 验收项</h2><span>待您确认后实施</span></div>
+    <ol class="acc">
+      <li><b>A1 术语：</b>Inscription Number / 铭文编号 在身份页、Artifacts、Find、公开身份页一致；界面不再出现 Artifact ID 与 Digital ID（解释性文案除外）。</li>
+      <li><b>A2 动作：</b>Edit profile、View public profile、View Artifact 显示图标 + 文字，命中区 44px；点击目标与现在一致。</li>
+      <li><b>A3 层级：</b>姓名衬线 40px 为主视觉；页标题降为眉标；390 宽姓名不截断、不换行溢出。</li>
+      <li><b>A4 命中区：</b>顶部切换、外观、复制、原型入口均 ≥44×44。</li>
+      <li><b>A5 无回归：</b>BAP ID 复制、锁入口、返回位置、深色与中文均保持；390 无横向溢出。</li>
+    </ol>
+    <p class="pending"><span class="dot"></span>状态：待审阅，尚未修改原型与构建产物。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 入口</h2><span>本机预览</span></div>
+    <p class="note">当前原型：<a href="http://127.0.0.1:4315/">http://127.0.0.1:4315/</a> · 本次对照页通过 <a href="http://127.0.0.1:4316/design-compare-identity-upgrade-20261203-164500.html">4316</a> 或 <a href="http://127.0.0.1:4315/design-compare-identity-upgrade-20261203-164500.html">4315</a> 打开。</p>
+  </section>
+
+</main>
+</body>
+</html>
