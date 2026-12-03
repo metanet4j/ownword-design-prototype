@@ -50,6 +50,11 @@ ol.acc b{color:var(--s2d-text)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:20px;border:1px solid var(--s2d-border-strong);background:transparent;font:600 15px/1 var(--s2d-font-family);color:var(--s2d-text)}
 .btn.quiet{border-color:transparent;font-weight:500}
 .btn svg,.icon-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.identity-link{display:flex;align-items:center;gap:18px;margin:0;padding:4px;border-radius:12px;color:inherit;text-decoration:none;width:max-content}
+.identity-link:hover .mock-name{text-decoration:underline;text-underline-offset:4px}
+.identity-link:hover .portrait{box-shadow:0 0 0 2px var(--s2d-border-strong)}
+.identity-link:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:2px}
+.identity-link .chev{width:18px;height:18px;fill:var(--s2d-text-muted);vertical-align:2px;margin-left:4px}
 .mock-bio{margin:22px 0 0;max-width:56ch;font-size:16px;line-height:1.6;color:var(--s2d-text)}
 .mock-sub{display:flex;align-items:center;gap:8px;margin-top:10px}
 .mock-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;background:var(--s2-gray-75);border-radius:12px;padding:20px 22px}
@@ -83,7 +88,7 @@ ol.acc b{color:var(--s2d-text)}
       <thead><tr><th>项</th><th>改前</th><th>改后</th><th>依据</th></tr></thead>
       <tbody>
         <tr><td>术语</td><td>Artifact ID / Digital ID / 数字 ID 混用</td><td>统一 Inscription Number / 铭文编号；Artifact 只指链上物件，Inscription ID 只指 <code>txid_vout</code></td><td>ord / 1Sat 术语表；核心认知第 2 节</td></tr>
-        <tr><td>动作形态</td><td>编辑、查看公开主页、查看 Artifact 为纯图标，无文字、无边界</td><td>图标 + 文字；quiet 图标只留给钥匙、返回、复制、主题</td><td>craft 可发现性；此前“看不出来是按钮”的反馈</td></tr>
+        <tr><td>动作形态</td><td>编辑、查看公开主页、查看 Artifact 为纯图标，无文字、无边界</td><td>Edit profile / View Artifact 图标 + 文字；View public profile 由姓名与头像链接承担；quiet 图标只留给钥匙、返回、复制、主题</td><td>craft 可发现性；此前“看不出来是按钮”的反馈</td></tr>
         <tr><td>层级</td><td>页标题 “My Identity” 与姓名同为 28px/600</td><td>姓名作主视觉（衬线 40px），页标题降为眉标</td><td>公开身份页的品牌表达；首屏焦点</td></tr>
         <tr><td>命中区</td><td>顶部切换 36px、外观 40×36、复制 40×40</td><td>统一 ≥44×44</td><td>设计系统 README 的 44px 规则</td></tr>
       </tbody>
@@ -102,13 +107,13 @@ ol.acc b{color:var(--s2d-text)}
           <div class="mock-head">
             <div>
               <p class="mock-eyebrow">My identity</p>
-              <div class="mock-name-row">
+              <a class="mock-name-row identity-link" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="View public profile">
                 <div class="portrait" aria-hidden="true">MC</div>
                 <div>
-                  <h2 class="mock-name">Maya Chen</h2>
+                  <h2 class="mock-name">Maya Chen<svg class="chev" viewBox="0 0 20 20"><path d="M7.75 16.465c-.187 0-.374-.07-.52-.21-.298-.287-.308-.762-.02-1.06l4.999-5.197-4.986-5.184c-.288-.297-.279-.772.02-1.06.296-.286.774-.278 1.06.021L13.79 9.48c.28.29.28.749 0 1.039l-5.5 5.716c-.146.154-.344.23-.54.23"/></svg></h2>
                   <div class="mock-meta"><span>Person</span><span class="ok" aria-hidden="true"></span><span>Published</span></div>
                 </div>
-              </div>
+              </a>
             </div>
             <div class="actions">
               <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2.073 12.668c1.11-1.323 3.243-1.469 5.017-.442l8.566-10.794c.258-.325.73-.377 1.054-.122.325.257.379.73.122 1.053l-.56.707 2.21 1.856c.155.129.25.315.266.516.016.2-.05.4-.183.551l-2.107 2.415c-.148.17-.356.257-.565.257-.171 0-.342-.058-.483-.176l-2.064-1.733-.623.784 2.046 1.716c.317.265.358.74.091 1.057-.148.176-.36.267-.574.267-.17 0-.342-.058-.482-.176L11.79 8.716l-3.526 4.442c.702.736 1.157 1.627 1.254 2.541.091.873-.148 1.7-.675 2.328-.626.745-1.58 1.12-2.61 1.12-1.011 0-2.097-.36-3.02-1.083-1.033-.807-1.694-1.927-1.815-3.07-.09-.873.149-1.7.674-2.326m13.739-5.8 1.12-1.285-1.594-1.338-1.06 1.336zm-12.92 7.969c.076.73.543 1.495 1.246 2.046 1.215.947 2.843 1.031 3.556.18.337-.402.367-.877.332-1.207-.077-.73-.543-1.494-1.247-2.044-.651-.51-1.422-.77-2.106-.77-.591 0-1.12.194-1.45.589-.336.401-.366.878-.331 1.206"/></svg></span>
@@ -116,7 +121,7 @@ ol.acc b{color:var(--s2d-text)}
             </div>
           </div>
           <p class="mock-bio">Thinking in systems. Writing with intention. Building a more human internet.</p>
-          <div class="mock-sub"><span class="btn quiet"><svg viewBox="0 0 20 20"><path d="M10 11.25c-2.62 0-4.75-2.243-4.75-5s2.13-5 4.75-5 4.75 2.243 4.75 5-2.13 5-4.75 5m0-8.5c-1.792 0-3.25 1.57-3.25 3.5s1.458 3.5 3.25 3.5 3.25-1.57 3.25-3.5-1.458-3.5-3.25-3.5M17.249 18.75c-.378 0-.703-.285-.745-.669-.262-2.429-3.12-4.331-6.504-4.331-3.414 0-6.27 1.898-6.503 4.322-.04.412-.41.728-.819.674-.412-.039-.714-.405-.675-.818.307-3.184 3.82-5.678 7.997-5.678 4.209 0 7.646 2.438 7.996 5.669.044.412-.253.782-.665.827q-.042.004-.082.004"/></svg>View public profile</span></div>
+          
           <div class="mock-cards">
             <div class="mock-card">
               <p class="label">BAP ID</p>
@@ -130,7 +135,19 @@ ol.acc b{color:var(--s2d-text)}
           </div>
         </div>
       </div>
-      <p class="note">图标已按 20px 实际尺寸复核：Edit / User / FileText / Key（候选与对比见 <a href="icon-options-20261203-170000.html">icon-options-20261203-170000.html</a>）。改后要点：姓名成为首屏主视觉；Edit profile 与 View public profile 带文字；Inscription Number 动作在卡片内右对齐；钥匙保持图标（工具类动作）。</p>
+      <p class="note">图标已按 20px 实际尺寸复核：Edit / User / FileText / Key（候选与对比见 <a href="icon-options-20261203-170000.html">icon-options-20261203-170000.html</a>）。改后要点：姓名成为首屏主视觉，头像与姓名合成一个链接进入公开身份页；Edit profile 与 View Artifact 带文字；Inscription Number 动作在卡片内右对齐；钥匙、返回、复制保持纯图标。</p>
+    <table class="cmp-t" style="margin-top:18px">
+      <thead><tr><th>页面</th><th>主视觉</th><th>姓名处理</th><th>动作</th></tr></thead>
+      <tbody>
+        <tr><td>My Identity（本页）</td><td>姓名 40 衬线 + 眉标</td><td>头像 + 姓名 = 一个链接，进入公开身份页</td><td>Edit profile、Key</td></tr>
+        <tr><td>Public Identity</td><td>姓名 40 衬线（本页即详情）</td><td>不重复链接</td><td>Follow / Details</td></tr>
+        <tr><td>Edit / Review</td><td>任务标题 28</td><td>表单字段内，不作 hero</td><td>Back + Review / Save</td></tr>
+        <tr><td>Identity security</td><td>任务标题 28</td><td>28 上下文块，不作 hero</td><td>Back + Rotate</td></tr>
+        <tr><td>Find identity</td><td>任务标题 28</td><td>结果条目内，不作 hero</td><td>Find</td></tr>
+        <tr><td>My Artifacts / Content</td><td>页面标题 28</td><td>不在首屏</td><td>Create / 列表操作</td></tr>
+      </tbody>
+    </table>
+    <p class="note">一致性规则：只有“页面主体就是身份本身”时才用姓名 hero；任务页与管理页保持任务标题优先，不把每页都做成身份主页。</p>
     </div>
   </section>
 
@@ -149,7 +166,6 @@ ol.acc b{color:var(--s2d-text)}
         <p class="cap"><em>改后</em>：图标 + 文字，常显可读；工具类（钥匙、返回、复制）仍为图标</p>
         <div class="row">
           <span class="btn"><svg viewBox="0 0 20 20"><path d="M17.78 1.757C16.51.716 14.555.858 13.33 2.08L3.079 12.334c-.32.32-.559.717-.69 1.15l-1.384 4.584c-.08.265-.007.552.188.747.142.143.334.22.53.22q.11 0 .217-.032l4.582-1.384c.434-.13.832-.368 1.151-.688L18.028 6.575c.648-.647.993-1.545.948-2.46s-.482-1.775-1.195-2.358M2.846 17.163l.98-3.246q.042-.135.113-.257l2.41 2.409q-.123.07-.259.114zM16.966 5.516l-9.525 9.526-2.475-2.476 9.425-9.425c.386-.387.896-.586 1.39-.586.38 0 .752.119 1.05.362.392.321.621.772.646 1.272.025.494-.161.977-.51 1.327"/></svg>Edit profile</span>
-          <span class="btn quiet"><svg viewBox="0 0 20 20"><path d="M10 11.25c-2.62 0-4.75-2.243-4.75-5s2.13-5 4.75-5 4.75 2.243 4.75 5-2.13 5-4.75 5m0-8.5c-1.792 0-3.25 1.57-3.25 3.5s1.458 3.5 3.25 3.5 3.25-1.57 3.25-3.5-1.458-3.5-3.25-3.5M17.249 18.75c-.378 0-.703-.285-.745-.669-.262-2.429-3.12-4.331-6.504-4.331-3.414 0-6.27 1.898-6.503 4.322-.04.412-.41.728-.819.674-.412-.039-.714-.405-.675-.818.307-3.184 3.82-5.678 7.997-5.678 4.209 0 7.646 2.438 7.996 5.669.044.412-.253.782-.665.827q-.042.004-.082.004"/></svg>View public profile</span>
           <span class="btn quiet"><svg viewBox="0 0 20 20"><path d="m16.34 5.296-3.62-3.622c-.42-.42-1-.66-1.591-.66H5.25C4.01 1.015 3 2.025 3 3.265v12.484c0 1.24 1.01 2.25 2.25 2.25h9.5c1.24 0 2.25-1.01 2.25-2.25V6.887c0-.6-.234-1.166-.66-1.591m-1.06 1.06c.046.047.074.104.106.159H12.25c-.413 0-.75-.337-.75-.75V2.628c.055.033.114.06.16.106zm-.53 10.142h-9.5c-.413 0-.75-.337-.75-.75V3.265c0-.413.337-.75.75-.75H10v3.25c0 1.24 1.01 2.25 2.25 2.25h3.25v7.733c0 .413-.337.75-.75.75"/><path d="M13 11.498H7c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h6c.414 0 .75.336.75.75s-.336.75-.75.75M13 14.498H7c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h6c.414 0 .75.336.75.75s-.336.75-.75.75"/></svg>View Artifact</span>
         </div>
       </div>
@@ -188,9 +204,10 @@ ol.acc b{color:var(--s2d-text)}
     <div class="section-head"><h2>6. 验收项</h2><span>待您确认后实施</span></div>
     <ol class="acc">
       <li><b>A1 术语：</b>Inscription Number / 铭文编号 在身份页、Artifacts、Find、公开身份页一致；界面不再出现 Artifact ID 与 Digital ID（解释性文案除外）。</li>
-      <li><b>A2 动作：</b>Edit profile、View public profile、View Artifact 显示图标 + 文字，命中区 44px；点击目标与现在一致。</li>
-      <li><b>A3 层级：</b>姓名衬线 40px 为主视觉；页标题降为眉标；390 宽姓名不截断、不换行溢出。</li>
+      <li><b>A2 动作：</b>Edit profile 与 View Artifact 显示图标 + 文字，命中区 44px；View public profile 由姓名/头像链接承担，不再保留独立按钮。</li>
+      <li><b>A3 层级：</b>姓名衬线 40px 为主视觉，页标题降为眉标；公开身份页姓名与本页同一字号规则；390 宽姓名不截断、不换行溢出。</li>
       <li><b>A4 命中区：</b>顶部切换、外观、复制、原型入口均 ≥44×44。</li>
+      <li><b>A6 可点击身份：</b>头像与姓名合成单一链接区域，点击进入公开身份页；有悬停与焦点反馈；键盘可达；可访问名称为 View public profile；不产生两个同目的地链接。</li>
       <li><b>A5 无回归：</b>BAP ID 复制、锁入口、返回位置、深色与中文均保持；390 无横向溢出。</li>
     </ol>
     <p class="pending"><span class="dot"></span>状态：待审阅，尚未修改原型与构建产物。</p>
