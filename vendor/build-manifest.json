@@ -41,14 +41,14 @@
     "content-model.js": "fd20215318732685c8b7a629b4ef20ff5e0546219b45aa71b4adbd699ea6d6e5",
     "artifact-model.js": "721751d33bdf504d8efdcbd2155afdacb8f14e56f5379aea0410ea083a986e7c",
     "homepage-model.js": "2b1ddb324bca421b8e6b1f54449d5c707bcedb76215e11b719b59a773a581133",
-    "copy.js": "2b15fffd2ebd596237f100dfadca9197d0e01df8be3e192cb08a41343bd461f1",
+    "copy.js": "ed4413a3ac3d08e25107b7157a95d88ef4fb6a5a29b0a0fa0f6de8f4bf796089",
     "components.jsx": "29eeef824aabdee512a84f152ffc882c315ddcdc77b0c0b976c94ec7be2e30a7",
     "content-editor.jsx": "dc8c4daabbb1479a0725c37fe8bd7688dc632713ec2e6b8356a8aa5a5cd0ef4c",
     "content-publication.jsx": "2e669abe1bb91e9271e62db8da02e8dda5f2fc3ef95f18d031ab750bc1a4425d",
     "content-reader.jsx": "469270498a18c66abad23fed9524dc48156ea55dd93344eb6651285433503c4a",
     "content.jsx": "f5669a6834b3918476283b991bd51814ed076f6c47c4ee5cc02cf54a270a0798",
     "artifact-compose.jsx": "640d563daedf4640fa88b7e0264a9065ad61aff06e849176c0503bdd7fd51281",
-    "artifact-components.jsx": "fe3dc0e6b548cf934d1fce7f80b01178f5f0b01a5d477417afc19eff69c615fe",
+    "artifact-components.jsx": "ecc0f35348dcc5997c5a42dd67fac8fb5d282a1a2a95ec63f5e0838b1521cae3",
     "artifact-operations.jsx": "9d885cf267d20cde0849f2f2557e6343f5362ee7e73308774485982c5e894eff",
     "artifact-transfer.jsx": "aecdf0cd35d7094cb12360afc3a89c9756054cc78646eb29d86dd2fef19816dc",
     "artifact-detail.jsx": "32d550afb21cd58200f1a73cd65f39c57be896da430b675de0b3c54cdb9b6134",
@@ -66,12 +66,12 @@
     "official-layout.css": "eff7c1ea46e328d6d6f879c712f1ac9ad21f2e69c763056727086f6a6605ce87"
   },
   "outputs": {
-    "vendor/runtime.js": "f062898c01df78b010ed292c41b011473294f123c77308ba4ffc1ecb5e77e397",
+    "vendor/runtime.js": "9328c04520538529e71983792d22f98e6b78e9530051e1f5d960e3c6a975c88e",
     "vendor/runtime.css": "7db1e2e6d0c4ee624ec47b9e9caff63617456694aae5d11c989680e0c37ec593",
     "vendor/styles.css": "44ecdec1309f325c9179cb21d4409abf09e8c9568e42abd2a174667f05222fd2",
     "vendor/markdown-tools.js": "a1a3cda7695a95e86bab077e30eec14fa7048f8097863c2535e4e91e892a7f22",
     "vendor/editor-tools.js": "26a4eb23b0a8fbeefbe55cb601b8017528bdef81c20495888cbad6fdf35ab078",
-    "index.html": "e0ee8b757b6a7c65bfd1214e3103106044911b482af115f5b063fd352ab6099f"
+    "index.html": "a5228e8f90ffab324e6fbcd89f38e1a775bdf0ea8f054c0afaa36b433a4cd123"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",

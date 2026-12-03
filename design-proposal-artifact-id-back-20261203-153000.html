@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact ID 与返回规则 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.proposal{max-width:1120px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.proposal .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.proposal .lead{max-width:82ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.proposal .lead b{color:var(--s2d-text)}
+.proposal section{margin-top:44px;padding-top:26px;border-top:1px solid var(--s2d-border)}
+.proposal .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.proposal .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+table.inv{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.inv th,table.inv td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.inv th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.inv td:first-child{white-space:nowrap}
+table.inv code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ol.acc{margin:14px 0 0;padding-left:20px;line-height:1.9;color:var(--s2d-text-muted);font-size:14px}
+ol.acc b{color:var(--s2d-text)}
+.rec{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgb(219,234,254);color:rgb(30,64,175);margin-left:6px}
+.frame{border:1px solid var(--s2d-border);border-radius:12px;padding:22px 24px;margin-top:14px}
+.mockhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--s2d-border);padding-bottom:14px}
+.mockhead h3{margin:0;font:600 28px/1.25 var(--s2d-font-family)}
+.iconbtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--s2d-text)}
+.iconbtn svg{width:20px;height:20px;fill:currentColor}
+.cardrow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;border-radius:12px;background:var(--s2-gray-75);padding:16px 18px}
+.cardrow .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0 0 4px}
+.cardrow strong{font-size:28px;line-height:1.1}
+.cardrow .state{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--s2d-text-muted);margin-left:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgb(22,120,60);display:inline-block}
+.footbar{display:flex;justify-content:space-between;align-items:center;margin-top:20px;border-top:1px solid var(--s2d-border);padding-top:14px}
+.pillbtn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:20px;background:rgb(53,82,224);color:#fff;font:600 15px/1 var(--s2d-font-family)}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+</style>
+</head>
+<body>
+<main class="proposal">
+
+  <p class="eyebrow">方案 · 2026-12-03 · R07</p>
+  <h1>Artifact ID 与返回规则</h1>
+  <p class="lead">落实评论 <b>#12</b> 与 <b>#13</b>。用户已选定标签 <b>Artifact ID</b>；返回交互需要一套可预测规则，同时兼顾桌面与手机的到达成本。本页记录拟议规则、取舍与验收口径。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 范围与当前问题</h2><span>身份闭环</span></div>
+    <ul class="notes">
+      <li><b>#12 标签：</b>身份页 Digital ID 卡片的 eyebrow 仍为 “Digital ID”；用户选定 “Artifact ID”。本轮只改身份页卡片与公开身份卡共用组件，工件模块的 “Digital ID” 术语暂不动。</li>
+      <li><b>#13 返回：</b>安全页返回在页头左上，编辑与复核页返回在页脚左下，位置随页面类型变化；用户提出统一与否。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 拟议一：Artifact ID 标签</h2><span>身份页 · Digital ID 卡片</span></div>
+    <div class="frame">
+      <div class="cardrow">
+        <div><p class="eyebrow">Artifact ID</p><strong>165</strong><span class="state"><span class="dot"></span>Stable</span></div>
+        <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m19.28 18.222-1.973-1.974c.436-.64.693-1.414.693-2.246 0-2.206-1.794-4-4-4s-4 1.794-4 4 1.794 4 4 4c.833 0 1.605-.257 2.246-.693l1.974 1.973c.146.147.338.22.53.22s.384-.073.53-.22c.293-.293.293-.767 0-1.06m-7.78-4.22c0-1.379 1.121-2.5 2.5-2.5s2.5 1.121 2.5 2.5-1.121 2.5-2.5 2.5-2.5-1.121-2.5-2.5"/><path d="m16.34 5.28-3.62-3.62c-.418-.42-.998-.66-1.591-.66H5.25C4.01 1 3 2.01 3 3.25v12.5C3 16.99 4.01 18 5.25 18H9c.414 0 .75-.336.75-.75s-.336-.75-.75-.75H5.25c-.413 0-.75-.337-.75-.75V3.25c0-.413.337-.75.75-.75H10v3.25C10 6.99 11.01 8 12.25 8h3.25v.5c0 .414.336.75.75.75s.75-.336.75-.75V6.871c0-.592-.24-1.172-.66-1.59m-4.84.47V2.614c.055.032.113.06.158.106l3.622 3.62c.046.046.074.105.106.16H12.25c-.413 0-.75-.337-.75-.75"/></svg></span>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>文案：</b><code>Artifact ID</code>，中英文一致；不新增翻译变体。</li>
+      <li><b>实现：</b>新增 copy 键 <code>artifactId</code>，仅 <code>ArtifactSummary</code> 使用；<code>NumberStatus</code> 由卡片传入 label，工件详情页仍用 <code>Digital ID</code>。</li>
+      <li><b>取舍：</b>核心认知把该编号称为“数字 ID”；本轮只改身份页展示名，属于界面用语调整，域名与模型不变。是否把工件模块统一为 Artifact ID，待后续确认。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 拟议二：返回交互</h2><span>备选与推荐</span></div>
+    <table class="inv">
+      <thead><tr><th>方案</th><th>规则</th><th>美观</th><th>便捷</th><th>可预测性</th></tr></thead>
+      <tbody>
+        <tr><td>全部页头左上</td><td>所有页面返回都在标题左侧</td><td>最整齐，页脚只剩主操作</td><td>手机左上较远；表单需回到顶部</td><td>最高</td></tr>
+        <tr><td>全部页脚左下</td><td>所有页面返回都在页脚</td><td>页面级页面出现多余页脚</td><td>页面级页面滚动后不可见</td><td>高</td></tr>
+        <tr><td><b>按页面类型</b><span class="rec">推荐</span></td><td>页面级 → 页头左上；表单/复核 → 页脚左下</td><td>页面级简洁；表单动作成组</td><td>表单在完成点即可返回，手机拇指区；页面级符合浏览器习惯</td><td>由“是否有提交页脚”一条规则决定</td></tr>
+      </tbody>
+    </table>
+    <div class="frame">
+      <div class="mockhead"><h3>Edit profile</h3><span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11 3.75H5.25c-.966 0-1.75.784-1.75 1.75v9.25c0 .966.784 1.75 1.75 1.75h9.25c.966 0 1.75-.784 1.75-1.75V9"/><path d="M8 12.5 15.75 4.75c.69-.69 1.81-.69 2.5 0 .69.69.69 1.81 0 2.5L10.5 15H8z"/></svg></span></div>
+      <div class="footbar"><span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17 10a.75.75 0 0 1-.75.75H5.56l3.97 3.97c.293.293.293.767 0 1.06s-.767.293-1.06 0l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25c.293-.293.767-.293 1.06 0s.293.767 0 1.06l-3.97 3.97h10.69A.75.75 0 0 1 17 10"/></svg></span><span class="pillbtn">Review</span></div>
+      <p class="notes" style="margin-top:12px">表单页脚：返回 44×44 与主操作同基线，左返回、右提交；页面级页面不在页脚放返回。</p>
+    </div>
+    <ul class="notes">
+      <li><b>为什么不全部顶部：</b>表单的主操作在页脚，返回与提交同区可减少视线与手指往返；手机短窗时页脚固定在视口底部。</li>
+      <li><b>为什么不全部底部：</b>页面级页面没有提交动作，底部返回滚动后不可见，也不符合浏览器与系统返回习惯。</li>
+      <li><b>一致细节：</b>统一 44×44、ArrowLeft、20px 圆角；Tooltip 说明去向（安全页 “Back to My Identity”，表单 “Back”）；处理中禁用返回，避免中途打断。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 验收项</h2><span>R1–R3</span></div>
+    <ol class="acc">
+      <li><b>R1 标签：</b>身份页卡片 eyebrow 与区块名称均为 “Artifact ID”，中英文一致；工件详情页仍为 “Digital ID”。</li>
+      <li><b>R2 返回规则：</b>页面级返回在页头左上；编辑与复核返回在页脚左下；四者均 44×44、可聚焦、有 Tooltip。</li>
+      <li><b>R3 无回归：</b>返回目标不变（复核 → 编辑，编辑 → 身份，安全 → 身份），手机 390 无横向溢出。</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>本机预览</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/">当前原型</a>
+      <a href="visual-review-artifact-id-back-20261203-153000.html">本轮对照页</a>
+      <a href="evidence/R07-artifact-id/">截图证据目录</a>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

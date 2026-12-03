@@ -21,8 +21,8 @@ function NumberStatus({asset,t,compact=false,copyable=false,failCopy=false,label
 }
 function ArtifactSummary({data,bapId,t,onManage,onOpen,readOnly=false}) {
   const b=OwnwordArtifactModel.current(data,bapId),asset=data.assets.find(a=>a.id===b?.assetId),validity=OwnwordArtifactModel.bindingState(data,b);
-  return <section className="artifact-summary" aria-label={t('digitalId')}>
-    {asset&&validity==='valid'?<NumberStatus asset={asset} t={t} compact/>:<div className="artifact-summary-empty"><p className="eyebrow">{t('digitalId')}</p><p className="artifact-summary-state">{t(b?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')}</p></div>}
+  return <section className="artifact-summary" aria-label={t('artifactId')}>
+    {asset&&validity==='valid'?<NumberStatus asset={asset} t={t} compact label={t('artifactId')}/>:<div className="artifact-summary-empty"><p className="eyebrow">{t('artifactId')}</p><p className="artifact-summary-state">{t(b?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')}</p></div>}
     {asset&&validity==='valid'?<Button iconOnly variant="quiet" className="artifact-summary-view" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} onClick={()=>onOpen(asset.id)} aria-label={t('artifactView')}><UiIcon name="Preview"/></Button>:(asset||(!readOnly&&onManage))&&<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(readOnly?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>}
   </section>;
 }

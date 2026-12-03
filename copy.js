@@ -118,6 +118,7 @@
 // v0.3.0 Artifact interface copy.
 Object.assign(window.OwnwordCopy.en, {
   "digitalId": "Digital ID",
+  "artifactId": "Artifact ID",
   "myArtifacts": "My Artifacts",
   "artifactIntro": "A memorable number. A lasting link to your identity.",
   "artifactManage": "Manage Artifacts",
@@ -158,6 +159,7 @@ Object.assign(window.OwnwordCopy.en, {
 });
 Object.assign(window.OwnwordCopy.zh, {
   "digitalId": "数字 ID",
+  "artifactId": "Artifact ID",
   "myArtifacts": "我的 Artifact",
   "artifactIntro": "一个可记忆的数字，连接你的身份。",
   "artifactManage": "管理 Artifact",
