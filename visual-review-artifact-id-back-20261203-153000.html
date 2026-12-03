@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact ID 与返回规则 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.review{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.review .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.review .lead{max-width:82ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.review .lead b{color:var(--s2d-text)}
+.review section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.review .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.review .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot .cap em{font-style:normal;color:var(--s2d-text)}
+.shot img{display:block;width:100%;height:auto}
+.solo{max-width:560px;margin-top:12px}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ul.notes code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+table.acc td:last-child{white-space:nowrap}
+.ok{color:rgb(22,120,60);font-weight:600}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main class="review">
+
+  <p class="eyebrow">对照页 · 2026-12-03 · R07</p>
+  <h1>Artifact ID 与返回规则</h1>
+  <p class="lead">落实评论 <b>#12</b>（Digital ID → Artifact ID）与 <b>#13</b>（返回位置规则）。本次改前为 R06 提交 <code>08fd063</code>，改后为本分支提交 <code>8d40a97</code>。方案：<a href="design-proposal-artifact-id-back-20261203-153000.html">design-proposal-artifact-id-back-20261203-153000.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. Artifact ID 标签</h2><span>1366×900 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：eyebrow 为 Digital ID</p><img src="evidence/R06-icon-buttons/after-identity-1366.png" alt="改前 Digital ID 标签"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：eyebrow 与区块名称均为 Artifact ID</p><img src="evidence/R07-artifact-id/after-identity-1366.png" alt="改后 Artifact ID 标签"></div>
+    </div>
+    <ul class="notes">
+      <li>只改身份页的号码卡片（<code>ArtifactSummary</code>）及其空状态；工件详情页的 “Digital ID” 术语未动，避免越过本期身份范围。</li>
+      <li><code>NumberStatus</code> 通过 <code>label</code> 接收新文案，组件默认行为不变；中英文均显示 “Artifact ID”。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 中文与手机</h2><span>390×844 · zh-CN</span></div>
+    <div class="solo">
+      <div class="shot"><p class="cap"><em>390 中文</em>：Artifact ID 不换行，卡片无溢出（scrollWidth 390）</p><img src="evidence/R07-artifact-id/after-mobile-zh-390.png" alt="390 中文身份页 Artifact ID"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 返回位置规则</h2><span>页面级顶部 / 表单底部</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>页面级</em>：Identity security 返回在页头左上，44×44</p><img src="evidence/R07-artifact-id/security-back-top-1366.png" alt="安全页顶部返回"></div>
+      <div class="shot"><p class="cap"><em>表单</em>：Review identity 返回在页脚左下，与主操作同基线，44×44</p><img src="evidence/R07-artifact-id/after-review-1366.png" alt="复核页页脚返回"></div>
+    </div>
+    <table class="acc">
+      <thead><tr><th>页面</th><th>位置</th><th>尺寸</th><th>Tooltip / 可访问名称</th><th>点击去向</th></tr></thead>
+      <tbody>
+        <tr><td>Identity security</td><td>页头左上</td><td>44×44</td><td>Back to My Identity</td><td>My Identity</td></tr>
+        <tr><td>Edit profile</td><td>页脚左下</td><td>44×44</td><td>Back</td><td>My Identity / Welcome</td></tr>
+        <tr><td>Review identity</td><td>页脚左下</td><td>44×44</td><td>Back</td><td>Edit profile</td></tr>
+        <tr><td>公开身份页 / 安全页复核</td><td>页头左上</td><td>44×44</td><td>按来源（Back / Identity security）</td><td>来源页面</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>规则由“是否有提交页脚”决定：页面级页面顶置返回，表单与复核页脚内返回与主操作成组；同一页面不放两个返回。</li>
+      <li>表单页脚在主操作旁放返回，是为了在完成点即可退出；390 窄屏且窗口高度 ≤640 时页脚固定到视口底部，返回与提交始终可见。</li>
+      <li>页面级页面顶置返回符合浏览器与系统返回习惯；不在页脚重复，避免动作栏被“返回”占位。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 目标核验</h2><span>R1–R3</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>身份页卡片标签为 Artifact ID，中英文一致；工件页仍为 Digital ID</td><td>DOM 的区块名与 eyebrow 均为 “Artifact ID”；390 中文同样；工件详情页未改</td><td class="ok">通过</td></tr>
+        <tr><td>R2</td><td>页面级返回在页头左上，编辑/复核返回在页脚左下，均 44×44 且有名称</td><td>实测安全页 (323,81) 44×44；编辑页 (340,789) 44×44；复核页 (340,829) 44×44，名称分别为 Back to My Identity / Back / Back</td><td class="ok">通过</td></tr>
+        <tr><td>R3</td><td>返回目标不变，390 无溢出</td><td>复核 → 编辑、编辑 → 身份、安全 → 身份均按原路径；390 scrollWidth 等于视口</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 未验证与待决</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>未验证：</b>读屏播报、375 / 768 等中间屏宽、Safari / Firefox。</li>
+      <li><b>待确认：</b>工件模块（详情、创建、转移）是否也把 “Digital ID” 统一成 “Artifact ID”；核心认知仍使用“数字 ID”，若统一需同步术语说明。</li>
+      <li>构建：<code>npm run build</code> 通过；本轮仅改文案与复用现有布局，交互逻辑未改。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/">当前原型</a>
+      <a href="design-proposal-artifact-id-back-20261203-153000.html">本轮方案</a>
+      <a href="evidence/R07-artifact-id/">截图证据</a>
+      <a href="visual-review-identity-icons-20261203-151800.html">上一轮对照</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。按 R1–R3 反馈；术语统一另议。</p>
+  </section>
+
+</main>
+</body>
+</html>
