@@ -74,13 +74,14 @@ table.acc td:last-child{white-space:nowrap}
       <thead><tr><th>页面</th><th>位置</th><th>尺寸</th><th>Tooltip / 可访问名称</th><th>点击去向</th></tr></thead>
       <tbody>
         <tr><td>Identity security</td><td>页头左上</td><td>44×44</td><td>Back to My Identity</td><td>My Identity</td></tr>
-        <tr><td>Edit profile</td><td>页脚左下</td><td>44×44</td><td>Back</td><td>My Identity / Welcome</td></tr>
-        <tr><td>Review identity</td><td>页脚左下</td><td>44×44</td><td>Back</td><td>Edit profile</td></tr>
+        <tr><td>Edit profile</td><td>页脚左下</td><td>44×44</td><td>Back to My Identity（未发布时 Back）</td><td>My Identity / Welcome</td></tr>
+        <tr><td>Review identity</td><td>页脚左下</td><td>44×44</td><td>Back to editing</td><td>Edit profile</td></tr>
         <tr><td>公开身份页 / 安全页复核</td><td>页头左上</td><td>44×44</td><td>按来源（Back / Identity security）</td><td>来源页面</td></tr>
       </tbody>
     </table>
     <ul class="notes">
       <li>规则由“是否有提交页脚”决定：页面级页面顶置返回，表单与复核页脚内返回与主操作成组；同一页面不放两个返回。</li>
+      <li>表单返回的 Tooltip 直接说明去向（Back to My Identity / Back to editing），避免只写 Back 时不确定回到哪里；</li>
       <li>表单页脚在主操作旁放返回，是为了在完成点即可退出；390 窄屏且窗口高度 ≤640 时页脚固定到视口底部，返回与提交始终可见。</li>
       <li>页面级页面顶置返回符合浏览器与系统返回习惯；不在页脚重复，避免动作栏被“返回”占位。</li>
     </ul>
