@@ -50,9 +50,10 @@ ol.acc b{color:var(--s2d-text)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:20px;border:1px solid var(--s2d-border-strong);background:transparent;font:600 15px/1 var(--s2d-font-family);color:var(--s2d-text)}
 .btn.quiet{border-color:transparent;font-weight:500}
 .btn svg,.icon-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-.identity-link{display:flex;align-items:center;gap:18px;margin:0;padding:4px;border-radius:12px;color:inherit;text-decoration:none;width:max-content}
-.identity-link:hover .mock-name{text-decoration:underline;text-underline-offset:4px}
-.identity-link:hover .portrait{box-shadow:0 0 0 2px var(--s2d-border-strong)}
+.identity-link{display:flex;align-items:center;gap:18px;margin:-8px;padding:8px;border-radius:14px;color:inherit;text-decoration:none;width:max-content;transition:background .12s ease}
+.identity-link:hover{background:var(--s2-gray-75)}
+.identity-link:hover .portrait{box-shadow:0 0 0 2px var(--s2d-accent)}
+.identity-link:hover .chev{fill:var(--s2d-text)}
 .identity-link:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:2px}
 .identity-link .chev{width:18px;height:18px;fill:var(--s2d-text-muted);vertical-align:2px;margin-left:4px}
 .mock-bio{margin:22px 0 0;max-width:56ch;font-size:16px;line-height:1.6;color:var(--s2d-text)}
@@ -207,7 +208,7 @@ ol.acc b{color:var(--s2d-text)}
       <li><b>A2 动作：</b>Edit profile 与 View Artifact 显示图标 + 文字，命中区 44px；View public profile 由姓名/头像链接承担，不再保留独立按钮。</li>
       <li><b>A3 层级：</b>姓名衬线 40px 为主视觉，页标题降为眉标；公开身份页姓名与本页同一字号规则；390 宽姓名不截断、不换行溢出。</li>
       <li><b>A4 命中区：</b>顶部切换、外观、复制、原型入口均 ≥44×44。</li>
-      <li><b>A6 可点击身份：</b>头像与姓名合成单一链接区域，点击进入公开身份页；有悬停与焦点反馈；键盘可达；可访问名称为 View public profile；不产生两个同目的地链接。</li>
+      <li><b>A6 可点击身份：</b>头像与姓名合成单一链接区域，点击进入公开身份页；悬停为浅底 + 头像描边、不使用下划线；键盘可达并有焦点环；可访问名称为 View public profile；不产生两个同目的地链接。</li>
       <li><b>A5 无回归：</b>BAP ID 复制、锁入口、返回位置、深色与中文均保持；390 无横向溢出。</li>
     </ol>
     <p class="pending"><span class="dot"></span>状态：待审阅，尚未修改原型与构建产物。</p>
