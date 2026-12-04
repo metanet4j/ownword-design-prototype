@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份页术语、图标与层级 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.review{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.review .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.review .lead{max-width:82ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.review .lead b{color:var(--s2d-text)}
+.review section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.review .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.review .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot .cap em{font-style:normal;color:var(--s2d-text)}
+.shot img{display:block;width:100%;height:auto}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ul.notes code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+table.acc td:last-child{white-space:nowrap}
+.ok{color:rgb(22,120,60);font-weight:600}
+.warn{color:rgb(160,100,0);font-weight:600}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main class="review">
+
+  <p class="eyebrow">对照页 · 2026-12-03 · R08</p>
+  <h1>身份页术语、图标与层级</h1>
+  <p class="lead">本轮落实已确认的 A1–A6：术语统一 <b>Inscription Number / 铭文编号</b>；动作形态改为图标 + 文字；姓名作 hero，头像与姓名合成一个链接进入公开身份页；文件按钮 44px。改前为 R07 提交 <code>e0a1965</code>，改后为本轮提交 <code>6c2ec59</code>。方案与对照依据：<a href="design-compare-identity-upgrade-20261203-164500.html">design-compare-identity-upgrade-20261203-164500.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 身份页：标题层级与姓名链接</h2><span>1366×900 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：页标题与姓名同为 28px；三个纯图标动作；标签 Artifact ID</p><img src="evidence/design-review-20261203/02-identity-1366.png" alt="改前身份页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：姓名衬线 40px 为 H1；头像 + 姓名 = 一个链接；Inscription Number 与 44px 动作</p><img src="evidence/R08-terms-icons/after-identity-1366.png" alt="改后身份页"></div>
+    </div>
+    <ul class="notes">
+      <li>姓名单行显示，右侧箭头常显；<b>不出现下划线</b>。悬停时链接区域浅底、头像 accent 描边；键盘聚焦显示 2px 焦点环。</li>
+      <li>文档标题同步为 <code>Maya Chen · My Identity</code>；离开身份页恢复原页面标题。</li>
+      <li>唯一链接，原 “View public profile” 按钮已移除；点击或键盘 Enter 进入 <code>#/identity/&lt;BAP ID&gt;</code>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 链接状态</h2><span>悬停 / 焦点</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>悬停</em>：浅底 + 头像描边，无下划线</p><img src="evidence/R08-terms-icons/after-hover-identity.png" alt="姓名链接悬停"></div>
+      <div class="shot"><p class="cap"><em>键盘焦点</em>：2px accent 环；Enter 进入公开身份页</p><img src="evidence/R08-terms-icons/after-focus-link-1366.png" alt="姓名链接焦点"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 术语落点</h2><span>Artifacts / Find / 公开身份页</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：Current digital ID / Digital ID</p><img src="evidence/design-review-20261203/07-artifacts-1366.png" alt="改前 Artifacts"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：Current Inscription Number</p><img src="evidence/R08-terms-icons/after-artifacts-1366.png" alt="改后 Artifacts"></div>
+    </div>
+    <div class="pair" style="margin-top:14px">
+      <div class="shot"><p class="cap"><em>Find</em>：Inscription Number or BAP ID</p><img src="evidence/R08-terms-icons/after-find-1366.png" alt="改后 Find"></div>
+      <div class="shot"><p class="cap"><em>公开身份页</em>：Inscription Number #165；姓名与身份页同字号</p><img src="evidence/R08-terms-icons/after-public-1366.png" alt="改后公开身份页"></div>
+    </div>
+    <ul class="notes">
+      <li>术语对照：<b>Artifact</b> = 链上物件；<b>Inscription ID</b> = <code>txid_vout</code>；<b>Inscription Number</b> = 165 这类编号；<b>BAP ID</b> = 身份标识。</li>
+      <li>中文统一为“铭文编号”；“数字 ID”不再作为并列标签。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 图标与动作</h2><span>Key / FileText / User / Edit</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>Identity security</em>：钥匙图标，悬停/聚焦显示名称</p><img src="evidence/R08-terms-icons/after-security-1366.png" alt="改后安全页"></div>
+      <div class="shot"><p class="cap"><em>Artifact 详情</em>：View associated identity 使用 User；编号标签同步</p><img src="evidence/R08-terms-icons/after-artifact-detail-1366.png" alt="改后 Artifact 详情"></div>
+    </div>
+    <ul class="notes">
+      <li>View Artifact 改为 <code>FileText</code> + 文字，置于卡片内右下；Edit profile 为 <code>Edit</code> + 文字。</li>
+      <li>返回、关闭、复制、主题仍为纯图标；锁改为钥匙后，工具类动作不变。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 窄屏与中文深色</h2><span>390 / 320 · zh-CN · dark</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>390×844</em>：摘要单列，动作下移</p><img src="evidence/R08-terms-icons/after-identity-390.png" alt="390 身份页"></div>
+      <div class="shot"><p class="cap"><em>320×700</em>：姓名两行，无横向溢出</p><img src="evidence/R08-terms-icons/after-identity-320.png" alt="320 身份页"></div>
+      <div class="shot"><p class="cap"><em>中文深色</em>：我的身份 / 铭文编号</p><img src="evidence/R08-terms-icons/after-identity-zh-dark-1366.png" alt="中文深色身份页"></div>
+    </div>
+    <ul class="notes">
+      <li>390 与 320 的 <code>scrollWidth</code> 分别等于视口；摘要标签不再词中断行。</li>
+      <li>中文下文档标题为 <code>Maya Chen · 我的身份</code>；卡片标签为“铭文编号”。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 目标核验</h2><span>A1–A6</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>术语统一 Inscription Number / 铭文编号</td><td>身份页、Artifacts、Find、公开页一致；用户可见文案无 Digital ID / Artifact ID；中文为“铭文编号”</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>编辑、查看 Artifact 图标 + 文字；查看公开主页由姓名/头像承担</td><td>Edit + 文字、FileText + View Artifact；原按钮移除；锁改 Key</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>姓名 hero，公开页同字号</td><td>姓名 40px 衬线、页标题降为眉标；公开页 h1 40px；390/320 单行或两行皆可</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>命中区 ≥44×44</td><td>工作区切换 44 高、外观 44×44、复制 44×44、原型入口 44 高</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>无回归</td><td>复制、返回位置、锁入口、深色与中文保持；390/320 无横向溢出</td><td class="ok">通过</td></tr>
+        <tr><td>A6</td><td>头像 + 姓名单一链接进公开身份页，有悬停/焦点反馈</td><td>点击与键盘 Enter 均进入 <code>#/identity/…</code>；悬停浅底 + 头像描边，无下划线；焦点环可见</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 验证与未验证</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过。</li>
+      <li><b>验收脚本：</b><code>verify-official.mjs</code> 19 项断言、11 张截图通过；新增身份页标题、姓名链接、44px、术语与公开页字号断言。</li>
+      <li><b>浏览器：</b>身份页、公开页、Artifacts、Find、安全页、Artifact 详情、编辑页；1366 / 390 / 320；中文与深色；控制台无 error。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、375 / 768 中间屏宽。</li>
+      <li><b>未实施（另批）：</b>身份页首屏空白（B1）、手机表单底栏（B2）、长 ID 换行（B3）、Tooltip 避让（B4）、品牌标识（D1）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>8. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/">当前原型</a>
+      <a href="design-compare-identity-upgrade-20261203-164500.html">改造对照</a>
+      <a href="evidence/R08-terms-icons/">本轮截图证据</a>
+      <a href="visual-review-identity-icons-20261203-151800.html">上一轮对照</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。按 A1–A6 反馈；B 批次待定范围。</p>
+  </section>
+
+</main>
+</body>
+</html>

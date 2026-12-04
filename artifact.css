@@ -156,6 +156,13 @@
 .identity-identifiers.public-identifiers{max-width:530px;margin-inline:auto;padding:var(--s2-spacing-300) 0;background:transparent;border-bottom:1px solid var(--s2d-border);gap:var(--s2-spacing-300);}
 .identity-identifiers.public-identifiers>.identifier{padding:0;}
 @media(max-width:650px){.public-identifiers .artifact-summary:has(.long-number){grid-template-columns:minmax(0,1fr);}.public-identifiers .artifact-summary:has(.long-number)>.s2d-button{justify-self:start;}}
+/* 窄屏摘要：单列，动作换到下一行，避免长标签（Inscription Number）被按钮挤成断词。 */
+@media(max-width:650px){
+  .identity-identifiers .artifact-summary{grid-template-columns:minmax(0,1fr);align-items:start;}
+  .artifact-summary .artifact-number>.eyebrow{overflow-wrap:normal;white-space:nowrap;}
+  .identity-identifiers .artifact-summary>.s2d-button{justify-self:end;}
+}
+
 
 /* R05: common return location, grouped details, and compact transaction receipts. */
 .artifact-detail-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s2-spacing-300);padding:var(--s2-spacing-300);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-xl);background:var(--s2d-layer-raised);}

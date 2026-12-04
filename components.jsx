@@ -6,7 +6,10 @@ function UiIcon({name}) {
   return Icon ? <Icon/> : null;
 }
 window.UiIcon=UiIcon;
-function BackButton({children,className='',...props}) {return <Button variant="secondary" fillStyle="outline" className={'back-button '+className} {...props}><UiIcon name="ArrowLeft"/>{children}</Button>;}
+function BackButton({children,className='',...props}) {
+  const label=typeof children==='string'?children:'';
+  return <S2.TooltipTrigger><Button iconOnly variant="quiet" className={'back-button '+className} aria-label={label} {...props}><UiIcon name="ArrowLeft"/></Button><S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
+}
 function ArtifactBack({onClick,t,label='artifactBack'}) {return <BackButton data-action="artifact-back" onClick={onClick}>{t(label)}</BackButton>;}
 
 // 公开页面的返回语义跟随浏览器历史；刷新后仍可回到实际入口。
@@ -179,7 +182,7 @@ function Toast({message, body, error, notice, storageError, t, onRetry, onDismis
 }
 // 复制入口共享同一种 ActionButton 和反馈周期，布局不改变操作类型。
 function CopyButton({label,feedback,t,...props}) {
-  return <Button iconOnly variant="quiet" className="copy-button" aria-label={label} title={feedback==='copied'?t('copied'):label} {...props}><UiIcon name={feedback==='copied'?'Checkmark':'Copy'}/></Button>;
+  return <Button iconOnly variant="quiet" className="copy-button" aria-label={label} title={feedback==='copied'?t('copied'):label} UNSAFE_style={{minWidth:44,minHeight:44}} {...props}><UiIcon name={feedback==='copied'?'Checkmark':'Copy'}/></Button>;
 }
 function useCopyValue(value,failCopy) {
   const [feedback,setFeedback]=React.useState(''),timer=React.useRef(0),epoch=React.useRef(0);

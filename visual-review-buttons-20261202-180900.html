@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>身份闭环按钮统一改造 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+body{margin:0;background:var(--s2d-background)}
+.review{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+.review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+.review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+.review .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+.review .lead{max-width:80ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+.review .lead b{color:var(--s2d-text)}
+.review section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+.review .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.review .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+.shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px 0;margin:0}
+.shot .cap em{font-style:normal;color:var(--s2d-text)}
+.shot img{display:block;width:100%;height:auto}
+.solo{max-width:720px}
+ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+ul.notes b{color:var(--s2d-text)}
+ul.notes code{font-size:12.5px;background:var(--s2-gray-100);padding:1px 5px;border-radius:4px}
+table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+.ok{color:rgb(22,120,60);font-weight:600}
+.warn{color:rgb(160,100,0);font-weight:600}
+.entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+.entry a:hover{background:var(--s2-gray-75)}
+.status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main class="review">
+
+  <p class="eyebrow">对照页 · 2026-12-02 · R04</p>
+  <h1>身份闭环按钮统一改造</h1>
+  <p class="lead">本轮回应评论 <b>#3 #4 #5 #9</b>：把身份闭环内 11 处 2px 浅灰描边按钮统一为 <b>A 图标化 / B 减重 / C 不动</b> 三档。改前 <code>0.4.0-r6</code>（master），改后为本地分支 <code>codex/prototype-v0.1.0</code> 未提交工作区。方案：[design-proposal-identity-buttons-20261202-174900.html](design-proposal-identity-buttons-20261202-174900.html)。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 身份页头部</h2><span>1366×633 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：Identity security 160×44 文字胶囊，2px #dadada</p><img src="evidence/R04-icon-button/before-identity-1366.png" alt="改前身份页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：锁图标 44×44；三个文字按钮描边 1px rgb(143,143,143)</p><img src="evidence/R04-icon-button/after-identity-1366.png" alt="改后身份页"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 悬停提示</h2><span>真实鼠标移动触发</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>悬停态</em>：浅灰底 + Tooltip “Identity security”</p><img src="evidence/R04-icon-button/after-hover-1366.png" alt="悬停提示"></div>
+      <div class="shot"><p class="cap"><em>深色主题</em>：图标与描边跟随主题</p><img src="evidence/R04-icon-button/after-dark-1366.png" alt="深色主题"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 返回入口</h2><span>身份安全页 · 编辑资料页</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：Identity security 页，文字返回按钮</p><img src="evidence/R04-icon-button/before-security-1366.png" alt="改前安全页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：左箭头 44×44，悬停/聚焦显示 “Back to My Identity”</p><img src="evidence/R04-icon-button/after-security-1366.png" alt="改后安全页"></div>
+    </div>
+    <div class="pair" style="margin-top:14px">
+      <div class="shot"><p class="cap"><em>改前</em>：编辑资料页，文字 Back</p><img src="evidence/R04-icon-button/before-edit-1366.png" alt="改前编辑页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：箭头图标；Choose image 描边减重</p><img src="evidence/R04-icon-button/after-edit-1366.png" alt="改后编辑页"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 中文与手机</h2><span>zh · 390×844</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>中文</em>：我的身份 / 编辑资料 / 查看公开身份，图标与提示随语言切换</p><img src="evidence/R04-icon-button/after-zh-1366.png" alt="中文身份页"></div>
+      <div class="shot solo" style="max-width:none"><p class="cap"><em>390 宽</em>：图标与按钮不换行、不遮挡标题</p><img src="evidence/R04-icon-button/after-mobile-390.png" alt="手机身份页" style="max-width:390px"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 逐项验收</h2><span>对应方案页 A1–A8</span></div>
+    <table class="acc">
+      <tr><th>编号</th><th>目标</th><th>结果</th><th>证据</th></tr>
+      <tr><td>A1</td><td>身份页只剩锁图标，悬停/聚焦出 “Identity security”</td><td class="ok">通过</td><td>§1、§2 截图；聚焦与悬停均实测出 Tooltip</td></tr>
+      <tr><td>A2</td><td>返回入口为箭头图标，提示对应文字，点击回原页</td><td class="ok">通过</td><td>§3 截图；点击实测回到 My Identity</td></tr>
+      <tr><td>A3</td><td>B 类按钮文案与位置不变，描边 1px</td><td class="ok">通过</td><td>计算样式：<code>1px rgb(143,143,143)</code>、<code>15px/500</code></td></tr>
+      <tr><td>A4</td><td>B 类描边对比度 ≥ 3:1</td><td class="ok">通过</td><td>rgb(143,143,143) 对白底 3.03:1；深色 rgb(109,109,109) 约 3.0:1</td></tr>
+      <tr><td>A5</td><td>主行动按钮不变</td><td class="ok">通过</td><td>Connect Wallet / Rotate signing key 截图未变</td></tr>
+      <tr><td>A6</td><td>命中区 44×44、Tab 顺序、Enter/Space</td><td class="warn">部分</td><td>44×44 已核对；Tab 顺序与 Enter/Space 待人工复核</td></tr>
+      <tr><td>A7</td><td>390 宽不换行、不遮挡</td><td class="ok">通过</td><td>§4 手机截图</td></tr>
+      <tr><td>A8</td><td>中英切换正确</td><td class="ok">通过</td><td>§4 中文截图；提示与 aria-label 随 t() 切换</td></tr>
+      <tr><td>A9</td><td>次按钮文字在 44px 内垂直居中</td><td class="ok">通过</td><td>修复前上下 1/7（偏上 3px）→ 修复后 4/4；中文、手机、欢迎页同为 4/4 或 2/2（提交 <code>a1ac32d</code>）</td></tr>
+    </table>
+    <ul class="notes">
+      <li><b>图标一致性</b>：所有返回入口共用同一个 <code>UiIcon ArrowLeft</code>（S2 ArrowSize400 掩膜）；身份安全统一用 S2 <code>Lock</code>，尺寸均为 20×20。</li>
+      <li><b>文字居中</b>：S2 按钮默认 <code>align-items:baseline</code>，字级覆盖为 15px 后文字上移 3px；已对 <code>.btn-soft</code> 改为 <code>align-items:center</code>，只影响垂直位置，不改描边、字号与宽度。</li>
+      <li><b>未改</b>：工件页、内容页等身份闭环以外的同类按钮，等确认后再单独一轮。</li>
+      <li><b>未验证</b>：读屏实际播报、320 宽、工作区以外的浏览器组合。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口</h2><span>代理验证结果，待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4315/" target="_blank" rel="noreferrer">原型预览（4315）</a>
+      <a href="http://127.0.0.1:4315/#/identity" target="_blank" rel="noreferrer">My Identity</a>
+      <a href="http://127.0.0.1:4315/design-proposal-identity-buttons-20261202-174900.html" target="_blank" rel="noreferrer">已确认方案</a>
+      <a href="http://127.0.0.1:4316/" target="_blank" rel="noreferrer">带评论的原型（4316）</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，等待用户视觉验收。改前证据来自 HEAD 构建，改后证据来自当前工作区构建。</p>
+  </section>
+
+</main>
+</body>
+</html>
