@@ -3,7 +3,7 @@
   "prototypeVersion": "v0.4.0-r11",
   "baseline": "f789d60 / v0.4.0-r10",
   "contentVersion": "v0.4.0",
-  "verifiedAt": "2026-12-08T21:53:00+08:00",
+  "verifiedAt": "2026-12-08T23:03:52+08:00",
   "build": {
     "command": "npm run build && npm run check",
     "result": "passed",
@@ -44,6 +44,20 @@
     "privateWorkspace": "#/artifacts remains 1120px with workspace switcher and prototype control",
     "relationshipListBack": "history.back restores scroll 200px and does not add history entry",
     "missingFields320": "ready state, five tabs, 44px actions, no horizontal overflow",
+    "buttonCenter": {
+      "rootCause": "S2 primary Button used align-items: baseline; .btn-soft secondary buttons were already centered",
+      "fix": ".ow-control align-items: center !important",
+      "desktop": {
+        "followVerticalGap": [11, 11],
+        "addFriendVerticalGap": [13, 13],
+        "loadMoreVerticalGap": [9, 9]
+      },
+      "mobile320": {
+        "followVerticalGap": [11, 11],
+        "addFriendVerticalGap": [13, 13]
+      },
+      "privateWorkspaceSpotCheck": "Connect Wallet, My Identity, Explore a sample Artifact, Interactive prototype all centered"
+    },
     "accessibility": {
       "tool": "axe-core 4.12.1",
       "tags": "wcag2a,wcag2aa",

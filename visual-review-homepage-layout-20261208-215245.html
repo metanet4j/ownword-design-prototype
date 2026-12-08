@@ -84,7 +84,20 @@
   </section>
 
   <section>
-    <div class="section-head"><h2>4. 目标核验</h2><span>A1–A6</span></div>
+    <div class="section-head"><h2>4. 按钮文字居中修正</h2><span>R13 交付后反馈</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>修正前</em>：Follow / Load more 使用 baseline，文字向上偏</p><img src="evidence/R13-homepage-layout/after-desktop-1440.png" alt="按钮居中修正前"><a href="evidence/R13-homepage-layout/after-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>修正后</em>：共用按钮统一 align-items:center</p><img src="evidence/R13-homepage-layout/after-button-center-desktop-1440.png" alt="按钮居中修正后"><a href="evidence/R13-homepage-layout/after-button-center-desktop-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>根因：S2 主按钮默认 <code>align-items: baseline</code>；Follow 文字上下间距为 9/13px，Load more 同为 9/9px 但基线对齐。</li>
+      <li>修复：<code>.ow-control</code> 统一 <code>align-items:center !important</code>；Follow 实测上下 11/11px，Load more 上下 9/9px。</li>
+      <li>320px 下 Follow / Add friend 仍为 44px，文字分别上下 11/11px 与 13/13px。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 目标核验</h2><span>A1–A6</span></div>
     <table class="acc">
       <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
       <tbody>
@@ -93,17 +106,18 @@
         <tr><td>A3</td><td>标识区不再像工具栏</td><td>背景透明，上下 1px 分隔线；编号、状态与详情保持紧凑</td><td class="ok">通过</td></tr>
         <tr><td>A4</td><td>摘要恢复正文层级</td><td>摘要 16px/1.55 正文色；元信息 12px；标题 20/18px</td><td class="ok">通过</td></tr>
         <tr><td>A5</td><td>手机五个筛选可见</td><td>320/390 均为 5 个 tab；320 TabList=288px；Audio 切换实际可用</td><td class="ok">通过</td></tr>
-        <tr><td>A6</td><td>关系操作符合基线</td><td>Follow/Add friend 44px；次按钮 1px rgb(143,143,143) 描边</td><td class="ok">通过</td></tr>
+        <tr><td>A6</td><td>关系操作符合基线</td><td>Follow/Add friend 44px；文字垂直居中；次按钮 1px rgb(143,143,143) 描边</td><td class="ok">通过</td></tr>
       </tbody>
     </table>
   </section>
 
   <section>
-    <div class="section-head"><h2>5. 操作验证与未验证范围</h2><span>代理验证</span></div>
+    <div class="section-head"><h2>6. 操作验证与未验证范围</h2><span>代理验证</span></div>
     <ul class="notes">
       <li><b>构建：</b><code>npm run build</code>、<code>npm run check</code> 通过；版本 <code>v0.4.0-r11</code>，S2 1.6.0 来源与预编译产物一致。</li>
       <li><b>公开壳层：</b>默认无演练入口；<code>?demo=1</code> 显示演练入口；私有 <code>#/artifacts</code> 仍为 1120px 工作区壳并显示演练入口。</li>
       <li><b>分享：</b>Copy link 点击后反馈 Copied，图标切换为 Checkmark。</li>
+      <li><b>按钮居中：</b>Follow / Load more 的主按钮基线对齐已修正；桌面与 320px 文字上下间距对称，私有工作台按钮抽查无回归。</li>
       <li><b>返回：</b>名单返回使用 history.back；实测滚动 200px 返回后仍为 200px，历史长度不增加。</li>
       <li><b>无障碍：</b>1440 与 320 的 axe-core 4.12.1 WCAG 2 A/AA 审计均为 0 violations、0 incomplete。</li>
       <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他页面的全量回归。</li>
@@ -111,7 +125,7 @@
   </section>
 
   <section>
-    <div class="section-head"><h2>6. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="section-head"><h2>7. 审阅入口与状态</h2><span>待用户验收</span></div>
     <div class="entry"><a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">本轮原型</a><a href="design-proposal-homepage-layout-20261208-213610.html">已确认方案</a><a href="evidence/R13-homepage-layout/">本轮截图证据</a><a href="evidence/R13-homepage-layout/verification.json">验证记录</a></div>
     <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A6 反馈。</p>
   </section>
