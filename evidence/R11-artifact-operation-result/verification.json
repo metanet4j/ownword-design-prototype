@@ -1,0 +1,66 @@
+{
+  "task": "R11 Artifact 操作结果页视觉优化",
+  "date": "2026-12-08",
+  "prototypeVersion": "v0.4.0-r9",
+  "contentVersion": "v0.3.0",
+  "designSystem": "@react-spectrum/s2@1.6.0",
+  "baselineCommit": "1b33d945568cd14cedbd918dfa47564099b049f0",
+  "checks": {
+    "init": {
+      "command": "./init.sh",
+      "result": "failed-known-existing",
+      "reason": "check-copy.cjs requires copy.js in Node without window; README documents this inherited script is not the current gate"
+    },
+    "build": {
+      "command": "npm run build",
+      "result": "passed"
+    },
+    "check": {
+      "command": "npm run check",
+      "result": "passed",
+      "details": "build source/hash, 143 model assertions, Content/Artifact/Homepage checks passed"
+    },
+    "version": {
+      "versionJson": "v0.4.0-r9",
+      "packageJson": "0.4.0-r9",
+      "buildManifest": "v0.4.0-r9",
+      "result": "passed"
+    },
+    "accessibility": {
+      "command": "agent-browser a11y --tags wcag2a,wcag2aa",
+      "result": "passed",
+      "axeCore": "4.12.1",
+      "violations": 0,
+      "incomplete": 0,
+      "passes": 22
+    }
+  },
+  "browser": {
+    "url": "http://127.0.0.1:4329/#/artifact-operation/3d57fe8d-409c-4767-a480-bacaba46dd9d",
+    "viewports": ["1440x1000", "390x844", "320x720"],
+    "locales": ["zh-CN"],
+    "themes": ["light", "dark"],
+    "states": ["bind-accepted", "create-ready", "unknown", "failed", "cancelled"],
+    "interactions": [
+      "transaction details disclosure expands",
+      "full BAP ID copy feedback displayed",
+      "View Artifact navigates to matching detail",
+      "Continue association navigates to valid Review"
+    ],
+    "metrics": {
+      "desktopTitle": "28px",
+      "desktopAssetName": "20px",
+      "desktopNumber": "44px",
+      "mobileNumber": "40px",
+      "primaryButton": "48px",
+      "scrollWidth390": 390,
+      "scrollWidth320": 320
+    },
+    "consoleErrors": 0
+  },
+  "unverified": [
+    "screen reader speech",
+    "Safari / Firefox",
+    "full regression of other Artifact states"
+  ]
+}
