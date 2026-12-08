@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact 工作台视觉优化 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1240px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-08 · R10</p>
+  <h1>Artifact 工作台视觉优化</h1>
+  <p class="lead">本轮按已确认方案优化 <b>#/artifacts</b>：工作台对齐全局内容轴，Current 摘要强化为编号、资产与关联身份的三栏主块，默认内容资产改为紧凑行，Set Current 改为明确的 accent 主操作。改前为 <code>d4cc970</code> / <code>v0.4.0-r7</code>，改后为 <code>v0.4.0-r8</code>，内容版本 <code>v0.3.0</code>。方案见 <a href="design-proposal-artifact-workspace-20261208-1915.html">design-proposal-artifact-workspace-20261208-1915.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面工作台：内容轴、Current 与紧凑行</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：960px 窄内容轴，Current 偏平，默认资产卡片留白多</p><img src="evidence/R10-artifact-workspace/before-desktop-1440.png" alt="改前桌面工作台"><a href="evidence/R10-artifact-workspace/before-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：1024px 实际内容轴，Current 40px 编号，默认资产行高约 103px</p><img src="evidence/R10-artifact-workspace/after-desktop-1440.png" alt="改后桌面工作台"><a href="evidence/R10-artifact-workspace/after-desktop-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>工作台左侧与 Logo 对齐于 <code>x=208</code>；全局容器仍为 1120px，Main 实际内容宽度为 1024px。</li>
+      <li>Current 编号实测 40px；资产名 20px；新增关联身份名称与可复制 BAP ID。</li>
+      <li>默认内容资产使用整行布局，实测行高 102.98px；上传图片资产继续使用现有卡片与预览。</li>
+      <li>Set Current 使用 accent 主按钮，查看详情保持 quiet 箭头，主次操作明确。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 手机排版</h2><span>390×844 / 320×720 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 390</em>：Current 摘要较高，默认资产为纵向卡片</p><img src="evidence/R10-artifact-workspace/before-mobile-390.png" alt="改前 390 工作台"><a href="evidence/R10-artifact-workspace/before-mobile-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 390</em>：Current 单栏分组，资产行保留状态与主操作</p><img src="evidence/R10-artifact-workspace/after-mobile-390.png" alt="改后 390 工作台"><a href="evidence/R10-artifact-workspace/after-mobile-390.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:360px"><p class="cap"><em>改后 · 320</em>：无横向溢出，主操作完整可达</p><img src="evidence/R10-artifact-workspace/after-mobile-320.png" alt="改后 320 工作台"><a href="evidence/R10-artifact-workspace/after-mobile-320.png">查看原图</a></div>
+    <ul class="notes"><li>390 与 320 的 <code>scrollWidth</code> 均等于视口宽度；320 下溢出元素计数为 0。</li></ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 中文与深色</h2><span>1440×1000 / 320×720 · zh-CN</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>中文浅色</em>：标签、身份与动作文案完整</p><img src="evidence/R10-artifact-workspace/after-zh-light-1440.png" alt="中文浅色工作台"><a href="evidence/R10-artifact-workspace/after-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>中文深色</em>：Current 表面与资产行层次清楚</p><img src="evidence/R10-artifact-workspace/after-zh-dark-1440.png" alt="中文深色工作台"><a href="evidence/R10-artifact-workspace/after-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>中文深色 · 320</em>：长标签与主按钮均可达</p><img src="evidence/R10-artifact-workspace/after-zh-dark-mobile-320.png" alt="中文深色 320 工作台"><a href="evidence/R10-artifact-workspace/after-zh-dark-mobile-320.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 既有状态与选择页</h2><span>正常 / 历史 / 空 / 错误 / 选择器</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>历史 Tab</em>：关联记录保持原有阅读结构</p><img src="evidence/R10-artifact-workspace/after-history-1440.png" alt="改后历史 Tab"><a href="evidence/R10-artifact-workspace/after-history-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>选择页</em>：仍使用卡片布局，未套用工作台紧凑行</p><img src="evidence/R10-artifact-workspace/after-selector-1440.png" alt="改后选择页"><a href="evidence/R10-artifact-workspace/after-selector-1440.png">查看原图</a></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>空态</em>：创建入口与说明保持完整</p><img src="evidence/R10-artifact-workspace/after-empty-1440.png" alt="改后空态"><a href="evidence/R10-artifact-workspace/after-empty-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>错误态</em>：重试入口与“不表示资产不存在”说明保留</p><img src="evidence/R10-artifact-workspace/after-error-1440.png" alt="改后错误态"><a href="evidence/R10-artifact-workspace/after-error-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 目标核验</h2><span>A1–A5</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>工作台内容轴与全局页头、页脚一致</td><td>工作台与 Logo 左侧均为 x=208；实际内容宽度 1024px</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>Current 摘要成为页首主块</td><td>编号 40px；资产名 20px；关联身份与 BAP ID 可见，复制反馈为 Copied</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>默认内容资产更紧凑，图片资产保留卡片</td><td>工作台 2 个默认资产为 row，实测行高 102.98px；选择页 row=0、card=2</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>卡片主操作明确</td><td>Set Current 为 accent；查看详情为 quiet 箭头；点击后进入有效 Review</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>既有状态与选择页不回归</td><td>历史、空、错误、选择器均通过；320px 溢出元素为 0；控制台无 error</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 验证与未验证</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；版本 <code>v0.4.0-r8</code>，S2 1.6.0 来源与预编译产物一致。</li>
+      <li><b>浏览器：</b>Current BAP ID 复制、历史 Tab、选择页、Set Current 进入 Review；1440/390/320；中英浅色与中文深色；控制台无 error。</li>
+      <li><b>开工检查：</b><code>./init.sh</code> 被仓库已记录的旧 <code>check-copy.cjs</code> 阻断（Node 环境缺少 <code>window</code>）；本轮使用 README 指定的现行 <code>npm run check</code> 门禁。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他 Artifact 状态的全量回归。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4329/#/artifacts">本轮原型</a>
+      <a href="design-proposal-artifact-workspace-20261208-1915.html">已确认方案</a>
+      <a href="evidence/R10-artifact-workspace/">本轮截图证据</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A5 反馈。</p>
+  </section>
+</main>
+</body>
+</html>

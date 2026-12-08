@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact 工作台视觉优化 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .proposal{max-width:1240px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .proposal h3{font:600 15px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:90ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .authorization{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.spec th,table.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.spec th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .mock-app{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .mock-top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--s2d-border);font-size:13px;color:var(--s2d-text-muted)}
+  .mock-brand{display:flex;align-items:center;gap:8px;color:var(--s2d-text);font-weight:700}
+  .mock-brand img{width:28px;height:28px}
+  .mock-main{max-width:1120px;margin:auto;padding:24px 0 40px;display:grid;gap:24px}
+  .mock-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mock-title{font:600 28px/1.3 var(--s2d-font-family);margin:0}
+  .mock-button{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:1px solid var(--s2d-border);border-radius:20px;background:var(--s2d-background);color:var(--s2d-text);font:600 15px/1 var(--s2d-font-family)}
+  .mock-button.primary{background:var(--s2d-accent);border-color:var(--s2d-accent);color:#fff}
+  .mock-current{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px;padding:24px;border:1px solid var(--s2d-border);border-radius:16px;background:var(--s2d-layer-raised)}
+  .mock-label{font-size:12px;font-weight:650;color:var(--s2d-text-muted);margin:0 0 8px}
+  .mock-number-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mock-number{font:600 40px/1 var(--s2d-font-family);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mock-status{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--s2d-text-muted)}
+  .mock-dot{width:7px;height:7px;border-radius:50%;background:var(--s2d-positive)}
+  .mock-dot.pending{background:var(--s2d-text-muted)}
+  .mock-name{font:500 20px/1.4 var(--s2d-font-family);margin:0 0 10px;color:var(--s2d-text)}
+  .mock-associated{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--s2d-text-muted);font-size:13px}
+  .mock-associated code{font-family:var(--s2d-font-mono);font-size:12px}
+  .mock-tabs{display:flex;align-items:center;gap:28px;min-height:48px;border-bottom:1px solid var(--s2d-border);font-size:15px}
+  .mock-tab{padding:14px 0;border-bottom:2px solid transparent;color:var(--s2d-text-muted)}
+  .mock-tab.active{border-color:var(--s2d-text);color:var(--s2d-text);font-weight:600}
+  .mock-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--s2-gray-100);font-size:12px;color:var(--s2d-text-muted)}
+  .mock-list{display:grid;gap:12px}
+  .mock-row{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) auto;align-items:center;gap:24px;padding:16px 20px;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2d-layer)}
+  .mock-row .mock-number{font-size:28px}
+  .mock-row .mock-name{margin:0;font-size:16px;font-weight:400;color:var(--s2d-text-muted)}
+  .mock-row-actions{display:flex;align-items:center;gap:8px}
+  .mock-chevron{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--s2d-text-muted);font-size:22px}
+  .mock-mobile{max-width:390px;margin:auto}
+  .mock-mobile .mock-top{padding:0 20px}
+  .mock-mobile .mock-main{padding:20px;gap:16px}
+  .mock-mobile .mock-title{font-size:24px}
+  .mock-mobile .mock-current{grid-template-columns:1fr;gap:16px;padding:20px}
+  .mock-mobile .mock-current>.mock-button{justify-self:start}
+  .mock-mobile .mock-row{grid-template-columns:1fr;gap:12px;padding:16px}
+  .mock-mobile .mock-row-actions{justify-content:space-between}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}.mock-top{padding-inline:20px}.mock-main{padding-inline:20px}.mock-current{grid-template-columns:1fr}.mock-current>.mock-button{justify-self:start}.mock-row{grid-template-columns:1fr}.mock-row-actions{justify-content:space-between}}
+</style>
+</head>
+<body class="s2">
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-08 · R10</p>
+  <h1>Artifact 工作台视觉优化</h1>
+  <p class="lead">优化 <b>#/artifacts</b> 已连接工作台：统一内容轴，强化 Current 摘要，默认内容资产改为紧凑行，并明确每张资产卡的主操作。保留 S2 1.6.0、现有业务文案、数据与签名流程。</p>
+  <div class="authorization"><b>执行依据：</b>用户 2026-12-08 回复“你改一下”，确认执行前轮评审所列前四项。本方案页记录目标、规格与验收口径，不重复索取许可。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题与范围</h2><span>My Artifacts workspace</span></div>
+    <ul class="notes">
+      <li><b>内容轴不一致：</b>全局页头、页脚为 1120px 容器（内容区 1024px），工作台为 960px，标题相对全局内容轴内缩 32px。</li>
+      <li><b>Current 层级偏平：</b>编号 28px，与页面标题同号；资产名 16px 灰色，关联身份没有出现在摘要中。</li>
+      <li><b>默认资产卡片偏空：</b>默认内容没有预览，卡片仍高 199px，标题与操作之间留白明显。</li>
+      <li><b>主操作不够集中：</b>Review &amp; Set Current 与查看入口同时出现，缺少明确视觉主次。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 桌面：当前与拟议效果</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：960px 窄内容轴，Current 像提示条，卡片留白多</p><img src="evidence/R10-artifact-workspace/before-desktop-1440.png" alt="改前 Artifact 工作台"></div>
+      <div class="shot">
+        <p class="cap"><em>拟议</em>：1120px 内容轴，Current 成主块，默认资产为紧凑行</p>
+        <div class="mock-app">
+          <div class="mock-top"><span class="mock-brand"><img src="brand/ownword-mark.svg" alt="">ownword</span><span>My Artifacts</span></div>
+          <div class="mock-main">
+            <div class="mock-title-row"><h3 class="mock-title">My Artifacts</h3><span class="mock-button">＋ Create Artifact</span></div>
+            <div class="mock-current">
+              <div><p class="mock-label">Current Inscription Number</p><div class="mock-number-row"><strong class="mock-number">165</strong><span class="mock-status"><span class="mock-dot"></span>Stable</span></div></div>
+              <div><h3 class="mock-name">A place to stand</h3><div class="mock-associated"><span>Associated identity · Avery</span><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div></div>
+              <span class="mock-button">View Artifact</span>
+            </div>
+            <div class="mock-tabs"><span class="mock-tab active">Held by this wallet<span class="mock-count">3</span></span><span class="mock-tab">Previously linked<span class="mock-count">1</span></span></div>
+            <div class="mock-list">
+              <div class="mock-row"><div><div class="mock-number-row"><strong class="mock-number">2048</strong><span class="mock-status"><span class="mock-dot pending"></span>Not yet stable · 5/6</span></div></div><h3 class="mock-name">The quiet horizon</h3><div class="mock-row-actions"><span class="mock-button primary">Review &amp; Set Current</span><span class="mock-chevron">›</span></div></div>
+              <div class="mock-row"><div><div class="mock-number-row"><strong class="mock-number">4096</strong><span class="mock-status"><span class="mock-dot"></span>Stable</span></div></div><h3 class="mock-name">An earlier chapter</h3><div class="mock-row-actions"><span class="mock-button primary">Review &amp; Set Current</span><span class="mock-chevron">›</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 窄屏：拟议效果</h2><span>390×844 · en · light</span></div>
+    <div class="shot" style="max-width:420px">
+      <p class="cap"><em>拟议</em>：Current 上下分组，资产行保留编号、状态、名称与主操作</p>
+      <div class="mock-app mock-mobile">
+        <div class="mock-top"><span class="mock-brand"><img src="brand/ownword-mark.svg" alt="">ownword</span><span>My Artifacts</span></div>
+        <div class="mock-main">
+          <div class="mock-title-row"><h3 class="mock-title">My Artifacts</h3><span class="mock-button">＋ Create</span></div>
+          <div class="mock-current">
+            <div><p class="mock-label">Current Inscription Number</p><div class="mock-number-row"><strong class="mock-number">165</strong><span class="mock-status"><span class="mock-dot"></span>Stable</span></div></div>
+            <div><h3 class="mock-name">A place to stand</h3><div class="mock-associated"><span>Associated identity · Avery</span><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div></div>
+            <span class="mock-button">View Artifact</span>
+          </div>
+          <div class="mock-tabs"><span class="mock-tab active">Held by this wallet<span class="mock-count">3</span></span><span class="mock-tab">Previously linked<span class="mock-count">1</span></span></div>
+          <div class="mock-list">
+            <div class="mock-row"><div><div class="mock-number-row"><strong class="mock-number">2048</strong><span class="mock-status"><span class="mock-dot pending"></span>Not yet stable · 5/6</span></div></div><h3 class="mock-name">The quiet horizon</h3><div class="mock-row-actions"><span class="mock-button primary">Review &amp; Set Current</span><span class="mock-chevron">›</span></div></div>
+            <div class="mock-row"><div><div class="mock-number-row"><strong class="mock-number">4096</strong><span class="mock-status"><span class="mock-dot"></span>Stable</span></div></div><h3 class="mock-name">An earlier chapter</h3><div class="mock-row-actions"><span class="mock-button primary">Review &amp; Set Current</span><span class="mock-chevron">›</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 规格与验收</h2><span>A1–A5</span></div>
+    <table class="spec">
+      <thead><tr><th>编号</th><th>确认目标</th><th>实现口径</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>工作台内容轴与全局页头、页脚一致</td><td>仅 <code>#/artifacts</code> 列表使用全局 main 内容轴（1120px 容器，实际内容 1024px）；创建、Review、详情与查找页保持原阅读宽度</td></tr>
+        <tr><td>A2</td><td>Current 摘要成为页首主块</td><td>编号 40px/600；资产名 20px/500；补充关联身份名称与可复制 BAP ID；桌面三栏、手机单栏</td></tr>
+        <tr><td>A3</td><td>默认内容资产更紧凑，图片资产保留卡片</td><td>工作台默认内容使用整行布局，桌面目标高度不超过 104px；上传图片仍使用现有卡片与预览</td></tr>
+        <tr><td>A4</td><td>卡片主操作明确</td><td>Set Current 使用 accent 主按钮；查看详情保持 quiet 图标；禁用与资格原因不变</td></tr>
+        <tr><td>A5</td><td>既有状态与选择页不回归</td><td>空态、错误态、历史 Tab、选择器、320px 无横向溢出；中英浅色与中文深色保持可读</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>设计自评：</b>内容轴统一服务秩序；Current 三栏表达编号、对象与身份关系；紧凑行减少无预览资产的无效留白；单一 accent 操作强化动作层级。未新增配色、组件或装饰。</li>
+      <li><b>验证范围：</b>工作台正常、空、错误、历史 Tab；1440/390/320；中英浅色与中文深色；Current 复制、Set Current 入口、查看详情与选择页入口。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>本机预览</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4329/#/artifacts">当前原型</a>
+      <a href="visual-review-artifact-workspace-20261208-1925.html">本轮对照页</a>
+      <a href="evidence/R10-artifact-workspace/">本轮截图证据</a>
+    </div>
+    <p class="status">状态：已按确认方案实施并完成代理验证，待用户视觉验收。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "name": "ownword-official-s2-prototype",
-  "version": "0.4.0-r7",
+  "version": "0.4.0-r8",
   "private": true,
   "scripts": {
     "build": "node build-prototype.mjs",
