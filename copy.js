@@ -257,7 +257,9 @@ Object.assign(window.OwnwordCopy.zh, {
 });
 
 Object.assign(window.OwnwordCopy.en, {
+  "artifactReviewExpiredTitle": "Review expired",
   "artifactReviewExpired": "The review is out of date. Check the latest information and review again.",
+  "artifactCurrentChange": "Current change",
   "artifactUnresolved": "An earlier operation needs verification. Query its result before starting another.",
   "artifactJournalFailed": "The operation record could not be saved. Nothing new will be submitted. If already submitted, query the original operation.",
   "artifactSignatureMismatch": "The signature does not belong to the operation BAP ID. Nothing was submitted.",
@@ -318,7 +320,9 @@ Object.assign(window.OwnwordCopy.en, {
   "artifactEligibility-not-owned": "The current wallet does not control this output."
 });
 Object.assign(window.OwnwordCopy.zh, {
+  "artifactReviewExpiredTitle": "确认已失效",
   "artifactReviewExpired": "确认内容已过期，请读取最新信息后重新确认。",
+  "artifactCurrentChange": "当前变化",
   "artifactUnresolved": "此前操作的结果待核实，请先查询，不能再次提交。",
   "artifactJournalFailed": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
   "artifactSignatureMismatch": "签名不属于操作 BAP ID，未提交交易。",
@@ -682,10 +686,10 @@ Object.assign(window.OwnwordCopy.en,{artifactTransferPendingTitle:'Transfer rece
 Object.assign(window.OwnwordCopy.zh,{artifactTransferPendingTitle:'转移已接收',artifactTransferVerifiedTitle:'转移已核实'});
 
 Object.assign(window.OwnwordCopy.en,{
-  artifactHistoryHelp:'About previous associations',artifactHistoryHelpBody:'Records of earlier associations. An Artifact may still be held by this wallet.',artifactAssociationHelp:'About this association',artifactActionHelp:'What changes?',artifactSignatureHelp:'About the signature',artifactConfirmationHelp:'About confirmations',artifactTransactionDetails:'Transaction details',artifactReplacing:'Replaces the current Inscription Number',artifactTransferConsequence:'You will transfer control of this Artifact to the recipient.',artifactRemoveConsequence:'This Inscription Number will no longer point to your identity.',artifactCreationHelp:'About creating an Artifact',artifactAddressHelp:'Address requirements',artifactTransferHelp:'About this transfer'
+  artifactHistoryHelp:'About previous associations',artifactHistoryHelpBody:'Records of earlier associations. An Artifact may still be held by this wallet.',artifactAssociationHelp:'About this association',artifactActionHelp:'What changes?',artifactSignatureHelp:'About the signature',artifactConfirmationHelp:'About confirmations',artifactTransactionDetails:'Transaction details',artifactTransferConsequence:'You will transfer control of this Artifact to the recipient.',artifactRemoveConsequence:'This Inscription Number will no longer point to your identity.',artifactCreationHelp:'About creating an Artifact',artifactAddressHelp:'Address requirements',artifactTransferHelp:'About this transfer'
 });
 Object.assign(window.OwnwordCopy.zh,{
-  artifactHistoryHelp:'历史关联说明',artifactHistoryHelpBody:'记录曾经的身份关联。历史关联中的 Artifact 仍可能由当前钱包持有。',artifactAssociationHelp:'关联说明',artifactActionHelp:'操作说明',artifactSignatureHelp:'签名说明',artifactConfirmationHelp:'确认说明',artifactTransactionDetails:'交易详情',artifactReplacing:'替换当前铭文编号',artifactTransferConsequence:'转移后，此 Artifact 将由接收方控制。',artifactRemoveConsequence:'移除后，此铭文编号将不再指向你的身份。',artifactCreationHelp:'创建说明',artifactAddressHelp:'地址要求',artifactTransferHelp:'转移说明'
+  artifactHistoryHelp:'历史关联说明',artifactHistoryHelpBody:'记录曾经的身份关联。历史关联中的 Artifact 仍可能由当前钱包持有。',artifactAssociationHelp:'关联说明',artifactActionHelp:'操作说明',artifactSignatureHelp:'签名说明',artifactConfirmationHelp:'确认说明',artifactTransactionDetails:'交易详情',artifactTransferConsequence:'转移后，此 Artifact 将由接收方控制。',artifactRemoveConsequence:'移除后，此铭文编号将不再指向你的身份。',artifactCreationHelp:'创建说明',artifactAddressHelp:'地址要求',artifactTransferHelp:'转移说明'
 });
 
 Object.assign(window.OwnwordCopy.en,{rotationCompleteStatus:'Completed',identitySecurity:'Identity security',rotateKey:'Rotate signing key',rotationReview:'Review signing key rotation',rotationBody:'Rotate the signing public key your wallet uses for this identity.',rotationImpact:'Authorize a new signing key for this identity. Your BAP ID and profile will not change.',rotationStableId:'Your BAP ID will not change.',rotationStableProfile:'Your profile, published words and relationships stay with this identity.',rotationHistory:'New signatures use the updated key. Earlier signatures are verified using the key that was valid when they were signed.',rotationAuthorize:'Authorize key rotation',rotating:'Rotating…',rotationCompleted:'Signing key rotated',rotationCompletedBody:'The signing public key has been updated for this identity.',rotationCancelled:'Rotation cancelled',rotationFailed:'Key rotation did not complete',rotationFailedBody:'The current signing key and identity are unchanged. Review the rotation before trying again.',signingKey:'Signing public key',signingKeyCurrent:'Current signing public key',signingKeyNext:'New signing public key',signingKeyFlow:'replaces the current key after authorization',signingKeyHint:'Your wallet signs for this identity with this key. Rotating replaces it; your BAP ID stays the same.',signingKeyUnavailable:'Signing public key unavailable',copySigningKeyCurrent:'Copy full current signing public key',copySigningKeyNext:'Copy full new signing public key',rotationUnchanged:'Unchanged'});

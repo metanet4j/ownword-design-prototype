@@ -47,22 +47,22 @@ function useArtifactOperations({store,identity,onAccountEvent}) {
 function ArtifactActionReview({review,data,t,failCopy,onSign,onBack,issue}) {
   const asset=review?.assetSnapshot||data.assets.find(a=>a.id===review?.assetId);
   const previous=data.assets.find(a=>a.id===OwnwordArtifactModel.current(data,review?.bapId)?.assetId);
-  if(!review||!asset)return <section className="artifact-page"><ArtifactBack t={t} onClick={onBack}/><h1 className="task-title" tabIndex="-1">{t('reviewExpired')}</h1></section>;
+  if(!review||!asset)return <section className="artifact-page artifact-action-expired" data-artifact-screen="action-expired"><div className="artifact-expired-state"><span className="artifact-expired-symbol" aria-hidden="true"><UiIcon name="InfoCircle"/></span><h1 className="task-title" tabIndex="-1">{t('artifactReviewExpiredTitle')}</h1><p>{t('artifactReviewExpired')}</p><Button variant="accent" data-action="artifact-expired-back" onClick={onBack}>{t('artifactBack')}</Button></div></section>;
   return <section className="artifact-page artifact-action-review" data-artifact-screen="action-review" data-review-kind={review.kind}>
-    <div className="page-heading title-with-help"><h1 className="task-title" tabIndex="-1">{t('artifactReview-'+review.kind)}</h1><ContextHelp label={t(review.kind==='bind'?'artifactAssociationHelp':'artifactActionHelp')}><p>{t('artifactImpact-'+review.kind)}</p>{review.kind==='bind'&&previous&&previous.id!==asset.id&&<p>{t('artifactOldCurrent')} {previous.name}</p>}<p>{t('artifactSignatureScope')}</p></ContextHelp></div>
+    <div className="artifact-action-heading"><ArtifactBack t={t} onClick={onBack}/><div className="page-heading title-with-help"><h1 className="task-title" tabIndex="-1">{t('artifactReview-'+review.kind)}</h1><ContextHelp label={t(review.kind==='bind'?'artifactAssociationHelp':'artifactActionHelp')}><p>{t('artifactImpact-'+review.kind)}</p>{review.kind==='bind'&&previous&&previous.id!==asset.id&&<p>{t('artifactOldCurrent')} {previous.name}</p>}<p>{t('artifactSignatureScope')}</p></ContextHelp></div></div>
     <div className={'artifact-compose-grid'+(asset.content.kind==='brand'?' artifact-compose-default':'')}>
       {asset.content.kind!=='brand'&&<ArtifactArt asset={asset} large t={t}/>}
-      <div className="artifact-review-copy"><div className="artifact-review-object"><NumberStatus asset={asset} t={t} compact={['stable','assigned'].includes(OwnwordArtifactModel.numberState(asset))} copyable failCopy={failCopy}/><h2>{asset.name}</h2></div>
+      <div className="artifact-review-copy"><div className="artifact-review-summary"><div className="artifact-review-object"><NumberStatus asset={asset} t={t} compact={['stable','assigned'].includes(OwnwordArtifactModel.numberState(asset))} copyable failCopy={failCopy}/><h2>{asset.name}</h2></div>
         <div className="artifact-review-identifiers">
           {review.kind==='transfer'&&<div className="artifact-review-recipient"><Identifier compact id={review.recipient} label={t('artifactRecipient')} copyLabel="artifactCopyFull" target="recipient" t={t} failCopy={failCopy}/><p className="hint">BSV Mainnet</p></div>}
           <Identifier compact id={review.bapId} t={t} failCopy={failCopy}/>
-        </div>
+          {review.kind==='bind'&&previous&&previous.id!==asset.id&&<div className="artifact-review-change"><span className="artifact-review-change-label">{t('artifactCurrentChange')}</span><span className="artifact-review-change-value"><span className="artifact-review-old">{previous.number??previous.name}</span><UiIcon name="ChevronRight"/><span className="artifact-review-new">{asset.number??asset.name}</span></span></div>}
+        </div></div>
         {review.kind==='transfer'&&<p>{t('artifactTransferConsequence')}</p>}
-        {review.kind==='bind'&&previous&&previous.id!==asset.id&&<div className="artifact-replacement"><span>{t('artifactReplacing')}</span><strong>{previous.number??previous.name}</strong></div>}
         {review.kind==='remove'&&<p>{t('artifactRemoveConsequence')}</p>}
 
         <details className="artifact-proof artifact-review-details"><summary>{t('artifactTransactionDetails')}</summary><div className="artifact-proof-body"><Identifier id={asset.id} label="Inscription ID" copyLabel="artifactCopyFull" target="review-inscription" t={t} failCopy={failCopy}/>{review.kind==='transfer'&&<Identifier id={review.outpoint} label="Current Outpoint" copyLabel="artifactCopyFull" target="review-output" t={t} failCopy={failCopy}/>}</div></details>
-        {issue&&<p className="field-error" role="alert">{t(issue)}</p>}<div className="action-row"><BackButton onClick={onBack}>{t('back')}</BackButton><Button variant="accent" data-action="artifact-action-sign" onClick={onSign}>{t('artifactSign-'+review.kind)}</Button></div>
+        {issue&&<p className="field-error" role="alert">{t(issue)}</p>}<div className="action-row artifact-review-actions"><Button variant="accent" data-action="artifact-action-sign" UNSAFE_style={{minHeight:48}} onClick={onSign}>{t('artifactSign-'+review.kind)}</Button></div>
       </div>
     </div>
   </section>;

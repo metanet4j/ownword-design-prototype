@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Action Review 视觉优化 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:88ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:860px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-08 · R09</p>
+  <h1>Artifact Action Review 视觉优化</h1>
+  <p class="lead">本轮按已确认方案优化 <b>#/artifact-action</b>：强化铭文编号与资产名称层级，把 Review 摘要收成整体，明确 Current 从 <b>165 → 2048</b> 的替换关系，返回移到标题前，底部只保留 48px 主操作；同时改善手机标识排版、交易详情 disclosure 和直接访问过期态。改前为 <code>6c325d1</code> / <code>v0.4.0-r6</code>，改后为 <code>v0.4.0-r7</code>。方案见 <a href="design-proposal-artifact-action-review-20261208-1805.html">design-proposal-artifact-action-review-20261208-1805.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面 Review：层级与摘要</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：标题与编号同字号，摘要直接浮在背景上</p><img src="evidence/R09-artifact-action-review/before-desktop-1440.png" alt="改前桌面 Review"><a href="evidence/R09-artifact-action-review/before-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：编号 44px，名称 20px，摘要 24px 内边距</p><img src="evidence/R09-artifact-action-review/after-desktop-1440.png" alt="改后桌面 Review"><a href="evidence/R09-artifact-action-review/after-desktop-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>铭文编号成为页面视觉主角；资产名称从 16px 灰色说明文字提升为 20px/500 对象标题。</li>
+      <li>单一摘要表面表达 Review 快照，内部按“对象 → BAP ID → Current 变化”排列。</li>
+      <li>返回移到标题前，底部只保留主按钮；主按钮实测 48px 高。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. Current 替换与交易详情</h2><span>关联 Review · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：原编号 165 藏在普通句子末尾</p><img src="evidence/R09-artifact-action-review/before-desktop-1440.png" alt="改前 Current 替换关系"><a href="evidence/R09-artifact-action-review/before-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：Current change 165 → 2048，旧值弱化、新值强调</p><img src="evidence/R09-artifact-action-review/after-details-1440.png" alt="改后交易详情展开"><a href="evidence/R09-artifact-action-review/after-details-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>交易详情改为整行 disclosure，chevron 右对齐；展开后 Inscription ID 保持完整复制。</li>
+      <li>实际点击展开、签名入口、取消授权与返回 My Artifacts 均通过；复制编号显示 “Copied”。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 手机排版</h2><span>390×844 / 320×700 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 390</em>：状态与 BAP ID 被动换行</p><img src="evidence/R09-artifact-action-review/before-mobile-390.png" alt="改前 390 Review"><a href="evidence/R09-artifact-action-review/before-mobile-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 390</em>：编号 40px，标识标签置顶，主按钮 48px</p><img src="evidence/R09-artifact-action-review/after-mobile-390.png" alt="改后 390 Review"><a href="evidence/R09-artifact-action-review/after-mobile-390.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:420px"><p class="cap"><em>改后 · 320</em>：BAP ID 标签与值分为两行，无横向溢出</p><img src="evidence/R09-artifact-action-review/after-mobile-320.png" alt="改后 320 Review"><a href="evidence/R09-artifact-action-review/after-mobile-320.png">查看原图</a></div>
+    <ul class="notes">
+      <li>390 与 320 的 <code>scrollWidth</code> 分别等于视口宽度；320 下 BAP ID 标签不再拆成 “BAP / ID”。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 中文与深色</h2><span>1440×1000 / 320×700 · zh-CN</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>中文浅色</em>：标题、标签与动作文案完整</p><img src="evidence/R09-artifact-action-review/after-zh-light-1440.png" alt="中文浅色 Review"><a href="evidence/R09-artifact-action-review/after-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>中文深色</em>：摘要表面与边框保持层次</p><img src="evidence/R09-artifact-action-review/after-zh-dark-1440.png" alt="中文深色 Review"><a href="evidence/R09-artifact-action-review/after-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>中文深色 · 320</em>：长标签与主按钮均可达</p><img src="evidence/R09-artifact-action-review/after-zh-dark-mobile-320.png" alt="中文深色 320 Review"><a href="evidence/R09-artifact-action-review/after-zh-dark-mobile-320.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 直接访问过期态</h2><span>1440×1000 · en / zh-CN</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：长标题 + 返回图标，页面接近空白</p><img src="evidence/R09-artifact-action-review/before-expired-en-1440.png" alt="改前过期态"><a href="evidence/R09-artifact-action-review/before-expired-en-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：短标题 + 说明 + 明确返回动作</p><img src="evidence/R09-artifact-action-review/after-expired-en-1440.png" alt="改后英文过期态"><a href="evidence/R09-artifact-action-review/after-expired-en-1440.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:720px"><p class="cap"><em>改后 · 中文</em>：确认已失效 / 返回我的 Artifact</p><img src="evidence/R09-artifact-action-review/after-expired-zh-1440.png" alt="改后中文过期态"><a href="evidence/R09-artifact-action-review/after-expired-zh-1440.png">查看原图</a></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 目标核验</h2><span>A1–A7</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>编号与资产名称形成清晰层级</td><td>编号 44px/600；名称 20px/500；标题 28px</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>Review 摘要成为整体</td><td>单一 16px 圆角表面、24px 内边距，包含对象、BAP ID 与 Current 变化</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>Current 替换关系一眼可读</td><td>定义行显示 165 → 2048；旧值删除线、灰色，新值强调</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>动作区更集中</td><td>标题前返回 44×44；底部仅主按钮，实测 48px 高</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>手机排版稳定</td><td>390/320 无横向溢出；BAP ID 标签置顶；主按钮 48px</td><td class="ok">通过</td></tr>
+        <tr><td>A6</td><td>交易详情更像可操作控件</td><td>整行 disclosure、chevron 右对齐；展开与焦点样式生效</td><td class="ok">通过</td></tr>
+        <tr><td>A7</td><td>过期态有完成度</td><td>中英文均为短标题、说明与 Back to My Artifacts 主按钮</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 验证与未验证</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；版本 <code>v0.4.0-r7</code>，S2 1.6.0 来源与预编译产物一致。</li>
+      <li><b>浏览器：</b>有效关联 Review、交易详情展开、签名授权弹窗、取消、返回、编号复制；1440/390/320；中英浅色与中文深色；控制台无 error。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他 Artifact 状态的全量回归。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>8. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4329/#/artifact-action">本轮原型</a>
+      <a href="design-proposal-artifact-action-review-20261208-1805.html">已确认方案</a>
+      <a href="evidence/R09-artifact-action-review/">本轮截图证据</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A7 反馈；直接打开原型链接会进入过期态，可从 My Artifacts 选择一项资产后进入有效 Review。</p>
+  </section>
+</main>
+</body>
+</html>
