@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact 工作台卡片/列表双模式 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1240px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-08 · R12</p>
+  <h1>Artifact 工作台卡片/列表双模式</h1>
+  <p class="lead">本轮为 <b>#/artifacts</b> 增加卡片与列表两种浏览方式：卡片默认，列表用于快速扫描；视图选择通过 <code>ownword-artifact-view</code> 保存，刷新后保留。改前为 <code>110edc7</code> / <code>v0.4.0-r9</code>，改后为 <code>v0.4.0-r10</code>，内容版本 <code>v0.3.0</code>。方案见 <a href="design-proposal-artifact-view-modes-20261208-2005.html">design-proposal-artifact-view-modes-20261208-2005.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面：默认卡片与列表切换</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：只有列表模式，没有视图切换</p><img src="evidence/R12-artifact-view-modes/before-list-desktop-1440.png" alt="改前列表模式"><a href="evidence/R12-artifact-view-modes/before-list-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 卡片</em>：默认卡片，工具栏提供卡片/列表切换</p><img src="evidence/R12-artifact-view-modes/after-card-desktop-1440.png" alt="改后卡片模式"><a href="evidence/R12-artifact-view-modes/after-card-desktop-1440.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px"><p class="cap"><em>改后 · 列表</em>：同一工具栏切换到紧凑行，编号、状态、名称与操作保持同轴</p><img src="evidence/R12-artifact-view-modes/after-list-desktop-1440.png" alt="改后列表模式"><a href="evidence/R12-artifact-view-modes/after-list-desktop-1440.png">查看原图</a></div>
+    <ul class="notes">
+      <li>首次进入默认 <code>card</code>；两个切换按钮均为 44×44，带 Tooltip 与 <code>aria-pressed</code>。</li>
+      <li>列表模式实测行高 102.98px；卡片模式保留现有预览与操作布局。</li>
+      <li>切换后 <code>localStorage['ownword-artifact-view']</code> 同步更新，刷新后仍为列表。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 图片资产与手机布局</h2><span>1440×1000 / 320×720</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>列表 · 图片资产</em>：72×54 缩略图，行高保持约 103px</p><img src="evidence/R12-artifact-view-modes/after-list-image-desktop-1440.png" alt="列表图片资产"><a href="evidence/R12-artifact-view-modes/after-list-image-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>卡片 · 320</em>：单列卡片，主操作完整可达</p><img src="evidence/R12-artifact-view-modes/after-card-mobile-320.png" alt="320 卡片模式"><a href="evidence/R12-artifact-view-modes/after-card-mobile-320.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:360px"><p class="cap"><em>列表 · 320</em>：切换工具换行，无横向溢出</p><img src="evidence/R12-artifact-view-modes/after-list-mobile-320.png" alt="320 列表模式"><a href="evidence/R12-artifact-view-modes/after-list-mobile-320.png">查看原图</a></div>
+    <ul class="notes"><li>320px 下 <code>scrollWidth=320</code>，溢出元素为 0；图片资产缩略图实测 72×54，原图正常解码。</li></ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 中文深色与选择页</h2><span>zh-CN · dark / selector</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>中文深色 · 卡片</em>：标签与选中态清楚</p><img src="evidence/R12-artifact-view-modes/after-card-zh-dark-1440.png" alt="中文深色卡片"><a href="evidence/R12-artifact-view-modes/after-card-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>中文深色 · 列表</em>：主操作与状态保持层次</p><img src="evidence/R12-artifact-view-modes/after-list-zh-dark-1440.png" alt="中文深色列表"><a href="evidence/R12-artifact-view-modes/after-list-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>选择页</em>：保持卡片，不显示视图切换</p><img src="evidence/R12-artifact-view-modes/after-selector-desktop-1440.png" alt="选择页保持卡片"><a href="evidence/R12-artifact-view-modes/after-selector-desktop-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 目标核验</h2><span>A1–A5</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>卡片默认，列表可切换</td><td>默认 card=2、row=0；切换按钮 44×44，aria-pressed 与 Tooltip 生效</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>卡片与列表完整表达资产</td><td>卡片保留现有布局；列表行高 102.98px；图片缩略图 72×54 且正常加载</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>视图选择刷新后保留</td><td>切换列表后 stored=list；刷新仍为 2 行、列表按钮 pressed=true</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>选择页与历史 Tab 不受影响</td><td>历史 Tab toggle=0；选择页 card=2、row=0、toggle=0；空态 toggle=0</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>响应式与主题稳定</td><td>1440/390/320、中文深色；320 溢出元素为 0；键盘 Enter 可切换</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验证与未验证</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；版本 <code>v0.4.0-r10</code>，S2 1.6.0 来源与预编译产物一致。</li>
+      <li><b>浏览器：</b>默认卡片、列表切换、刷新保留、键盘 Enter、历史 Tab、选择页、空态、图片缩略图；1440/390/320；中文深色；控制台无 error。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他 Artifact 状态的全量回归。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4329/#/artifacts">本轮原型</a><a href="design-proposal-artifact-view-modes-20261208-2005.html">已确认方案</a><a href="evidence/R12-artifact-view-modes/">本轮截图证据</a></div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A5 反馈。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -435,3 +435,18 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
 }
 
 .artifact-tab-content {padding-top:var(--s2-spacing-300);}
+
+/* R12: card/list view switch stays beside the list it controls. */
+.artifact-view-toggle{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-xl);background:var(--s2d-layer);flex-shrink:0;}
+.artifact-view-toggle .ow-control{width:44px;height:44px;min-width:44px;padding:0;}
+.artifact-card[data-artifact-layout="row"] .artifact-card-overview:has(>.artifact-art){grid-template-columns:minmax(0,1fr) 72px;}
+.artifact-card[data-artifact-layout="row"] .artifact-card-overview>.artifact-art{width:72px;height:54px;}
+@media(max-width:700px){
+ .artifact-card[data-artifact-layout="row"] .artifact-card-overview:has(>.artifact-art){grid-template-columns:minmax(0,1fr) 64px;}
+ .artifact-card[data-artifact-layout="row"] .artifact-card-overview>.artifact-art{width:64px;height:48px;}
+}
+@media(max-width:480px){
+ .artifact-tabs .section-tabs-heading{flex-wrap:wrap;gap:var(--s2-spacing-100);}
+ .artifact-tabs .section-tab-options{flex:1 1 100%;}
+ .artifact-tabs .artifact-view-toggle{margin-left:auto;}
+}

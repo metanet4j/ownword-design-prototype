@@ -742,4 +742,6 @@ Object.assign(window.OwnwordCopy.zh,{
 });
 
 Object.assign(window.OwnwordCopy.en,{readerMediaFailed:'Some media could not be loaded. The text and its source remain available.'});
+Object.assign(window.OwnwordCopy.en,{artifactViewMode:'Artifact view',artifactViewCards:'Card view',artifactViewList:'List view'});
+Object.assign(window.OwnwordCopy.zh,{artifactViewMode:'Artifact 视图',artifactViewCards:'卡片视图',artifactViewList:'列表视图'});
 Object.assign(window.OwnwordCopy.zh,{readerMediaFailed:'部分媒体暂时无法读取，正文及已知来源仍可阅读。'});
