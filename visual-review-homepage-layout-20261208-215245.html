@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开个人主页布局与排版 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1280px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-08 · R13</p>
+  <h1>公开个人主页布局与排版优化</h1>
+  <p class="lead">本轮把公开页从身份管理台调整为更轻的公开作品页：统一 960px 内容轴，简化页头页尾，恢复摘要正文层级，并让 320/390px 的五个筛选保持可见。改前为 <b>f789d60 / v0.4.0-r10</b>，改后为 <b>v0.4.0-r11</b>，内容版本 <b>v0.4.0</b>。方案见 <a href="design-proposal-homepage-layout-20261208-213610.html">已确认方案</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面：轻公开壳与单内容轴</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：工作区切换、双轴、14px 摘要</p><img src="evidence/R13-homepage-layout/before-desktop-1440.png" alt="改前桌面公开主页"><a href="evidence/R13-homepage-layout/before-desktop-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：查找/分享/外观、单轴、16px 摘要</p><img src="evidence/R13-homepage-layout/after-desktop-1440.png" alt="改后桌面公开主页"><a href="evidence/R13-homepage-layout/after-desktop-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>品牌、主页与页脚内容轴统一从 <code>x=288</code> 开始；公开路由页面轴为 960px。</li>
+      <li>直接访问无来源时不显示返回箭头；顶栏保留 Find identity、Copy link 与外观设置。</li>
+      <li>摘要实测 16px，元信息 12px；标识区移除灰底，改为上下细分隔线。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 手机：五个筛选可见</h2><span>320×720 / 390×844 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 320</em>：筛选收敛为下拉框</p><img src="evidence/R13-homepage-layout/before-mobile-320.png" alt="改前 320 像素主页"><a href="evidence/R13-homepage-layout/before-mobile-320.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 320</em>：五个标签整行显示</p><img src="evidence/R13-homepage-layout/after-mobile-320.png" alt="改后 320 像素主页"><a href="evidence/R13-homepage-layout/after-mobile-320.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:390px"><p class="cap"><em>改后 · 390</em>：首条作品仍在首屏内</p><img src="evidence/R13-homepage-layout/after-mobile-390.png" alt="改后 390 像素主页"><a href="evidence/R13-homepage-layout/after-mobile-390.png">查看原图</a></div>
+    <ul class="notes">
+      <li>320px 实测 <code>[role=tab]</code> 数量为 5，TabList 宽度 288px，五个标签均在视口内。</li>
+      <li>Follow / Add friend 实测高度均为 44px；Add friend 描边为 <code>1px rgb(143,143,143)</code>。</li>
+      <li>320px 首条作品标题区域从 y≈546 开始，仍在 720px 首屏内；页面无横向溢出。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 中文深色与缺资料边界</h2><span>zh-CN · dark / 320 · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 中文深色</em>：应用壳与双轴</p><img src="evidence/R13-homepage-layout/before-zh-dark-1440.png" alt="改前中文深色主页"><a href="evidence/R13-homepage-layout/before-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 中文深色</em>：轻壳层与正文层级</p><img src="evidence/R13-homepage-layout/after-zh-dark-1440.png" alt="改后中文深色主页"><a href="evidence/R13-homepage-layout/after-zh-dark-1440.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:320px"><p class="cap"><em>改后 · 缺资料 320</em>：回退、空态与筛选保持稳定</p><img src="evidence/R13-homepage-layout/after-missing-fields-320.png" alt="改后缺资料主页"><a href="evidence/R13-homepage-layout/after-missing-fields-320.png">查看原图</a></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 目标核验</h2><span>A1–A6</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>公开页使用单内容轴</td><td>960px 页面轴；品牌、主页、页脚内容均从 x=288 开始</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>公开页壳层更轻</td><td>工作区切换默认隐藏；查找/分享可用；直接访问无返回；演练仅 ?demo=1 显示</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>标识区不再像工具栏</td><td>背景透明，上下 1px 分隔线；编号、状态与详情保持紧凑</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>摘要恢复正文层级</td><td>摘要 16px/1.55 正文色；元信息 12px；标题 20/18px</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>手机五个筛选可见</td><td>320/390 均为 5 个 tab；320 TabList=288px；Audio 切换实际可用</td><td class="ok">通过</td></tr>
+        <tr><td>A6</td><td>关系操作符合基线</td><td>Follow/Add friend 44px；次按钮 1px rgb(143,143,143) 描边</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 操作验证与未验证范围</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code>、<code>npm run check</code> 通过；版本 <code>v0.4.0-r11</code>，S2 1.6.0 来源与预编译产物一致。</li>
+      <li><b>公开壳层：</b>默认无演练入口；<code>?demo=1</code> 显示演练入口；私有 <code>#/artifacts</code> 仍为 1120px 工作区壳并显示演练入口。</li>
+      <li><b>分享：</b>Copy link 点击后反馈 Copied，图标切换为 Checkmark。</li>
+      <li><b>返回：</b>名单返回使用 history.back；实测滚动 200px 返回后仍为 200px，历史长度不增加。</li>
+      <li><b>无障碍：</b>1440 与 320 的 axe-core 4.12.1 WCAG 2 A/AA 审计均为 0 violations、0 incomplete。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他页面的全量回归。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">本轮原型</a><a href="design-proposal-homepage-layout-20261208-213610.html">已确认方案</a><a href="evidence/R13-homepage-layout/">本轮截图证据</a><a href="evidence/R13-homepage-layout/verification.json">验证记录</a></div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A6 反馈。</p>
+  </section>
+</main>
+</body>
+</html>

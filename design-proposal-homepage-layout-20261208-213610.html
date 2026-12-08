@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开个人主页布局与排版 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .proposal{max-width:1280px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .authorization{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.spec th,table.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.spec th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .mock-shell{border:1px solid var(--s2d-border);background:var(--s2d-background);overflow:hidden}
+  .mock-bar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--s2d-border);font-size:13px;color:var(--s2d-text-muted)}
+  .mock-brand{display:flex;align-items:center;gap:8px;color:var(--s2d-text);font-weight:700}
+  .mock-brand img{width:28px;height:28px}
+  .mock-tools{display:flex;align-items:center;gap:12px}
+  .mock-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--s2d-border);border-radius:50%}
+  .mock-main{max-width:960px;margin:auto;padding:24px 32px 40px;display:grid;gap:24px}
+  .mock-profile{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+  .mock-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--s2-gray-100);color:var(--s2d-text);font:600 24px/1 var(--s2d-font-serif)}
+  .mock-name{font:600 40px/1.15 var(--s2d-font-serif);letter-spacing:-.02em;margin:0}
+  .mock-type{font-size:12px;color:var(--s2d-text-muted);margin-left:8px}
+  .mock-bio{font-size:16px;line-height:1.55;color:var(--s2d-text);margin:8px 0 0;max-width:60ch;white-space:pre-line}
+  .mock-actions{display:grid;justify-items:end;gap:8px}
+  .mock-buttons{display:flex;gap:8px}
+  .mock-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1px solid var(--s2-gray-500);border-radius:20px;background:var(--s2d-background);color:var(--s2d-text);font:600 15px/1 var(--s2d-font-family)}
+  .mock-button.primary{background:var(--s2d-accent);border-color:var(--s2d-accent);color:#fff}
+  .mock-counts{font-size:14px;color:var(--s2d-text-muted)}
+  .mock-identifiers{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--s2d-border);border-bottom:1px solid var(--s2d-border);font-size:14px}
+  .mock-id{display:flex;align-items:center;gap:8px;min-width:0}
+  .mock-id code{font-family:var(--s2d-font-mono);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mock-label{font-size:12px;color:var(--s2d-text-muted)}
+  .mock-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--s2d-border)}
+  .mock-section-title{font:600 20px/1.3 var(--s2d-font-family);margin:0}
+  .mock-tabs{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--s2d-text-muted)}
+  .mock-tab{min-height:44px;display:inline-flex;align-items:center;padding:0 4px;border-bottom:2px solid transparent}
+  .mock-tab.active{border-color:var(--s2d-text);color:var(--s2d-text);font-weight:600}
+  .mock-work{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--s2d-border)}
+  .mock-work.has-preview{grid-template-columns:minmax(0,1fr) 160px}
+  .mock-meta{font-size:12px;color:var(--s2d-text-muted);margin:0 0 6px}
+  .mock-work-title{font:600 20px/1.4 var(--s2d-font-serif);margin:0}
+  .mock-summary{font-size:16px;line-height:1.55;color:var(--s2d-text);margin:6px 0 0;max-width:68ch}
+  .mock-preview{width:160px;aspect-ratio:4/3;align-self:center;border-radius:8px;object-fit:cover;background:var(--s2-gray-100)}
+  .mock-mobile{max-width:320px;margin:24px auto 0;border:1px solid var(--s2d-border)}
+  .mock-mobile .mock-bar{padding-inline:16px}
+  .mock-mobile .mock-tools .mock-find{display:none}
+  .mock-mobile .mock-main{padding:16px 16px 32px;gap:16px}
+  .mock-mobile .mock-profile{grid-template-columns:56px minmax(0,1fr);gap:8px 12px}
+  .mock-mobile .mock-avatar{width:56px;height:56px;font-size:20px}
+  .mock-mobile .mock-name{font-size:32px}
+  .mock-mobile .mock-bio,.mock-mobile .mock-identifiers,.mock-mobile .mock-actions{grid-column:1/-1}
+  .mock-mobile .mock-actions{justify-items:start}
+  .mock-mobile .mock-identifiers{display:grid;gap:8px}
+  .mock-mobile .mock-identity-links{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mock-mobile .mock-section-head{display:block;padding-top:8px}
+  .mock-mobile .mock-tabs{gap:4px;justify-content:space-between}
+  .mock-mobile .mock-tab{padding-inline:4px;font-size:12px}
+  .mock-mobile .mock-work.has-preview{grid-template-columns:minmax(0,1fr) 96px}
+  .mock-mobile .mock-preview{width:96px}
+  .mock-mobile .mock-work-title{font-size:18px}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}.mock-profile{grid-template-columns:64px minmax(0,1fr)}.mock-actions,.mock-identifiers{grid-column:1/-1}.mock-actions{justify-items:start}.mock-section-head{display:block}.mock-tabs{margin-top:8px}}
+</style>
+</head>
+<body class="s2">
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-08 · R13</p>
+  <h1>公开个人主页布局与排版优化</h1>
+  <p class="lead">把公开页从“身份管理台”调整为更轻的公开作品页：统一内容轴，简化页头页尾，恢复摘要的正文层级，并让手机筛选保持可见。沿用绑定 <b>React Spectrum S2 1.6.0</b>，不新增配色、组件或装饰体系。</p>
+  <div class="authorization"><b>执行依据：</b>用户 2026-12-08 要求“按照你的建议改一版看看”。本方案记录已确认的布局、排版和公开页壳层范围，不重复索取许可。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 目标与范围</h2><span>Public identity homepage</span></div>
+    <ul class="notes">
+      <li><b>统一轴：</b>公开路由的顶栏、主页与页脚使用 960px 内容轴，消除 1120/960 双轴。</li>
+      <li><b>轻壳层：</b>公开页隐藏工作区切换与演练控制器，保留品牌、查找、分享和外观；直接访问无来源时不显示返回箭头。</li>
+      <li><b>排版：</b>摘要恢复 16px 正文色，类型/日期/版本降为 12px 辅助层。</li>
+      <li><b>手机：</b>320/390px 下五个筛选以整行标签呈现，保持 44px 命中区。</li>
+      <li><b>不涉及：</b>作者 Proof、身份可用性、公开数据源、生产 URL 与 SEO 契约。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 当前与拟议效果</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：应用壳、双内容轴、14px 摘要</p><img src="evidence/R13-homepage-layout/before-desktop-1440.png" alt="改前桌面公开主页"></div>
+      <div class="shot"><p class="cap"><em>拟议</em>：轻公开壳、单轴、正文级摘要</p>
+        <div class="mock-shell">
+          <div class="mock-bar"><span class="mock-brand"><img src="brand/ownword-mark.svg" alt="">ownword</span><span class="mock-tools"><span>Find identity</span><span class="mock-icon" aria-hidden="true">↗</span><span class="mock-icon" aria-hidden="true">◐</span></span></div>
+          <div class="mock-main">
+            <div class="mock-profile">
+              <div class="mock-avatar">MC</div>
+              <div><h3 class="mock-name">Maya Chen<span class="mock-type">Person</span></h3><p class="mock-bio">Thinking in systems. Writing with intention.
+Building a more human internet.</p></div>
+              <div class="mock-actions"><div class="mock-buttons"><span class="mock-button primary">Follow</span><span class="mock-button">Add friend</span></div><span class="mock-counts">1 Following · 1 Follower</span></div>
+              <div class="mock-identifiers"><span class="mock-id"><span class="mock-label">BAP ID</span><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><span class="mock-icon" aria-hidden="true">⧉</span></span><span>Inscription Number #165 · Stable　Details</span></div>
+            </div>
+            <div class="mock-section-head"><h3 class="mock-section-title">Published work</h3><div class="mock-tabs"><span class="mock-tab active">All</span><span class="mock-tab">Blog</span><span class="mock-tab">Images</span><span class="mock-tab">Video</span><span class="mock-tab">Audio</span></div></div>
+            <div class="mock-work"><div><p class="mock-meta">Blog · Oct 11, 2026 · Version 2</p><h4 class="mock-work-title">Your words deserve a home</h4><p class="mock-summary">A thought begins in a quiet place. A notebook. A margin. A line you return to. Publishing should keep that sense of ownership intact.</p></div></div>
+            <div class="mock-work has-preview"><div><p class="mock-meta">Images · Oct 10, 2026</p><h4 class="mock-work-title">Colour, held in a hand</h4></div><img class="mock-preview" src="fixtures/homepage/painted-hand.jpg" alt="拟议图片预览"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 手机拟议效果</h2><span>320×720 · en · light</span></div>
+    <div class="mock-mobile">
+      <div class="mock-bar"><span class="mock-brand"><img src="brand/ownword-mark.svg" alt="">ownword</span><span class="mock-tools"><span class="mock-icon" aria-hidden="true">↗</span><span class="mock-icon" aria-hidden="true">◐</span></span></div>
+      <div class="mock-main">
+        <div class="mock-profile">
+          <div class="mock-avatar">MC</div>
+          <div><h3 class="mock-name">Maya Chen<span class="mock-type">Person</span></h3></div>
+          <p class="mock-bio">Thinking in systems. Writing with intention.
+Building a more human internet.</p>
+          <div class="mock-identifiers"><span class="mock-id"><span class="mock-label">BAP ID</span><code>2FfJxP9rMWqeBZQ3KxL2…</code><span class="mock-icon" aria-hidden="true">⧉</span></span><span class="mock-identity-links"><span>#165 · Stable</span><span>Details</span></span></div>
+          <div class="mock-actions"><div class="mock-buttons"><span class="mock-button primary">Follow</span><span class="mock-button">Add friend</span></div><span class="mock-counts">1 Following · 1 Follower</span></div>
+        </div>
+        <div class="mock-section-head"><h3 class="mock-section-title">Published work</h3><div class="mock-tabs"><span class="mock-tab active">All</span><span class="mock-tab">Blog</span><span class="mock-tab">Images</span><span class="mock-tab">Video</span><span class="mock-tab">Audio</span></div></div>
+        <div class="mock-work"><div><p class="mock-meta">Blog · Oct 11, 2026 · Version 2</p><h4 class="mock-work-title">Your words deserve a home</h4><p class="mock-summary">A thought begins in a quiet place. A notebook. A margin. A line you return to.</p></div></div>
+        <div class="mock-work has-preview"><div><p class="mock-meta">Images · Oct 10, 2026</p><h4 class="mock-work-title">Colour, held in a hand</h4></div><img class="mock-preview" src="fixtures/homepage/painted-hand.jpg" alt="拟议手机图片预览"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 规格与验收</h2><span>A1–A6</span></div>
+    <table class="spec">
+      <thead><tr><th>编号</th><th>确认目标</th><th>实现口径</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>公开页使用单内容轴</td><td>公开路由设置 960px 页面轴；顶栏、main、页脚和主页对齐</td></tr>
+        <tr><td>A2</td><td>公开页壳层更轻</td><td>隐藏工作区切换；增加查找与分享；直接访问无来源时隐藏返回；演练入口仅 <code>?demo=1</code> 显示</td></tr>
+        <tr><td>A3</td><td>标识区不再像工具栏</td><td>移除灰底，使用上下细分隔线；编号与详情保持紧凑元信息</td></tr>
+        <tr><td>A4</td><td>摘要恢复正文层级</td><td>摘要 16px/1.55 正文色；元信息 12px 次要色；标题保持 20/18px</td></tr>
+        <tr><td>A5</td><td>手机五个筛选可见</td><td>TabList 占完整行宽，压缩间距与内边距，保持 44px 命中区</td></tr>
+        <tr><td>A6</td><td>关系操作符合触控与描边基线</td><td>Follow/Add friend 最小高度 44px；次按钮复用 <code>.btn-soft</code> 3:1 描边</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>设计自评：</b>单轴改善秩序；轻壳层让身份成为主体；摘要与元信息分层改善关系可感知；手机整行标签提升筛选发现；未新增装饰或第二设计系统。</li>
+      <li><b>验证范围：</b>1440/390/320、中英浅色与中文深色；直接访问、站内进入、分享复制、筛选切换、名单返回、演练入口显式开启。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>已实施 · 待验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">当前原型</a><a href="visual-review-homepage-layout-20261208-215245.html">本轮对照页</a><a href="evidence/R13-homepage-layout/baseline.json">基准记录</a></div>
+    <p class="status">状态：已按确认方案实施并完成代理验证，待用户视觉验收。</p>
+  </section>
+</main>
+</body>
+</html>
