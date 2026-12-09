@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开个人主页逐页优化 · 改后对照</title>
+<link rel="icon" href="brand/ownword-small.svg"><link rel="stylesheet" href="vendor/styles.css"><link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review{max-width:1280px;margin:auto;padding:40px 32px 96px}
+  h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  h2{font:600 19px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:96ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:38px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .section-head span{font-size:12px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .cap{font-size:12px;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .cap b{color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--s2d-border);text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--s2d-text-muted)}
+  .ok{color:var(--s2d-positive);font-weight:650;white-space:nowrap}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  .status{margin-top:12px;color:var(--s2d-text-muted);font-size:13px;line-height:1.7}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2"><main class="review">
+  <p class="eyebrow">改后对照 · 2026-12-09 · R15</p>
+  <h1>公开个人主页逐页优化</h1>
+  <p class="lead">本轮按 8 个公开子页面逐页实施，共完成 <b>23 个优化项</b>。改前为 <b>v0.4.0-r12</b>，改后为 <b>v0.4.0-r13</b>，内容版本 <b>v0.4.0</b>。沿用 Spectrum S2 1.6.0、现有 Token 与组件，不新增设计体系。</p>
+  <div class="entry"><a href="http://127.0.0.1:4316/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">当前公开主页</a><a href="http://127.0.0.1:4317/public-homepage-review-20261209-121925/">逐页方案总览</a><a href="evidence/R15-public-homepage/verification.json">验证记录</a></div>
+
+  <section><div class="section-head"><h2>1. 公开身份主页</h2><span>1440×1000 / 390×844</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 手机页头 364px，首条标题 y≈587</p><img src="evidence/R15-public-homepage/before/profile-390.png" alt="改前公开身份主页"><a href="evidence/R15-public-homepage/before/profile-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 页头 318px，首条标题 y≈533</p><img src="evidence/R15-public-homepage/after/profile-390.png" alt="改后公开身份主页"><a href="evidence/R15-public-homepage/after/profile-390.png">查看原图</a></div>
+    </div>
+    <ul class="notes"><li>压缩手机头像、姓名、简介、标识与关系操作间距。</li><li>未连接 Wallet 时增加关系操作提示；内容流显示“Showing 3 of 5”。</li></ul>
+  </section>
+
+  <section><div class="section-head"><h2>2. Following 名单</h2><span>评论 #15 · 1366×633</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · Following 状态与按钮换行错位</p><img src="evidence/R15-public-homepage/before/following-connected-1366.png" alt="改前 Following 操作区"><a href="evidence/R15-public-homepage/before/following-connected-1366.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 状态归位，Unfollow / Add friend 单行</p><img src="evidence/R15-public-homepage/after/following-connected-1366.png" alt="改后 Following 操作区"><a href="evidence/R15-public-homepage/after/following-connected-1366.png">查看原图</a></div>
+    </div>
+    <ul class="notes"><li>名单页使用紧凑页头，直接访问也返回所属公开主页。</li><li>Tab 显示人数；身份链接命中区 ≥44px；缺失资料改为 Unnamed identity。</li><li>空状态增加“Explore identities”。</li></ul>
+  </section>
+
+  <section><div class="section-head"><h2>3. Followers 名单</h2><span>1440×1000 / 390×844</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b></p><img src="evidence/R15-public-homepage/before/followers-1440.png" alt="改前 Followers 名单"><a href="evidence/R15-public-homepage/before/followers-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 紧凑页头、人数、44px 身份入口</p><img src="evidence/R15-public-homepage/after/followers-1440.png" alt="改后 Followers 名单"><a href="evidence/R15-public-homepage/after/followers-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes"><li>保留当前单行 Follow / Add friend 操作布局。</li><li>空状态增加“Share this profile”。</li></ul>
+  </section>
+
+  <section><div class="section-head"><h2>4. 博客阅读页</h2><span>390×844</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 版本栏与目录占用正文前空间</p><img src="evidence/R15-public-homepage/before/blog-390.png" alt="改前博客阅读页"><a href="evidence/R15-public-homepage/before/blog-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 版本信息并入元信息，目录吸顶展开</p><img src="evidence/R15-public-homepage/after/blog-390.png" alt="改后博客阅读页"><a href="evidence/R15-public-homepage/after/blog-390.png">查看原图</a></div>
+    </div>
+    <ul class="notes"><li>版本栏显示 Version X of N；历史版本保留 Historical version / View latest。</li><li>桌面保留右侧 On this page，手机目录并入工具栏浮层。</li></ul>
+  </section>
+
+  <section><div class="section-head"><h2>5. 图片详情页</h2><span>1440×1000</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 放大按钮与元信息分离</p><img src="evidence/R15-public-homepage/before/image-1440.png" alt="改前图片详情页"><a href="evidence/R15-public-homepage/before/image-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 放大按钮贴近图片，元信息成组</p><img src="evidence/R15-public-homepage/after/image-1440.png" alt="改后图片详情页"><a href="evidence/R15-public-homepage/after/image-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section><div class="section-head"><h2>6. 视频详情页</h2><span>1440×1000</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 可见时长重复</p><img src="evidence/R15-public-homepage/before/video-1440.png" alt="改前视频详情页"><a href="evidence/R15-public-homepage/before/video-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 移除重复时长，元信息成组</p><img src="evidence/R15-public-homepage/after/video-1440.png" alt="改后视频详情页"><a href="evidence/R15-public-homepage/after/video-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section><div class="section-head"><h2>7. 音频详情页</h2><span>1440×1000</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 可见时长重复</p><img src="evidence/R15-public-homepage/before/audio-1440.png" alt="改前音频详情页"><a href="evidence/R15-public-homepage/before/audio-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 移除重复时长，元信息成组</p><img src="evidence/R15-public-homepage/after/audio-1440.png" alt="改后音频详情页"><a href="evidence/R15-public-homepage/after/audio-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section><div class="section-head"><h2>8. 版本历史页</h2><span>1440×1000</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><b>改前</b> · 同名版本只靠日期区分</p><img src="evidence/R15-public-homepage/before/history-1440.png" alt="改前版本历史页"><a href="evidence/R15-public-homepage/before/history-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><b>改后</b> · 真实变化摘要 + 44px 标题链接</p><img src="evidence/R15-public-homepage/after/history-1440.png" alt="改后版本历史页"><a href="evidence/R15-public-homepage/after/history-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section><div class="section-head"><h2>9. 验收项</h2><span>23 项</span></div>
+    <table><thead><tr><th>页面</th><th>验收项</th><th>结果</th></tr></thead><tbody>
+      <tr><td>身份主页</td><td>P-1 手机页头上移；P-2 未连接提示；P-3 内容数量</td><td class="ok">通过</td></tr>
+      <tr><td>Following</td><td>F-1 操作区；F-2 页头返回；F-3 点击区；F-4 人数；F-5 缺失资料；F-6 空状态</td><td class="ok">通过</td></tr>
+      <tr><td>Followers</td><td>R-1 页头返回；R-2 点击区；R-3 人数；R-4 空状态</td><td class="ok">通过</td></tr>
+      <tr><td>博客</td><td>B-1 版本栏/目录；B-2 版本状态</td><td class="ok">通过</td></tr>
+      <tr><td>图片</td><td>I-1 放大动作；I-2 元信息分组</td><td class="ok">通过</td></tr>
+      <tr><td>视频</td><td>V-1 重复时长；V-2 元信息分组</td><td class="ok">通过</td></tr>
+      <tr><td>音频</td><td>AU-1 重复时长；AU-2 元信息分组</td><td class="ok">通过</td></tr>
+      <tr><td>版本历史</td><td>H-1 变化摘要；H-2 标题链接</td><td class="ok">通过</td></tr>
+    </tbody></table>
+  </section>
+
+  <section><div class="section-head"><h2>10. 验证与未验证范围</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code>、<code>npm run check</code> 通过；143 项模型断言、组件边界检查通过。</li>
+      <li><b>浏览器：</b>P01–P10 公开主页流程 67 项断言通过；整站 19 项断言、11 张截图与按钮矩阵 12 上下文通过。</li>
+      <li><b>响应式：</b>8 个页面在 320px 无横向溢出、无破图；390/1440 已截图复核。</li>
+      <li><b>无障碍：</b>身份主页、Following、博客、版本历史主体 axe 0 violations。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、真实 Wallet 与链上环境。</li>
+    </ul>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按页面与验收项反馈。</p>
+  </section>
+</main></body></html>

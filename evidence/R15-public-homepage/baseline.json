@@ -1,0 +1,22 @@
+{
+  "feature": "R15",
+  "title": "公开个人主页逐页优化",
+  "baselineVersion": "v0.4.0-r12",
+  "baselineCommit": "9617a76",
+  "contentVersion": "v0.4.0",
+  "capturedAt": "2026-12-09T12:19:25+08:00",
+  "viewports": ["1440x1000", "1366x633", "390x844"],
+  "language": "en",
+  "theme": "light",
+  "routes": [
+    "#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+    "#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD/following",
+    "#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD/followers",
+    "#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+    "#/content/d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "#/content/e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+    "#/content/f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+    "#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3/history"
+  ],
+  "notes": "修改前截图来自逐页评审材料；Connected Following 截图复现评论 #15。"
+}

@@ -1,0 +1,36 @@
+{
+  "feature": "R15",
+  "prototypeVersion": "v0.4.0-r13",
+  "contentVersion": "v0.4.0",
+  "status": "implemented-and-verified-awaiting-user-review",
+  "checks": [
+    {"command": "npm run build", "result": "passed"},
+    {"command": "npm run check", "result": "passed", "details": "143 model assertions; component boundary checks passed"},
+    {"command": "node verify-homepage.mjs P01", "result": "passed", "assertions": 5},
+    {"command": "node verify-homepage.mjs P02", "result": "passed", "assertions": 7},
+    {"command": "node verify-homepage.mjs P03", "result": "passed", "assertions": 7},
+    {"command": "node verify-homepage.mjs P04", "result": "passed", "assertions": 6},
+    {"command": "node verify-homepage.mjs P05", "result": "passed", "assertions": 10},
+    {"command": "node verify-homepage.mjs P06", "result": "passed", "assertions": 5},
+    {"command": "node verify-homepage.mjs P07", "result": "passed", "assertions": 7},
+    {"command": "node verify-homepage.mjs P08", "result": "passed", "assertions": 9},
+    {"command": "node verify-homepage.mjs P09", "result": "passed", "assertions": 10},
+    {"command": "node verify-homepage.mjs P10", "result": "passed", "assertions": 11},
+    {"command": "npm run verify:browser", "result": "passed", "details": "19 interaction assertions, 11 screenshots, button matrix 12 contexts"},
+    {"command": "320px responsive sweep across 8 public pages", "result": "passed", "details": "no horizontal overflow, no broken images"},
+    {"command": "axe-core 4.12.1 on profile, following, blog, history", "result": "passed", "details": "0 violations, 0 incomplete"}
+  ],
+  "measurements": {
+    "profileMobileSummaryHeightBefore": 364,
+    "profileMobileSummaryHeightAfter": 318,
+    "profileFirstTitleYBefore": 587,
+    "profileFirstTitleYAfter": 533,
+    "relationshipIdentityLinkMinHeight": 44,
+    "relationshipActionRow": "single line at 1366/1440 and 390"
+  },
+  "unverified": [
+    "screen reader software announcements",
+    "Safari / Firefox",
+    "real Wallet and live chain environment"
+  ]
+}

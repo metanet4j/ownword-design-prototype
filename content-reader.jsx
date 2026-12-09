@@ -6,16 +6,16 @@ function ContentReader({record,t,locale,identity,go,onExport,failCopy,records,dr
   const history=OwnwordContentModel.versions(records,record), latest=history[0];
   const revision=drafts.find(d=>d.baseContentId===record.id && d.authorBapId===identity?.bapId);
   const time=new Intl.DateTimeFormat(locale==='zh'?'zh-CN':'en-US',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(record.publishedAt));
+  const versionLabel=t('readerVersion')+' '+record.revisionNo+' '+t('readerVersionOf')+' '+history.length;
+  const tocToggle=<Button variant="quiet" className="s2d-button s2d-button-quiet reader-toc-toggle" data-action="reader-toc-toggle" aria-expanded={toc.expanded} aria-controls="reader-toc-items" onClick={()=>toc.setExpanded(!toc.expanded)}>{t('readerContents')}<span>{t(toc.expanded ? 'readerTocCollapse' : 'readerTocExpand')}</span></Button>;
+  const tocItems=<ol id="reader-toc-items" hidden={!toc.wide && !toc.expanded}>{toc.items.map(item=><li key={item.id} style={{paddingInlineStart:(item.depth-toc.minDepth)*12}}><Button variant="quiet" className="s2d-button s2d-button-quiet reader-toc-item" data-toc-target={item.id} aria-current={toc.current===item.id ? 'location' : undefined} onClick={()=>toc.jump(item)}>{item.text}</Button></li>)}</ol>;
   return <section className={'content-reader'+(toc.items.length ? ' has-toc' : '')} data-content-screen="read" data-record-id={record.id}>
-    <div className="reader-toolbar"><BackButton data-action="reader-back" onClick={onBack||(()=>returnFromPublic(()=>{if(identity)go('content');else location.hash='/find';}))}>{t(publicBackLabel(backLabel||(identity?'contentBack':'backFind')))}</BackButton><div><CopyButton styles={mobileIconWidth} data-action="reader-copy-link" onClick={copyLink} label={t('readerCopyLink')} feedback={feedback} t={t}/><Button styles={mobileIconWidth} iconOnly variant="quiet" data-action="reader-export" aria-label={t('markdownExport')} onClick={()=>onExport(record)}><UiIcon name="Download"/></Button></div></div>
+    <div className="reader-toolbar"><BackButton data-action="reader-back" onClick={onBack||(()=>returnFromPublic(()=>{if(identity)go('content');else location.hash='/find';}))}>{t(publicBackLabel(backLabel||(identity?'contentBack':'backFind')))}</BackButton><div className="reader-toolbar-actions">{!!toc.items.length && !toc.wide && <nav className="reader-toc reader-toc-mobile" ref={toc.nav} aria-label={t('readerContents')}>{tocToggle}{tocItems}</nav>}<CopyButton styles={mobileIconWidth} data-action="reader-copy-link" onClick={copyLink} label={t('readerCopyLink')} feedback={feedback} t={t}/><Button styles={mobileIconWidth} iconOnly variant="quiet" data-action="reader-export" aria-label={t('markdownExport')} onClick={()=>onExport(record)}><UiIcon name="Download"/></Button></div></div>
     <div className="reader-copy-feedback"><p role="status" className="reader-feedback" data-reader-copy={feedback}>{feedback?t(feedback==='copyFailed'?'copyManually':feedback):''}</p>{feedback==='copyFailed'&&<code aria-label={t('readerCopyLink')}>{link}</code>}</div>
-    <div className="reader-byline"><Button variant="quiet" className="reader-author-link" data-action="reader-author" aria-label={t('readerViewAuthor')+' · '+record.author.name} title={t('readerViewAuthor')} onClick={onAuthor||(()=>openPublicRoute('identity-view',record.authorBapId))}><Portrait profile={record.author}/><strong>{record.author.name}</strong></Button><span><time dateTime={record.publishedAt}>{time}</time><span aria-hidden="true"> · </span>{t('readerVersion')} {record.revisionNo}</span></div>
-    <div className="reader-version-bar"><Button variant="quiet" data-action="reader-history" onClick={()=>go("history",record.id)}>{t("versionHistory")} · {history.length}</Button>{latest.id!==record.id ? <><span>{t("versionHistorical")}</span><Button data-action="reader-latest" onClick={()=>go("read",latest.id)}>{t("versionLatest")}</Button></> : identity?.bapId===record.authorBapId && <Button data-action="reader-revise" onClick={()=>onRevision(record)}>{t(revision ? "revisionContinue" : "revisionCreate")}</Button>}</div>
+    <div className="reader-byline"><Button variant="quiet" className="reader-author-link" data-action="reader-author" aria-label={t('readerViewAuthor')+' · '+record.author.name} title={t('readerViewAuthor')} onClick={onAuthor||(()=>openPublicRoute('identity-view',record.authorBapId))}><Portrait profile={record.author}/><strong>{record.author.name}</strong></Button><div className="reader-meta"><time dateTime={record.publishedAt}>{time}</time><span className="reader-version">{versionLabel}</span>{!!toc.items.length && !toc.wide && <Button variant="quiet" className="reader-history-link" data-action="reader-history" onClick={()=>go("history",record.id)}>{t('versionHistory')} · {history.length}</Button>}</div></div>
+    <div className="reader-version-bar">{(toc.wide || !toc.items.length)&&<Button variant="quiet" className="reader-version-history" data-action="reader-history" onClick={()=>go("history",record.id)}>{versionLabel}<span aria-hidden="true"> · </span>{t('versionHistory')}</Button>}{latest.id!==record.id ? <><span>{t("versionHistorical")}</span><Button data-action="reader-latest" onClick={()=>go("read",latest.id)}>{t("versionLatest")}</Button></> : identity?.bapId===record.authorBapId && <Button data-action="reader-revise" onClick={()=>onRevision(record)}>{t(revision ? "revisionContinue" : "revisionCreate")}</Button>}</div>
     <div className="reader-layout">
-      {!!toc.items.length && <nav className="reader-toc" ref={toc.nav} style={{top:toc.top}} aria-label={t('readerContents')}>
-        {toc.wide ? <h2>{t('readerContents')}</h2> : <Button variant="quiet" className="s2d-button s2d-button-quiet reader-toc-toggle" data-action="reader-toc-toggle" aria-expanded={toc.expanded} aria-controls="reader-toc-items" onClick={()=>toc.setExpanded(!toc.expanded)}>{t('readerContents')}<span>{t(toc.expanded ? 'readerTocCollapse' : 'readerTocExpand')}</span></Button>}
-        <ol id="reader-toc-items" hidden={!toc.wide && !toc.expanded}>{toc.items.map(item=><li key={item.id} style={{paddingInlineStart:(item.depth-toc.minDepth)*12}}><Button variant="quiet" className="s2d-button s2d-button-quiet reader-toc-item" data-toc-target={item.id} aria-current={toc.current===item.id ? 'location' : undefined} onClick={()=>toc.jump(item)}>{item.text}</Button></li>)}</ol>
-      </nav>}
+      {!!toc.items.length && toc.wide && <nav className="reader-toc reader-toc-desktop" ref={toc.nav} style={{top:toc.top}} aria-label={t('readerContents')}><h2>{t('readerContents')}</h2>{tocItems}</nav>}
       <article className="reader-paper" ref={paper}>{!OwnwordContentModel.title(record.content) && <h1 tabIndex="-1">{t('contentUntitled')}</h1>}<MarkdownBody source={record.content} t={t} media={allowMedia}/></article>
     </div>
     <ContentProof key={record.id} record={record} settings={settings} operations={operations} t={t} failCopy={failCopy} proofOverride={proofOverride}/>
@@ -37,8 +37,9 @@ function useReaderContents(paper,record) {
     let frame;
     function update() {
       const headerBottom=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0);
+      const toolbarBottom=wide ? headerBottom : document.querySelector('.reader-toolbar')?.getBoundingClientRect().bottom || headerBottom;
       setTop(headerBottom+(wide ? 12 : 0));
-      const boundary=headerBottom+24+(wide ? 0 : nav.current?.querySelector('button')?.offsetHeight || 0);
+      const boundary=Math.max(headerBottom,toolbarBottom)+(wide ? 24 : 12);
       let selected=next[0];
       for (const item of next) {if(item.node.getBoundingClientRect().top>boundary+4)break;selected=item;}
       setCurrent(selected?.id || '');
@@ -53,7 +54,9 @@ function useReaderContents(paper,record) {
   function jump(item) {
     setExpanded(false);setCurrent(item.id);
     requestAnimationFrame(()=>{
-      const offset=(document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0)+24+(wide ? 0 : nav.current?.querySelector('button')?.offsetHeight || 0);
+      const headerBottom=document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+      const toolbarBottom=wide ? headerBottom : document.querySelector('.reader-toolbar')?.getBoundingClientRect().bottom || headerBottom;
+      const offset=Math.max(headerBottom,toolbarBottom)+(wide ? 24 : 12);
       item.node.focus({preventScroll:true});
       window.scrollTo({top:window.scrollY+item.node.getBoundingClientRect().top-offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     });
@@ -63,7 +66,29 @@ function useReaderContents(paper,record) {
 function ContentHistory({record,records,go,t,locale}) {
   if (!record) return <ContentReader record={null} t={t} go={go} />;
   const items=OwnwordContentModel.versions(records,record);
-  return <section className="content-history" data-content-screen="history"><BackButton onClick={()=>returnFromPublic(()=>go('read',record.id))}>{t('historyBack')}</BackButton><div className="page-heading"><p className="eyebrow">{OwnwordContentModel.title(record.content) || t('contentUntitled')}</p><h1 className="task-title" tabIndex="-1">{t('versionHistory')}</h1><p>{t('versionHistoryBody')}</p></div><ol className="version-list">{items.map((item,index)=><li key={item.id}><div><span className="eyebrow">{t('readerVersion')} {item.revisionNo}{index===0 ? ' · '+t('versionCurrent') : ''}</span><h2>{OwnwordContentModel.title(item.content) || t('contentUntitled')}</h2><time dateTime={item.publishedAt}>{new Date(item.publishedAt).toLocaleString(locale==='zh' ? 'zh-CN' : 'en-US')}</time></div><Button data-version-id={item.id} onClick={()=>go('read',item.id)}>{t('contentRead')}</Button></li>)}</ol></section>;
+  const publicRoute=OwnwordHomepageModel?.publicRoute(location.hash);
+  const hrefFor=item=>publicRoute ? '#/content/'+encodeURIComponent(item.txid) : '#/read/'+encodeURIComponent(item.id);
+  return <section className="content-history" data-content-screen="history"><BackButton onClick={()=>returnFromPublic(()=>go('read',record.id))}>{t('historyBack')}</BackButton><div className="page-heading"><p className="eyebrow">{OwnwordContentModel.title(record.content) || t('contentUntitled')}</p><h1 className="task-title" tabIndex="-1">{t('versionHistory')}</h1><p>{t('versionHistoryBody')}</p></div><ol className="version-list">{items.map((item,index)=>{const title=OwnwordContentModel.title(item.content) || t('contentUntitled');const summary=contentChangeSummary(item,items[index+1],t,locale);return <li key={item.id}><div><span className="eyebrow">{t('readerVersion')} {item.revisionNo} {t('readerVersionOf')} {items.length}{index===0 ? ' · '+t('versionCurrent') : ''}</span><h2><ContentRowLink className="version-title-link" data-version-link={item.id} href={hrefFor(item)} onClick={()=>go('read',item.id)}><span>{title}</span></ContentRowLink></h2>{summary && <p className="version-change-summary">{summary}</p>}<time dateTime={item.publishedAt}>{new Date(item.publishedAt).toLocaleString(locale==='zh' ? 'zh-CN' : 'en-US')}</time></div><Button data-version-id={item.id} onClick={()=>go('read',item.id)}>{t('contentRead')}</Button></li>;})}</ol></section>;
+}
+function contentChangeSummary(current,previous,t,locale) {
+  if (!previous) return t('versionFirstPublished');
+  const currentStats=contentStats(current.content,locale), previousStats=contentStats(previous.content,locale);
+  const parts=[], wordDiff=currentStats.words-previousStats.words, imageDiff=currentStats.images-previousStats.images;
+  if (wordDiff) parts.push((wordDiff>0?'+':'')+wordDiff.toLocaleString(locale==='zh'?'zh-CN':'en-US')+' '+t(Math.abs(wordDiff)===1?'versionWord':'versionWords'));
+  if (imageDiff) parts.push((imageDiff>0?'+':'')+imageDiff.toLocaleString(locale==='zh'?'zh-CN':'en-US')+' '+t(Math.abs(imageDiff)===1?'versionImage':'versionImages'));
+  const currentTitle=OwnwordContentModel.title(current.content), previousTitle=OwnwordContentModel.title(previous.content);
+  if (currentTitle!==previousTitle) parts.push(t(currentTitle&&!previousTitle?'versionTitleAdded':'versionTitleChanged'));
+  return parts.join(' · ');
+}
+function contentStats(content,locale) {
+  const source=String(content||'').replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g,' ').replace(/`[^`]*`/g,' ');
+  const text=source.replace(/!\[[^\]]*\]\([^)]*\)|!\[[^\]]*\]\[[^\]]*\]/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/[#>*_~|]/g,' ');
+  const images=(source.match(/!\[[^\]]*\]\([^)]*\)|!\[[^\]]*\]\[[^\]]*\]|<img\b[^>]*>/gi)||[]).length;
+  let words;
+  if (locale==='zh') words=(text.match(/[\p{L}\p{N}]/gu)||[]).length;
+  else if (typeof Intl!=='undefined' && Intl.Segmenter) words=[...new Intl.Segmenter('en-US',{granularity:'word'}).segment(text)].filter(part=>part.isWordLike).length;
+  else words=(text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)||[]).length;
+  return {words,images};
 }
 function ContentProof({record,settings,operations,t,failCopy,proofOverride}) {
   const proof=proofOverride??OwnwordContentModel.proofResult(record,settings.proof,operations);
