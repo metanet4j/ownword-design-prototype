@@ -548,7 +548,6 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .ui-direction-down { transform:rotate(90deg); }
 
 /* 同一内容轴贯穿标题、表单和操作；文字保留左对齐。 */
-.app:has([data-editor-mode="split"]) main { max-width:1280px; }
 .flow-steps { max-width:var(--ownword-task-width); margin-inline:auto; justify-content:space-between; }
 @media(min-width:701px) {
  .workbench .page-heading { max-width:none; }

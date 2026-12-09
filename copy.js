@@ -114,6 +114,10 @@
   Object.assign(words.zh, {checkingWallet:'正在检查钱包…',readingIdentity:'正在读取公开身份…',openingProfile:'正在打开资料…'});
   Object.assign(words.en, {unsavedChanges:'Unsaved changes',noUnsavedChanges:'No unsaved changes',identityConfirmationPending:'Identity created · confirmation pending',signingKeyUpdated:'Updated signing public key',copySigningKeyUpdated:'Copy full updated signing public key',footerTrust:'Your keys stay in your wallet.'});
   Object.assign(words.zh, {unsavedChanges:'有未保存的修改',noUnsavedChanges:'没有未保存的修改',identityConfirmationPending:'身份已创建 · 等待链上确认',signingKeyUpdated:'更新后的签名公钥',copySigningKeyUpdated:'复制完整更新后的签名公钥',footerTrust:'密钥始终留在你的钱包中。'});
+  Object.assign(words.en, {editorImportExport:'Import / export',editorReadOnlyPreview:'Read-only preview',publishStepInProgress:'In progress',publicationConfirmationExplanation:'Your words are already published. Block confirmation is tracked separately.'});
+  Object.assign(words.zh, {editorImportExport:'导入 / 导出',editorReadOnlyPreview:'只读预览',publishStepInProgress:'进行中',publicationConfirmationExplanation:'内容已发布，链上确认单独跟踪。'});
+  Object.assign(words.en, {versionRecord:'Record'});
+  Object.assign(words.zh, {versionRecord:'记录'});
   const api = {en: words.en, zh: words.zh, locales: ['en', 'zh'], keys: Object.keys(words.en)};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordCopy = api;

@@ -48,9 +48,10 @@ import IconRefresh from '@react-spectrum/s2/icons/Refresh';
 import IconTextBold from '@react-spectrum/s2/icons/TextBold';
 import IconTextItalic from '@react-spectrum/s2/icons/TextItalic';
 import IconUser from '@react-spectrum/s2/icons/User';
+import IconUpload from '@react-spectrum/s2/icons/Upload';
 import IconViewList from '@react-spectrum/s2/icons/ViewList';
 export const S2 = {Popover,DialogTrigger,Provider, Button, ActionButton, ToggleButton, TextField, TextArea, Tooltip, TooltipTrigger, ContextualHelp, Tabs, TabList, Tab, TabPanel, Link, Card, StatusLight, Skeleton, Text, FileTrigger, MenuTrigger, Menu, MenuItem, MenuSection, Keyboard, ActionMenu, DialogContainer, Dialog, Heading, Header, Content, Footer, ButtonGroup, Picker, PickerItem, Checkbox, RadioGroup, Radio};
-export const officialIcons = {Add:IconAdd,AlertTriangle:IconAlertTriangle,AppsAll:IconAppsAll,Checkmark:IconCheckmark,ChevronDown:IconChevronDown,ChevronRight:IconChevronRight,Close:IconClose,Contrast:IconContrast,Copy:IconCopy,Download:IconDownload,Edit:IconEdit,FileText:IconFileText,History:IconHistory,InfoCircle:IconInfoCircle,Key:IconKey,Link:IconLink,Lock:IconLock,More:IconMore,OpenIn:IconOpenIn,Play:IconPlay,Preview:IconPreview,Refresh:IconRefresh,TextBold:IconTextBold,TextItalic:IconTextItalic,User:IconUser,ViewList:IconViewList};
+export const officialIcons = {Add:IconAdd,AlertTriangle:IconAlertTriangle,AppsAll:IconAppsAll,Checkmark:IconCheckmark,ChevronDown:IconChevronDown,ChevronRight:IconChevronRight,Close:IconClose,Contrast:IconContrast,Copy:IconCopy,Download:IconDownload,Edit:IconEdit,FileText:IconFileText,History:IconHistory,InfoCircle:IconInfoCircle,Key:IconKey,Link:IconLink,Lock:IconLock,More:IconMore,OpenIn:IconOpenIn,Play:IconPlay,Preview:IconPreview,Refresh:IconRefresh,TextBold:IconTextBold,TextItalic:IconTextItalic,User:IconUser,Upload:IconUpload,ViewList:IconViewList};
 
 export const fullWidth=style({width:'full'});
 export const mobileIconWidth=style({width:{default:44,sm:40}});
