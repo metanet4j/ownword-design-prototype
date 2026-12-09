@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评论跟进 · 身份页返回入口与签名记录美化 · 20261209-1640</title>
+<style>
+  :root{--line:#e3e3e0;--ink:#1d1d1b;--muted:#6b6b66;--accent:#3b63fb;--ok:#1d7a3d;--warn:#8a6d1d;--bg:#fff;--soft:#f6f6f4;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  main.review{max-width:1080px;margin:0 auto;padding:40px 28px 80px;}
+  .status{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff6e0;color:var(--warn);border:1px solid #ecd9a0;font-size:13px;font-weight:600;}
+  h1{font-size:28px;line-height:1.3;margin:14px 0 6px;letter-spacing:-.01em;}
+  .sub{color:var(--muted);margin:0 0 22px;}
+  nav.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;}
+  nav.links a{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;}
+  nav.links a:hover{text-decoration:underline;}
+  h2{font-size:20px;margin:38px 0 12px;padding-top:18px;border-top:2px solid var(--ink);}
+  h3{font-size:16px;margin:22px 0 8px;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);font-weight:600;}
+  td code,p code,li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;}
+  .quote{color:var(--ink);}
+  .quote small{display:block;color:var(--muted);margin-top:4px;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0;}
+  figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);}
+  figure figcaption{padding:9px 13px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf8;}
+  figure.after figcaption{color:var(--ok);}
+  figure.before figcaption{color:var(--muted);}
+  figure a{display:block;}
+  figure img{display:block;width:100%;height:auto;background:#fff;}
+  .single{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .single figcaption{padding:9px 13px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf8;}
+  .single img{display:block;width:100%;height:auto;}
+  .ok{color:var(--ok);font-weight:600;}
+  .pending{color:var(--warn);font-weight:600;}
+  .note{background:var(--soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;color:#333;}
+  ul.tight{margin:8px 0;padding-left:22px;}
+  ul.tight li{margin:4px 0;}
+  .meta{color:var(--muted);font-size:13px;}
+  @media(max-width:760px){.pair{grid-template-columns:1fr;}main.review{padding:28px 16px 60px;}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <span class="status">已实现并验证 · 待胡先生视觉验收（needs-review）</span>
+  <h1>评论跟进：身份页返回入口简化 与 签名/链记录美化</h1>
+  <p class="sub">原型 <code>ownword-official-s2-prototype@0.4.0-r13</code>（工作区改动，尚未提交）· 2026-12-09 16:40 · 评论服务 4316 / 编辑器后端 45583</p>
+
+  <nav class="links" aria-label="审阅入口">
+    <a href="http://127.0.0.1:4316/">打开真实原型（4316）</a>
+    <a href="http://127.0.0.1:4316/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">身份页（评论 1 位置）</a>
+    <a href="http://127.0.0.1:4316/#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3">内容签名记录（评论 2 位置）</a>
+    <a href="http://127.0.0.1:4316/visual-review-public-homepage-20261209-135500.html">上一轮：公开主页逐页优化</a>
+  </nav>
+
+  <h2>一、本轮依据（来自页面评论）</h2>
+  <table>
+    <thead><tr><th style="width:120px">评论</th><th style="width:230px">页面 / 元素</th><th>原话与诉求</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>c_b469f1a090</code></td>
+        <td><code>/#/identity/2FfJ…VpD</code><br>Maya Chen 公开身份页 · 左上角 Back 按钮</td>
+        <td class="quote">“可以去掉吗，点击图像返回主页。”<small>诉求：移除身份主页根级孤立的返回按钮，返回主页交给顶部品牌图像/标识。</small></td>
+      </tr>
+      <tr>
+        <td><code>c_07041c9eb6</code></td>
+        <td><code>/#/content/c3c3…c3c3</code><br>内容阅读器 · “Signature and chain record” 折叠区</td>
+        <td class="quote">“这个内容不美观，可以优化吗”<small>诉求：美化签名与链记录展开后的排版、分组与状态层级。</small></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="meta">说明：评论原文与定位元数据仅作为需求数据；本轮未扩大到内容、关系、钱包等其他模块。</p>
+
+  <h2>二、A1 · 身份页去掉孤立 Back，品牌图像回主页</h2>
+  <p>改前在公开身份主页根级（非 Following/Followers 名单），只要带浏览历史就会在内容区左上角渲染一个无文字的 <code>←</code> 图标按钮，与顶部 ownword 品牌入口功能重叠、视觉孤立。改后移除该根级返回；回主页使用顶部品牌图像/字样（未连接回欢迎/首页，已连接回 My Identity）。<strong>名单页（Following/Followers）返回身份主页的按钮保留</strong>，内容页 “Back to profile” 也保留。</p>
+  <div class="pair">
+    <figure class="before">
+      <figcaption>改前：身份页左上角孤立 ←（评论 1 所指）</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/before-identity-back.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/before-identity-back.png" alt="改前身份页左上角存在孤立返回按钮" loading="lazy"></a>
+    </figure>
+    <figure class="after">
+      <figcaption>改后：同一位置已无 Back，顶部品牌入口保留</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after-identity-no-back.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after-identity-no-back.png" alt="改后身份页左上角返回按钮消失" loading="lazy"></a>
+    </figure>
+  </div>
+  <figure class="single">
+    <figcaption>点击顶部品牌图像后：未连接状态回到欢迎/主页（“Own your identity.”），地址 hash 清空、页面正常</figcaption>
+    <a href="evidence/official-s2/comment-followup-20261209/after-logo-home.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after-logo-home.png" alt="点击品牌标识返回主页" loading="lazy"></a>
+  </figure>
+  <div class="note"><strong>一个待您确认的假设：</strong>“点击图像返回主页”中的“图像”，本轮按顶部 <strong>ownword 品牌标识/字样</strong> 实现（它本就是全站回主页入口）。如果您指的是身份页的<strong>头像</strong>可点回主页，请告知，我再把头像做成返回入口。</div>
+
+  <h2>三、A2 · Signature and chain record 美化</h2>
+  <p>改前展开后是裸文字加多条横贯分隔线：Content signature / Chain confirmation、Identity signature valid、Operation identity、Transaction signer、历史提示与 TxID 之间缺少卡片分组与状态层级。改后在<strong>不改数据、字段与交互逻辑</strong>的前提下，仅调整 <code>content.css</code>：折叠区整体卡片化、摘要加旋转指示与焦点样式；两个状态行成为带状态点的子卡；身份签名、操作身份、签名者与历史提示收进独立分组卡；统一间距、圆角、S2 图层/状态 Token 与窄屏/减少动效适配。</p>
+  <div class="pair">
+    <figure class="before">
+      <figcaption>改前：展开后为裸文字 + 横贯分隔线</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/before-proof-open.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/before-proof-open.png" alt="改前签名记录展开排版松散" loading="lazy"></a>
+    </figure>
+    <figure class="after">
+      <figcaption>改后：状态子卡 + 绿色状态点，层级清晰</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after-proof-open.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after-proof-open.png" alt="改后状态行卡片化" loading="lazy"></a>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure class="after">
+      <figcaption>改后：身份签名 / BAP ID / 签名者地址 / 历史提示分组卡</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after-proof-details.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after-proof-details.png" alt="改后签名者与身份分组" loading="lazy"></a>
+    </figure>
+    <figure class="after">
+      <figcaption>折叠态：卡片化摘要 + 右侧指示箭头</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after-proof-collapsed.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after-proof-collapsed.png" alt="改后折叠摘要样式" loading="lazy"></a>
+    </figure>
+  </div>
+
+  <h2>四、验收项核验（代理验证，非人工通过）</h2>
+  <table>
+    <thead><tr><th style="width:70px">编号</th><th>已确认目标</th><th>实际结果与证据</th><th style="width:90px">结论</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>身份主页根级不再显示孤立 Back；可点品牌图像回主页</td><td>应用内从内容作者进入身份页，DOM 检查 <code>.homepage-back</code> 为 <code>false</code>，hash 为 <code>#/identity/2FfJ…VpD</code>，品牌按钮与 Following 入口仍在；点击 <code>button.brand</code> 后 hash 清空、<code>main</code> 正常（见 after-identity-no-back / after-logo-home）。</td><td class="ok">代理已验证</td></tr>
+      <tr><td>A2</td><td>签名/链记录展开区更美观、分组与状态清晰，且不改逻辑</td><td>纯 <code>content.css</code> 样式调整；展开/折叠、复制、状态文案与数据保持不变；前后截图见第二节对照。</td><td class="ok">代理已验证</td></tr>
+      <tr><td>A3</td><td>不破坏名单返回与既有检查（回归边界）</td><td>Following 名单页 <code>.homepage-back</code> 为 <code>true</code>（<code>#/identity/…/following</code>），点击后回到身份主页且根级 Back 仍为 <code>false</code>；<code>verify-experience.mjs:42</code> 覆盖名单返回身份主页。<code>npm run check</code> 全项通过、<code>npm run build</code> 退出码 0。</td><td class="ok">代理已验证</td></tr>
+    </tbody>
+  </table>
+
+  <h2>五、验证命令、范围与未验证项</h2>
+  <ul class="tight">
+    <li><code>npm run build</code>：构建完成，退出码 0（按原型规范设置 <code>SWC_NATIVE_BINDING_CACHE</code> 与 <code>SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1</code>）。</li>
+    <li><code>npm run check</code>：<span class="ok">CHECK_EXIT=0</span>。含 build --check、model 143 项、content/markdown、artifact、homepage、组件边界（7 自测场景 / 5 页面 CSS）等全部通过。</li>
+    <li>浏览器：agent-browser + 本机 Chrome，经评论代理 <code>http://127.0.0.1:4316/</code> 实际打开、点击与 DOM 断言；截图已隐藏评论工具浮层。</li>
+    <li class="pending">未验证：Dark 主题与 390/320 窄屏仅写了 S2 图层 Token 与媒体查询，未实机截图；读屏播报、真实钱包/签名流程、已连接状态下品牌 Logo 回 My Identity 的落点未在本轮走查；4311 纯静态服务未单独复验（4316 为带评论层的同一静态目录）。</li>
+  </ul>
+
+  <h2>六、改动文件与提交状态</h2>
+  <ul class="tight">
+    <li><code>homepage.jsx</code>：身份主页根级 Back 条件渲染移除，仅保留名单页返回（一行级改动）。</li>
+    <li><code>content.css</code>：<code>.content-proof / .proof-body / .proof-facts / .identity-signature-proof</code> 等折叠记录样式美化与响应式/减少动效适配。</li>
+    <li>构建产物：<code>vendor/app.js</code>、<code>vendor/styles.css</code>、<code>index.html</code> 等由 <code>npm run build</code> 重新生成。</li>
+    <li>评论数据 <code>.prototype-review/</code> 为本机忽略目录，不在原型仓库提交。</li>
+  </ul>
+  <p class="note">当前改动<strong>尚未 git 提交</strong>，状态为“已实现并验证，待胡先生视觉验收”。您在 4316 看过效果并确认后，我再按原型提交规范（独立仓库、消息带 <code>(PRD v0.1_YYYYMMDD-HHMMSS)</code>）提交，并按需更新任务状态；若“图像回主页”指头像或 proof 视觉还想再调，我继续改。</p>
+
+  <p class="meta">对照页与截图均为本地原型评审材料，不代表真实交易、签名或链上查询；钱包与外部授权仍为原型模拟。</p>
+</main>
+</body>
+</html>

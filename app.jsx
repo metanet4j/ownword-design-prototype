@@ -44,12 +44,13 @@ function App() {
   const currentState = React.useRef(state);
   currentState.current = state;
   const t = key => (words[locale][key] || words.en[key] || key);
+  const privatePageTitle={resolving:'resolving','resolve-error':'resolveFailed',setup:state.incomplete?'complete':'setupHeading',review:'reviewHeading',ready:'ready',edit:'editHeading',security:'identitySecurity','rotation-review':'rotationReview','rotation-complete':'rotationCompleted'}[state.page];
   const baseTitle = React.useRef(document.title);
   React.useEffect(() => {
     document.title = state.page === 'identity'
       ? `${state.profile.name || t('myIdentity')} · ${t('myIdentity')}`
-      : baseTitle.current;
-  }, [state.page, state.profile.name, locale]);
+      : privatePageTitle ? `${t(privatePageTitle)} · OwnWord` : baseTitle.current;
+  }, [state.page, state.profile.name, state.incomplete, locale]);
   const bapId = ids[state.account];
   const formPage = state.page === 'setup' || state.page === 'edit';
   const editing = state.page === 'edit';
@@ -71,7 +72,7 @@ function App() {
     const timer = setTimeout(() => {
       if (state.busy === 'resolving') dispatch({type: 'RESOLVED', scenario: operationScenario.current, epoch});
       else dispatch({type: 'RESULT', operation: state.busy, fail: pendingResult.current, epoch});
-    }, state.busy === 'resolving' ? 850 : 1500);
+    }, state.busy === 'resolving' ? (new URLSearchParams(location.search).get('slow')==='1' ? 2400 : 850) : 1500);
     return () => clearTimeout(timer);
   }, [state.busy, state.epoch]);
   React.useEffect(() => {
@@ -188,7 +189,13 @@ function App() {
   function heading(k, subtitle, eyebrow) {return <div className="page-heading">{eyebrow && <p className="eyebrow">{t(eyebrow)}</p>}<h1 className="task-title" tabIndex="-1">{t(k)}</h1><p>{t(subtitle)}</p></div>;}
   const [navigationHash,setNavigationHash]=React.useState(location.hash);
   React.useEffect(()=>{const update=()=>setNavigationHash(location.hash);window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update);},[]);
-  const currentModule = state.page==='homepage'?(/^#\/content\//.test(navigationHash)?'readerPublic':'publicIdentity'):state.page==='content'?(/^#\/(read|history)(\/|$)/.test(navigationHash)?'readerPublic':'myContent'):state.page==='artifacts'?(navigationHash.startsWith('#/find')?'artifactFind':navigationHash.startsWith('#/identity-view/')?'publicIdentity':navigationHash.startsWith('#/artifact/')?'artifactDetailTitle':'myArtifacts'):state.page==='welcome'?'startUsing':state.page==='public'?'publicIdentity':'myIdentity';
+  const publicRoute=OwnwordHomepageModel.publicRoute(navigationHash);
+  const shareRoute=navigationHash.startsWith('#/share/');
+  const buttonMatrix=navigationHash==='#/button-matrix';
+  const demoMode=publicRoute&&new URLSearchParams(location.search).get('demo')==='1';
+  React.useEffect(()=>{if(publicRoute&&!demoMode)setLab(false);},[publicRoute,demoMode]);
+  const {shared:publicShareShared,share:sharePublic,copy:copyPublic,feedback:publicShareFeedback}=useShareUrl(publicRoute?location.href:'',failCopy);
+  const currentModule = state.page==='homepage'?(/^#\/content\//.test(navigationHash)?'readerPublic':'publicIdentity'):state.page==='content'?(/^#\/(read|history)(\/|$)/.test(navigationHash)?'readerPublic':'myContent'):state.page==='artifacts'?(navigationHash.startsWith('#/find')?'artifactFind':navigationHash.startsWith('#/identity-view/')?'publicIdentity':navigationHash.startsWith('#/artifact/')?'artifactDetailTitle':'myArtifacts'):state.page==='welcome'?'startUsing':state.page==='public'?'publicIdentity':privatePageTitle||'myIdentity';
   // 菜单勾选跟随当前模块；公开页与查找页不落在三个私有模块上。
   const activeMenuItem = {myIdentity:'identity',publicIdentity:'identity',myArtifacts:'artifacts',artifactDetailTitle:'artifacts',myContent:'content',artifactFind:'find'}[currentModule] || null;
   const isFlow = ['setup', 'review', 'ready'].includes(state.page);
@@ -198,11 +205,16 @@ function App() {
     : '';
   const retryError = toastError ? () => dispatch(toastError === 'connectFailed'
     ? {type: 'CONNECT'} : toastError === 'rotationFailed' ? {type:'ROTATION_REVIEW'} : {type: 'AUTHORIZE', operation: toastError === 'createFailed' ? 'create' : 'save'}) : undefined;
-  return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${state.page}`}>
+  return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${state.page}${publicRoute?' public-route':''}${shareRoute?' share-route':''}`}>
+    {buttonMatrix?<ButtonMatrix locale={locale} t={t}/>:<>
     <a className="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : '跳至正文'}</a>
-    <header className="topbar"><div className="topbar-inner">
+    {!shareRoute&&<header className="topbar"><div className="topbar-inner">
       <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
-      <div className="header-tools"><div className="workspace-switcher">
+      <div className="header-tools">{publicRoute?<>
+        <Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>
+        <ShareButton data-action="public-share" onCopy={copyPublic} onShare={sharePublic} shared={publicShareShared} feedback={publicShareFeedback} label={t('share')} t={t}/>
+        <span className="sr-only" role="status" data-public-share-status={publicShareShared?'shared':publicShareFeedback}>{publicShareShared?t('linkShared'):publicShareFeedback?t(publicShareFeedback==='copied'?'linkCopied':'copyManually'):''}</span>
+      </>:state.wallet?<div className="workspace-switcher">
       <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}} align="end">
         <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{minHeight:44,borderRadius:10}} aria-label={t('switchWorkspace')+' · '+t(currentModule)}><UiIcon name="AppsAll"/><S2.Text>{t(currentModule)}</S2.Text></S2.ActionButton>
         <S2.Menu UNSAFE_className="workspace-menu" aria-label={t('navigationLabel')} onAction={key=>{if(key==='identity')navigate('identity');if(key==='artifacts')openArtifacts();if(key==='content')openContent();if(key==='find')openArtifacts('find');if(key==='disconnect')disconnect();}}>
@@ -217,14 +229,14 @@ function App() {
           </S2.MenuSection>
         </S2.Menu>
       </S2.MenuTrigger>
-      </div>
+      </div>:<Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} data-action="welcome-find" onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>}
         <span className="header-divider" aria-hidden="true"></span>
         <S2.DialogTrigger isOpen={prefs} onOpenChange={open=>{setPrefs(open);if(open)setMenuOpen(false);}}>
           <S2.ActionButton isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
           <S2.Popover placement="bottom end" hideArrow><section role="dialog" aria-label={t('preferences')} className="ownword-preferences" tabIndex="-1"><h2>{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>setPrefs(false)}>{t('close')}</Button></section></S2.Popover>
         </S2.DialogTrigger>
     </div>
-    </div></header>
+    </div></header>}
     {state.page==='welcome'&&<Dome label={t('domeLabel')} />}
     <main id="main" data-screen-label={state.page} data-modal={state.modal || ""} data-busy={state.busy || ""} data-incomplete={state.incomplete ? "true" : "false"} tabIndex="-1" onPointerDown={pulseHero}>
       <HomepageWorkspace resumeIntent={homepageResume} onResumeConsumed={()=>setHomepageResume(null)} connectionCancelled={state.notice==='connectCancelled'} onAccountEvent={action=>{setHomepageSettings(s=>({...s,relationshipAccount:'none'}));if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={intent=>{pendingHomepageTarget.current=intent;navigate('setup');}} artifactData={artifactStore.data} active={state.page==='homepage'||state.page!=='welcome'&&OwnwordHomepageModel.publicRoute(location.hash)} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile,transaction:state.transaction}:null} locale={locale} t={t} settings={homepageSettings} setSettings={setHomepageSettings} failCopy={failCopy}/>
@@ -234,17 +246,17 @@ function App() {
       {state.page === 'welcome' && <section className="welcome">
         <h1 tabIndex="-1"><span>{t('headlineOne')}</span><em>{t('headlineTwo')}</em></h1>
         <p className="welcome-body">{t('welcomeDiscoveryBody')}</p>
-        <div className="welcome-action"><Button variant="accent" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button data-action="welcome-find" className="btn-soft" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
+        <div className="welcome-action"><Button variant="accent" className="welcome-action-button" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button className="btn-soft welcome-action-button" data-action="welcome-find" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
         <div className="horizon" aria-hidden="true"></div>
       </section>}
-      {state.page === 'resolving' && <section className="center-state">{heading('resolving', 'resolvingBody', 'connected')}<LoadingMark label={t('resolving')} /><span aria-hidden="true"><S2.Skeleton isLoading><S2.Text>Loading identity…</S2.Text></S2.Skeleton></span><Button onClick={disconnect}>{t('disconnect')}</Button></section>}
-      {state.page === 'resolve-error' && <section className="center-state">{heading('resolveFailed', 'resolveFailedBody', 'connected')}<div className="state-symbol error-symbol" aria-hidden="true">!</div><div className="action-row"><Button variant="accent" data-action="retry" onClick={resolveAgain}>{t('retry')}</Button><Button data-action="disconnect" onClick={disconnect}>{t('disconnect')}</Button></div></section>}
+      {state.page === 'resolving' && <ResolvingIdentity t={t} heading={heading} onDisconnect={disconnect}/>}
+      {state.page === 'resolve-error' && <section className="center-state"><div role="alert">{heading('resolveFailed', 'resolveFailedBody', 'connected')}</div><div className="state-symbol error-symbol" aria-hidden="true"><UiIcon name="AlertTriangle"/></div><div className="action-row"><Button variant="accent" data-action="retry" onClick={resolveAgain}>{t('retry')}</Button><Button data-action="disconnect" onClick={disconnect}>{t('disconnect')}</Button></div></section>}
       {isFlow && <ol className="flow-steps" aria-label={t('setup')}>
         {['setupStep', 'reviewStep', 'confirmStep', 'doneStep'].map((step, i) => <li key={step} aria-current={(state.page === 'setup' ? 0 : state.page === 'review' ? (state.busy ? 2 : 1) : 3) === i ? 'step' : undefined}><span>{String(i + 1).padStart(2, '0')}</span>{t(step)}</li>)}
       </ol>}
       {formPage && <section className="workbench">
         <aside>{heading(editing ? 'editHeading' : state.incomplete ? 'complete' : 'setupHeading', editing ? 'editBody' : state.incomplete ? 'completeBody' : 'setupBody')} 
-          <div className={'aside-identity'+(editing?' aside-identity-compact':'')}>{editing?<Identifier compact id={bapId} target="editing-bap" t={t} failCopy={failCopy}/>:<><span className="eyebrow">{t('currentIdentity')}</span><code>{bapId}</code></>}<p>{t(state.published ? 'published' : 'localId')}</p></div>
+          <div className={'aside-identity'+(editing?' aside-identity-compact':'')}><Identifier compact id={bapId} target={editing?'editing-bap':'setup-bap'} t={t} failCopy={failCopy}/><p className="aside-status"><S2.StatusLight variant={state.published?'positive':'neutral'}>{t(state.published?'published':'localId')}</S2.StatusLight></p></div>
         </aside>
         <form className="profile-form" noValidate onSubmit={e => {e.preventDefault(); checkForm();}}>
           <div className="avatar-field"><Portrait profile={state.draft} /><div><span className="field-label">{t('avatar')}</span><div className="action-row"><S2.FileTrigger acceptedFileTypes={['image/png','image/jpeg','image/webp']} onSelect={chooseFile}><Button className="btn-soft">{t('chooseImage')}</Button></S2.FileTrigger>{state.draft.image && <Button variant="quiet" onClick={() => dispatch({type: 'DRAFT', field: 'image', value: ''})}>{t('removeImage')}</Button>}</div><p className="hint">{t('imageHint')}</p></div></div>
@@ -253,16 +265,16 @@ function App() {
           <S2.RadioGroup label={t('type')} value={state.draft.type} onChange={value=>dispatch({type:'DRAFT',field:'type',value})} isRequired isInvalid={!!errors.type} errorMessage={errors.type?t(errors.type):undefined} validationBehavior="aria" orientation="horizontal" styles={fullWidth} UNSAFE_className="type-choice">{['Person','Organization'].map(type=><S2.Radio key={type} value={type}>{t(type)}</S2.Radio>)}</S2.RadioGroup>
           <Field id="profile-bio" label={`${t('bio')} · ${t('optional')}`} multiline value={state.draft.bio} onChange={value => dispatch({type: 'DRAFT', field: 'bio', value})} error={errors.bio ? t(errors.bio) : ''} errorKey={errors.bio || ''} />
           <p className="character-count">{countGraphemes(state.draft.bio)} / 1000</p>
-          <div className="form-footer"><BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton><Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
+          <div className="form-footer">{editing&&<span className="save-state" role="status">{t(dirty?'unsavedChanges':'noUnsavedChanges')}</span>}<BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton><Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
         </form>
       </section>}
       {state.page === 'review' && <section className="workbench review-layout">
         <aside>{heading('reviewHeading', 'reviewBody')}<p className="impact">{t(state.published ? 'saveImpact' : 'createImpact')}</p><p className="hint">{t('controlStatement')}</p></aside>
-        <div className="review-profile"><div className="person-row"><Portrait profile={state.draft} /><div><span className="profile-type">{t(state.draft.type)}</span><h2>{state.draft.name}</h2></div></div><p className="bio">{state.draft.bio || t('noBio')}</p><Identifier id={bapId} t={t} failCopy={failCopy} /><p className="hint">{t(state.published ? 'published' : 'localId')}</p>
+        <div className="review-profile"><div className="person-row"><Portrait profile={state.draft} /><div><span className="profile-type">{t(state.draft.type)}</span><h2>{state.draft.name}</h2></div></div><p className="bio">{state.draft.bio || t('noBio')}</p><Identifier compact id={bapId} t={t} failCopy={failCopy} /><p className="hint">{t(state.published ? 'published' : 'localId')}</p>
           {state.busy ? <div className="processing" role="status"><LoadingMark small /><strong>{t(state.busy === 'create' ? 'creating' : 'saving')}</strong><p>{t('processingBody')}</p></div> : <div className="form-footer"><BackButton data-action="back" onClick={() => dispatch({type: 'GO', page: state.published && !state.incomplete ? 'edit' : 'setup'})}>{t(state.published && !state.incomplete ? 'reviewEdit' : 'back')}</BackButton><Button variant="accent" data-action="submit-operation" disabled={noChanges} data-operation={state.published ? 'save' : 'create'} onClick={() => dispatch({type: 'AUTHORIZE', operation: state.published ? 'save' : 'create'})}>{t(state.error ? 'retry' : state.published ? 'save' : 'create')}</Button></div>}
         </div>
       </section>}
-      {state.page === 'ready' && <section className="center-state ready-state"><div className="ready-seal" aria-hidden="true"><UiIcon name="Checkmark"/></div>{heading('ready', 'readyBody')}<Identifier id={bapId} t={t} failCopy={failCopy} /><Button variant="accent" data-action="go-identity" onClick={() => dispatch({type: 'GO', page: 'identity'})}>{t('goIdentity')}</Button></section>}
+      {state.page === 'ready' && <section className="center-state ready-state"><div className="ready-seal" aria-hidden="true"><UiIcon name="Checkmark"/></div>{heading('ready', 'readyBody')}<p className="ready-confirmation"><S2.StatusLight variant="neutral">{t('identityConfirmationPending')}</S2.StatusLight></p><div className="ready-profile"><div className="person-row"><Portrait profile={state.profile}/><div><span className="profile-type">{t(state.profile.type)}</span><h2>{state.profile.name}</h2></div></div><Identifier compact id={bapId} t={t} failCopy={failCopy}/></div><Button variant="accent" data-action="go-identity" onClick={() => dispatch({type: 'GO', page: 'identity'})}>{t('goIdentity')}</Button></section>}
       {state.page === 'identity' && <section className="identity-page">
         <header className="identity-hero">
           <div className="identity-hero-main">
@@ -277,15 +289,15 @@ function App() {
           </div>
           <div className="identity-hero-actions">
             <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-security-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="identity-security" aria-label={t('identitySecurity')} onClick={()=>dispatch({type:'GO',page:'security'})}><UiIcon name="Key"/></Button><S2.Tooltip>{t('identitySecurity')}</S2.Tooltip></S2.TooltipTrigger>
-            <Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} data-action="edit" onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/>{t('editProfile')}</Button>
+            <Button variant="quiet" className="btn-soft" UNSAFE_style={{minHeight:44}} data-action="edit" onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/>{t('editProfile')}</Button>
           </div>
         </header>
         <div className="identity-layout">
           <section className="identity-profile" aria-label={t('profileDetails')}>
-            <section className="profile-detail" aria-labelledby="identity-bio-heading"><h3 id="identity-bio-heading">{t('bio')}</h3><p className="bio">{state.profile.bio||t('noBio')}</p></section>
+            <section className="profile-detail" aria-labelledby="identity-bio-heading"><h2 id="identity-bio-heading" className="sr-only">{t('bio')}</h2><p className="bio">{state.profile.bio||t('noBio')}</p></section>
           </section>
           <section className="identity-identifiers" aria-label={t('identityIdentifiers')}>
-            <Identifier id={bapId} t={t} failCopy={failCopy}/>
+            <Identifier compact id={bapId} t={t} failCopy={failCopy}/>
             <ArtifactSummary data={artifactStore.settings.list==='empty'?{...artifactStore.data,assets:[],bindings:[]}:artifactStore.data} bapId={bapId} t={t} onManage={()=>openArtifacts()} onOpen={id=>openArtifacts('artifact',id)}/>
           </section>
         </div>
@@ -296,7 +308,7 @@ function App() {
       if (storageError && !toastError) setStorageError(false);
       if (!toastError && !storageError) dispatch({type: 'CLEAR_NOTICE', notice: state.notice, epoch: state.epoch});
     }} />}
-    <footer className="footer"><p>{t('footer')}</p><div className="footer-controls">{state.wallet && <span className="wallet-connected"><S2.StatusLight variant="positive">{t('connected')}</S2.StatusLight></span>}<Button variant="quiet" data-action="prototype-settings" UNSAFE_style={{minHeight:44}} onClick={() => setLab(!lab)} aria-expanded={lab}>{t('prototype')}<span className="prototype-dot" aria-hidden="true"></span></Button></div></footer>
+    {!shareRoute&&<footer className="footer"><p>{t('footerTrust')}</p>{(!publicRoute||demoMode)&&<div className="footer-controls">{state.page!=='resolving'&&state.wallet && <span className="wallet-connected"><S2.StatusLight variant="positive">{t('connected')}</S2.StatusLight></span>}<Button variant="quiet" data-action="prototype-settings" UNSAFE_style={{minHeight:44}} onClick={() => setLab(!lab)} aria-expanded={lab}>{t('prototype')}<span className="prototype-dot" aria-hidden="true"></span></Button></div>}</footer>}
     {lab && <section ref={labRef} className="scenario-panel" aria-label={t('scenarios')} onPointerEnter={()=>clearTimeout(labLeave.current)} onPointerLeave={e=>{if(e.pointerType==='mouse'&&e.relatedTarget&&!document.querySelector('[role=dialog][aria-modal=true]'))labLeave.current=setTimeout(()=>setLab(false),250);}}><div className="panel-title"><h2>{t('scenarios')}</h2><Button variant="quiet" onClick={() => setLab(false)}>{t('close')}</Button></div><p>{t('simulatorNote')}</p><p>{t('sampleDataNote')}</p><p>{t('artifactNoFees')}</p><p>{t('proofSimulation')}</p><p>{t('readerLocalScope')}</p><label>{t('scenario')}<select data-scenario="identity" value={scenario} onChange={e => setScenario(e.target.value)}>{['new', 'existing', 'incomplete', 'resolveFail', 'missing'].map(key => <option value={key} key={key}>{t(key)}</option>)}</select></label><p className="hint">{t('simulatorHint')}</p>
       <label>{t('nextResult')}<select data-scenario="result" value={nextResult} onChange={e => setNextResult(e.target.value)}><option value="success">{t('resultSuccess')}</option><option value="failure">{t('simulateFailure')}</option></select></label>
       <p className="hint">{t('nextResultHint')}</p>
@@ -313,7 +325,13 @@ function App() {
         <div className="action-row"><Button data-action="cancel" onClick={() => dispatch({type: 'CANCEL'})}>{t('cancel')}</Button><Button variant="accent" data-action="approve" onClick={() => state.modal === 'connect' ? confirmConnection() : approveOperation()}>{t(scenario === 'missing' && state.modal === 'connect' ? 'retry' : 'approve')}</Button></div>
       </>}
     </Modal>}
+    </>}
   </div></S2.Provider>;
+}
+function ResolvingIdentity({t,heading,onDisconnect}) {
+  const [stage,setStage]=React.useState(0);
+  React.useEffect(()=>{const timers=[1000,1500,1900].map((delay,index)=>setTimeout(()=>setStage(index+1),delay));return()=>timers.forEach(clearTimeout);},[]);
+  return <section className="center-state resolving-state">{heading('resolving','resolvingBody','connected')}<LoadingMark label={t('resolving')}/><span aria-hidden="true"><S2.Skeleton isLoading><S2.Text>Loading identity…</S2.Text></S2.Skeleton></span><p className="resolving-stage" role="status" aria-live="polite">{stage?t(['checkingWallet','readingIdentity','openingProfile'][stage-1]):''}</p><Button onClick={onDisconnect}>{t('disconnect')}</Button></section>;
 }
 function IdentitySecurity({state,dispatch,bapId,t,failCopy}) {
   const review=state.page==='rotation-review',complete=state.page==='rotation-complete',rotating=state.busy==='rotate';
@@ -322,17 +340,17 @@ function IdentitySecurity({state,dispatch,bapId,t,failCopy}) {
   const nextKey=review&&bapId?OwnwordModel.signingPublicKey(bapId,state.keyVersion+1):'';
   const shortKey=key=>`${key.slice(0,12)}…${key.slice(-10)}`;
   return <section className="identity-security" data-rotation-phase={rotating?'processing':complete?'completed':review?'review':'security'} data-key-version={state.keyVersion}>
-    <BackButton data-action="security-back" disabled={rotating} UNSAFE_style={{minHeight:44}} onClick={()=>dispatch({type:'GO',page:review?'security':'identity'})}>{t(review?'identitySecurity':'backIdentity')}</BackButton>
+    <BackButton data-action="security-back" disabled={rotating} UNSAFE_style={{minHeight:44}} onClick={()=>dispatch({type:'GO',page:review||complete?'security':'identity'})}>{t(review||complete?'identitySecurity':'backIdentity')}</BackButton>
     <h1 className="task-title" tabIndex="-1">{t(complete?'rotationCompleted':review?'rotationReview':'identitySecurity')}</h1>
     <p className="security-intro">{t(complete?'rotationCompletedBody':'rotationBody')}</p>
     <div className="security-context"><div className="person-row"><Portrait profile={state.profile}/><div><h2>{state.profile.name}</h2><span className="profile-type">{t(state.profile.type)}</span></div></div><div className="security-id-row"><Identifier compact id={bapId} target="rotation-bap" t={t} failCopy={failCopy}/><span className="security-unchanged">{t('rotationUnchanged')}</span></div></div>
-    <div className="security-keys" aria-label={t('signingKey')} data-signing-key={currentKey}>
-      {currentKey?<Identifier id={currentKey} displayValue={shortKey(currentKey)} label={t('signingKeyCurrent')} copyLabel="copySigningKeyCurrent" target="signing-key-current" t={t} failCopy={failCopy}/>:<p className="security-key-unavailable" role="status">{t('signingKeyUnavailable')}</p>}
+    <div className="security-keys" role="group" aria-label={t('signingKey')} data-signing-key={currentKey}>
+      {currentKey?<Identifier id={currentKey} displayValue={shortKey(currentKey)} label={t(complete?'signingKeyUpdated':'signingKeyCurrent')} copyLabel={complete?'copySigningKeyUpdated':'copySigningKeyCurrent'} target="signing-key-current" t={t} failCopy={failCopy}/>:<p className="security-key-unavailable" role="status">{t('signingKeyUnavailable')}</p>}
       <p className="hint security-key-hint">{t('signingKeyHint')}</p>
       {review&&<><p className="security-key-flow"><span aria-hidden="true">↓</span>{t('signingKeyFlow')}</p><Identifier id={nextKey} displayValue={shortKey(nextKey)} label={t('signingKeyNext')} copyLabel="copySigningKeyNext" target="signing-key-next" t={t} failCopy={failCopy}/></>}
     </div>
     <div className="security-impact"><h2>{t('rotationStableId')}</h2><p>{t('rotationStableProfile')}</p><p>{t('rotationHistory')}</p></div>
-    {rotating?<div className="processing" role="status"><LoadingMark small/><strong>{t('rotating')}</strong><p>{t('processingBody')}</p></div>:complete?<div className="form-footer"><S2.StatusLight variant="positive">{t('rotationCompleteStatus')}</S2.StatusLight><Button variant="accent" data-action="rotation-done" onClick={()=>dispatch({type:'GO',page:'identity'})}>{t('goIdentity')}</Button></div>:<div className="form-footer">{review?<Button data-action="rotation-cancel" onClick={()=>dispatch({type:'GO',page:'security'})}>{t('cancel')}</Button>:<span/>}<Button variant="accent" data-action={review?'rotation-authorize':'rotation-review'} onClick={()=>dispatch(review?{type:'AUTHORIZE',operation:'rotate'}:{type:'ROTATION_REVIEW'})}>{t('rotateKey')}</Button></div>}
+    {rotating?<div className="processing" role="status"><LoadingMark small/><strong>{t('rotating')}</strong><p>{t('processingBody')}</p></div>:complete?<div className="form-footer"><S2.StatusLight variant="positive">{t('rotationCompleteStatus')}</S2.StatusLight><Button variant="accent" data-action="rotation-done" onClick={()=>dispatch({type:'GO',page:'identity'})}>{t('goIdentity')}</Button></div>:<div className="form-footer">{review?<Button data-action="rotation-cancel" onClick={()=>dispatch({type:'GO',page:'security'})}>{t('cancel')}</Button>:<span/>}<Button variant="accent" data-action={review?'rotation-authorize':'rotation-review'} onClick={()=>dispatch(review?{type:'AUTHORIZE',operation:'rotate'}:{type:'ROTATION_REVIEW'})}>{t(review?'rotationAuthorize':'rotateKey')}</Button></div>}
   </section>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);

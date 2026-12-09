@@ -1,0 +1,23 @@
+{
+  "feature": "R13",
+  "title": "公开个人主页布局与排版优化",
+  "baselineCommit": "f789d60d96066fdc65ca56e409e851c6b0107ee5",
+  "prototypeVersion": "v0.4.0-r10",
+  "entry": "#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+  "fixture": "Maya Chen / built-in public sample",
+  "wallet": "disconnected",
+  "capturedAt": "2026-12-08T21:35:00+08:00",
+  "viewports": [
+    {"width": 1440, "height": 1000, "locale": "en", "theme": "light"},
+    {"width": 390, "height": 844, "locale": "en", "theme": "light"},
+    {"width": 320, "height": 720, "locale": "en", "theme": "light"},
+    {"width": 1440, "height": 1000, "locale": "zh-CN", "theme": "dark"}
+  ],
+  "screenshots": [
+    "before-desktop-1440.png",
+    "before-mobile-390.png",
+    "before-mobile-320.png",
+    "before-zh-dark-1440.png"
+  ],
+  "authorization": "用户 2026-12-08 要求按照已提出的布局与排版建议修改一版；本方案记录已确认范围，不重复索取许可。"
+}

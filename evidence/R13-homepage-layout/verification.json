@@ -1,0 +1,74 @@
+{
+  "feature": "R13",
+  "prototypeVersion": "v0.4.0-r11",
+  "baseline": "f789d60 / v0.4.0-r10",
+  "contentVersion": "v0.4.0",
+  "verifiedAt": "2026-12-08T23:03:52+08:00",
+  "build": {
+    "command": "npm run build && npm run check",
+    "result": "passed",
+    "modelAssertions": 143,
+    "s2Runtime": "@react-spectrum/s2@1.6.0"
+  },
+  "browser": {
+    "desktop": {
+      "viewport": [1440, 1000],
+      "contentAxisX": 288,
+      "pageAxisWidth": 960,
+      "summaryFontSize": 16,
+      "metaFontSize": 12,
+      "followHeight": 44,
+      "friendHeight": 44,
+      "directBackVisible": false,
+      "workspaceSwitcherVisible": false,
+      "prototypeControlVisible": false,
+      "horizontalOverflow": false
+    },
+    "mobile320": {
+      "viewport": [320, 720],
+      "tabCount": 5,
+      "tabListWidth": 288,
+      "followHeight": 44,
+      "friendHeight": 44,
+      "firstWorkTop": 546.28,
+      "horizontalOverflow": false
+    },
+    "mobile390": {
+      "viewport": [390, 844],
+      "tabCount": 5,
+      "firstWorkTop": 546.28,
+      "horizontalOverflow": false
+    },
+    "share": "Copy link feedback = Copied",
+    "demoMode": "?demo=1 shows prototype control; default public route hides it",
+    "privateWorkspace": "#/artifacts remains 1120px with workspace switcher and prototype control",
+    "relationshipListBack": "history.back restores scroll 200px and does not add history entry",
+    "missingFields320": "ready state, five tabs, 44px actions, no horizontal overflow",
+    "buttonCenter": {
+      "rootCause": "S2 primary Button used align-items: baseline; .btn-soft secondary buttons were already centered",
+      "fix": ".ow-control align-items: center !important",
+      "desktop": {
+        "followVerticalGap": [11, 11],
+        "addFriendVerticalGap": [13, 13],
+        "loadMoreVerticalGap": [9, 9]
+      },
+      "mobile320": {
+        "followVerticalGap": [11, 11],
+        "addFriendVerticalGap": [13, 13]
+      },
+      "privateWorkspaceSpotCheck": "Connect Wallet, My Identity, Explore a sample Artifact, Interactive prototype all centered"
+    },
+    "accessibility": {
+      "tool": "axe-core 4.12.1",
+      "tags": "wcag2a,wcag2aa",
+      "desktopViolations": 0,
+      "mobileViolations": 0,
+      "incomplete": 0
+    }
+  },
+  "notVerified": [
+    "screen reader announcements",
+    "Safari / Firefox",
+    "full regression of unrelated pages"
+  ]
+}

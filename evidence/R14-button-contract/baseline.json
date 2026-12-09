@@ -1,0 +1,35 @@
+{
+  "feature": "R14",
+  "title": "按钮布局契约与自动门禁",
+  "baselineCommit": "cd3f229",
+  "prototypeVersion": "v0.4.0-r11",
+  "capturedAt": "2026-12-09T08:50:00+08:00",
+  "entry": {
+    "homepage": "#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+    "artifacts": "#/artifacts"
+  },
+  "observations": {
+    "buttonWrapper": "Button maps variants to different S2 components but does not normalize layout",
+    "styleForwarding": "Button destructures style but does not forward it to S2",
+    "alignmentPatch": ".ow-control align-items:center !important in official-layout.css",
+    "secondaryPatch": ".btn-soft align-items:center !important in app.css",
+    "pageOverrides": [
+      "homepage.css .homepage-actions .ow-control min-height",
+      "homepage.css .homepage-identifiers .ow-control min-height",
+      "content.css .reader-toolbar/.reader-version-bar .ow-control min-height",
+      "artifact.css multiple .ow-control layout selectors"
+    ],
+    "heightInconsistency": "Load more, Connect Wallet and My Identity remain 40px while relationship actions are 44px",
+    "geometry": {
+      "follow": {"height": 44, "verticalGap": [11, 11]},
+      "addFriend": {"height": 44, "verticalGap": [13, 13]},
+      "loadMore": {"height": 40, "verticalGap": [9, 9]},
+      "connectWallet": {"height": 40, "verticalGap": [9, 9]}
+    }
+  },
+  "screenshots": [
+    "before-homepage-1440.png",
+    "before-artifacts-1280.png"
+  ],
+  "authorization": "用户 2026-12-09 确认实施 Button 封装收敛、按钮矩阵几何门禁与 CSS 边界检查。"
+}

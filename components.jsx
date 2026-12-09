@@ -40,7 +40,7 @@ function LoadingMark({small = false, label}) {
 }
 
 // 业务适配只转换调用属性，不读取或重写官方组件内部结构。
-function Button({children,onClick,variant='secondary',className='',iconOnly=false,tooltip=true,disabled,fillStyle,style,...props}) {
+function Button({children,onClick,variant='secondary',className='',iconOnly=false,tooltip=true,disabled,fillStyle,style,UNSAFE_style:unsafeStyle,...props}) {
   const toggle=typeof props['aria-pressed']==='boolean';
   const selected=props['aria-pressed']===true;
   const Component=toggle?S2.ToggleButton:iconOnly||variant==='quiet'?S2.ActionButton:S2.Button;
@@ -50,7 +50,8 @@ function Button({children,onClick,variant='secondary',className='',iconOnly=fals
   const parts=React.Children.toArray(children);
   const icons=parts.filter(child=>React.isValidElement(child)&&child.type===UiIcon);
   const labels=parts.filter(child=>!icons.includes(child));
-  const button=<Component {...props} size="M" title={iconOnly?undefined:props.title} UNSAFE_className={'ow-control '+classes} isDisabled={disabled} isSelected={toggle?selected:undefined} isQuiet={variant==='quiet'} variant={variant==='quiet'?undefined:variant} fillStyle={fillStyle||(variant==='secondary'?'outline':'fill')} onPress={onClick?event=>onClick({...event,currentTarget:event.target}):undefined}>{icons}{labels.length>0&&<S2.Text><span className="ownword-button-label">{labels}</span></S2.Text>}</Component>;
+  const layoutStyle={minHeight:44,minWidth:iconOnly?44:undefined,alignItems:'center',...style,...unsafeStyle};
+  const button=<Component {...props} size="M" title={iconOnly?undefined:props.title} UNSAFE_className={'ow-control '+classes} UNSAFE_style={layoutStyle} isDisabled={disabled} isSelected={toggle?selected:undefined} isQuiet={variant==='quiet'} variant={variant==='quiet'?undefined:variant} fillStyle={fillStyle||(variant==='secondary'?'outline':'fill')} onPress={onClick?event=>onClick({...event,currentTarget:event.target}):undefined}><span className="ownword-button-content">{icons}{labels.length>0&&<S2.Text><span className="ownword-button-label">{labels}</span></S2.Text>}</span></Component>;
   return tooltip&&iconOnly&&label?<S2.TooltipTrigger>{button}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>:button;
 }
 function Field({errorKey,id,label,contextualHelp,value,onChange,multiline,error,required,maxLength,...props}) {
@@ -61,8 +62,11 @@ function ContentRowLink({children,className='',onClick,href='#',...props}) {
   return <a {...props} href={href} className={className.replace(/s2d-button(?:-quiet)?/g,'')} onClick={event=>{if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();onClick?.(event);}}>{children}</a>;
 }
 function Portrait({profile, large = false}) {
+  const [imageFailed,setImageFailed]=React.useState(false);
+  React.useEffect(()=>setImageFailed(false),[profile.image]);
+  const initials=profile.name ? profile.name.split(' ').map(w => w[0]).slice(0, 2).join('') : '';
   return <div className={`portrait ${large ? 'large' : ''}`}>
-    {profile.image ? <img src={profile.image} alt={profile.name || 'Avatar'} /> : <span role="img" aria-label={profile.name || 'Avatar'}>{profile.name ? profile.name.split(' ').map(w => w[0]).slice(0, 2).join('') : 'o'}</span>}
+    {profile.image && !imageFailed ? <img src={profile.image} alt={profile.name || 'Avatar'} onError={()=>setImageFailed(true)} /> : initials ? <span role="img" aria-label={profile.name}>{initials}</span> : <span className="portrait-placeholder" role="img" aria-label="Avatar"><UiIcon name="User"/></span>}
   </div>;
 }
 function Dome({label}) {
@@ -111,7 +115,7 @@ function Dome({label}) {
     window.addEventListener('pointerleave', leave);
     return () => {window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame.current);};
   }, []);
-  return <button ref={dome} className="dome" aria-label={label} data-lit={lit ? 'true' : 'false'} onPointerDown={e => {const rect = dome.current?.getBoundingClientRect(); pulseAt(rect ? e.clientX - rect.left : NaN, rect ? e.clientY - rect.top : NaN);}} onClick={e => {if (e.detail === 0) pulseAt();}}>
+  return <div ref={dome} className="dome" aria-hidden="true" data-lit={lit ? 'true' : 'false'} onPointerDown={e => {const rect = dome.current?.getBoundingClientRect(); pulseAt(rect ? e.clientX - rect.left : NaN, rect ? e.clientY - rect.top : NaN);}}>
     <span className="sky-glow" aria-hidden="true"></span>
     <span className="vault" key={pulse} data-pulse={pulse > 0} aria-hidden="true">
       {Array.from({length: 7}, (_, i) => <span key={i} className="vault-line" style={{'--line': i}}></span>)}
@@ -119,7 +123,7 @@ function Dome({label}) {
     <span className="vault-light" aria-hidden="true">
       {Array.from({length: 7}, (_, i) => <span key={i} className="light-line" style={{'--line': i}}></span>)}
     </span>
-  </button>;
+  </div>;
 }
 function useDismissable(open, onClose, ref, focusSelector='button') {
   React.useEffect(() => {
@@ -154,7 +158,7 @@ function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',re
   </S2.Dialog></S2.DialogContainer>;
 }
 function ContextHelp({label,children}) {
-  return <S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp>;
+  return <span className="context-help-control"><S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp></span>;
 }
 window.ContextHelp=ContextHelp;
 function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss}) {
@@ -199,12 +203,36 @@ function useCopyValue(value,failCopy) {
   }
   return [feedback,copy];
 }
+function useShareUrl(value,failCopy) {
+  const [feedback,setFeedback]=React.useState(''),[shared,setShared]=React.useState(false),timer=React.useRef(0);
+  React.useEffect(()=>{setFeedback('');return()=>clearTimeout(timer.current);},[value]);
+  async function copy() {
+    try{if(failCopy)throw new Error('Simulated clipboard failure');await navigator.clipboard.writeText(value);setFeedback('copied');}
+    catch{setFeedback('copyFailed');}
+    clearTimeout(timer.current);timer.current=setTimeout(()=>setFeedback(''),6000);
+  }
+  async function share() {
+    console.info('[Ownword share]',{system:!!navigator.share,url:value});
+    if(navigator.share){try{await navigator.share({title:document.title,url:value});setShared(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setShared(false),3000);return;}catch(error){if(error.name==='AbortError')return;}}
+    await copy();
+  }
+  return {shared,share,copy,feedback};
+}
+function ShareButton({onCopy,onShare,label,t,shared=false,feedback='',...props}) {
+  const canShare=typeof navigator.share==='function';
+  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
+  if(!canShare)return <S2.TooltipTrigger>{React.cloneElement(trigger,{onPress:onCopy})}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
+  return <S2.MenuTrigger><S2.TooltipTrigger>{trigger}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={label} onAction={key=>key==='copy'?onCopy():onShare()}><S2.MenuItem id="copy" data-action="share-copy"><S2.Text>{t('readerCopyLink')}</S2.Text></S2.MenuItem><S2.MenuItem id="system" data-action="share-system"><S2.Text>{t('shareVia')}</S2.Text></S2.MenuItem></S2.Menu></S2.MenuTrigger>;
+}
 function Identifier({id, t, failCopy = false, label = 'BAP ID', contextualHelp, copyLabel = 'copyBap', target = 'bap', displayValue, className = '', compact = false, copyStyles}) {
   const [feedback,copy]=useCopyValue(id,failCopy),labelId=React.useId();
+  const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
+  React.useEffect(()=>{const query=matchMedia('(max-width:650px)'),sync=()=>setNarrow(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+  const shown=displayValue ?? (compact && narrow ? OwnwordModel.shortIdentifier(id) : id);
   const copyName=copyLabel==='artifactCopyFull'?t('copyField').replace('{field}',label):t(copyLabel);
   return <div role="group" aria-labelledby={labelId} className={'identifier '+className+(compact?' identifier-compact':'')+(feedback==='copyFailed'?' copy-failed':'')}>
     <div className="identifier-top"><div className="field-label-row"><span id={labelId} className="eyebrow">{label}</span>{contextualHelp}</div><span className="copy-feedback" role="status" data-copy-target={target} data-copy-feedback={feedback || ""}>{feedback ? t(feedback==='copyFailed'?'copyManually':feedback) : ''}</span></div>
-    <div className="identifier-value"><code title={id}>{feedback==='copyFailed'?id:(displayValue ?? id)}</code><CopyButton styles={copyStyles} data-action={'copy-' + target} onClick={copy} label={copyName} feedback={feedback} t={t}/></div>
+    <div className="identifier-value"><code title={id} aria-label={shown!==id?id:undefined}>{feedback==='copyFailed'?id:shown}</code><CopyButton styles={copyStyles} data-action={'copy-' + target} onClick={copy} label={copyName} feedback={feedback} t={t}/></div>
   </div>;
 }
 function ChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {
@@ -217,7 +245,7 @@ function ChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {
     {transaction ? <Identifier id={transaction.txid} label={t('publicationTx')} copyLabel="copyTx" target={target} t={t} failCopy={failCopy} /> : <p className="hint">{t('recordUnavailable')}</p>}
   </>;
 }
-function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotating, angle, setAngle, artifactData, onOpenArtifact}) {
+function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotating, angle, setAngle, artifactData, onOpenArtifact, nameFallback}) {
   const drag = React.useRef(null);
   const [recordOpen, setRecordOpen] = React.useState(false);
   const [profileOpen, setProfileOpen] = React.useState(false);
@@ -248,7 +276,7 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
         <div className="plate-depth" aria-hidden="true"></div>
         <article className="identity-plate plate-front" aria-hidden={back} inert={back ? '' : undefined}>
           <div className="plate-top"><span className="wordmark-small"><BrandMark />ownword</span><span className="eyebrow">{t('publicIdentity')}</span></div>
-          <div className="plate-person"><Portrait profile={profile} large /><span className="profile-type">{t(profile.type)}</span><h2>{profile.name}</h2><p className="bio">{profile.bio || t('noBio')}</p></div>
+          <div className="plate-person"><Portrait profile={profile} large /><span className="profile-type">{t(profile.type)}</span><h2>{profile.name||nameFallback}</h2><p className="bio">{profile.bio || t('noBio')}</p></div>
           <div className="plate-id"><span>BAP ID</span><code>{id}</code></div>
           <div className="plate-foot"><span>{t('ownedByYou')}</span><span>OWNWORD</span></div>
         </article>
@@ -262,13 +290,13 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
     </div>
     <div className="object-shadow" aria-hidden="true"></div>
     <div className="profile-disclosure">
-      <Button variant="quiet" data-action="toggle-full-profile" aria-expanded={profileOpen} aria-controls="public-profile-details" onClick={() => setProfileOpen(value => !value)}>{t(profileOpen ? 'hideFullProfile' : 'viewFullProfile')}<UiIcon name="ChevronDown"/></Button>
+      <Button variant="quiet" className="disclosure-toggle" data-action="toggle-full-profile" aria-expanded={profileOpen} aria-controls="public-profile-details" onClick={() => setProfileOpen(value => !value)}>{t(profileOpen ? 'hideFullProfile' : 'viewFullProfile')}<UiIcon name="ChevronDown"/></Button>
       <div id="public-profile-details" hidden={!profileOpen}>
-        {profileOpen && <><h2>{profile.name}</h2><p className="bio">{profile.bio || t('noBio')}</p></>}
+        {profileOpen && <><h2>{profile.name||nameFallback}</h2><p className="bio">{profile.bio || t('noBio')}</p></>}
       </div>
     </div>
     <div className="chain-disclosure">
-      <Button variant="quiet" data-action="toggle-chain-record" aria-expanded={recordOpen} aria-controls="chain-record-details" onClick={() => setRecordOpen(value => !value)}>{t(recordOpen ? 'hideChainRecord' : 'viewChainRecord')}<UiIcon name="ChevronDown"/></Button>
+      <Button variant="quiet" className="disclosure-toggle" data-action="toggle-chain-record" aria-expanded={recordOpen} aria-controls="chain-record-details" onClick={() => setRecordOpen(value => !value)}>{t(recordOpen ? 'hideChainRecord' : 'viewChainRecord')}<UiIcon name="ChevronDown"/></Button>
       <div id="chain-record-details" hidden={!recordOpen}>
         {recordOpen && <ChainRecord bapId={id} transaction={transaction} t={t} failCopy={failCopy} target="tx-details" />}
       </div>
@@ -278,16 +306,17 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
 Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
 
 function IdentitySignatureProof({bapId,signer,signature='unverified',keyEpoch,t,failCopy}) {
-  return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;
+  return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier compact id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier compact id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;
 }
 window.IdentitySignatureProof=IdentitySignatureProof;
 
 // 不同内容集合共用官方 Tabs；业务层提供标题、计数与当前视图。
-function SectionTabs({items,value,onChange,label,heading,help,density='regular',className='',children}) {
+function SectionTabs({items,value,onChange,label,heading,help,actions,density='regular',className='',children}) {
   return <S2.Tabs aria-label={label} selectedKey={value} onSelectionChange={onChange} density={density} UNSAFE_className={'section-tabs '+className}>
     <div className="section-tabs-heading">
       {heading&&<h2>{heading}</h2>}
       <div className="section-tab-options"><S2.TabList>{items.map(item=><S2.Tab key={item.id} id={item.id} data-action={item.action}>{item.label}</S2.Tab>)}</S2.TabList></div>
+      {actions}
       {help}
     </div>
     {items.map(item=><S2.TabPanel key={item.id} id={item.id}>{item.id===value?children:null}</S2.TabPanel>)}

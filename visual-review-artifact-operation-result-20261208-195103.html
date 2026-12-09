@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact 操作结果页视觉优化 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1240px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-08 · R11</p>
+  <h1>Artifact 操作结果页视觉优化</h1>
+  <p class="lead">本轮按已确认方案优化 <b>#/artifact-operation</b>：强化标题、资产名、编号与状态层级，签名与网络提交成组表达，补充操作/关联身份，主按钮提升到 48px，未知、失败、取消使用不同图形，并调整桌面垂直构图。改前为 <code>1b33d94</code> / <code>v0.4.0-r8</code>，改后为 <code>v0.4.0-r9</code>，内容版本 <code>v0.3.0</code>。方案见 <a href="design-proposal-artifact-operation-result-20261208-194015.html">design-proposal-artifact-operation-result-20261208-194015.html</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面绑定成功：层级、状态与身份</h2><span>1440×1000 · zh-CN · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：标题与编号同为 28px，状态行轻量，首屏无身份</p><img src="evidence/R11-artifact-operation-result/before-bind-zh-light-1440.png" alt="改前桌面操作结果页"><a href="evidence/R11-artifact-operation-result/before-bind-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：编号 44px，资产名 20px，身份与证据状态成组</p><img src="evidence/R11-artifact-operation-result/after-bind-zh-light-1440.png" alt="改后桌面操作结果页"><a href="evidence/R11-artifact-operation-result/after-bind-zh-light-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>标题保持 28px；资产名称提升为 20px；编号提升为 44px，状态文字为 14px。</li>
+      <li>“身份签名已完成 / 已提交到网络”使用 check 图标与细分隔线，不再以问号制造歧义。</li>
+      <li>编号状态独立标注，并补充“关联已完成”，避免把编号尚未稳定误读为关联未完成。</li>
+      <li>首屏显示关联身份名称与可复制的缩略 BAP ID；完整值保留在交易详情。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 创建完成与后续动作</h2><span>1440×1000 · zh-CN · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：主按钮 40px，“继续检查关联”语义不够直接</p><img src="evidence/R11-artifact-operation-result/before-create-ready-zh-light-1440.png" alt="改前创建完成页"><a href="evidence/R11-artifact-operation-result/before-create-ready-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：主按钮 48px，“继续关联”与“查看 Artifact”主次清楚</p><img src="evidence/R11-artifact-operation-result/after-create-ready-zh-light-1440.png" alt="改后创建完成页"><a href="evidence/R11-artifact-operation-result/after-create-ready-zh-light-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes"><li>“继续关联”点击后进入有效 Review；“查看 Artifact”点击后进入对应详情，均已实际验证。</li></ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 手机排版</h2><span>390×844 / 320×720 · zh-CN · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 390</em>：结果卡较矮，但编号与标题层级弱</p><img src="evidence/R11-artifact-operation-result/before-bind-mobile-390.png" alt="改前 390 操作结果页"><a href="evidence/R11-artifact-operation-result/before-bind-mobile-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 390</em>：身份与状态完整，主按钮在首屏内</p><img src="evidence/R11-artifact-operation-result/after-bind-mobile-390.png" alt="改后 390 操作结果页"><a href="evidence/R11-artifact-operation-result/after-bind-mobile-390.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px;max-width:360px"><p class="cap"><em>改后 · 320</em>：无横向溢出，按钮 48px</p><img src="evidence/R11-artifact-operation-result/after-bind-mobile-320.png" alt="改后 320 操作结果页"><a href="evidence/R11-artifact-operation-result/after-bind-mobile-320.png">查看原图</a></div>
+    <ul class="notes"><li>390 与 320 的 <code>scrollWidth</code> 均等于视口宽度；主按钮实测 48px。交易详情在手机首屏下方，可滚动到达。</li></ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 中文深色与状态图形</h2><span>1440×1000 · zh-CN</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 · 深色</em>：中性状态与弱层级</p><img src="evidence/R11-artifact-operation-result/before-bind-zh-dark-1440.png" alt="改前深色操作结果页"><a href="evidence/R11-artifact-operation-result/before-bind-zh-dark-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 · 深色</em>：表面、编号与状态色保持清晰</p><img src="evidence/R11-artifact-operation-result/after-bind-zh-dark-1440.png" alt="改后深色操作结果页"><a href="evidence/R11-artifact-operation-result/after-bind-zh-dark-1440.png">查看原图</a></div>
+    </div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>待核实</em>：notice + AlertTriangle</p><img src="evidence/R11-artifact-operation-result/after-unknown-zh-light-1440.png" alt="改后待核实状态"><a href="evidence/R11-artifact-operation-result/after-unknown-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>失败</em>：negative + CloseCircle</p><img src="evidence/R11-artifact-operation-result/after-failed-zh-light-1440.png" alt="改后失败状态"><a href="evidence/R11-artifact-operation-result/after-failed-zh-light-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>取消</em>：neutral + Cancel</p><img src="evidence/R11-artifact-operation-result/after-cancelled-zh-light-1440.png" alt="改后取消状态"><a href="evidence/R11-artifact-operation-result/after-cancelled-zh-light-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 交易详情与复制</h2><span>1440×1000 · zh-CN · light</span></div>
+    <div class="shot" style="max-width:900px"><p class="cap"><em>改后</em>：摘要显示缩略 TxID，展开后可复制完整 BAP ID 与 Transaction ID</p><img src="evidence/R11-artifact-operation-result/after-details-copy-1440.png" alt="改后交易详情与复制反馈"><a href="evidence/R11-artifact-operation-result/after-details-copy-1440.png">查看原图</a></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 目标核验</h2><span>A1–A7</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>标题、资产名、编号、状态形成明确层级</td><td>28px / 20px / 44px / 14px；移动端编号 40px</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>签名与网络提交状态清楚</td><td>check 图标、明确文案、细分隔线；帮助仍可展开</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>操作成功与编号稳定分开表达</td><td>成功印章表示操作结果；“编号状态”独立分组，绑定成功补充“关联已完成”</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>主按钮 48px，后续动作文案直接</td><td>实测 48px；“继续关联”进入有效 Review</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>未知、失败、取消具有不同图形</td><td>notice / negative / neutral 与 AlertTriangle / CloseCircle / Cancel 均显示</td><td class="ok">通过</td></tr>
+        <tr><td>A6</td><td>首屏显示操作或关联身份</td><td>Profile 名称 + 缩略 BAP ID；完整值可复制；失败/取消显示“操作身份”</td><td class="ok">通过</td></tr>
+        <tr><td>A7</td><td>桌面构图平衡，手机无溢出</td><td>桌面结果卡接近可用视口中心；390/320 scrollWidth 等于视口宽度</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 验证与未验证</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；版本 <code>v0.4.0-r9</code>，S2 1.6.0 来源与预编译产物一致。</li>
+      <li><b>浏览器：</b>1440/390/320、中文浅色与深色；成功、创建完成、待核实、失败、取消；交易详情展开、BAP ID 复制、查看 Artifact、继续关联均通过；控制台无 error。</li>
+      <li><b>无障碍：</b>结果页 axe-core 4.12.1，WCAG 2 A/AA 规则 violations 0、incomplete 0、passes 22。</li>
+      <li><b>开工检查：</b><code>./init.sh</code> 仍被仓库已记录的旧 <code>check-copy.cjs</code> 阻断（Node 环境缺少 <code>window</code>）；按 README 使用现行 <code>npm run check</code> 门禁。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、其他 Artifact 状态的全量回归。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>8. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4329/#/artifact-operation/3d57fe8d-409c-4767-a480-bacaba46dd9d">本轮原型</a>
+      <a href="design-proposal-artifact-operation-result-20261208-194015.html">已确认方案</a>
+      <a href="evidence/R11-artifact-operation-result/">本轮截图证据</a>
+    </div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A7 反馈。</p>
+  </section>
+</main>
+</body>
+</html>

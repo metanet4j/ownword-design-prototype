@@ -1,7 +1,7 @@
 {
   "runtime": "@react-spectrum/s2@1.6.0",
-  "session": "ownword-s2-check-1796295038084",
-  "checkedAt": "2026-12-03T10:50:58.613Z",
+  "session": "ownword-s2-check-1796778565913",
+  "checkedAt": "2026-12-09T01:09:44.844Z",
   "checks": [
     "授权弹窗有可访问名称",
     "弹窗键盘焦点保留在弹窗内",

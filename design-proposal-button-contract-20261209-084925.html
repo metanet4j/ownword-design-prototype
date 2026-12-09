@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按钮布局契约与自动门禁 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .proposal{max-width:1200px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .authorization{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.spec th,table.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.spec th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .matrix{border:1px solid var(--s2d-border);border-radius:12px;padding:24px;display:grid;gap:18px;background:var(--s2d-background)}
+  .matrix-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .matrix-label{width:110px;font-size:13px;color:var(--s2d-text-muted)}
+  .mock-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid var(--s2-gray-500);border-radius:20px;background:var(--s2d-background);color:var(--s2d-text);font:600 15px/1 var(--s2d-font-family)}
+  .mock-button.primary{background:var(--s2d-accent);border-color:var(--s2d-accent);color:#fff}
+  .mock-button.quiet{border-color:transparent;background:transparent}
+  .mock-button:disabled{opacity:.5}
+  .mock-icon{width:44px;padding:0}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-09 · R14</p>
+  <h1>按钮布局契约与自动门禁</h1>
+  <p class="lead">把按钮从“页面级补丁”改为“适配层统一契约”：Button 封装负责最小高度、水平/垂直居中和样式转发；页面只声明语义位置。再通过按钮矩阵几何断言与 CSS 边界检查，自动拦截同类回归。</p>
+  <div class="authorization"><b>执行依据：</b>用户 2026-12-09 确认“可以，你实施下”。本方案记录已确认的三层范围，不重复索取许可。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题</h2><span>cd3f229 / v0.4.0-r11</span></div>
+    <ul class="notes">
+      <li><b>组件差异：</b>primary 映射 S2 Button，quiet 映射 ActionButton，secondary 又靠 `.btn-soft` 单独纠正。</li>
+      <li><b>尺寸不统一：</b>Follow 为 44px，但 Load more、Connect Wallet、My Identity 仍为 40px。</li>
+      <li><b>样式转发缺口：</b>Button 接收 `style` 却没有传给 S2，调用方容易转去页面 CSS 打补丁。</li>
+      <li><b>页面覆盖：</b>homepage、content、artifact 仍直接选择 `.ow-control` 调整高度或位置。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 拟议契约</h2><span>Button adapter</span></div>
+    <table class="spec">
+      <thead><tr><th>项目</th><th>统一规则</th></tr></thead>
+      <tbody>
+        <tr><td>最小高度</td><td>默认 44px；调用方可通过 `style` / `UNSAFE_style` 明确覆盖为 48px</td></tr>
+        <tr><td>水平对齐</td><td>内容容器 <code>justify-content:center</code>，保留 S2 默认按钮行为</td></tr>
+        <tr><td>垂直对齐</td><td>`align-items:center`</td></tr>
+        <tr><td>图标按钮</td><td>默认最小宽度 44px</td></tr>
+        <tr><td>样式转发</td><td>合并 `style` 与 `UNSAFE_style`，内联布局优先于官方 CSS layer</td></tr>
+        <tr><td>页面职责</td><td>只使用语义 class 声明 grid/flex 位置，不再覆盖按钮内部对齐或高度</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 按钮矩阵</h2><span>#/button-matrix</span></div>
+    <div class="matrix">
+      <div class="matrix-row"><span class="matrix-label">primary</span><span class="mock-button primary">Follow</span><span class="mock-button primary">Sign &amp; publish</span></div>
+      <div class="matrix-row"><span class="matrix-label">secondary</span><span class="mock-button">Add friend</span><span class="mock-button">Load more</span></div>
+      <div class="matrix-row"><span class="matrix-label">quiet</span><span class="mock-button quiet">Details</span><span class="mock-button quiet">Find identity</span></div>
+      <div class="matrix-row"><span class="matrix-label">icon + text</span><span class="mock-button">＋ Create Artifact</span><span class="mock-button">↓ Export</span></div>
+      <div class="matrix-row"><span class="matrix-label">icon only</span><span class="mock-button mock-icon" aria-label="Copy">⧉</span><span class="mock-button mock-icon" aria-label="Back">←</span></div>
+      <div class="matrix-row"><span class="matrix-label">states</span><span class="mock-button primary">Selected</span><span class="mock-button" disabled>Disabled</span><span class="mock-button">Long button label for wrapping checks</span></div>
+    </div>
+    <ul class="notes">
+      <li>矩阵覆盖 primary、secondary、quiet、icon+text、icon-only、selected、disabled 与长标签。</li>
+      <li>几何断言：文字中心与按钮中心 X/Y 偏差 ≤1px，按钮高度 ≥44px，内容不溢出。</li>
+      <li>矩阵在 320/390/1440、中英、浅深色下运行，并接入 <code>npm run verify:browser</code>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. CSS 边界检查</h2><span>check-component-boundary.cjs</span></div>
+    <ul class="notes">
+      <li>页面 CSS 不得选择 `.ow-control`、`.ownword-button-content` 或 `.ownword-button-label`；适配层统一维护。</li>
+      <li>页面 CSS 不得对 `.s2d-button`、`[role=button]`、`[role=tab]` 覆盖 `align-items`、`justify-content`、`text-align`；按钮高度由封装与矩阵门禁维护，Tabs 保留自身尺寸契约。</li>
+      <li>现有布局位置改用语义 class，例如 `.artifact-current-action`、`.artifact-search-submit`。</li>
+      <li>检查接入 <code>npm run check</code>，与构建来源和模型断言一起作为提交门禁。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验收项</h2><span>A1–A5</span></div>
+    <table class="spec">
+      <thead><tr><th>编号</th><th>目标</th><th>可观察结果</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Button 封装统一布局</td><td>默认 44px、水平/垂直居中，style 正确转发</td></tr>
+        <tr><td>A2</td><td>移除页面级对齐补丁</td><td>homepage/content/artifact 不再覆盖按钮对齐与最小高度</td></tr>
+        <tr><td>A3</td><td>按钮矩阵几何门禁</td><td>所有矩阵按钮中心偏差 ≤1px、高度 ≥44px、无溢出</td></tr>
+        <tr><td>A4</td><td>CSS 边界门禁</td><td>违规选择器或布局属性直接使 check 失败</td></tr>
+        <tr><td>A5</td><td>现网页面无回归</td><td>公开页、身份、内容、Artifact 在 320/390/1440 与深浅色正常</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口</h2><span>已实施 · 待验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/#/button-matrix">按钮矩阵</a><a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">当前原型</a><a href="visual-review-button-contract-20261209-091159.html">本轮对照页</a><a href="evidence/R14-button-contract/baseline.json">基准记录</a></div>
+    <p class="status">状态：已按确认方案实施并完成代理验证，待用户视觉验收。</p>
+  </section>
+</main>
+</body>
+</html>

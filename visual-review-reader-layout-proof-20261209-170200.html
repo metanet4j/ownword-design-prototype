@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公开阅读页居中与签名记录排版 · 第二轮 · 20261209-1702</title>
+<style>
+  :root{--line:#e3e3e0;--ink:#1d1d1b;--muted:#6b6b66;--accent:#3b63fb;--ok:#1d7a3d;--warn:#8a6d1d;--bg:#fff;--soft:#f6f6f4;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  main.review{max-width:1080px;margin:0 auto;padding:40px 28px 80px;}
+  .status{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff6e0;color:var(--warn);border:1px solid #ecd9a0;font-size:13px;font-weight:600;}
+  h1{font-size:27px;line-height:1.3;margin:14px 0 6px;letter-spacing:-.01em;}
+  .sub{color:var(--muted);margin:0 0 22px;}
+  nav.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;}
+  nav.links a{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;}
+  nav.links a:hover{text-decoration:underline;}
+  h2{font-size:20px;margin:38px 0 12px;padding-top:18px;border-top:2px solid var(--ink);}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);font-weight:600;}
+  td code,p code,li code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;}
+  .quote small{display:block;color:var(--muted);margin-top:4px;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0;}
+  figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);}
+  figure figcaption{padding:9px 13px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line);background:#fafaf8;}
+  figure.after figcaption{color:var(--ok);}
+  figure.before figcaption{color:var(--muted);}
+  figure a{display:block;}
+  figure img{display:block;width:100%;height:auto;background:#fff;}
+  .ok{color:var(--ok);font-weight:600;}
+  .pending{color:var(--warn);font-weight:600;}
+  .note{background:var(--soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;color:#333;}
+  ul.tight{margin:8px 0;padding-left:22px;}
+  ul.tight li{margin:4px 0;}
+  .meta{color:var(--muted);font-size:13px;}
+  @media(max-width:760px){.pair{grid-template-columns:1fr;}main.review{padding:28px 16px 60px;}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <span class="status">已实现并验证 · 待胡先生视觉验收（needs-review · 第二轮）</span>
+  <h1>公开阅读页居中平衡 与 签名记录排版（第二轮）</h1>
+  <p class="sub">原型 <code>ownword-official-s2-prototype@0.4.0-r13</code>（工作区改动，未提交）· 2026-12-09 17:02 · 评论服务 4316</p>
+
+  <nav class="links" aria-label="审阅入口">
+    <a href="http://127.0.0.1:4316/">打开真实原型（4316）</a>
+    <a href="http://127.0.0.1:4316/#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3">内容签名记录页</a>
+    <a href="http://127.0.0.1:4316/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">身份主页</a>
+    <a href="http://127.0.0.1:4316/visual-review-comment-followup-20261209-164000.html">第一轮：Back 移除与 proof 初版</a>
+  </nav>
+
+  <h2>一、本轮依据（页面评论）</h2>
+  <table>
+    <thead><tr><th style="width:120px">评论</th><th style="width:240px">页面 / 元素</th><th>原话与处理</th></tr></thead>
+    <tbody>
+      <tr><td><code>c_d6fa439ec2</code></td><td>公开内容阅读页 · 阅读器主体 <code>#main&gt;section&gt;section</code></td><td class="quote">“内容整体没有居中”<small>宽屏三栏网格左轨空白、正文偏窄、目录贴边裁切；本轮修复。</small></td></tr>
+      <tr><td><code>c_c9e8036ecb</code></td><td>内容页 · Signature and chain record 展开区 <code>details</code></td><td class="quote">“排版不够美观”<small>接续 <code>c_07041c9eb6</code>；第一版“卡中卡”仍显碎，本轮按设计技能重做为更轻、整体的记录面板。</small></td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、A1 · 公开阅读页居中与目录平衡</h2>
+  <p>实测根因：宽屏（≥1200px）阅读网格为“左右双侧栏”设计，列为 <code>264 / 607 / 264</code>，但公开阅读页只有右侧一个 “On this page” 目录，<strong>左轨约 264px 完全空白</strong>，正文被压到 607px，右侧目录长项贴边被裁。修复仅作用于公开阅读页 <code>.homepage-reader</code>（不改变登录后的应用内阅读工作区）：左右改为等宽弹性轨道、阅读列固定舒适宽度并整体居中，目录 sticky 贴右、长项正常换行、横向不溢出；工具栏、作者行、版本条、正文与签名卡全部对齐同一居中列。</p>
+  <div class="pair">
+    <figure class="before">
+      <figcaption>改前：左轨大片空白、正文窄、目录贴边裁切</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/before2-reader-top.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/before2-reader-top.png" alt="改前公开阅读页左空、目录裁切" loading="lazy"></a>
+    </figure>
+    <figure class="after">
+      <figcaption>改后：720 居中阅读列，左右留白平衡，目录完整换行</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after3-reader-top.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after3-reader-top.png" alt="改后阅读列居中、目录完整" loading="lazy"></a>
+    </figure>
+  </div>
+  <p class="meta">最终几何（1280 视口实测）：网格列 <code>208 / 720 / 208</code>；<code>.reader-paper / .reader-toolbar / .reader-byline / .reader-version-bar / .content-proof</code> 均为 x=280、宽 720、右缘 1000、中心 640；目录 <code>.reader-toc-desktop</code> x=1024、右缘 1224，<code>ol.scrollWidth=clientWidth=199</code>、<code>white-space:normal</code>，<code>document.scrollWidth=1280</code> 无横向滚动。</p>
+  <div class="note">截图正文标题上的蓝色框是页面加载后对 <code>h1</code> 的程序化焦点（键盘可达性设计），正常浏览/点击空白后不会保留常驻边框，不是视觉装饰缺陷。</div>
+
+  <h2>三、A2 · Signature and chain record 第二版排版</h2>
+  <p>第一版在窄列里形成“灰外卡 + 多个白卡 + 多条分隔线”的卡中卡。本轮按克制、结构即信息的方向重做（仅 <code>content.css</code>，数据与交互逻辑不变）：折叠区收敛为<strong>一个安静的浅底面板</strong>；Content signature / Chain confirmation 合并为一张整体定义表，用 hairline 分隔并保留状态点与语义色；身份签名、BAP ID、签名者地址与历史提示收进同一分组，以留白和统一浅线组织；TxID 在底部收尾。宽度随居中阅读列放到 720，节奏与对齐更统一。</p>
+  <div class="pair">
+    <figure class="before">
+      <figcaption>改前（第一版）：窄列 + 卡中卡 + 碎分隔线</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/before2-proof.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/before2-proof.png" alt="改前签名记录卡中卡" loading="lazy"></a>
+    </figure>
+    <figure class="after">
+      <figcaption>改后：单一面板 + 整体状态表 + 清晰签名分组</figcaption>
+      <a href="evidence/official-s2/comment-followup-20261209/after3-proof-open.png" target="_blank" rel="noopener"><img src="evidence/official-s2/comment-followup-20261209/after3-proof-open.png" alt="改后签名记录轻量整体" loading="lazy"></a>
+    </figure>
+  </div>
+
+  <h2>四、验收项与自动化</h2>
+  <table>
+    <thead><tr><th style="width:70px">编号</th><th>目标</th><th>实际结果与证据</th><th style="width:90px">结论</th></tr></thead>
+    <tbody>
+      <tr><td>B1</td><td>公开内容页整体居中、目录不裁切、无横向溢出</td><td>浏览器实测三列等轨、阅读/工具/签名卡同列中心 640；目录 sticky 完整、<code>scrollWidth=clientWidth</code>、<code>docScrollW=1280</code>；见第二节前后图。</td><td class="ok">代理已验证</td></tr>
+      <tr><td>B2</td><td>签名记录更美观、整体，且不改数据/交互</td><td>纯 CSS 重做面板与分组；展开/折叠、复制、状态文案、Proof 数据与 <code>details/summary</code> 行为不变；见第三节前后图。</td><td class="ok">代理已验证</td></tr>
+      <tr><td>B3</td><td>不破坏构建、检查与第一轮返回改动</td><td><code>npm run build</code> 退出码 0；<code>npm run check</code> <span class="ok">CHECK_EXIT=0</span>（model/content/markdown/artifact/homepage/组件边界全过）；本轮未再改 <code>homepage.jsx</code>，名单返回与 Back 移除维持第一轮已验证结果。</td><td class="ok">代理已验证</td></tr>
+    </tbody>
+  </table>
+
+  <h2>五、未验证范围与提交状态</h2>
+  <ul class="tight">
+    <li class="pending">未实机：Dark 主题、390/320 窄屏（保留响应式与减少动效媒体查询）、读屏播报、真实钱包/签名；应用内（登录后）阅读工作区的宽屏三栏本轮按作用域未改动，未在已连接态走查。</li>
+    <li>改动文件：<code>content.css</code>（公开阅读页居中网格 + 签名记录第二版样式）；第一轮 <code>homepage.jsx</code>、<code>content.css</code> 同属未提交工作区改动；<code>vendor/</code>、<code>index.html</code> 为构建产物。</li>
+    <li>评论数据 <code>.prototype-review/</code> 为本机忽略目录，不进入原型仓库。两条新评论已在评论线程回复，<strong>暂保持 open</strong>，等胡先生在 4316 视觉验收；确认后再统一 resolve 并按原型规范提交（独立仓库消息带 <code>(PRD v0.1_YYYYMMDD-HHMMSS)</code>，任务文档回根仓库）。</li>
+  </ul>
+  <p class="meta">本地原型评审材料，不代表真实交易、签名或链上查询；钱包与外部授权仍为原型模拟。</p>
+</main>
+</body>
+</html>

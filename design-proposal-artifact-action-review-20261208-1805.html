@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Action Review 视觉优化 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .proposal{max-width:1180px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .proposal h3{font:600 15px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:86ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .authorization{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  .authorization b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.spec th,table.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.spec th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s2d-text-muted);font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .mock-app{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .mock-top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--s2d-border);font-size:13px;color:var(--s2d-text-muted)}
+  .mock-brand{display:flex;align-items:center;gap:8px;color:var(--s2d-text);font-weight:700}
+  .mock-mark{width:22px;height:22px;border-radius:6px;background:var(--s2d-accent);display:inline-block}
+  .mock-main{max-width:720px;margin:auto;padding:28px 28px 40px}
+  .mock-title-row{display:flex;align-items:center;gap:12px}
+  .mock-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--s2d-border);color:var(--s2d-text);flex:0 0 44px}
+  .mock-back svg{width:18px;height:18px;fill:currentColor}
+  .mock-title{font:600 28px/1.3 var(--s2d-font-family);margin:0}
+  .mock-help{width:20px;height:20px;border:1px solid var(--s2d-text-muted);border-radius:50%;display:inline-grid;place-items:center;font-size:12px;color:var(--s2d-text-muted)}
+  .mock-summary{margin-top:22px;padding:24px;border:1px solid var(--s2d-border);border-radius:14px;background:var(--s2d-layer-raised);display:grid;gap:18px}
+  .mock-label{font-size:12px;font-weight:650;color:var(--s2d-text-muted);margin:0 0 6px}
+  .mock-number-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mock-number{font:600 44px/1 var(--s2d-font-family);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mock-copy{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--s2d-text-muted)}
+  .mock-copy svg{width:18px;height:18px;fill:currentColor}
+  .mock-status{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--s2d-text-muted)}
+  .mock-dot{width:7px;height:7px;border-radius:50%;background:var(--s2d-text-muted)}
+  .mock-name{font:500 20px/1.4 var(--s2d-font-family);margin:0;color:var(--s2d-text)}
+  .mock-identifiers{border-top:1px solid var(--s2d-border);padding-top:16px;display:grid;gap:14px}
+  .mock-def{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;font-size:14px}
+  .mock-def dt{color:var(--s2d-text-muted)}
+  .mock-def dd{margin:0;min-width:0}
+  .mock-id{display:flex;align-items:center;gap:8px;min-width:0}
+  .mock-id code{font-family:var(--s2d-font-mono);font-size:13px;overflow-wrap:anywhere}
+  .mock-change{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mock-old{color:var(--s2d-text-muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .mock-arrow{color:var(--s2d-text-muted)}
+  .mock-new{font-weight:650;color:var(--s2d-text)}
+  .mock-details{margin-top:20px;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;border-top:1px solid var(--s2d-border);border-bottom:1px solid var(--s2d-border);font-size:15px}
+  .mock-chevron{width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);color:var(--s2d-text-muted)}
+  .mock-actions{display:flex;justify-content:flex-end;margin-top:20px}
+  .mock-primary{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 24px;border-radius:24px;background:var(--s2d-accent);color:#fff;font:700 17px/1 var(--s2d-font-family)}
+  .mock-mobile{max-width:390px;margin:auto}
+  .mock-mobile .mock-main{padding:22px 20px 32px}
+  .mock-mobile .mock-title{font-size:24px}
+  .mock-mobile .mock-summary{padding:20px}
+  .mock-mobile .mock-status{margin-left:0;flex-basis:100%}
+  .mock-mobile .mock-def{grid-template-columns:1fr;gap:6px}
+  .mock-mobile .mock-number{font-size:40px}
+  .mock-expired{max-width:520px;margin:auto;padding:56px 28px;text-align:center;display:grid;justify-items:center;gap:14px}
+  .mock-expired .mock-symbol{width:56px;height:56px;border-radius:50%;background:var(--s2-gray-100);display:grid;place-items:center;color:var(--s2d-text-muted);font-size:24px}
+  .mock-expired h3{font-size:24px}
+  .mock-expired p{color:var(--s2d-text-muted);line-height:1.7;font-size:14px;max-width:42ch}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:860px){.pair{grid-template-columns:1fr}.mock-status{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-08 · R09</p>
+  <h1>Artifact Action Review 视觉优化</h1>
+  <p class="lead">优化 <b>#/artifact-action</b> 的有效 Review 状态与直接访问过期态。保留现有 S2 1.6.0 组件、业务文案和签名流程，只调整信息层级、摘要分组、关系表达、动作区与窄屏排版。</p>
+  <div class="authorization"><b>执行依据：</b>用户 2026-12-08 回复“你优化下”，确认执行前轮评审所列范围。本方案页用于记录目标与验收口径，不重复索取许可。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题与范围</h2><span>Artifact Action Review</span></div>
+    <ul class="notes">
+      <li><b>层级偏平：</b>页面标题与铭文编号同为 28px；资产名称为 16px 灰色，对象识别度不足。</li>
+      <li><b>摘要分散：</b>编号、名称、BAP ID、Current 替换关系直接浮在背景上，缺少“正在确认的对象”的整体边界。</li>
+      <li><b>替换关系弱：</b>原编号 165 藏在普通句子末尾，没有形成明确的旧值 → 新值关系。</li>
+      <li><b>动作区分散：</b>返回与主按钮分居 720px 内容宽度两端；主按钮高 40px。</li>
+      <li><b>边界状态空：</b>直接访问缺少 Review 快照时，只显示长标题和返回图标。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 桌面：当前与拟议效果</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：标题与编号同字号，摘要无边界</p><img src="evidence/R09-artifact-action-review/before-desktop-1440.png" alt="改前桌面 Review 页"></div>
+      <div class="shot">
+        <p class="cap"><em>拟议</em>：编号成为主角，摘要成组，动作收拢</p>
+        <div class="mock-app">
+          <div class="mock-top"><span class="mock-brand"><span class="mock-mark"></span>ownword</span><span>My Artifacts</span></div>
+          <div class="mock-main">
+            <div class="mock-title-row"><span class="mock-back" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17 10a.75.75 0 0 1-.75.75H5.56l3.97 3.97c.293.293.293.767 0 1.06s-.767.293-1.06 0l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25c.293-.293.767-.293 1.06 0s.293.767 0 1.06l-3.97 3.97h10.69A.75.75 0 0 1 17 10"/></svg></span><h3 class="mock-title">Associate with your identity</h3><span class="mock-help" aria-hidden="true">?</span></div>
+            <div class="mock-summary">
+              <div>
+                <p class="mock-label">Inscription Number</p>
+                <div class="mock-number-row"><strong class="mock-number">2048</strong><span class="mock-copy" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5.5h8.25c.69 0 1.25.56 1.25 1.25v8.25c0 .69-.56 1.25-1.25 1.25H7A1.25 1.25 0 0 1 5.75 15V6.75c0-.69.56-1.25 1.25-1.25Z"/><path d="M4.5 3.25A1.25 1.25 0 0 1 5.75 2h7.5v1.5h-7.5v9H4.5V3.25Z"/></svg></span><span class="mock-status"><span class="mock-dot"></span>Not yet stable · 5/6 confirmations</span></div>
+                <h3 class="mock-name">The quiet horizon</h3>
+              </div>
+              <dl class="mock-identifiers">
+                <div class="mock-def"><dt>BAP ID</dt><dd class="mock-id"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><span class="mock-copy" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5.5h8.25c.69 0 1.25.56 1.25 1.25v8.25c0 .69-.56 1.25-1.25 1.25H7A1.25 1.25 0 0 1 5.75 15V6.75c0-.69.56-1.25 1.25-1.25Z"/><path d="M4.5 3.25A1.25 1.25 0 0 1 5.75 2h7.5v1.5h-7.5v9H4.5V3.25Z"/></svg></span></dd></div>
+                <div class="mock-def"><dt>Current change</dt><dd class="mock-change"><span class="mock-old">165</span><span class="mock-arrow">→</span><span class="mock-new">2048</span></dd></div>
+              </dl>
+            </div>
+            <div class="mock-details"><span>Transaction details</span><span class="mock-chevron" aria-hidden="true"></span></div>
+            <div class="mock-actions"><span class="mock-primary">Sign &amp; Set Current</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 窄屏与过期态</h2><span>390×844 · zh-CN</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：状态与 BAP ID 被动换行</p><img src="evidence/R09-artifact-action-review/before-mobile-390.png" alt="改前手机 Review 页"></div>
+      <div class="shot">
+        <p class="cap"><em>拟议</em>：状态固定两行，标识标签置顶</p>
+        <div class="mock-app mock-mobile">
+          <div class="mock-top"><span class="mock-brand"><span class="mock-mark"></span>ownword</span><span>我的 Artifact</span></div>
+          <div class="mock-main">
+            <div class="mock-title-row"><span class="mock-back" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17 10a.75.75 0 0 1-.75.75H5.56l3.97 3.97c.293.293.293.767 0 1.06s-.767.293-1.06 0l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25c.293-.293.767-.293 1.06 0s.293.767 0 1.06l-3.97 3.97h10.69A.75.75 0 0 1 17 10"/></svg></span><h3 class="mock-title">关联到你的身份</h3><span class="mock-help" aria-hidden="true">?</span></div>
+            <div class="mock-summary">
+              <div><p class="mock-label">铭文编号</p><div class="mock-number-row"><strong class="mock-number">2048</strong><span class="mock-copy" aria-hidden="true">⧉</span><span class="mock-status"><span class="mock-dot"></span>尚未稳定 · 5/6 个确认</span></div><h3 class="mock-name">The quiet horizon</h3></div>
+              <dl class="mock-identifiers">
+                <div class="mock-def"><dt>BAP ID</dt><dd class="mock-id"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><span class="mock-copy" aria-hidden="true">⧉</span></dd></div>
+                <div class="mock-def"><dt>当前变化</dt><dd class="mock-change"><span class="mock-old">165</span><span class="mock-arrow">→</span><span class="mock-new">2048</span></dd></div>
+              </dl>
+            </div>
+            <div class="mock-details"><span>交易详情</span><span class="mock-chevron" aria-hidden="true"></span></div>
+            <div class="mock-actions"><span class="mock-primary">签名并设为当前铭文编号</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shot" style="margin-top:16px">
+      <p class="cap"><em>拟议 · 过期态</em>：短标题、明确说明、单一返回动作</p>
+      <div class="mock-expired"><span class="mock-symbol" aria-hidden="true">!</span><h3>Review expired</h3><p>The review is no longer valid. Return to My Artifacts and select the Artifact again.</p><span class="mock-primary">Back to My Artifacts</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 规格与验收</h2><span>A1–A7</span></div>
+    <table class="spec">
+      <thead><tr><th>编号</th><th>确认目标</th><th>实现口径</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>编号与资产名称形成清晰层级</td><td>编号 44px/600；名称 20px/500；标题保持 28px</td></tr>
+        <tr><td>A2</td><td>Review 摘要成为一个整体</td><td>单一 layer-raised 表面、1px 边框、24px 内边距，内部按对象 → 身份 → Current 变化排列</td></tr>
+        <tr><td>A3</td><td>Current 替换关系一眼可读</td><td>定义行展示旧值 165 → 新值 2048；旧值弱化并加删除线，新值强调</td></tr>
+        <tr><td>A4</td><td>动作区更集中</td><td>返回移到标题前；底部只保留主按钮；主按钮最小高度 48px</td></tr>
+        <tr><td>A5</td><td>手机排版稳定</td><td>状态固定两行；BAP ID 标签置顶；390/320 无横向溢出</td></tr>
+        <tr><td>A6</td><td>交易详情更像可操作控件</td><td>整行 disclosure，chevron 右对齐，hover/focus 有轻量反馈</td></tr>
+        <tr><td>A7</td><td>过期态有完成度</td><td>短标题 + 一句说明 + Back to My Artifacts 主按钮；中英文同步</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>设计自评：</b>编号是本页主要对象，摘要表面用于表达 Review 快照的整体关系；当前变化使用方向关系而非装饰；动作区回到单一主操作。未新增第二套配色、按钮或组件。</li>
+      <li><b>验证范围：</b>有效关联 Review、直接访问过期态；1440/390/320；中英浅色；复制、返回、签名入口与交易详情展开。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>本机预览</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4329/#/artifact-action">当前原型</a>
+      <a href="visual-review-artifact-action-review-20261208-1815.html">本轮对照页</a>
+      <a href="evidence/R09-artifact-action-review/">本轮基准证据</a>
+    </div>
+    <p class="status">状态：已按确认方案实施并完成代理验证，待用户视觉验收。</p>
+  </section>
+</main>
+</body>
+</html>

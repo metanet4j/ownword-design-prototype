@@ -5,11 +5,11 @@
   const defaults = {profile:'normal',content:'normal',relationship:'normal',proof:'record'};
   const additionalIds=['4','5','6','7'].map(value=>value.repeat(34));
   const additionalProfiles=[I.emptyProfile(),{name:'Eli Park',type:'Person',bio:'Field notes, photographs, and small discoveries.',image:''},{name:'Jules Morgan',type:'Person',bio:'Listening for the everyday.',image:''},{name:'Aster Library',type:'Organization',bio:'A shared collection of independent writing.',image:''}];
-  const publicRoute = hash => /^#\/(?:identity\/|content\/)/.test(hash);
+  const publicRoute = hash => /^#\/(?:identity\/|content\/|share\/)/.test(hash);
   function parseRoute(hash) {
-    const match = /^#\/(identity|content)\/([^/?#]+)(?:\/(following|followers|history))?$/.exec(hash);
+    const match = /^#\/(identity|content|share)\/([^/?#]+)(?:\/(following|followers|history))?$/.exec(hash);
     if (!match) return {kind:'invalid',id:''};
-    try {return {kind:match[1] === 'content' ? match[3]==='history'?'history':'content' : match[3] || 'identity',id:decodeURIComponent(match[2])};}
+    try {return {kind:match[1] === 'share' ? 'share' : match[1] === 'content' ? match[3]==='history'?'history':'content' : match[3] || 'identity',id:decodeURIComponent(match[2])};}
     catch {return {kind:'invalid',id:''};}
   }
   const validId = id => /^[1-9A-HJ-NP-Za-km-z]{20,64}$/.test(id);

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "prototypeVersion": "v0.4.0-r6",
+  "prototypeVersion": "v0.4.0-r22",
   "carrier": {
     "version": "v0.4.0",
     "baseline": "5b3cdf8",
@@ -18,6 +18,10 @@
     {
       "version": "v0.3.0",
       "doc": "v0.3.0_20260918-215142"
+    },
+    {
+      "version": "v0.4.0",
+      "doc": "v0.4.0_20260918"
     }
   ]
 }

@@ -1,6 +1,7 @@
 /* 仅供高保真原型使用；全局事实见核心认知，版本行为见 PRD v0.2.0。 */
 (function (root) {
   const identity = typeof module !== 'undefined' ? require('./model.js') : root.OwnwordModel;
+  const MARKDOWN_BYTE_LIMIT = 102400;
   const defaultScenarios = {list:'normal', storage:'normal', publish:'success', query:'accepted', confirmation:'pending', account:'none', proof:'record', proofConfirmation:'record'};
   const title = text => root.OwnwordEditorTools?.metadata ? root.OwnwordEditorTools.metadata(text).title : (/^#\s+(.+)$/m.exec(text)?.[1] || '').replace(/[*_`]/g, '').trim();
   const summary = text => root.OwnwordEditorTools?.metadata ? root.OwnwordEditorTools.metadata(text).summary : text.replace(/^#.*$/gm, '').replace(/[*_`>\[\]#]/g, '').replace(/\s+/g, ' ').trim();
@@ -67,7 +68,7 @@
   }
   function decodeMarkdown(bytes, filename) {
     if (!/\.md$/i.test(filename)) throw new Error('importType');
-    if (bytes.byteLength > 102400) throw new Error('importSize');
+    if (bytes.byteLength > MARKDOWN_BYTE_LIMIT) throw new Error('importSize');
     try {return new TextDecoder('utf-8', {fatal:true}).decode(bytes);} catch {throw new Error('importEncoding');}
   }
   function proofResult(record,scenario='record',operations=[]) {
@@ -85,7 +86,7 @@
   }
   function reviewError(item,records=[]) {
     if (!item?.content.trim()) return 'reviewEmpty';
-    if (new TextEncoder().encode(item.content).length > 102400) return 'editorTooLong';
+    if (new TextEncoder().encode(item.content).length > MARKDOWN_BYTE_LIMIT) return 'editorTooLong';
     if (item.baseContentId) {const base=records.find(r=>r.id===item.baseContentId);if(!base || versions(records,base)[0]?.id!==base.id)return 'reviewOutdated';if(item.content===base.content)return 'revisionUnchanged';}
     return '';
   }
@@ -94,6 +95,7 @@
     if (!match) return {page: 'content', id: ''};
     try {return {page: match[1], id: decodeURIComponent(match[2] || '')};} catch {return {page: 'read', id: 'invalid'};}
   }
-  const api = {recoverDrafts, proofResult, versions, revisionDraft, publicationKey, unresolved, saveJournal, newOperation, acceptPublication, reviewError, decodeMarkdown, load, saveDrafts, draftKey, defaultScenarios, title, summary, newId, draft, seed, parseRoute};
+  function formatByteSize(bytes) {return bytes<1000?`${bytes} B`:`${(bytes/1000).toFixed(1).replace(/\.0$/,'')} KB`;}
+  const api = {recoverDrafts, proofResult, versions, revisionDraft, publicationKey, unresolved, saveJournal, newOperation, acceptPublication, reviewError, decodeMarkdown, load, saveDrafts, draftKey, defaultScenarios, title, summary, newId, draft, seed, parseRoute, formatByteSize, MARKDOWN_BYTE_LIMIT};
   if (typeof module !== 'undefined') module.exports = api; else root.OwnwordContentModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -88,7 +88,11 @@
     }
     return '02' + words.join('');
   }
-  const api = {resolveIdentity, ids, fixtures, transactions, emptyProfile, initial, countGraphemes, validate, hasProfileChanges, reducer, signingPublicKey};
+  function shortIdentifier(value) {
+    const text=String(value||'');
+    return text.length>20?`${text.slice(0,8)}…${text.slice(-7)}`:text;
+  }
+  const api = {resolveIdentity, ids, fixtures, transactions, emptyProfile, initial, countGraphemes, validate, hasProfileChanges, reducer, signingPublicKey, shortIdentifier};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);
