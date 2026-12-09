@@ -216,10 +216,13 @@ function useShareUrl(value,failCopy) {
     if(navigator.share){try{await navigator.share({title:document.title,url:value});setShared(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setShared(false),3000);return;}catch(error){if(error.name==='AbortError')return;}}
     await copy();
   }
-  return {shared,share,feedback};
+  return {shared,share,copy,feedback};
 }
-function ShareButton({onClick,label,t,shared=false,...props}) {
-  return <Button iconOnly variant="quiet" className="share-button" aria-label={label} title={shared?t('linkShared'):label} data-action="share" {...props} onClick={onClick}><UiIcon name="Share"/></Button>;
+function ShareButton({onCopy,onShare,label,t,shared=false,feedback='',...props}) {
+  const canShare=typeof navigator.share==='function';
+  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
+  if(!canShare)return <S2.TooltipTrigger>{React.cloneElement(trigger,{onPress:onCopy})}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
+  return <S2.MenuTrigger><S2.TooltipTrigger>{trigger}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={label} onAction={key=>key==='copy'?onCopy():onShare()}><S2.MenuItem id="copy" data-action="share-copy"><S2.Text>{t('readerCopyLink')}</S2.Text></S2.MenuItem><S2.MenuItem id="system" data-action="share-system"><S2.Text>{t('shareVia')}</S2.Text></S2.MenuItem></S2.Menu></S2.MenuTrigger>;
 }
 function Identifier({id, t, failCopy = false, label = 'BAP ID', contextualHelp, copyLabel = 'copyBap', target = 'bap', displayValue, className = '', compact = false, copyStyles}) {
   const [feedback,copy]=useCopyValue(id,failCopy),labelId=React.useId();
