@@ -444,11 +444,14 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-identifiers>.identifier{border:0;padding:0;margin:0;min-width:0;align-content:start;}
 .identity-identifiers .identifier-value{align-items:center;gap:var(--s2-spacing-100);}
 .identity-identifiers .identifier-value code{font-size:min(var(--s2-font-size-100),14px);white-space:normal;overflow-wrap:anywhere;}
+.page-identity .identity-identifiers{background:transparent;border-block:1px solid var(--s2d-border);border-radius:0;padding-inline:0;}
+.page-identity .identity-identifiers .artifact-summary{padding-left:var(--s2-spacing-400);}
+.page-identity .identity-identifiers .identifier-value code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .public-identifiers{margin-bottom:var(--s2-spacing-300);}
 @media(max-width:650px){.identity-page{padding-top:var(--s2-spacing-300);}.identity-profile{padding:var(--s2-spacing-300) 0 var(--s2-spacing-400);}.identity-profile .profile-detail{padding:var(--s2-spacing-300) 0 0;}.identity-identifiers{grid-template-columns:1fr;padding:var(--s2-spacing-300);gap:var(--s2-spacing-300);}}
 
 /* R08 identity hero: the person's name is the page H1; avatar + name form one link to the public profile. */
-.identity-hero{display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-300);}
+.identity-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2-spacing-300);}
 .identity-hero-main{min-width:0;display:grid;gap:var(--s2-spacing-100);}
 .identity-eyebrow{margin:0;}
 .identity-link{display:inline-flex;align-items:center;gap:var(--s2-spacing-300);width:max-content;max-width:100%;margin:-8px;padding:8px;border-radius:var(--s2d-radius-xl);color:inherit;text-decoration:none;transition:background-color .12s ease;}
@@ -460,7 +463,7 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-portrait .portrait span{font-family:var(--s2d-font-family);font-size:var(--ownword-font-heading);font-weight:500;}
 .identity-link-copy{min-width:0;display:grid;gap:var(--s2-spacing-100);}
 .identity-name{display:flex;align-items:center;gap:var(--s2-spacing-100);margin:0;font-family:var(--s2d-font-serif);font-size:clamp(32px,3.2vw,40px);font-weight:600;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--s2d-text);}
-.identity-name-text{white-space:nowrap;overflow-wrap:normal;}
+.identity-name-text{white-space:normal;overflow-wrap:anywhere;}
 .identity-chevron{display:inline-flex;flex:none;color:var(--s2d-text-muted);}
 .identity-chevron svg{width:18px;height:18px;fill:currentColor;}
 .identity-hero-actions{display:flex;align-items:center;gap:var(--s2-spacing-100);flex:none;}
@@ -513,6 +516,28 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .plate-chain-summary code{font-size:var(--s2-font-size-75);overflow-wrap:anywhere;}
 @media(max-width:650px){.header-tools{gap:0;}.workspace-toggle.s2d-button{padding-inline:var(--s2-spacing-100);gap:var(--s2-spacing-100);}.header-tools>.preference-anchor .preferences{width:min(296px,calc(100vw - 32px));}}
 
+/* Identity review: one reading axis for setup, review and maintenance. */
+.portrait-placeholder{display:grid;place-items:center;width:100%;height:100%;}
+.portrait-placeholder svg{width:40%;height:40%;}
+.error-symbol svg{width:32px;height:32px;}
+.resolving-stage{min-height:1.7em;margin:0;color:var(--s2d-text-muted);font-size:var(--s2-font-size-75);}
+.save-state{color:var(--s2d-text-muted);font-size:var(--s2-font-size-75);align-self:center;}
+.aside-status{margin:0;}
+.aside-status .s2d-status-light{align-items:flex-start;}
+.ready-confirmation{margin:0;}
+.ready-profile{width:min(530px,100%);display:grid;gap:var(--s2-spacing-300);text-align:left;}
+.ready-profile .person-row h2{margin:0;}
+@media(min-width:901px){
+  .workbench{width:min(1080px,100%);grid-template-columns:minmax(260px,320px) minmax(0,640px);justify-content:center;align-items:start;}
+  .workbench .profile-form,.workbench .review-profile{width:100%;}
+  .workbench .aside-identity:not(.aside-identity-compact){grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:650px){
+  .page-identity .identity-identifiers .artifact-summary{padding-left:0;border-left:0;}
+  .save-state{flex-basis:100%;}
+  .ready-profile{width:100%;}
+}
+
 /* Task titles share one hierarchy; public cards and written content keep their typography. */
 .app main h1.task-title { font:600 var(--ownword-font-title)/1.3 var(--s2d-font-family); letter-spacing:0; text-wrap:pretty; }
 @media(max-width:700px) { .app main h1.task-title { font-size:var(--ownword-font-heading); } }
@@ -528,4 +553,12 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 @media(min-width:701px) {
  .workbench .page-heading { max-width:none; }
  .workbench .aside-identity:not(.aside-identity-compact) { max-width:none; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; }
+}
+@media(min-width:651px){
+  .identifier-compact .identifier-value code{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
+}
+@media(min-width:901px){
+  .workbench .aside-identity:not(.aside-identity-compact){grid-template-columns:minmax(0,1fr);}
+  .aside-status{display:flex;justify-content:flex-start;}
+  .aside-status .s2d-status-light{max-width:none;white-space:normal;text-align:left;}
 }

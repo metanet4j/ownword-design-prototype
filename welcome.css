@@ -2,6 +2,10 @@
 .page-welcome .topbar-inner { min-height: 64px; }
 .page-welcome main { max-width: 1280px; }
 .welcome { padding-top: var(--s2-spacing-700); }
+@media(min-width:651px){
+  .page-welcome .welcome{min-height:calc(100dvh - 152px);justify-content:center;padding-block:var(--s2-spacing-600);}
+  .page-welcome .horizon{margin-top:var(--s2-spacing-700);}
+}
 .welcome h1 { margin-top: var(--s2-spacing-400); font-size: var(--ownword-font-title); text-wrap: balance; }
 .welcome h1 em { padding-bottom: var(--s2-spacing-75); }
 .welcome-body { max-width: 460px; margin-top: var(--s2-spacing-400); font-size: var(--ownword-font-body); }

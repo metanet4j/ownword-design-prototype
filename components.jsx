@@ -62,8 +62,11 @@ function ContentRowLink({children,className='',onClick,href='#',...props}) {
   return <a {...props} href={href} className={className.replace(/s2d-button(?:-quiet)?/g,'')} onClick={event=>{if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();onClick?.(event);}}>{children}</a>;
 }
 function Portrait({profile, large = false}) {
+  const [imageFailed,setImageFailed]=React.useState(false);
+  React.useEffect(()=>setImageFailed(false),[profile.image]);
+  const initials=profile.name ? profile.name.split(' ').map(w => w[0]).slice(0, 2).join('') : '';
   return <div className={`portrait ${large ? 'large' : ''}`}>
-    {profile.image ? <img src={profile.image} alt={profile.name || 'Avatar'} /> : <span role="img" aria-label={profile.name || 'Avatar'}>{profile.name ? profile.name.split(' ').map(w => w[0]).slice(0, 2).join('') : 'o'}</span>}
+    {profile.image && !imageFailed ? <img src={profile.image} alt={profile.name || 'Avatar'} onError={()=>setImageFailed(true)} /> : initials ? <span role="img" aria-label={profile.name}>{initials}</span> : <span className="portrait-placeholder" role="img" aria-label="Avatar"><UiIcon name="User"/></span>}
   </div>;
 }
 function Dome({label}) {
@@ -112,7 +115,7 @@ function Dome({label}) {
     window.addEventListener('pointerleave', leave);
     return () => {window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame.current);};
   }, []);
-  return <button ref={dome} className="dome" aria-label={label} data-lit={lit ? 'true' : 'false'} onPointerDown={e => {const rect = dome.current?.getBoundingClientRect(); pulseAt(rect ? e.clientX - rect.left : NaN, rect ? e.clientY - rect.top : NaN);}} onClick={e => {if (e.detail === 0) pulseAt();}}>
+  return <div ref={dome} className="dome" aria-hidden="true" data-lit={lit ? 'true' : 'false'} onPointerDown={e => {const rect = dome.current?.getBoundingClientRect(); pulseAt(rect ? e.clientX - rect.left : NaN, rect ? e.clientY - rect.top : NaN);}}>
     <span className="sky-glow" aria-hidden="true"></span>
     <span className="vault" key={pulse} data-pulse={pulse > 0} aria-hidden="true">
       {Array.from({length: 7}, (_, i) => <span key={i} className="vault-line" style={{'--line': i}}></span>)}
@@ -120,7 +123,7 @@ function Dome({label}) {
     <span className="vault-light" aria-hidden="true">
       {Array.from({length: 7}, (_, i) => <span key={i} className="light-line" style={{'--line': i}}></span>)}
     </span>
-  </button>;
+  </div>;
 }
 function useDismissable(open, onClose, ref, focusSelector='button') {
   React.useEffect(() => {
@@ -202,10 +205,13 @@ function useCopyValue(value,failCopy) {
 }
 function Identifier({id, t, failCopy = false, label = 'BAP ID', contextualHelp, copyLabel = 'copyBap', target = 'bap', displayValue, className = '', compact = false, copyStyles}) {
   const [feedback,copy]=useCopyValue(id,failCopy),labelId=React.useId();
+  const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
+  React.useEffect(()=>{const query=matchMedia('(max-width:650px)'),sync=()=>setNarrow(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+  const shown=displayValue ?? (compact && narrow ? OwnwordModel.shortIdentifier(id) : id);
   const copyName=copyLabel==='artifactCopyFull'?t('copyField').replace('{field}',label):t(copyLabel);
   return <div role="group" aria-labelledby={labelId} className={'identifier '+className+(compact?' identifier-compact':'')+(feedback==='copyFailed'?' copy-failed':'')}>
     <div className="identifier-top"><div className="field-label-row"><span id={labelId} className="eyebrow">{label}</span>{contextualHelp}</div><span className="copy-feedback" role="status" data-copy-target={target} data-copy-feedback={feedback || ""}>{feedback ? t(feedback==='copyFailed'?'copyManually':feedback) : ''}</span></div>
-    <div className="identifier-value"><code title={id}>{feedback==='copyFailed'?id:(displayValue ?? id)}</code><CopyButton styles={copyStyles} data-action={'copy-' + target} onClick={copy} label={copyName} feedback={feedback} t={t}/></div>
+    <div className="identifier-value"><code title={id} aria-label={shown!==id?id:undefined}>{feedback==='copyFailed'?id:shown}</code><CopyButton styles={copyStyles} data-action={'copy-' + target} onClick={copy} label={copyName} feedback={feedback} t={t}/></div>
   </div>;
 }
 function ChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {

@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {initial, reducer: step, validate, countGraphemes, ids, fixtures} = require('./model.js');
+const {initial, reducer: step, validate, countGraphemes, ids, fixtures, shortIdentifier} = require('./model.js');
 let checks = 0;
 const eq = (a, b) => {assert.deepEqual(a, b); checks++;};
 const connect = scenario => step(step(initial(), {type: 'CONNECTED'}), {type: 'RESOLVED', scenario});
@@ -82,6 +82,10 @@ const latestIdentity = {bapId: ids[0], profile: {...fixtures[0], name: 'Updated 
 eq(require('./model.js').resolveIdentity(ids[0], latestIdentity), latestIdentity);
 eq(require('./model.js').resolveIdentity(ids[1], latestIdentity).profile, fixtures[1]);
 eq(require('./model.js').resolveIdentity('unknown', latestIdentity), null);
+// 手机缩略值保持可扫描的前后缀，复制与完整值仍由 Identifier 持有。
+eq(shortIdentifier(ids[0]), '2FfJxP9r…xw8bVpD');
+eq(shortIdentifier('short-value'), 'short-value');
+eq(shortIdentifier(''), '');
 // 轮换只更新当前签名代次；身份、资料、发布交易和旧签名历史分别保持。
 let rotation=step(step(connect('existing'),{type:'GO',page:'security'}),{type:'ROTATION_REVIEW'});
 const identityBefore=rotation;
