@@ -103,6 +103,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
   const [mode, setMode] = React.useState('visual');
   currentMode.current = mode;
   const [wide, setWide] = React.useState(() => matchMedia('(min-width:960px)').matches);
+  const [narrowActions,setNarrowActions]=React.useState(()=>matchMedia('(max-width:700px)').matches);
   const [more, setMore] = React.useState(false);
 
   const [preview, setPreview] = React.useState(draft.content);
@@ -132,6 +133,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
   React.useEffect(() => {editor.current?.setValue(draft.content); const timer = setTimeout(() => setPreview(draft.content), 500); return () => clearTimeout(timer);}, [draft.content]);
   React.useEffect(() => {editor.current?.setLabel(t('editorSource'), locale); visual.current?.setLabel(t('editorVisualBody'), t('editorTaskToggle'));}, [locale]);
   React.useEffect(() => {const query = matchMedia('(min-width:960px)'); const change = () => {setWide(query.matches); setMode(value => !query.matches && value === 'split' ? 'edit' : value);}; query.addEventListener('change', change); return () => query.removeEventListener('change', change);}, []);
+  React.useEffect(()=>{const query=matchMedia('(max-width:700px)'),change=()=>setNarrowActions(query.matches);query.addEventListener('change',change);return()=>query.removeEventListener('change',change);},[]);
   React.useEffect(() => {if (mode !== 'preview') editor.current?.view.requestMeasure();}, [mode]);
   React.useEffect(() => {
     if(mode!=='split')return;
@@ -162,7 +164,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
   }
   const bytes = new TextEncoder().encode(draft.content).length;
   return <div className="content-editor" data-editor-mode={mode}>
-    <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1>{savedState}</div><div className="editor-actions"><S2.MenuTrigger><S2.TooltipTrigger><S2.ActionButton data-action="editor-files" aria-label={t('editorImportExport')}><UiIcon name="Upload"/><span className="editor-files-label"><S2.Text>{t('editorImportExport')}</S2.Text></span><span className="editor-files-chevron"><UiIcon name="ChevronDown"/></span></S2.ActionButton><S2.Tooltip>{t('editorImportExport')}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={t('editorImportExport')}>{fileActions}</S2.Menu></S2.MenuTrigger>{actions}</div></div>
+    <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1>{savedState}</div><div className="editor-actions"><S2.MenuTrigger><S2.TooltipTrigger><S2.ActionButton data-action="editor-files" aria-label={t('editorImportExport')}><span className="editor-files-label"><S2.Text>{t('editorImportExport')}</S2.Text></span>{narrowActions?<UiIcon name="Upload"/>:<UiIcon name="ChevronDown"/>}</S2.ActionButton><S2.Tooltip>{t('editorImportExport')}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={t('editorImportExport')}>{fileActions}</S2.Menu></S2.MenuTrigger>{actions}</div></div>
     <div className="editor-feedback" ref={feedbackRef} tabIndex="-1">{feedback}</div>
     <div className="editor-controls">{mode!=='preview'?<div className="editor-tools" role="group" aria-label={t('editorFormatting')}>
       <EditorHeadingMenu t={t} disabled={formatBlocked} level={formats.heading||0} onCommand={command}/>
