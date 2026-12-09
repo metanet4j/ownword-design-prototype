@@ -6,11 +6,11 @@
 
 在上级任务目录运行 `./init.sh --serve`，打开 <http://127.0.0.1:4315/>。个人主页为 <http://127.0.0.1:4315/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD>。
 
-直接浏览已提交产物不需要安装依赖。开发时运行 `npm ci`，修改后运行 `npm run build`；`npm run check` 核对生产构建来源、输入及产物哈希，并验证四模块模型。`npm run verify:browser` 使用 agent-browser 独立会话验收当前迁移；要求 4315 预览正在运行。
+直接浏览已提交产物不需要安装依赖。开发时运行 `npm ci`，修改后运行 `npm run build`；`npm run check` 核对生产构建来源、输入及产物哈希，验证四模块模型与组件边界。`npm run verify:browser` 使用 agent-browser 独立会话验收当前迁移；`npm run verify:buttons` 只运行按钮矩阵几何门禁。默认要求 4315 预览正在运行，也可通过 `OWNWORD_BROWSER_ORIGIN` 指定其他本机 Origin。
 
 ## 当前视觉布局
 
-[本轮前后对照](visual-review.html)展示身份任务、内容确认和 Artifact 创建恢复标题左对齐的效果。[整站验收总览](acceptance-review.html)汇总交付；[上轮中轴与比例](visual-review-v12.html)、[手机首屏](visual-review-v11.html)、[Artifact 核对](visual-review-v9.html)、[身份安全](visual-review-v8.html)和[编辑器](visual-review-v7.html)对照保留。
+[本轮前后对照](visual-review.html)展示身份任务、内容确认和 Artifact 创建恢复标题左对齐的效果。[按钮契约与自动门禁](visual-review-button-contract-20261209-091159.html)记录 R14 的封装收敛、矩阵几何断言与 CSS 边界检查。[整站验收总览](acceptance-review.html)汇总交付；[上轮中轴与比例](visual-review-v12.html)、[手机首屏](visual-review-v11.html)、[Artifact 核对](visual-review-v9.html)、[身份安全](visual-review-v8.html)和[编辑器](visual-review-v7.html)对照保留。
 
 阅读正文与阅读页头共同居中，修正此前正文中轴向左偏移122px的问题，外侧目录保留220px。页头统一1120px，单栏编辑区960px，双栏仍保留1184px；任务标题、说明、帮助按钮组恢复原有左对齐，正文与字段沿相同阅读方向排列。手机沿用既有布局。
 
@@ -21,7 +21,8 @@
 运行时直接打包官方 `@react-spectrum/s2@1.6.0`，配套 `react@19.3.0`、`react-dom@19.3.0`，全部锁定于 package-lock。入口是 `official-s2.jsx`，样式由官方包及其 style 宏生成。原型不再加载 `_ds_bundle` 或本地仿制组件运行时。
 
 - 官方组件负责 Provider、Button、ActionButton、ToggleButton、RadioGroup、Radio、TextField、TextArea、Tooltip、ContextualHelp、Tabs、Link、Card、StatusLight、Skeleton、FileTrigger、Menu、ActionMenu、Popover、Dialog 和操作分组。
-- 按钮、字段、弹窗仅保留业务参数适配；官方组件负责内部样式、键盘、禁用、校验和焦点。宽度使用官方 `style()` 的公开布局能力，未修改 node_modules。
+- 按钮、字段、弹窗仅保留业务参数适配；官方组件负责内部样式、键盘、禁用、校验和焦点。Button 封装统一默认 44px、垂直居中、内容容器水平居中，并合并转发 `style` / `UNSAFE_style`；页面 CSS 不再覆盖按钮适配层内部类。
+- `#/button-matrix` 提供按钮形态与状态矩阵，几何门禁检查中心偏差 ≤1px、高度 ≥44px、样式转发与无溢出。
 - 工作流图标直接导入官方图标组件；返回箭头使用项目绑定的官方 S2 UI SVG。字体由官方 Provider 加载，保留系统回退。
 - OwnWord 保留身份、作品、关系、证明、媒体、编辑器和页面布局。业务 Token 别名引用既有 S2 Token；页面 CSS 放在官方组件 CSS 之前的 cascade layer，避免旧控件样式覆盖官方组件。
 - 个人主页与列表围绕居中内容轴组织。图片和视频预览保持桌面 160×120px、手机 96×72px；公开主页筛选在窄屏保持整行标签，其他模块沿用官方 Tabs 的自动收敛行为。

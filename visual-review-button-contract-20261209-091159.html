@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按钮布局契约与自动门禁 · 对照页</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  body{margin:0;background:var(--s2d-background)}
+  .review{max-width:1280px;margin:auto;padding:40px 32px 96px;color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .review h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .review h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:92ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:8px 14px;border-top:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;text-decoration:none}
+  .shot a:hover{color:var(--s2d-text);background:var(--s2-gray-75)}
+  ul.notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  ul.notes b{color:var(--s2d-text)}
+  table.acc{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  table.acc th,table.acc td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  table.acc th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  table.acc td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  table.acc td:last-child{white-space:nowrap}
+  .ok{color:var(--s2d-positive);font-weight:650}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .status{font-size:13px;color:var(--s2d-text-muted);margin-top:12px}
+  @media(max-width:900px){.pair,.triple{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2">
+<main class="review">
+  <p class="eyebrow">对照页 · 2026-12-09 · R14</p>
+  <h1>按钮布局契约与自动门禁</h1>
+  <p class="lead">本轮将按钮布局从页面级补丁收敛到 Button 适配层：默认 44px、垂直居中、内容容器水平居中，并正确转发 <code>style</code> / <code>UNSAFE_style</code>。新增按钮矩阵几何门禁与 CSS 边界检查，自动拦截同类回归。改前为 <b>cd3f229 / v0.4.0-r11</b>，改后为 <b>v0.4.0-r12</b>，内容版本 <b>v0.4.0</b>。方案见 <a href="design-proposal-button-contract-20261209-084925.html">已确认方案</a>。</p>
+
+  <section>
+    <div class="section-head"><h2>1. 公开主页按钮</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：40/44px 混用，依赖页面与适配层补丁</p><img src="evidence/R14-button-contract/before-homepage-1440.png" alt="改前公开主页按钮"><a href="evidence/R14-button-contract/before-homepage-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：默认 44px，内容统一居中</p><img src="evidence/R14-button-contract/after-homepage-1440.png" alt="改后公开主页按钮"><a href="evidence/R14-button-contract/after-homepage-1440.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>Follow、Add friend、Load more 均由同一 Button 封装输出，默认最小高度 44px。</li>
+      <li>图标与文字合并为 <code>.ownword-button-content</code> 内容容器，几何门禁测量整个内容组而非单段文字。</li>
+      <li>页面 CSS 不再选择 <code>.ow-control</code>、<code>.ownword-button-content</code> 或 <code>.ownword-button-label</code>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. Artifact 工作台按钮</h2><span>1280×900 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：多个 <code>.ow-control</code> 页面选择器</p><img src="evidence/R14-button-contract/before-artifacts-1280.png" alt="改前 Artifact 按钮"><a href="evidence/R14-button-contract/before-artifacts-1280.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：语义 class 只声明位置</p><img src="evidence/R14-button-contract/after-artifacts-1280.png" alt="改后 Artifact 按钮"><a href="evidence/R14-button-contract/after-artifacts-1280.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>Current、卡片、查找、视图切换与操作结果按钮改用 <code>.artifact-current-action</code>、<code>.artifact-card-action</code>、<code>.artifact-search-submit</code> 等语义 class。</li>
+      <li>48px 操作按钮继续通过 <code>UNSAFE_style</code> 明确覆盖，不再依赖页面 CSS 的 <code>min-height</code>。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 按钮矩阵</h2><span>3 视口 × 2 语言 × 2 主题</span></div>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>1440</em> · en · light</p><img src="evidence/R14-button-contract/matrix-1440-en-light.png" alt="1440 按钮矩阵"><a href="evidence/R14-button-contract/matrix-1440-en-light.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>390</em> · en · light</p><img src="evidence/R14-button-contract/matrix-390-en-light.png" alt="390 按钮矩阵"><a href="evidence/R14-button-contract/matrix-390-en-light.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>320</em> · zh · dark</p><img src="evidence/R14-button-contract/matrix-320-zh-dark.png" alt="320 中文深色按钮矩阵"><a href="evidence/R14-button-contract/matrix-320-zh-dark.png">查看原图</a></div>
+    </div>
+    <ul class="notes">
+      <li>矩阵覆盖 primary、secondary、quiet、icon+text、icon-only、selected、disabled、长标签与样式转发。</li>
+      <li>12 个上下文全部通过：中心偏差 ≤1px、高度 ≥44px、style 48/52px 转发、无内容或页面溢出。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 目标核验</h2><span>A1–A5</span></div>
+    <table class="acc">
+      <thead><tr><th>验收项</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Button 封装统一布局</td><td>默认 44px、垂直居中、内容组水平居中；style 与 UNSAFE_style 均正确转发</td><td class="ok">通过</td></tr>
+        <tr><td>A2</td><td>移除页面级对齐补丁</td><td>5 个页面 CSS 扫描通过；适配层内部类无页面引用</td><td class="ok">通过</td></tr>
+        <tr><td>A3</td><td>按钮矩阵几何门禁</td><td>12 上下文 × 15 按钮全部通过；3 张代表截图</td><td class="ok">通过</td></tr>
+        <tr><td>A4</td><td>CSS 边界门禁</td><td>7 个自测场景通过；违规选择器、对齐或按钮尺寸会使 check 失败</td><td class="ok">通过</td></tr>
+        <tr><td>A5</td><td>现网页面无回归</td><td>整站 19 项交互断言、11 张截图通过；矩阵与主页 axe 0 violations</td><td class="ok">通过</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验证与未验证范围</h2><span>代理验证</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code>、<code>npm run check</code> 通过；143 项模型断言、7 个组件边界自测。</li>
+      <li><b>整站回归：</b><code>npm run verify:browser</code> 通过；19 项交互断言、11 张截图。</li>
+      <li><b>按钮矩阵：</b><code>npm run verify:buttons</code> 通过；12 个上下文、3 张截图。</li>
+      <li><b>无障碍：</b>按钮矩阵与公开主页 axe-core 4.12.1 WCAG 2 A/AA 均为 0 violations、0 incomplete。</li>
+      <li><b>未验证：</b>读屏软件播报、Safari / Firefox、原 PRD 全部 BDD。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口与状态</h2><span>待用户验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/#/button-matrix">按钮矩阵</a><a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开主页</a><a href="design-proposal-button-contract-20261209-084925.html">已确认方案</a><a href="evidence/R14-button-contract/verification.json">验证记录</a></div>
+    <p class="status">状态：已实现并代理验证，待用户视觉验收。请按 A1–A5 反馈。</p>
+  </section>
+</main>
+</body>
+</html>

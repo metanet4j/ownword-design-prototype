@@ -64,7 +64,6 @@
 .homepage-media-source {color:var(--s2d-content-subdued);font-size:14px;margin-bottom:24px;}
 .homepage-media-error {padding:24px;background:var(--s2d-surface-layer-1);border-radius:var(--s2d-radius-medium);}
 .homepage-actions {max-width:320px;flex:0 1 240px;padding-top:16px;}
-.homepage-actions .ow-control {min-height:44px !important;}
 .homepage-actions .action-row {margin:0;flex-wrap:wrap;}
 .homepage-actions .hint,.relationship-result {font-size:14px;line-height:1.5;}
 .relationship-parties {display:grid;gap:var(--s2-spacing-300);}
@@ -131,7 +130,6 @@
   .homepage-identity-links>.s2d-button {padding-inline:var(--s2-spacing-50);}
   .homepage-digital {gap:var(--s2-spacing-50);}
   .homepage-digital-prefix {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-  .homepage-identifiers .ow-control {min-height:44px;}
 }
 .public-route .public-find {font-size:14px;}
 @media(max-width:650px){

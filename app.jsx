@@ -189,6 +189,7 @@ function App() {
   const [navigationHash,setNavigationHash]=React.useState(location.hash);
   React.useEffect(()=>{const update=()=>setNavigationHash(location.hash);window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update);},[]);
   const publicRoute=OwnwordHomepageModel.publicRoute(navigationHash);
+  const buttonMatrix=navigationHash==='#/button-matrix';
   const demoMode=publicRoute&&new URLSearchParams(location.search).get('demo')==='1';
   React.useEffect(()=>{if(publicRoute&&!demoMode)setLab(false);},[publicRoute,demoMode]);
   const [publicShareFeedback,copyPublicShare]=useCopyValue(publicRoute?location.href:'',failCopy);
@@ -203,6 +204,7 @@ function App() {
   const retryError = toastError ? () => dispatch(toastError === 'connectFailed'
     ? {type: 'CONNECT'} : toastError === 'rotationFailed' ? {type:'ROTATION_REVIEW'} : {type: 'AUTHORIZE', operation: toastError === 'createFailed' ? 'create' : 'save'}) : undefined;
   return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${state.page}${publicRoute?' public-route':''}`}>
+    {buttonMatrix?<ButtonMatrix locale={locale} t={t}/>:<>
     <a className="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : '跳至正文'}</a>
     <header className="topbar"><div className="topbar-inner">
       <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
@@ -242,7 +244,7 @@ function App() {
       {state.page === 'welcome' && <section className="welcome">
         <h1 tabIndex="-1"><span>{t('headlineOne')}</span><em>{t('headlineTwo')}</em></h1>
         <p className="welcome-body">{t('welcomeDiscoveryBody')}</p>
-        <div className="welcome-action"><Button variant="accent" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button data-action="welcome-find" className="btn-soft" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
+        <div className="welcome-action"><Button variant="accent" className="welcome-action-button" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button className="btn-soft welcome-action-button" data-action="welcome-find" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
         <div className="horizon" aria-hidden="true"></div>
       </section>}
       {state.page === 'resolving' && <section className="center-state">{heading('resolving', 'resolvingBody', 'connected')}<LoadingMark label={t('resolving')} /><span aria-hidden="true"><S2.Skeleton isLoading><S2.Text>Loading identity…</S2.Text></S2.Skeleton></span><Button onClick={disconnect}>{t('disconnect')}</Button></section>}
@@ -321,6 +323,7 @@ function App() {
         <div className="action-row"><Button data-action="cancel" onClick={() => dispatch({type: 'CANCEL'})}>{t('cancel')}</Button><Button variant="accent" data-action="approve" onClick={() => state.modal === 'connect' ? confirmConnection() : approveOperation()}>{t(scenario === 'missing' && state.modal === 'connect' ? 'retry' : 'approve')}</Button></div>
       </>}
     </Modal>}
+    </>}
   </div></S2.Provider>;
 }
 function IdentitySecurity({state,dispatch,bapId,t,failCopy}) {

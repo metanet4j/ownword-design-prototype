@@ -40,7 +40,7 @@ function LoadingMark({small = false, label}) {
 }
 
 // 业务适配只转换调用属性，不读取或重写官方组件内部结构。
-function Button({children,onClick,variant='secondary',className='',iconOnly=false,tooltip=true,disabled,fillStyle,style,...props}) {
+function Button({children,onClick,variant='secondary',className='',iconOnly=false,tooltip=true,disabled,fillStyle,style,UNSAFE_style:unsafeStyle,...props}) {
   const toggle=typeof props['aria-pressed']==='boolean';
   const selected=props['aria-pressed']===true;
   const Component=toggle?S2.ToggleButton:iconOnly||variant==='quiet'?S2.ActionButton:S2.Button;
@@ -50,7 +50,8 @@ function Button({children,onClick,variant='secondary',className='',iconOnly=fals
   const parts=React.Children.toArray(children);
   const icons=parts.filter(child=>React.isValidElement(child)&&child.type===UiIcon);
   const labels=parts.filter(child=>!icons.includes(child));
-  const button=<Component {...props} size="M" title={iconOnly?undefined:props.title} UNSAFE_className={'ow-control '+classes} isDisabled={disabled} isSelected={toggle?selected:undefined} isQuiet={variant==='quiet'} variant={variant==='quiet'?undefined:variant} fillStyle={fillStyle||(variant==='secondary'?'outline':'fill')} onPress={onClick?event=>onClick({...event,currentTarget:event.target}):undefined}>{icons}{labels.length>0&&<S2.Text><span className="ownword-button-label">{labels}</span></S2.Text>}</Component>;
+  const layoutStyle={minHeight:44,minWidth:iconOnly?44:undefined,alignItems:'center',...style,...unsafeStyle};
+  const button=<Component {...props} size="M" title={iconOnly?undefined:props.title} UNSAFE_className={'ow-control '+classes} UNSAFE_style={layoutStyle} isDisabled={disabled} isSelected={toggle?selected:undefined} isQuiet={variant==='quiet'} variant={variant==='quiet'?undefined:variant} fillStyle={fillStyle||(variant==='secondary'?'outline':'fill')} onPress={onClick?event=>onClick({...event,currentTarget:event.target}):undefined}><span className="ownword-button-content">{icons}{labels.length>0&&<S2.Text><span className="ownword-button-label">{labels}</span></S2.Text>}</span></Component>;
   return tooltip&&iconOnly&&label?<S2.TooltipTrigger>{button}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>:button;
 }
 function Field({errorKey,id,label,contextualHelp,value,onChange,multiline,error,required,maxLength,...props}) {
@@ -262,13 +263,13 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
     </div>
     <div className="object-shadow" aria-hidden="true"></div>
     <div className="profile-disclosure">
-      <Button variant="quiet" data-action="toggle-full-profile" aria-expanded={profileOpen} aria-controls="public-profile-details" onClick={() => setProfileOpen(value => !value)}>{t(profileOpen ? 'hideFullProfile' : 'viewFullProfile')}<UiIcon name="ChevronDown"/></Button>
+      <Button variant="quiet" className="disclosure-toggle" data-action="toggle-full-profile" aria-expanded={profileOpen} aria-controls="public-profile-details" onClick={() => setProfileOpen(value => !value)}>{t(profileOpen ? 'hideFullProfile' : 'viewFullProfile')}<UiIcon name="ChevronDown"/></Button>
       <div id="public-profile-details" hidden={!profileOpen}>
         {profileOpen && <><h2>{profile.name}</h2><p className="bio">{profile.bio || t('noBio')}</p></>}
       </div>
     </div>
     <div className="chain-disclosure">
-      <Button variant="quiet" data-action="toggle-chain-record" aria-expanded={recordOpen} aria-controls="chain-record-details" onClick={() => setRecordOpen(value => !value)}>{t(recordOpen ? 'hideChainRecord' : 'viewChainRecord')}<UiIcon name="ChevronDown"/></Button>
+      <Button variant="quiet" className="disclosure-toggle" data-action="toggle-chain-record" aria-expanded={recordOpen} aria-controls="chain-record-details" onClick={() => setRecordOpen(value => !value)}>{t(recordOpen ? 'hideChainRecord' : 'viewChainRecord')}<UiIcon name="ChevronDown"/></Button>
       <div id="chain-record-details" hidden={!recordOpen}>
         {recordOpen && <ChainRecord bapId={id} transaction={transaction} t={t} failCopy={failCopy} target="tx-details" />}
       </div>

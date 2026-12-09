@@ -1,0 +1,133 @@
+{
+  "session": "ownword-button-matrix-1796778688619",
+  "checkedAt": "2026-12-09T01:11:36.119Z",
+  "contexts": [
+    {
+      "width": 320,
+      "locale": "en",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "width": 320,
+      "locale": "en",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "width": 320,
+      "locale": "zh",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "width": 320,
+      "locale": "zh",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "width": 390,
+      "locale": "zh",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "width": 390,
+      "locale": "zh",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "width": 1440,
+      "locale": "zh",
+      "theme": "light",
+      "buttons": 15,
+      "page": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "width": 1440,
+      "locale": "zh",
+      "theme": "dark",
+      "buttons": 15,
+      "page": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    }
+  ],
+  "screens": [
+    "matrix-320-zh-dark.png",
+    "matrix-390-en-light.png",
+    "matrix-1440-en-light.png"
+  ],
+  "errors": [],
+  "scope": "按钮矩阵 3 视口 × 2 语言 × 2 主题；中心偏差 ≤1px、高度 ≥44px、style 转发、无溢出。"
+}

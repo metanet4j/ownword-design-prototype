@@ -1,0 +1,61 @@
+{
+  "feature": "R14",
+  "title": "按钮布局契约与自动门禁",
+  "prototypeVersion": "v0.4.0-r12",
+  "baseline": "cd3f229 / v0.4.0-r11",
+  "contentVersion": "v0.4.0",
+  "verifiedAt": "2026-12-09T09:10:00+08:00",
+  "build": {
+    "command": "npm run build && npm run check",
+    "result": "passed",
+    "modelAssertions": 143,
+    "componentBoundaryCases": 7,
+    "pageCssScanned": 5
+  },
+  "buttonContract": {
+    "defaultMinHeight": 44,
+    "iconMinWidth": 44,
+    "alignItems": "center",
+    "contentJustifyContent": "center",
+    "styleForwarding": ["style", "UNSAFE_style"],
+    "pageOverridesRemoved": [
+      "official-layout.css .ow-control align-items !important",
+      "app.css .btn-soft align-items !important",
+      "homepage.css .ow-control min-height",
+      "content.css .reader-toolbar/.reader-version-bar .ow-control min-height",
+      "artifact.css .ow-control layout selectors"
+    ]
+  },
+  "matrix": {
+    "command": "OWNWORD_BROWSER_ORIGIN=http://127.0.0.1:4311/ npm run verify:buttons",
+    "contexts": 12,
+    "viewports": [320, 390, 1440],
+    "locales": ["en", "zh"],
+    "themes": ["light", "dark"],
+    "buttonsPerContext": 15,
+    "centerTolerancePx": 1,
+    "minHeightPx": 44,
+    "styleForwardHeights": [48, 52],
+    "result": "passed",
+    "evidence": "matrix-verification.json"
+  },
+  "regression": {
+    "command": "OWNWORD_BROWSER_ORIGIN=http://127.0.0.1:4311/ npm run verify:browser",
+    "interactionAssertions": 19,
+    "screenshots": 11,
+    "result": "passed",
+    "evidence": "../official-s2/verification.json"
+  },
+  "accessibility": {
+    "tool": "axe-core 4.12.1",
+    "tags": "wcag2a,wcag2aa",
+    "matrixViolations": 0,
+    "homepageViolations": 0,
+    "incomplete": 0
+  },
+  "notVerified": [
+    "screen reader announcements",
+    "Safari / Firefox",
+    "full PRD BDD regression"
+  ]
+}

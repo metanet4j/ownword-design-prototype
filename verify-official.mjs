@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 
 // 在独立浏览器中演练模拟数据，不调用真实钱包或生产服务。
 const session=process.env.OWNWORD_BROWSER_SESSION||`ownword-s2-check-${Date.now()}`;
-const origin='http://127.0.0.1:4315/';
+const origin=process.env.OWNWORD_BROWSER_ORIGIN||'http://127.0.0.1:4315/';
 const target=path.resolve('evidence/official-s2');
 fs.mkdirSync(target,{recursive:true});
 const checks=[],screens=[];
@@ -21,7 +21,7 @@ async function scenario(selector,value){click('[data-action=prototype-settings]'
 
 browser('set','viewport','1440','1000');
 // 官方字体来自外部 CDN，慢时 open 的 load 等待会超时；页面就绪由显式选择器判定。
-try{browser('open',origin+'?verify=official-'+Date.now());}catch(e){console.warn('open 等待超时，继续等待页面就绪：'+e.message.slice(0,80));}
+try{browser('open',origin+'?demo=1&verify=official-'+Date.now());}catch(e){console.warn('open 等待超时，继续等待页面就绪：'+e.message.slice(0,80));}
 await ready('[data-ready=true]');
 await capture('welcome');
 named('Connect Wallet');await ready('[role=dialog]');check('授权弹窗有可访问名称',`document.querySelector('[role=dialog]').getAttribute('aria-label')==='Connect Yours Wallet'`);
