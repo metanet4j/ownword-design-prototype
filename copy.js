@@ -136,6 +136,8 @@
     artifactTransferImpact:'当前关联将重新核实；不再有效时保留为历史。身份、内容与关系仍属于你，接收者不会自动建立关联。',artifactRemoveImpact:'本次只结束当前关联。Artifact、BAP Identity、关联历史与 Proof 均保留。',artifactOutputChecked:'输出已核查',artifactBeef:'BEEF',artifactBeefSample:'仅样例证据',
     'artifactFind-loading':'正在查询当前索引…','artifactFind-number-not-found':'当前索引中未找到该编号对应的 Artifact。','artifactFind-identity-not-found':'当前索引中未找到此 BAP ID 对应的公开身份。',artifactUseNumber:'使用 165',artifactResultFor:'查询结果',artifactLastVerifiedResult:'上次已核实结果'
   });
+  Object.assign(words.en, {share:'Share',linkCopied:'Link copied',linkShared:'Link shared'});
+  Object.assign(words.zh, {share:'分享',linkCopied:'链接已复制',linkShared:'已打开系统分享'});
   const api = {en: words.en, zh: words.zh, locales: ['en', 'zh'], keys: Object.keys(words.en)};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordCopy = api;

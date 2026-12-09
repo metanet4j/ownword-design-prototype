@@ -203,6 +203,24 @@ function useCopyValue(value,failCopy) {
   }
   return [feedback,copy];
 }
+function useShareUrl(value,failCopy) {
+  const [feedback,setFeedback]=React.useState(''),[shared,setShared]=React.useState(false),timer=React.useRef(0);
+  React.useEffect(()=>{setFeedback('');return()=>clearTimeout(timer.current);},[value]);
+  async function copy() {
+    try{if(failCopy)throw new Error('Simulated clipboard failure');await navigator.clipboard.writeText(value);setFeedback('copied');}
+    catch{setFeedback('copyFailed');}
+    clearTimeout(timer.current);timer.current=setTimeout(()=>setFeedback(''),6000);
+  }
+  async function share() {
+    console.info('[Ownword share]',{system:!!navigator.share,url:value});
+    if(navigator.share){try{await navigator.share({title:document.title,url:value});setShared(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setShared(false),3000);return;}catch(error){if(error.name==='AbortError')return;}}
+    await copy();
+  }
+  return {shared,share,feedback};
+}
+function ShareButton({onClick,label,t,shared=false,...props}) {
+  return <Button iconOnly variant="quiet" className="share-button" aria-label={label} title={shared?t('linkShared'):label} data-action="share" {...props} onClick={onClick}><UiIcon name="Share"/></Button>;
+}
 function Identifier({id, t, failCopy = false, label = 'BAP ID', contextualHelp, copyLabel = 'copyBap', target = 'bap', displayValue, className = '', compact = false, copyStyles}) {
   const [feedback,copy]=useCopyValue(id,failCopy),labelId=React.useId();
   const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
@@ -285,7 +303,7 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
 Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
 
 function IdentitySignatureProof({bapId,signer,signature='unverified',keyEpoch,t,failCopy}) {
-  return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;
+  return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier compact id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier compact id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;
 }
 window.IdentitySignatureProof=IdentitySignatureProof;
 

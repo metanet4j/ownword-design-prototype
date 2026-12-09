@@ -193,7 +193,7 @@ function App() {
   const buttonMatrix=navigationHash==='#/button-matrix';
   const demoMode=publicRoute&&new URLSearchParams(location.search).get('demo')==='1';
   React.useEffect(()=>{if(publicRoute&&!demoMode)setLab(false);},[publicRoute,demoMode]);
-  const [publicShareFeedback,copyPublicShare]=useCopyValue(publicRoute?location.href:'',failCopy);
+  const {shared:publicShareShared,share:sharePublic,feedback:publicShareFeedback}=useShareUrl(publicRoute?location.href:'',failCopy);
   const currentModule = state.page==='homepage'?(/^#\/content\//.test(navigationHash)?'readerPublic':'publicIdentity'):state.page==='content'?(/^#\/(read|history)(\/|$)/.test(navigationHash)?'readerPublic':'myContent'):state.page==='artifacts'?(navigationHash.startsWith('#/find')?'artifactFind':navigationHash.startsWith('#/identity-view/')?'publicIdentity':navigationHash.startsWith('#/artifact/')?'artifactDetailTitle':'myArtifacts'):state.page==='welcome'?'startUsing':state.page==='public'?'publicIdentity':privatePageTitle||'myIdentity';
   // 菜单勾选跟随当前模块；公开页与查找页不落在三个私有模块上。
   const activeMenuItem = {myIdentity:'identity',publicIdentity:'identity',myArtifacts:'artifacts',artifactDetailTitle:'artifacts',myContent:'content',artifactFind:'find'}[currentModule] || null;
@@ -211,8 +211,8 @@ function App() {
       <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
       <div className="header-tools">{publicRoute?<>
         <Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>
-        <CopyButton data-action="public-copy-link" onClick={copyPublicShare} label={t('readerCopyLink')} feedback={publicShareFeedback} t={t}/>
-        <span className="sr-only" role="status">{publicShareFeedback?t(publicShareFeedback==='copied'?'copied':'copyManually'):''}</span>
+        <ShareButton data-action="public-share" onClick={sharePublic} shared={publicShareShared} label={t('share')} t={t}/>
+        <span className="sr-only" role="status" data-public-share-status={publicShareShared?'shared':publicShareFeedback}>{publicShareShared?t('linkShared'):publicShareFeedback?t(publicShareFeedback==='copied'?'linkCopied':'copyManually'):''}</span>
       </>:state.wallet?<div className="workspace-switcher">
       <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}} align="end">
         <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{minHeight:44,borderRadius:10}} aria-label={t('switchWorkspace')+' · '+t(currentModule)}><UiIcon name="AppsAll"/><S2.Text>{t(currentModule)}</S2.Text></S2.ActionButton>
