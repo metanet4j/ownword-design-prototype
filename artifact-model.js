@@ -27,14 +27,16 @@
     if(!asset.originValid)return 'origin-invalid';
     if(asset.ownershipCheck!=='verified')return 'unverified';
     if(asset.owner!==ownerFor(bapId))return 'not-owned';
-    const sameOrigin=data?.bindings?.find(b=>b.state==='current'&&b.bapId===bapId&&data.assets.find(a=>a.id===b.assetId)?.origin===asset.origin);
-    if(sameOrigin)return 'duplicate';
     return '';
   }
-  function bindingEligibility(asset,bapId) {return eligible(asset,bapId);}
+  function bindingEligibility(asset,bapId,data) {
+    const reason=eligible(asset,bapId);if(reason)return reason;
+    const sameOrigin=data?.bindings?.find(b=>b.state==='current'&&b.bapId===bapId&&data.assets.find(a=>a.id===b.assetId)?.origin===asset.origin);
+    return sameOrigin?'duplicate':(['assigned','stable'].includes(numberState(asset))?'':'number-pending');
+  }
   function selectionAssets(data,bapId,filter='held') {
     const rows=data.assets.filter(a=>filter==='history'?data.bindings.some(b=>b.assetId===a.id&&b.bapId===bapId&&b.state==='history'):a.owner===ownerFor(bapId));
-    const rank=a=>binding(data,a.id)?.bapId===bapId?0:bindingEligibility(a,bapId)?2:1;
+    const rank=a=>binding(data,a.id)?.bapId===bapId?0:bindingEligibility(a,bapId,data)?2:1;
     return rows.sort((a,b)=>rank(a)-rank(b));
   }
   function parseRoute(hash) {const [page,id]=hash.replace(/^#\//,'').split('/');try{return {page:['artifacts','artifact','artifact-create','artifact-select','artifact-review','artifact-operation','artifact-transfer','artifact-action','find','identity-view'].includes(page)?page:'artifacts',id:decodeURIComponent(id||'')};}catch{return {page:'artifact',id:'invalid'};}}
@@ -58,9 +60,9 @@
     if(!asset)return 'artifactNotFound';
     if(review.kind==='transfer'){const addressIssue=recipientIssue(review.recipient,review.network);if(addressIssue)return addressIssue;}
     if(review.kind==='remove')return current(data,review.bapId)?.assetId!==asset.id||review.bindingVersion!==bindingVersion(data,review.bapId)?'artifactReviewExpired':'';
-    const why=review.kind==='bind'?bindingEligibility(asset,review.bapId):eligible(asset,review.bapId);if(why)return 'artifactEligibility-'+why;
-    if(review.outpoint!==asset.outpoint||review.bindingVersion!==bindingVersion(data,review.bapId))return 'artifactReviewExpired';
     if(review.kind==='bind'&&current(data,review.bapId)?.assetId===asset.id&&binding(data,asset.id)?.bapId===review.bapId)return 'artifactAlreadyCurrent';
+    const why=review.kind==='bind'?bindingEligibility(asset,review.bapId,data):eligible(asset,review.bapId,data);if(why)return 'artifactEligibility-'+why;
+    if(review.outpoint!==asset.outpoint||review.bindingVersion!==bindingVersion(data,review.bapId))return 'artifactReviewExpired';
     return '';
   }
   function begin(data,review,id,outcome='success'){
@@ -80,14 +82,14 @@
       assetId=op.txid+'_0';
       if(!next.assets.some(a=>a.id===assetId))next.assets.unshift({id:assetId,origin:assetId,outpoint:assetId,name:op.review.draft.name,inscriptionName:op.review.draft.name,mapName:op.review.draft.name,number:null,ordinal:null,confirmations:0,numberCheck:'verified',observedAt:new Date().toISOString(),owner:ownerFor(op.bapId),creator:op.bapId,content:op.review.draft.content,originValid:true,ownershipCheck:'verified',transactions:[record]});
     }else if(op.kind==='transfer'){
-      const asset=next.assets.find(a=>a.id===assetId);if(!asset||eligible(asset,op.bapId)||asset.outpoint!==op.review.outpoint)throw Error('artifactReviewExpired');
+      const asset=next.assets.find(a=>a.id===assetId);if(!asset||eligible(asset,op.bapId,next)||asset.outpoint!==op.review.outpoint)throw Error('artifactReviewExpired');
       next.assets=next.assets.map(a=>a.id===assetId?{...a,ownershipCheck:'unverified',transfer:{opId:op.id,txid:op.txid,recipient:op.review.recipient,previousOwner:a.owner,verification:'pending',confirmations:0},transactions:[...a.transactions,record]}:a);
     }else if(op.kind==='remove'){
       if(current(next,op.bapId)?.assetId!==assetId)throw Error('artifactReviewExpired');
       next.bindings=next.bindings.map(b=>b.bapId===op.bapId&&b.assetId===assetId&&b.state==='current'?{...b,state:'history',removedBy:op.txid,endedAt:new Date().toISOString(),endReason:'removed'}:b);
       next.assets=next.assets.map(a=>a.id===assetId?{...a,transactions:[...a.transactions,record]}:a);
     }else if(op.kind==='bind'){
-      const asset=next.assets.find(a=>a.id===assetId);if(!asset||bindingEligibility(asset,op.bapId))throw Error('artifactReviewExpired');
+      const asset=next.assets.find(a=>a.id===assetId);if(!asset||bindingEligibility(asset,op.bapId,next))throw Error('artifactReviewExpired');
       next.bindings=next.bindings.map(b=>(b.bapId===op.bapId||next.assets.find(a=>a.id===b.assetId)?.origin===asset.origin)&&b.state==='current'?{...b,state:'history',endedAt:new Date().toISOString(),endReason:'replaced',replacedBy:assetId,endedByTxid:op.txid}:b);
       next.bindings.unshift({id:op.id,assetId,bapId:op.bapId,state:'current',validity:'valid',txid:op.txid,startedAt:new Date().toISOString()});
       next.assets=next.assets.map(a=>a.id===assetId?{...a,transactions:[...a.transactions,record]}:a);

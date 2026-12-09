@@ -43,7 +43,7 @@
     "_ds/react-spectrum-s2/tokens/s2-tokens.css": "96d2c4d2884d375ccefb20cafe7f1d98b40c390440c42c82d15f33f366d021aa",
     "model.js": "b0cf634c0fb1a3cfae5cce41a09aeb8d14657c75a69746727e0b5ffb13061fd8",
     "content-model.js": "fd20215318732685c8b7a629b4ef20ff5e0546219b45aa71b4adbd699ea6d6e5",
-    "artifact-model.js": "c9eb927f08be8ae91fea8b06ea74d476d2e02d4b9e17de873e9136ec9203488d",
+    "artifact-model.js": "a466c5ca4bb41b61ebe47c671022865f9b38dcb4bd288ebcca496fea39bd111c",
     "homepage-model.js": "2b1ddb324bca421b8e6b1f54449d5c707bcedb76215e11b719b59a773a581133",
     "copy.js": "290f08783ff05bf75fa867a175e506bc571e107b58381ad27ee23afbd07a2b02",
     "components.jsx": "0aae50599b3284f900c18ba85860fcc8d54351f6114dc398457bc5cae741930e",
@@ -52,9 +52,9 @@
     "content-reader.jsx": "ea4b6a21f0ad49c6dba5a4373a500f4f07a9bf1a215802fa9e3c3e21e2d9784a",
     "content.jsx": "f5669a6834b3918476283b991bd51814ed076f6c47c4ee5cc02cf54a270a0798",
     "artifact-compose.jsx": "640d563daedf4640fa88b7e0264a9065ad61aff06e849176c0503bdd7fd51281",
-    "artifact-components.jsx": "bbfbd4e6e77d65578df02de568c36a3b8897fe8ccb8b1539263ecbc8b9abb020",
-    "artifact-operations.jsx": "cc27384131c58f5098be659f4813d02cf64acb5296a9d8aa0d2320f90b2d478b",
-    "artifact-transfer.jsx": "01e384584f583e64cd5718c8e108fd7a336d0d9798f31584838ab958709e1245",
+    "artifact-components.jsx": "c3e53380c1392d3f4ac9f49b10b0ae6be7bd241cda4a30fa73c44e52732ae6b9",
+    "artifact-operations.jsx": "67a1bfdba7144dd87f321b672c193d8f92cfce21beea6595e631242fb3946b39",
+    "artifact-transfer.jsx": "e1be5911fda8eb07de28615603a96fd72b56a04df59c7ab1e772fb99b7f65fc1",
     "artifact-detail.jsx": "022571e03d1cc32bfcb41c85c0bc3cd9064e621a346ae2210a02fc6a8dcb8a46",
     "artifact-find.jsx": "682a7f72b539a4bb4226956a300befee19e3f022e6938ae238d2e89dcca7ef5f",
     "artifact.jsx": "9d40acefbd1777d9b43854bef68eb7a8338d90cf0b315b50b55eb288af2108d6",
@@ -71,12 +71,12 @@
     "official-layout.css": "913da5123ad06c79bb9f9a1b296f5b95b80c0023e7ce2299c1f7ec0ad4320aae"
   },
   "outputs": {
-    "vendor/runtime.js": "2fef6d24cac8f677c49b1b65ff203caeeb9f0b47e4ecb4a7c7364070e2073ad6",
+    "vendor/runtime.js": "c7b9fc4613ccbc59b6ada02071311a41d68c087cce3613f6cec493738d1caa26",
     "vendor/runtime.css": "6aacd12d4356869867ffc3b7faa1dc7566cb472e26637af6c3b21040b55a0244",
     "vendor/styles.css": "e85f81d841c6b7e7e33325969f0827f9448b33428064cf7c931293d7c5bbdd90",
     "vendor/markdown-tools.js": "a1a3cda7695a95e86bab077e30eec14fa7048f8097863c2535e4e91e892a7f22",
     "vendor/editor-tools.js": "26a4eb23b0a8fbeefbe55cb601b8017528bdef81c20495888cbad6fdf35ab078",
-    "index.html": "25636c56360f3099ce4fd8fd74a7ccb386e0e15cc2bb574ce1fdf339d6d28ad4"
+    "index.html": "2a1dde01dea579648b9e6230df8c9e11a3a24b9cb01653abbeb3454d27ffb21d"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",

@@ -70,7 +70,7 @@ function ArtifactActionReview({review,data,t,failCopy,onSign,onBack,issue}) {
 }
 function ArtifactOperation({op,data,identity,t,failCopy,operations,onBind,onReview,onOpen,onBack,onVerify}) {
   if(!op)return <section className="artifact-page"><ArtifactBack t={t} onClick={onBack}/><h1 className="task-title" tabIndex="-1">{t('artifactNotFound')}</h1></section>;
-  const M=OwnwordArtifactModel,asset=data.assets.find(a=>a.id===op.assetId),accepted=op.phase==='accepted',processing=['authorize','signing','validating','submitting'].includes(op.phase),canBind=asset&&!M.bindingEligibility(asset,op.bapId),actionStyle={minHeight:48};
+  const M=OwnwordArtifactModel,asset=data.assets.find(a=>a.id===op.assetId),accepted=op.phase==='accepted',processing=['authorize','signing','validating','submitting'].includes(op.phase),canBind=asset&&!M.bindingEligibility(asset,op.bapId,store.dataRef.current),actionStyle={minHeight:48};
   const seal=accepted?{tone:'complete',icon:'Checkmark'}:processing?{tone:'processing',icon:'Clock'}:op.phase==='unknown'?{tone:'unknown',icon:'AlertTriangle'}:op.phase==='failed'?{tone:'failed',icon:'CloseCircle'}:op.phase==='cancelled'?{tone:'cancelled',icon:'Cancel'}:{tone:'processing',icon:'Clock'};
   const txSummary=accepted&&op.txid?op.txid.slice(0,8)+'…'+op.txid.slice(-8):'';
   return <section className="artifact-page artifact-operation" data-artifact-screen="operation" data-artifact-phase={op.phase} data-operation-kind={op.kind}>
