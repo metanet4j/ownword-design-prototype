@@ -38,7 +38,7 @@ function HomepageWorkspace({active,identity,locale,t,settings,setSettings,failCo
   const relationshipNotice=(settings.relationship==='failure'||social.data.readFailure)?<div className="homepage-relationship-error" role="alert" data-homepage-module={isList?'relationship':undefined} data-list-error={isList?'first':undefined}><p>{h('relationshipError')}</p>{social.data.hadVerified&&<p className="hint">{h('lastKnownRelationships')}: {M.relationshipList({...social.data,readFailure:false},route.id,'following')?.length} {h('following')} · {M.relationshipList({...social.data,readFailure:false},route.id,'followers')?.length} {h('followers')} · {social.data.checkedAt&&new Date(social.data.checkedAt).toLocaleTimeString(locale==='zh'?'zh-CN':'en-US')}</p>}<Button data-homepage-action={isList?'retry-list':undefined} onClick={()=>{setSettings(s=>({...s,relationship:'normal'}));social.reload();}}>{h('retry')}</Button></div>:null;
   return <section className="homepage" data-homepage-state="ready" data-homepage-id={route.id}>
     {isList&&<BackButton className="homepage-back" onClick={()=>openPublicRoute('identity',route.id)}>{t('backPublicIdentity')}</BackButton>}
-    <header className="homepage-summary" data-view={isList?'connections':'profile'} data-from-artifact={['backArtifact','backFind'].includes(history.state?.ownwordBack)}>
+    <header className="homepage-summary" data-view={isList?'connections':'profile'}>
       <button type="button" className="homepage-avatar-link" aria-label={h('backHomepage')} title={h('backHomepage')} onClick={()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('.homepage h1')?.focus({preventScroll:true});}}><Portrait profile={profile.profile} large/></button>
       <div className="homepage-person">
         <div className="homepage-name"><h1 tabIndex="-1">{profile.profile.name||h('nameNotRecorded')}</h1><span className="profile-type">{t(profile.profile.type||'Person')}</span></div>
@@ -53,7 +53,6 @@ function HomepageWorkspace({active,identity,locale,t,settings,setSettings,failCo
           <Identifier compact copyStyles={mobileIconWidth} id={route.id} displayValue={isList?route.id.slice(0,8)+'…'+route.id.slice(-4):undefined} t={t} failCopy={failCopy}/>
           {!isList&&<div className="homepage-identity-links">
             {showNumber&&<Button variant="quiet" className="homepage-digital" data-homepage-digital={AM.numberState(asset)} onClick={()=>openPublicRoute('artifact',asset.id)}><span><span className="homepage-digital-prefix">{h('digital')} </span>{['assigned','stable'].includes(AM.numberState(asset))?'#'+asset.number:t('artifactNumber-'+AM.numberState(asset))}</span><NumberStatusLight state={AM.numberState(asset)} t={t}/></Button>}
-            {showNumber&&<p className="hint homepage-digital-observed">{t('artifactLastObserved')}: {artifactTime(asset.observedAt,t)} · {asset.confirmations} {t('artifactConfirmations')}</p>}
             <Button variant="quiet" data-homepage-action="details" aria-label={h('details')} onClick={()=>setDetails(true)}>{h('detailsShort')}</Button>
           </div>}
         </div>

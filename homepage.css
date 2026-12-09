@@ -15,16 +15,15 @@
 .homepage .portrait.large {width:64px;height:64px;}
 .homepage .portrait.large span {font-size:var(--ownword-font-title);}
 .homepage-identifiers {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200) var(--s2-spacing-400);padding:var(--s2-spacing-200) 0;border-top:1px solid var(--s2d-border);border-bottom:1px solid var(--s2d-border);min-width:0;}
-.homepage-identifiers>.identifier {width:fit-content;max-width:100%;min-width:0;}
-.homepage-identifiers .identifier-value code {flex:0 1 auto;}
+.homepage-identifiers>.identifier {width:420px;flex:0 0 420px;max-width:100%;min-width:0;}
+.homepage-identifiers>.identifier-compact {grid-template-columns:auto minmax(0,1fr);}
+.homepage-identifiers .identifier-value code {flex:0 1 auto;min-width:0;white-space:nowrap;}
 .homepage-identifiers .identifier {margin:0;border:0;padding:0;}
 .homepage-identity-links {display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2-spacing-100);flex-shrink:0;}
 .homepage-identity-links>.s2d-button {padding-inline:var(--s2-spacing-100);font-size:min(var(--s2-font-size-100),14px);font-weight:500;}
 .homepage-digital {display:inline-flex;gap:var(--s2-spacing-100);align-items:center;}
 .homepage-digital .s2d-status-light {font-size:min(var(--s2-font-size-75),12px);}
 .homepage-social {display:grid;justify-items:end;gap:var(--s2-spacing-100);max-width:280px;}
-.homepage-summary[data-from-artifact="true"] .homepage-social{grid-column:1/-1;grid-row:3;justify-items:start;max-width:none;}
-.homepage-digital-observed{margin:0;width:100%;}
 .homepage-social>.homepage-actions {padding:0;max-width:none;}
 .homepage-relations {display:flex;gap:var(--s2-spacing-100);flex-wrap:wrap;}
 .homepage-relations>.s2d-button {padding-inline:var(--s2-spacing-100);font-weight:400;font-size:min(var(--s2-font-size-100),14px);}
@@ -130,7 +129,7 @@
   .homepage-name {grid-column:2;grid-row:1;display:grid;gap:0;margin:0;align-content:center;}
   .homepage-summary>.homepage-person>.bio {grid-column:1/-1;margin:var(--s2-spacing-100) 0;}
   .homepage-identifiers {grid-row:3;padding:var(--s2-spacing-100) 0;gap:0;}
-  .homepage-identifiers>.identifier {width:100%;}
+  .homepage-identifiers>.identifier {width:100%;flex:1 1 auto;}
   .homepage-identifiers .identifier-value code {flex:1;}
   .homepage-identifiers .identifier-compact {grid-template-columns:1fr;row-gap:0;}
   .homepage-identifiers .identifier-compact .identifier-value {grid-column:1;grid-row:2;}

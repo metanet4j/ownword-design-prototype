@@ -554,7 +554,10 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
  .workbench .aside-identity:not(.aside-identity-compact) { max-width:none; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; }
 }
 @media(min-width:651px){
-  .identifier-compact .identifier-value code{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
+  .workbench .identifier-compact .identifier-value code,
+  .review-profile .identifier-compact .identifier-value code,
+  .security-context .identifier-compact .identifier-value code,
+  .ready-profile .identifier-compact .identifier-value code{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;}
 }
 @media(min-width:901px){
   .workbench .aside-identity:not(.aside-identity-compact){grid-template-columns:minmax(0,1fr);}
