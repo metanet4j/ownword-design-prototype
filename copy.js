@@ -260,6 +260,7 @@ Object.assign(window.OwnwordCopy.en, {
   "artifactReviewExpiredTitle": "Review expired",
   "artifactReviewExpired": "The review is out of date. Check the latest information and review again.",
   "artifactCurrentChange": "Current change",
+  "artifactOtherCurrent": "Current association on this Artifact",
   "artifactUnresolved": "An earlier operation needs verification. Query its result before starting another.",
   "artifactJournalFailed": "The operation record could not be saved. Nothing new will be submitted. If already submitted, query the original operation.",
   "artifactSignatureMismatch": "The signature does not belong to the operation BAP ID. Nothing was submitted.",
@@ -327,6 +328,7 @@ Object.assign(window.OwnwordCopy.zh, {
   "artifactReviewExpiredTitle": "确认已失效",
   "artifactReviewExpired": "确认内容已过期，请读取最新信息后重新确认。",
   "artifactCurrentChange": "当前变化",
+  "artifactOtherCurrent": "该资产当前关联",
   "artifactUnresolved": "此前操作的结果待核实，请先查询，不能再次提交。",
   "artifactJournalFailed": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
   "artifactSignatureMismatch": "签名不属于操作 BAP ID，未提交交易。",
@@ -592,6 +594,7 @@ Object.assign(window.OwnwordCopy.zh,{
 
 Object.assign(window.OwnwordCopy.en,{
   "artifactTransfer": "Transfer Artifact",
+  "artifactTransferGate": "You do not control this output. Transfer is only available to the current holder.",
   "artifactTransferIntro": "Send this Artifact to a wallet address. BAP Identity, content and relationships do not transfer with it.",
   "artifactRecipient": "Recipient address",
   "artifactRecipientSample": "Use recipient example",
@@ -615,6 +618,7 @@ Object.assign(window.OwnwordCopy.en,{
 
 Object.assign(window.OwnwordCopy.zh,{
   "artifactTransfer": "转移 Artifact",
+  "artifactTransferGate": "当前钱包不控制该输出。转移仅对当前持有人开放。",
   "artifactTransferIntro": "将此 Artifact 转给钱包地址。BAP Identity、内容和关系不随资产转移。",
   "artifactRecipient": "接收地址",
   "artifactRecipientSample": "使用收款地址样例",

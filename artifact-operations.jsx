@@ -58,6 +58,7 @@ function ArtifactActionReview({review,data,t,failCopy,onSign,onBack,issue}) {
           <Identifier compact id={review.bapId} t={t} failCopy={failCopy}/>
           {review.kind==='bind'&&previous&&previous.id!==asset.id&&<div className="artifact-review-change"><span className="artifact-review-change-label">{t('artifactCurrentChange')}</span><span className="artifact-review-change-value"><span className="artifact-review-old">{previous.number??previous.name}</span><UiIcon name="ChevronRight"/><span className="artifact-review-new">{asset.number??asset.name}</span></span></div>}
         </div></div>
+        {review.kind==='bind'&&previous&&previous.id!==asset.id&&<div className="artifact-review-other-current"><p className="eyebrow">{t('artifactOtherCurrent')}</p><p>{resolveIdentity?.(previous.bapId)?.profile?.name||t('publicIdentity')}</p><code>{previous.bapId}</code></div>}
         {review.kind==='transfer'&&<p>{t('artifactTransferConsequence')}</p>}
         {review.kind==='remove'&&<p>{t('artifactRemoveConsequence')}</p>}
 

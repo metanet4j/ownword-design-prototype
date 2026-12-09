@@ -23,8 +23,15 @@
     return b.validity==='valid'?'valid':'unverified';
   }
   const binding=(data,id)=>data.bindings.find(b=>b.assetId===id&&bindingState(data,b)==='valid');
-  function eligible(asset,bapId) {return !asset.originValid?'origin-invalid':asset.ownershipCheck!=='verified'?'unverified':asset.owner!==ownerFor(bapId)?'not-owned':'';}
-  function bindingEligibility(asset,bapId) {return eligible(asset,bapId)||(['assigned','stable'].includes(numberState(asset))?'':'number-pending');}
+  function eligible(asset,bapId) {
+    if(!asset.originValid)return 'origin-invalid';
+    if(asset.ownershipCheck!=='verified')return 'unverified';
+    if(asset.owner!==ownerFor(bapId))return 'not-owned';
+    const sameOrigin=data?.bindings?.find(b=>b.state==='current'&&b.bapId===bapId&&data.assets.find(a=>a.id===b.assetId)?.origin===asset.origin);
+    if(sameOrigin)return 'duplicate';
+    return '';
+  }
+  function bindingEligibility(asset,bapId) {return eligible(asset,bapId);}
   function selectionAssets(data,bapId,filter='held') {
     const rows=data.assets.filter(a=>filter==='history'?data.bindings.some(b=>b.assetId===a.id&&b.bapId===bapId&&b.state==='history'):a.owner===ownerFor(bapId));
     const rank=a=>binding(data,a.id)?.bapId===bapId?0:bindingEligibility(a,bapId)?2:1;
