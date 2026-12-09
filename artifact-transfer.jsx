@@ -1,5 +1,7 @@
 function ArtifactTransfer({asset,initialRecipient='',identity,store,t,failCopy,onReview,onBack}) {
-  const [recipient,setRecipient]=React.useState(initialRecipient),[issue,setIssue]=React.useState(''),M=OwnwordArtifactModel;
+  const storageKey='ownword-artifact-transfer:'+identity?.bapId+':'+asset?.id;
+  const [recipient,setRecipient]=React.useState(()=>{try{return initialRecipient||sessionStorage.getItem(storageKey)||''}catch{return initialRecipient}}),[issue,setIssue]=React.useState(''),M=OwnwordArtifactModel;
+  React.useEffect(()=>{try{sessionStorage.setItem(storageKey,recipient)}catch{}},[storageKey,recipient]);
   if(!asset)return <section className="artifact-page"><h1 className="task-title" tabIndex="-1">{t('artifactNotFound')}</h1><BackButton onClick={onBack}>{t('back')}</BackButton></section>;
   const gateReason=identity?M.eligible(asset,identity.bapId,store.dataRef.current)||M.conflict(store.dataRef.current,identity.bapId,asset.id):'artifactGateBody';
   if(gateReason)return <section className="artifact-page artifact-page-gate" data-artifact-screen="transfer-gate"><ArtifactBack t={t} onClick={onBack}/><h1 className="task-title" tabIndex="-1">{t('artifactTransfer')}</h1><p>{t(gateReason==='artifactGateBody'?'artifactTransferGate':'artifactEligibility-'+gateReason)}</p><Button variant="accent" onClick={onBack}>{t('artifactBack')}</Button></section>;

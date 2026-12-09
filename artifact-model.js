@@ -31,8 +31,12 @@
   }
   function bindingEligibility(asset,bapId,data) {
     const reason=eligible(asset,bapId);if(reason)return reason;
-    const sameOrigin=data?.bindings?.find(b=>b.state==='current'&&b.bapId===bapId&&data.assets.find(a=>a.id===b.assetId)?.origin===asset.origin);
-    return sameOrigin?'duplicate':(['assigned','stable'].includes(numberState(asset))?'':'number-pending');
+    const duplicate=data?.bindings?.find(b=>b.state==='current'&&b.bapId!==bapId&&data.assets.find(a=>a.id===b.assetId)?.origin===asset.origin)
+      ||(data?.bindings.filter(b=>b.state==='current'&&b.bapId===bapId).length>1);
+    return duplicate?'duplicate':'';
+  }
+  function currentBindingForOrigin(data,asset) {
+    return [...data.bindings].reverse().find(b=>b.state==='current'&&data.assets.find(a=>a.id===b.assetId)?.origin===asset?.origin);
   }
   function selectionAssets(data,bapId,filter='held') {
     const rows=data.assets.filter(a=>filter==='history'?data.bindings.some(b=>b.assetId===a.id&&b.bapId===bapId&&b.state==='history'):a.owner===ownerFor(bapId));
@@ -158,6 +162,6 @@
     return {status:'found',assetId:asset.id,bapId:b?.bapId||null,associationState:bindingState(data,candidate)};
   }
   const historicalSignerFor=bapId=>['1HB5XMLmzFVj8ALj6mfBsbifRoD4miY36v','1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'][identities.indexOf(bapId)];
-  const api={historicalSignerFor,parseLookup,lookup,recipientIssue,reconcileOwnership,bindingState,factScenario,numberState,numberObservation,previewFixture,previewSafe,signerFor,pending,cleanDraft,bindingVersion,recover,conflict,reviewIssue,begin,replaceOperation,signatureResult,accept,validateDraft,validImageHeader,KEY,identities,addresses,tx,seed,load,save,ownerFor,current,binding,eligible,bindingEligibility,selectionAssets,parseRoute};
+  const api={historicalSignerFor,parseLookup,lookup,recipientIssue,reconcileOwnership,bindingState,factScenario,numberState,numberObservation,previewFixture,previewSafe,signerFor,pending,cleanDraft,bindingVersion,recover,conflict,reviewIssue,begin,replaceOperation,signatureResult,accept,validateDraft,validImageHeader,KEY,identities,addresses,tx,seed,load,save,ownerFor,current,binding,eligible,bindingEligibility,currentBindingForOrigin,selectionAssets,parseRoute};
   if(typeof module!=='undefined')module.exports=api;else root.OwnwordArtifactModel=api;
 })(typeof window!=='undefined'?window:globalThis);

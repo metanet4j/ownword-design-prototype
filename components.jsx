@@ -158,7 +158,7 @@ function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',re
   </S2.Dialog></S2.DialogContainer>;
 }
 function ContextHelp({label,children}) {
-  return <S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp>;
+  return <span className="context-help-control"><S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp></span>;
 }
 window.ContextHelp=ContextHelp;
 function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss}) {
@@ -224,7 +224,7 @@ function ChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {
     {transaction ? <Identifier id={transaction.txid} label={t('publicationTx')} copyLabel="copyTx" target={target} t={t} failCopy={failCopy} /> : <p className="hint">{t('recordUnavailable')}</p>}
   </>;
 }
-function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotating, angle, setAngle, artifactData, onOpenArtifact}) {
+function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotating, angle, setAngle, artifactData, onOpenArtifact, nameFallback}) {
   const drag = React.useRef(null);
   const [recordOpen, setRecordOpen] = React.useState(false);
   const [profileOpen, setProfileOpen] = React.useState(false);
@@ -255,7 +255,7 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
         <div className="plate-depth" aria-hidden="true"></div>
         <article className="identity-plate plate-front" aria-hidden={back} inert={back ? '' : undefined}>
           <div className="plate-top"><span className="wordmark-small"><BrandMark />ownword</span><span className="eyebrow">{t('publicIdentity')}</span></div>
-          <div className="plate-person"><Portrait profile={profile} large /><span className="profile-type">{t(profile.type)}</span><h2>{profile.name}</h2><p className="bio">{profile.bio || t('noBio')}</p></div>
+          <div className="plate-person"><Portrait profile={profile} large /><span className="profile-type">{t(profile.type)}</span><h2>{profile.name||nameFallback}</h2><p className="bio">{profile.bio || t('noBio')}</p></div>
           <div className="plate-id"><span>BAP ID</span><code>{id}</code></div>
           <div className="plate-foot"><span>{t('ownedByYou')}</span><span>OWNWORD</span></div>
         </article>
@@ -271,7 +271,7 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
     <div className="profile-disclosure">
       <Button variant="quiet" className="disclosure-toggle" data-action="toggle-full-profile" aria-expanded={profileOpen} aria-controls="public-profile-details" onClick={() => setProfileOpen(value => !value)}>{t(profileOpen ? 'hideFullProfile' : 'viewFullProfile')}<UiIcon name="ChevronDown"/></Button>
       <div id="public-profile-details" hidden={!profileOpen}>
-        {profileOpen && <><h2>{profile.name}</h2><p className="bio">{profile.bio || t('noBio')}</p></>}
+        {profileOpen && <><h2>{profile.name||nameFallback}</h2><p className="bio">{profile.bio || t('noBio')}</p></>}
       </div>
     </div>
     <div className="chain-disclosure">

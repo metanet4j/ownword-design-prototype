@@ -118,6 +118,24 @@
   Object.assign(words.zh, {editorImportExport:'导入 / 导出',editorReadOnlyPreview:'只读预览',publishStepInProgress:'进行中',publicationConfirmationExplanation:'内容已发布，链上确认单独跟踪。'});
   Object.assign(words.en, {versionRecord:'Record'});
   Object.assign(words.zh, {versionRecord:'记录'});
+  Object.assign(words.en, {
+    artifactEmptyWallet:'No assets or association history were found for this wallet.',artifactReviewSetCurrent:'Review & set current',artifactRecheckOwnership:'Recheck ownership',artifactEligibleGroup:'Available to associate',artifactUnavailableGroup:'Unavailable or conflicting',artifactStatusFilter:'Filter by status',
+    artifactSource:'Source',artifactSampleSource:'Local wallet sample',artifactIndexSource:'Public index sample',artifactCoverage:'Coverage',artifactWalletCoverage:'Current wallet',artifactPublicCoverage:'Public index',
+    artifactDraftLifecycle:'Not created yet. Number status appears after creation.',artifactBindingAfterSuccess:'takes effect after a successful association',artifactConfirmName:'Use this name',artifactRestoredDraft:'Local draft restored',artifactNewDraft:'New draft · not saved yet',artifactUploadedSource:'Uploaded source',
+    artifactOtherCurrentConsequence:'A successful bind ends this association and keeps it in history.',artifactReviewAgain:'Review again',artifactTransactionSubmitted:'Transaction submitted',artifactSignature:'Identity signature',artifactSignatureVerified:'verified',artifactOperationId:'Operation ID',artifactLastChecked:'Last checked',artifactOperationDetails:'Operation details',artifactDraftReference:'Draft',
+    artifactNotFoundBoundary:'This Artifact is not registered in this prototype. That does not mean it is absent from the blockchain.',artifactCreatorMissing:'No creator attribution recorded',artifactOwnerMissing:'Ownership not verified',artifactOrdinalMissing:'Not resolved yet',artifactStillUnverified:'Rechecked; the number is still unverified',artifactReorgDetected:'Reorganization detected; rechecking the number',artifactIdentityUnavailable:'Identity details unavailable',artifactIdentityUnavailableBody:'The BAP ID is available, but the public profile could not be read.',artifactAssociationUnavailable:'Association temporarily unavailable',nameNotRecorded:'Name not recorded',
+    artifactTransferImpact:'The current association will be rechecked and kept in history if it is no longer valid. Identity, content and relationships stay with you. The recipient is not automatically associated.',artifactRemoveImpact:'Only the current association ends. The Artifact, BAP Identity, association history and Proof remain available.',artifactOutputChecked:'Output checked',artifactBeef:'BEEF',artifactBeefSample:'Sample evidence only',
+    'artifactFind-loading':'Looking up the current index…','artifactFind-number-not-found':'No Artifact found for this number in the current index.','artifactFind-identity-not-found':'No public identity found for this BAP ID in the current index.',artifactUseNumber:'Use 165',artifactResultFor:'Result for',artifactLastVerifiedResult:'Last verified result'
+  });
+  Object.assign(words.zh, {
+    artifactEmptyWallet:'当前钱包没有持仓或关联历史记录。',artifactReviewSetCurrent:'核对并设为当前',artifactRecheckOwnership:'重新核实所有权',artifactEligibleGroup:'可关联',artifactUnavailableGroup:'暂不可关联或存在冲突',artifactStatusFilter:'按状态筛选',
+    artifactSource:'来源',artifactSampleSource:'本地钱包样例',artifactIndexSource:'公开索引样例',artifactCoverage:'覆盖范围',artifactWalletCoverage:'当前钱包',artifactPublicCoverage:'公开索引',
+    artifactDraftLifecycle:'尚未创建；创建成功后才显示编号状态。',artifactBindingAfterSuccess:'关联成功后生效',artifactConfirmName:'使用此名称',artifactRestoredDraft:'已恢复本地草稿',artifactNewDraft:'新草稿 · 尚未保存',artifactUploadedSource:'上传来源',
+    artifactOtherCurrentConsequence:'绑定成功后，该关联将结束并保留在历史中。',artifactReviewAgain:'重新核对',artifactTransactionSubmitted:'交易已提交',artifactSignature:'身份签名',artifactSignatureVerified:'已验证',artifactOperationId:'操作标识',artifactLastChecked:'最近核查',artifactOperationDetails:'操作详情',artifactDraftReference:'草稿',
+    artifactNotFoundBoundary:'本平台尚未登记该 Artifact；这不表示链上不存在。',artifactCreatorMissing:'未记录创建者归属证据',artifactOwnerMissing:'所有权待核实',artifactOrdinalMissing:'尚未解析',artifactStillUnverified:'已重新查询，编号仍待核实',artifactReorgDetected:'检测到重组，正在重新核实编号',artifactIdentityUnavailable:'身份资料暂不可用',artifactIdentityUnavailableBody:'BAP ID 可读取，但公开资料暂时无法读取。',artifactAssociationUnavailable:'关联暂不可用',nameNotRecorded:'名称未记录',
+    artifactTransferImpact:'当前关联将重新核实；不再有效时保留为历史。身份、内容与关系仍属于你，接收者不会自动建立关联。',artifactRemoveImpact:'本次只结束当前关联。Artifact、BAP Identity、关联历史与 Proof 均保留。',artifactOutputChecked:'输出已核查',artifactBeef:'BEEF',artifactBeefSample:'仅样例证据',
+    'artifactFind-loading':'正在查询当前索引…','artifactFind-number-not-found':'当前索引中未找到该编号对应的 Artifact。','artifactFind-identity-not-found':'当前索引中未找到此 BAP ID 对应的公开身份。',artifactUseNumber:'使用 165',artifactResultFor:'查询结果',artifactLastVerifiedResult:'上次已核实结果'
+  });
   const api = {en: words.en, zh: words.zh, locales: ['en', 'zh'], keys: Object.keys(words.en)};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordCopy = api;
@@ -208,7 +226,7 @@ Object.assign(window.OwnwordCopy.zh, {
 Object.assign(window.OwnwordCopy.en, {
   "artifactReview": "Review your Artifact",
   "artifactReviewBody": "Confirm the content and the identity behind this transaction.",
-  "artifactDefaultBinding": "Once its number is assigned, you can authorize linking this Artifact to your current identity.",
+  "artifactDefaultBinding": "Create first, then review the association separately. Number status does not affect association eligibility.",
   "artifactOldCurrent": "Your previous Current will become a historical association:",
   "artifactNoFees": "Yours Wallet and chain data. No transaction or fee is created.",
   "artifactEdit": "Back to edit",
@@ -237,7 +255,7 @@ Object.assign(window.OwnwordCopy.en, {
 Object.assign(window.OwnwordCopy.zh, {
   "artifactReview": "检查 Artifact",
   "artifactReviewBody": "确认本次交易的内容与操作身份。",
-  "artifactDefaultBinding": "编号分配后，可授权将此 Artifact 关联到当前身份。",
+  "artifactDefaultBinding": "先创建，再单独核对关联。编号状态不影响关联资格。",
   "artifactOldCurrent": "成功关联后，原铭文编号将保留为历史关联：",
   "artifactNoFees": "模拟钱包与链上数据，不产生真实交易或费用。",
   "artifactEdit": "返回修改",
@@ -702,8 +720,8 @@ Object.assign(window.OwnwordCopy.zh,{artifactSignatureScope:"每笔交易均须�
 Object.assign(window.OwnwordCopy.en,{navigationLabel:'Main navigation',artifactCurrent:'Current',artifactAssociatedTitle:'Associated identity',artifactSelectEyebrow:'Current Inscription Number',artifactLocale:'en-US'});
 Object.assign(window.OwnwordCopy.zh,{navigationLabel:'主导航',artifactCurrent:'当前使用',artifactAssociatedTitle:'关联身份',artifactSelectEyebrow:'当前铭文编号',artifactLocale:'zh-CN'});
 
-Object.assign(window.OwnwordCopy.en,{artifactTransferPendingTitle:'Transfer received',artifactTransferVerifiedTitle:'Transfer verified'});
-Object.assign(window.OwnwordCopy.zh,{artifactTransferPendingTitle:'转移已接收',artifactTransferVerifiedTitle:'转移已核实'});
+Object.assign(window.OwnwordCopy.en,{artifactTransferPendingTitle:'Transfer submitted · ownership pending',artifactTransferVerifiedTitle:'Transfer verified'});
+Object.assign(window.OwnwordCopy.zh,{artifactTransferPendingTitle:'交易已提交 · 所有权待核实',artifactTransferVerifiedTitle:'转移已核实'});
 
 Object.assign(window.OwnwordCopy.en,{
   artifactHistoryHelp:'About previous associations',artifactHistoryHelpBody:'Records of earlier associations. An Artifact may still be held by this wallet.',artifactAssociationHelp:'About this association',artifactActionHelp:'What changes?',artifactSignatureHelp:'About the signature',artifactConfirmationHelp:'About confirmations',artifactTransactionDetails:'Transaction details',artifactTransferConsequence:'You will transfer control of this Artifact to the recipient.',artifactRemoveConsequence:'This Inscription Number will no longer point to your identity.',artifactCreationHelp:'About creating an Artifact',artifactAddressHelp:'Address requirements',artifactTransferHelp:'About this transfer'
@@ -723,9 +741,9 @@ Object.assign(window.OwnwordCopy.en,{
  'artifactWriterTitle-unavailable':'Artifact editing is unavailable','artifactWriterBody-unavailable':'Open this prototype in a browser that supports coordinating tabs, then retry.',
  'artifactResult-create':'Artifact created','artifactResult-bind':'Set as current Artifact','artifactResult-remove':'Association removed','artifactResult-transfer':'Transfer submitted',
  artifactSigned:'Signed',artifactSubmitted:'Submitted to the network',artifactSubmissionMeaning:'The transaction was submitted to the network. This does not confirm inclusion in a block. The Inscription Number becomes stable after 6 confirmations of its inscription transaction; transfer confirmations are separate.',
- artifactAwaitNumber:'Waiting for the inscription number. You can link this Artifact once its number is available.',artifactReadyToLink:'Your Inscription Number is ready to link.',
- 'artifactEligibility-number-pending':'Wait for a verified inscription number before linking.',
- 'artifactSelect-history':'Previously linked',artifactHistoryEmpty:'No previous associations.',artifactAssociationEmpty:'This Artifact does not currently identify a BAP identity.',
+ artifactAwaitNumber:'Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.',artifactReadyToLink:'This Artifact can be associated. Number confirmation is tracked separately.',
+ 'artifactEligibility-number-pending':'Number confirmation is tracked separately and does not block association.',
+ 'artifactSelect-history':'Your association history',artifactHistoryEmpty:'No previous associations.',artifactAssociationEmpty:'This Artifact does not currently identify a BAP identity.',
  'artifactNumber-pending':'Number pending','artifactNumber-resolving':'Resolving number',
  'writerBody-busy':'Finish or leave the content workspace in the other tab. This page will resume automatically.'
 });
@@ -735,9 +753,9 @@ Object.assign(window.OwnwordCopy.zh,{
  'artifactWriterTitle-unavailable':'暂时无法编辑 Artifact','artifactWriterBody-unavailable':'请使用支持页面协作的浏览器打开原型后重试。',
  'artifactResult-create':'Artifact 已创建','artifactResult-bind':'已设为当前 Artifact','artifactResult-remove':'关联已移除','artifactResult-transfer':'转移已提交',
  artifactSigned:'已签名',artifactSubmitted:'已提交到网络',artifactSubmissionMeaning:'交易已提交到网络，尚不代表已写入区块。铭文编号在其交易达到 6 个确认后稳定；转移交易的确认数单独计算。',
- artifactAwaitNumber:'正在等待铭文编号，编号可用后即可关联。',artifactReadyToLink:'铭文编号已可用，可以继续关联。',
- 'artifactEligibility-number-pending':'编号确认后才可设为当前铭文编号。',
- 'artifactSelect-history':'历史关联',artifactHistoryEmpty:'暂无历史关联。',artifactAssociationEmpty:'此 Artifact 当前不用于标识任何 BAP 身份。',
+ artifactAwaitNumber:'正在等待铭文编号。现在即可关联，编号会在确认后显示。',artifactReadyToLink:'此 Artifact 可关联，编号确认单独跟踪。',
+ 'artifactEligibility-number-pending':'编号确认单独跟踪，不影响关联。',
+ 'artifactSelect-history':'你的关联历史',artifactHistoryEmpty:'暂无历史关联。',artifactAssociationEmpty:'此 Artifact 当前不用于标识任何 BAP 身份。',
  'artifactNumber-pending':'编号待确认','artifactNumber-resolving':'编号解析中',
  'writerBody-busy':'请在另一页完成编辑或离开内容工作区，此页面会自动恢复。'
 });

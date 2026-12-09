@@ -20,6 +20,8 @@
 .homepage-digital {display:inline-flex;gap:var(--s2-spacing-100);align-items:center;}
 .homepage-digital .s2d-status-light {font-size:min(var(--s2-font-size-75),12px);}
 .homepage-social {display:grid;justify-items:end;gap:var(--s2-spacing-100);max-width:280px;}
+.homepage-summary[data-from-artifact="true"] .homepage-social{grid-column:1/-1;grid-row:3;justify-items:start;max-width:none;}
+.homepage-digital-observed{margin:0;width:100%;}
 .homepage-social>.homepage-actions {padding:0;max-width:none;}
 .homepage-relations {display:flex;gap:var(--s2-spacing-100);flex-wrap:wrap;}
 .homepage-relations>.s2d-button {padding-inline:var(--s2-spacing-100);font-weight:400;font-size:min(var(--s2-font-size-100),14px);}
