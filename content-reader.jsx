@@ -1,4 +1,4 @@
-function ContentReader({record,t,locale,identity,go,onExport,onHome,failCopy,records,drafts,onRevision,settings,operations,onAuthor,onBack,shareUrl,allowMedia=false,proofOverride,backLabel,shareMode=false}) {
+function ContentReader({record,t,locale,identity,go,onExport,onHome,failCopy,records,drafts,onRevision,settings,operations,onAuthor,onBack,shareUrl,allowMedia=false,proofOverride,backLabel,shareMode=false,afterByline,afterArticle}) {
   const link=shareUrl||location.origin+location.pathname+(record?.txid?'#/share/':'#/read/')+encodeURIComponent(record?.txid||record?.id||'');
   const {shared,share,copy,feedback}=useShareUrl(link,failCopy);
   const paper=React.useRef(null), toc=useReaderContents(paper,record);
@@ -13,11 +13,13 @@ function ContentReader({record,t,locale,identity,go,onExport,onHome,failCopy,rec
     {!!toc.items.length && !toc.wide && <nav className="reader-toc reader-toc-mobile reader-mobile-toc" ref={toc.nav} aria-label={t('readerContents')}>{tocToggle}{tocItems}</nav>}
     <div className="reader-copy-feedback"><p role="status" className="reader-feedback" data-reader-copy={feedback}>{shared?t('linkShared'):feedback?t(feedback==='copied'?'linkCopied':'copyManually'):''}</p>{feedback==='copyFailed'&&<code aria-label={t('readerCopyLink')}>{link}</code>}</div>
     <div className="reader-byline"><Button variant="quiet" className="reader-author-link" data-action="reader-author" aria-label={t('readerViewAuthor')+' · '+record.author.name} title={t('readerViewAuthor')} onClick={onAuthor||(()=>openPublicRoute('identity-view',record.authorBapId))}><Portrait profile={record.author}/><strong>{record.author.name}</strong></Button><div className="reader-meta"><time dateTime={record.publishedAt}>{time}</time>{!shareMode&&!!toc.items.length && !toc.wide && <Button variant="quiet" className="reader-history-link" data-action="reader-history" onClick={()=>go("history",record.id)}>{t('versionHistory')} · {history.length}</Button>}</div></div>
+    {afterByline}
     {!shareMode&&<div className="reader-version-bar">{(toc.wide || !toc.items.length)&&<Button variant="quiet" className="reader-version-history" data-action="reader-history" onClick={()=>go("history",record.id)}>{t('versionHistory')} · {history.length}</Button>}{latest.id!==record.id ? <><span>{t("versionHistorical")}</span><Button data-action="reader-latest" onClick={()=>go("read",latest.id)}>{t("versionLatest")}</Button></> : identity?.bapId===record.authorBapId && <Button data-action="reader-revise" onClick={()=>onRevision(record)}>{t(revision ? "revisionContinue" : "revisionCreate")}</Button>}</div>}
     <div className="reader-layout">
       {!!toc.items.length && toc.wide && <nav className="reader-toc reader-toc-desktop" ref={toc.nav} style={{top:toc.top}} aria-label={t('readerContents')}><h2>{t('readerContents')}</h2>{tocItems}</nav>}
       <article className="reader-paper" ref={paper}>{!OwnwordContentModel.title(record.content) && <h1 tabIndex="-1">{t('contentUntitled')}</h1>}<MarkdownBody source={record.content} t={t} media={allowMedia}/></article>
     </div>
+    {afterArticle}
     <ContentProof key={record.id} record={record} settings={settings} operations={operations} t={t} failCopy={failCopy} proofOverride={proofOverride}/>
   </section>;
 }

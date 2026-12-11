@@ -1,10 +1,10 @@
 {
   "name": "ownword-official-s2-prototype",
-  "version": "0.4.0-r22",
+  "version": "1.0.0-r1",
   "private": true,
   "scripts": {
     "build": "node build-prototype.mjs",
-    "check": "node build-prototype.mjs --check && node check-model.cjs && node check-content.cjs && node check-markdown.mjs && node check-artifact.cjs && node check-homepage.cjs && node check-component-boundary.cjs",
+    "check": "node build-prototype.mjs --check && node check-model.cjs && node check-content.cjs && node check-markdown.mjs && node check-artifact.cjs && node check-homepage.cjs && node check-social.cjs && node check-component-boundary.cjs",
     "verify:browser": "node verify-official.mjs && node verify-button-matrix.mjs",
     "verify:buttons": "node verify-button-matrix.mjs"
   },
