@@ -381,3 +381,26 @@
 .content-author>.identifier {margin:0;padding:0;border:0;max-width:100%;}
 .content-author .identifier-value {align-items:center;}
 .content-author .identifier-value code {justify-self:auto;}
+
+.content-tags-field{display:grid;gap:var(--s2-spacing-100);padding:var(--s2-spacing-200);margin-bottom:var(--s2-spacing-200);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-lg);background:var(--s2d-layer-raised)}
+.content-tags-heading{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2-spacing-200)}
+.content-tags-editor{display:flex;align-items:flex-start;gap:var(--s2-spacing-200);flex-wrap:wrap}
+.content-tags-group{flex:0 1 auto;min-width:0}
+.content-tags-input{display:flex;align-items:flex-start;gap:var(--s2-spacing-100);flex:1 1 280px;min-width:0}
+.content-tags-input-field{flex:1;min-width:0}
+.content-tags-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200);flex-wrap:wrap}
+.content-tags-count{color:var(--s2d-content-subdued);font-size:12px;font-variant-numeric:tabular-nums}
+.content-tags-suggestions{display:flex;align-items:center;gap:var(--s2-spacing-100);flex-wrap:wrap}
+.review-tags,.reader-tags{margin-block:var(--s2-spacing-200)}
+.content-tag-chips{flex-wrap:wrap}
+.content-tag-results{padding-block:var(--s2-spacing-300)}
+.content-tag-results-heading{margin-bottom:var(--s2-spacing-300)}
+.content-tag-results-heading p{margin-top:var(--s2-spacing-100);color:var(--s2d-content-subdued)}
+.content-tag-results-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.content-tag-results-list li{padding:var(--s2-spacing-300) 0;border-top:1px solid var(--s2d-border)}
+.content-tag-result-title{font-family:var(--s2d-font-serif);font-size:var(--ownword-font-heading);font-weight:600}
+.content-tag-result-meta{margin-top:var(--s2-spacing-50)}
+.content-tag-results-empty,.content-tag-results-error{padding:var(--s2-spacing-400) 0;color:var(--s2d-content-subdued)}
+@media(max-width:600px){.content-tags-field{padding:var(--s2-spacing-150)}.content-tags-heading{align-items:flex-start;flex-direction:column;gap:2px}.content-tags-editor{gap:var(--s2-spacing-100)}.content-tags-input{flex-basis:100%}}
+.proof-tags{display:flex;align-items:center;gap:var(--s2-spacing-100);flex-wrap:wrap;padding-block:var(--s2-spacing-100);color:var(--s2d-content-subdued);font-size:12px}
+.proof-tags strong{color:var(--s2d-content-neutral);font-weight:600}

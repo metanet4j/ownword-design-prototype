@@ -28,8 +28,9 @@ function MarkdownBody(props) {
   if (state === 'ready') return <ReadyMarkdownBody {...props}/>;
   return <div className="markdown-body" data-markdown-load={state}>{state === 'loading' ? <LoadingMark small label={props.t('readerLoading')}/> : <><p role="alert">{props.t('readerLoadFailed')}</p><Button data-action="reader-load-retry" onClick={() => setAttempt(value => value + 1)}>{props.t('retry')}</Button></>}</div>;
 }
-function ReadyMarkdownBody({source, t,media=false}) {
-  const result = React.useMemo(() => OwnwordEditorTools.renderMarkdown(source,{media}), [source,media]);
+function ReadyMarkdownBody({source, t,media=false,mediaMap}) {
+  const resolvedSource=React.useMemo(()=>media&&mediaMap?source.replace(/https:\/\/media\.ownword\.example\/([0-9a-f]{64})/gi,(match,txid)=>mediaMap[txid]||match):source,[source,media,mediaMap]);
+  const result = React.useMemo(() => OwnwordEditorTools.renderMarkdown(resolvedSource,{media}), [resolvedSource,media]);
   const [failedMedia,setFailedMedia]=React.useState(false);
   React.useEffect(()=>setFailedMedia(false),[source]);
   return <><div className="markdown-body" onErrorCapture={event=>{if(event.target.tagName==='IMG')setFailedMedia(true);}} ref={node=>node?.querySelector("h1")?.setAttribute("tabindex","-1")} dangerouslySetInnerHTML={{__html: result.html}}></div>{failedMedia&&<p className="content-syntax-note" role="alert" data-reader-media-error>{t('readerMediaFailed')}</p>}{result.unsupported && <p className="content-syntax-note">{t('markdownUnsupported')}</p>}</>;
@@ -70,7 +71,7 @@ function ContentEditor(props) {
     <div className="visual-fallback">{state === 'loading' ? <LoadingMark small label={props.t('editorBundleLoading')}/> : <><p role="alert">{props.t('editorBundleFailed')}</p><Button data-action="editor-load-retry" onClick={() => setAttempt(value => value + 1)}>{props.t('retry')}</Button></>}</div>
   </div>;
 }
-function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, savedState, feedback, feedbackRef}) {
+function ReadyContentEditor({draft, onChange, onTagsChange, tagsSuggestions, h, t, locale, actions, fileActions, savedState, feedback, feedbackRef, mediaMap}) {
   const host = React.useRef(null), editor = React.useRef(null), latestChange = React.useRef(onChange);
   latestChange.current = onChange;
   const visualHost = React.useRef(null), visual = React.useRef(null), latestDraft = React.useRef(draft), latestLabels = React.useRef({});
@@ -165,6 +166,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
   const bytes = new TextEncoder().encode(draft.content).length;
   return <div className="content-editor" data-editor-mode={mode}>
     <div className="editor-topline"><div className="editor-title"><h1 tabIndex="-1">{OwnwordContentModel.title(draft.content) || t('contentUntitled')}</h1>{savedState}</div><div className="editor-actions"><S2.MenuTrigger><S2.TooltipTrigger><S2.ActionButton data-action="editor-files" aria-label={t('editorImportExport')}><span className="editor-files-label"><S2.Text>{t('editorImportExport')}</S2.Text></span>{narrowActions?<UiIcon name="Upload"/>:<UiIcon name="ChevronDown"/>}</S2.ActionButton><S2.Tooltip>{t('editorImportExport')}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={t('editorImportExport')}>{fileActions}</S2.Menu></S2.MenuTrigger>{actions}</div></div>
+    <TagsField value={draft.tags||[]} onChange={onTagsChange} h={h} t={t} locale={locale} suggestions={tagsSuggestions||[]}/>
     <div className="editor-feedback" ref={feedbackRef} tabIndex="-1">{feedback}</div>
     <div className="editor-controls">{mode!=='preview'?<div className="editor-tools" role="group" aria-label={t('editorFormatting')}>
       <EditorHeadingMenu t={t} disabled={formatBlocked} level={formats.heading||0} onCommand={command}/>
@@ -175,7 +177,7 @@ function ReadyContentEditor({draft, onChange, t, locale, actions, fileActions, s
       <div className="visual-editor-host" key={draft.id} ref={visualHost} hidden={unsupported || visualState !== 'ready'} data-visual-state={visualState}></div>
       {(unsupported || visualState === 'error') ? <div className="visual-fallback"><p>{t(unsupported ? 'editorVisualUnsupported' : 'editorVisualFailed')}</p><Button data-action="visual-source" onClick={() => setMode('edit')}>{t('editorOpenSource')}</Button></div> : visualState === 'loading' && <div className="visual-fallback"><LoadingMark small label={t('editorVisualLoading')} /></div>}
     </section>
-    <div className="editor-columns"><section className="editor-source" onWheelCapture={() => {activeArea.current = 'source';}} onPointerEnter={() => {activeArea.current = 'source';}} onFocusCapture={() => {activeArea.current = 'source';}} hidden={mode === 'preview' || mode === 'visual'} aria-label={t('editorSource')}><div className="editor-pane-label">Markdown</div><div className="editor-host" ref={host}></div></section><section className="editor-preview" hidden={mode === 'edit' || mode === 'visual'} aria-label={t('editor-preview')}>{mode!=='preview'&&<div className="editor-pane-label">{t('editor-preview')}</div>}<div className="editor-preview-scroll" ref={previewScroll} tabIndex="0" onWheelCapture={() => {activeArea.current = 'preview';}} onPointerEnter={() => {activeArea.current = 'preview';}} onFocusCapture={() => {activeArea.current = 'preview';}} onScroll={() => syncScroll('preview')}><MarkdownBody source={preview} t={t} /></div></section></div>
+    <div className="editor-columns"><section className="editor-source" onWheelCapture={() => {activeArea.current = 'source';}} onPointerEnter={() => {activeArea.current = 'source';}} onFocusCapture={() => {activeArea.current = 'source';}} hidden={mode === 'preview' || mode === 'visual'} aria-label={t('editorSource')}><div className="editor-pane-label">Markdown</div><div className="editor-host" ref={host}></div></section><section className="editor-preview" hidden={mode === 'edit' || mode === 'visual'} aria-label={t('editor-preview')}>{mode!=='preview'&&<div className="editor-pane-label">{t('editor-preview')}</div>}<div className="editor-preview-scroll" ref={previewScroll} tabIndex="0" onWheelCapture={() => {activeArea.current = 'preview';}} onPointerEnter={() => {activeArea.current = 'preview';}} onFocusCapture={() => {activeArea.current = 'preview';}} onScroll={() => syncScroll('preview')}><MarkdownBody source={preview} t={t} media mediaMap={mediaMap}/></div></section></div>
     <div className="editor-status"><span>{OwnwordModel.countGraphemes(draft.content.replace(/\s/g,''))} {t('editorCharacters')}<span aria-hidden="true"> · </span>{OwnwordContentModel.formatByteSize(bytes)} / {OwnwordContentModel.formatByteSize(OwnwordContentModel.MARKDOWN_BYTE_LIMIT)}</span><span>{t('editorUtf8')}</span></div>
     {link && <Modal title={t('editor-link')} onCancel={() => setLink(null)} closeLabel={t('close')}><form onSubmit={applyLink}>
       <Field id="visual-link-label" label={t('editorLinkText')} value={link.label} onChange={label => setLink({...link,label})} />

@@ -187,6 +187,8 @@
   .homepage-media-stage-image .homepage-image-zoom {position:static !important;margin-top:12px;}
 }
 
+.homepage-work-tags{margin-top:var(--s2-spacing-100);}
+.homepage-work-tags .content-tag-chips{flex-wrap:wrap}
 .social-action-bar {margin-top:var(--s2-spacing-200);}
 .social-action-buttons {gap:var(--s2-spacing-100) !important;}
 .social-action-bar-compact {margin-top:var(--s2-spacing-100);}
