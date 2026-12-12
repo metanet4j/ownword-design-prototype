@@ -1,0 +1,27 @@
+{
+  "operation": {
+    "actor": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+    "createdAt": "2026-12-12T14:49:21.133Z",
+    "id": "media-op-afab58f8-ddd3-4743-9084-b57d2c5a5896",
+    "itemId": "media-f25fbf77-f7ef-48d8-b9a2-ff7ca4cf4930",
+    "phase": "review",
+    "snapshot": {
+      "authorBapId": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+      "blobId": "media-f25fbf77-f7ef-48d8-b9a2-ff7ca4cf4930",
+      "createdAt": "2026-12-12T14:42:25.069Z",
+      "duration": 6,
+      "id": "media-f25fbf77-f7ef-48d8-b9a2-ff7ca4cf4930",
+      "kind": "audio",
+      "mime": "audio/mpeg",
+      "note": "",
+      "originalName": "mime-fixture-review-tone.mp3",
+      "size": 264644,
+      "status": "draft",
+      "tags": [],
+      "title": "mime-fixture-review-tone.mp3",
+      "updatedAt": "2026-12-12T14:42:25.069Z"
+    },
+    "txid": "edaafab58f8ddd347439084b57d2c5a5edaafab58f8ddd347439084b57d2c5a5"
+  },
+  "view": "Close"
+}

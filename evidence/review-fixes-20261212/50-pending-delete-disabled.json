@@ -1,0 +1,5 @@
+{
+  "deleteDisabled": true,
+  "deleteProtection": "Media with a pending publication cannot be deleted.",
+  "publishLabel": "Check publication"
+}

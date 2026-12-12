@@ -1,0 +1,8 @@
+evidence/review-fixes-20261212/85-profile-390-axe.json {"counts":{"inapplicable":47,"incomplete":1,"passes":42,"violations":0},"violations":[],"incomplete":["aria-prohibited-attr"]}
+evidence/review-fixes-20261212/88-profile-320-axe.json {"counts":{"inapplicable":47,"incomplete":1,"passes":42,"violations":0},"violations":[],"incomplete":["aria-prohibited-attr"]}
+evidence/review-fixes-20261212/91-media-390-axe.json {"counts":{"inapplicable":44,"incomplete":0,"passes":44,"violations":1},"violations":[{"id":"page-has-heading-one","impact":"moderate","nodes":1}],"incomplete":[]}
+evidence/review-fixes-20261212/94-media-320-axe.json {"counts":{"inapplicable":44,"incomplete":0,"passes":44,"violations":1},"violations":[{"id":"page-has-heading-one","impact":"moderate","nodes":1}],"incomplete":[]}
+evidence/review-fixes-20261212/97-editor-390-axe.json {"counts":{"inapplicable":47,"incomplete":0,"passes":42,"violations":0},"violations":[],"incomplete":[]}
+evidence/review-fixes-20261212/100-editor-320-axe.json {"counts":{"inapplicable":47,"incomplete":0,"passes":42,"violations":0},"violations":[],"incomplete":[]}
+evidence/review-fixes-20261212/103-reader-390-axe.json {"counts":{"inapplicable":49,"incomplete":1,"passes":40,"violations":0},"violations":[],"incomplete":["aria-prohibited-attr"]}
+evidence/review-fixes-20261212/106-reader-320-axe.json {"counts":{"inapplicable":49,"incomplete":1,"passes":40,"violations":0},"violations":[],"incomplete":["aria-prohibited-attr"]}

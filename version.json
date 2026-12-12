@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "prototypeVersion": "v1.0.0-r4",
+  "prototypeVersion": "v1.0.0-r5",
   "carrier": {
     "version": "v1.0.0",
     "baseline": "fbe812f",

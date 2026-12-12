@@ -334,25 +334,23 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
   </Modal>;
 }
 
-function ReplyComposer({ record, h, t, locale, onReview, onCancel }) {
+function ReplyComposer({ record, value, onChange, h, t, locale, onReview, onCancel }) {
   const label = key => socialText(locale, h, t, key);
-  const [draft, setDraft] = React.useState('');
   const [error, setError] = React.useState('');
   const target = socialTargetId(record);
-  React.useEffect(() => { setDraft(''); setError(''); }, [target]);
   function submit(event) {
     event?.preventDefault?.();
-    if (!draft.trim()) { setError(label('socialReplyEmpty')); return; }
+    if (!value.trim()) { setError(label('socialReplyEmpty')); return; }
     setError('');
-    onReview?.(draft);
+    onReview?.(value);
   }
   return <form className="social-reply-composer" data-social-composer={target} noValidate onSubmit={submit} style={{ display: 'grid', gap: 'var(--s2-spacing-200)', marginTop: 'var(--s2-spacing-200)' }}>
     <ReplyContextLine record={record} h={h} t={t} locale={locale}/>
     <Field
       id={'social-reply-' + target}
       label={label('socialReply')}
-      value={draft}
-      onChange={setDraft}
+      value={value}
+      onChange={onChange}
       multiline
       autoFocus
       required
@@ -406,6 +404,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
   const targetName = socialTargetTitle(record, label);
   const [dialog, setDialog] = React.useState(null);
   const [composer, setComposer] = React.useState(false);
+  const [replyDraft, setReplyDraft] = React.useState('');
   const [waiting, setWaiting] = React.useState(null);
   const [message, setMessage] = React.useState('');
   const [busy, setBusy] = React.useState(false);
@@ -445,6 +444,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       const kind = action === 'like' ? (latestState?.liked ? 'unlike' : 'like') : action;
       if (kind === 'repost' && latestState?.reposted) { setMessage('socialAlreadyReposted'); social.reload(); return; }
       if (kind === 'reply' && !String(content || '').trim()) throw Error('socialReplyEmpty');
+      if (kind !== 'reply') setReplyDraft('');
       setComposer(false);
       setDialog({
         phase: 'review', kind, actor: identity.bapId, target, content: kind === 'reply' ? content : '',
@@ -506,6 +506,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       }
       setDialog(null);
       setComposer(false);
+      setReplyDraft('');
       setWaiting(null);
       setMessage('socialIdentityChanged');
       social.reload();
@@ -518,6 +519,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     previousTarget.current = target;
     setDialog(null);
     setComposer(false);
+    setReplyDraft('');
     setWaiting(null);
     setMessage('');
   }, [target]);
@@ -532,6 +534,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       social.notify();
     } catch (error) {
       setDialog(null);
+      if (dialog.kind === 'reply') setComposer(true);
       setMessage(socialErrorKey(error));
       social.reload();
     }
@@ -564,6 +567,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
           M.saveOperation(social.storage(), result);
         } else result = M.acceptOperation(social.storage(), submitted, settings?.socialIndex !== 'delayed').operation;
       });
+      if (snapshot.kind === 'reply' && ['published', 'indexing'].includes(result?.phase)) setReplyDraft('');
       setMessage(result?.phase === 'published' ? 'socialSuccess' : result?.phase === 'indexing' ? 'socialIndexing' : result?.phase === 'failed' ? 'socialFailed' : 'socialUnknown');
       social.notify();
     } catch (error) {
@@ -587,6 +591,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
 
   function cancel() {
     if (!dialog) return;
+    const restoreComposer = dialog.kind === 'reply';
     if (dialog.id) {
       try {
         M.cancelOperation(social.storage(), dialog);
@@ -597,8 +602,9 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       }
     } else setMessage('socialReviewClosed');
     setDialog(null);
+    if (restoreComposer) setComposer(true);
     social.reload();
-    requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true }));
+    if (!restoreComposer) requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true }));
   }
 
   function query() {
@@ -652,7 +658,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       {!message && <p className="hint" role="status" style={{ margin: 0 }}>{label(operation.phase === 'authorize' ? 'socialWaitingWallet' : operation.phase === 'submitting' ? 'socialSubmitting' : operation.phase === 'indexing' ? 'socialIndexing' : 'socialUnknown')}</p>}
       {['unknown', 'indexing'].includes(operation.phase) && <Button data-social-action="query" onClick={query}>{label('socialQuery')}</Button>}
     </div>}
-    {composer && <ReplyComposer record={record} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true })); }}/>}
+    {composer && <ReplyComposer record={record} value={replyDraft} onChange={setReplyDraft} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); setReplyDraft(''); requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true })); }}/>}
     {dialog && <SocialOperationDialog operation={dialog} h={h} t={t} locale={locale} failCopy={failCopy} onCancel={cancel} onReview={authorize} onApprove={approve} busy={busy} returnFocus={focusReturn.current}/>}
   </div>;
 }

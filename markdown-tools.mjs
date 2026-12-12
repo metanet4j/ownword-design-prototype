@@ -3,7 +3,7 @@ import {unified} from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
-import rehypeSanitize from 'rehype-sanitize';
+import rehypeSanitize, {defaultSchema} from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 const blockContainers = new Set(['root','list','listItem','blockquote','table','tableRow']);
 const plain = node => node.type === 'break' ? ' ' : node.type === 'image' ? node.alt || '' : node.children ? node.children.map(plain).join(blockContainers.has(node.type) ? ' ' : '') : node.value || '';
@@ -41,7 +41,8 @@ function readableHtml() {
     walk(tree);
   };
 }
-const makePipeline = media => unified().use(remarkParse).use(remarkGfm, {singleTilde:false}).use(textOnly,{media}).use(remarkRehype).use(rehypeSanitize).use(readableHtml).use(rehypeStringify);
+const mediaSchema = {...defaultSchema, protocols:{...defaultSchema.protocols, src:['http','https','blob']}};
+const makePipeline = media => unified().use(remarkParse).use(remarkGfm, {singleTilde:false}).use(textOnly,{media}).use(remarkRehype).use(rehypeSanitize, media ? mediaSchema : undefined).use(readableHtml).use(rehypeStringify);
 const textPipeline=makePipeline(false),mediaPipeline=makePipeline(true);
 let cachedSource = null, cachedResult,cachedMedia;
 export function renderMarkdown(source,{media=false}={}) {

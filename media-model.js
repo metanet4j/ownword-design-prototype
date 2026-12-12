@@ -1,8 +1,9 @@
 /* 仅供高保真原型使用；媒体字节存 IndexedDB，本地元数据存 localStorage。 */
 (function (root) {
   const identity = typeof module !== 'undefined' ? require('./model.js') : root.OwnwordModel;
+  const content = typeof module !== 'undefined' ? require('./content-model.js') : root.OwnwordContentModel;
   const MAX_BYTES = 20 * 1024 * 1024;
-  const allowedTypes = Object.freeze(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'audio/mp3', 'audio/wav', 'audio/m4a']);
+  const allowedTypes = Object.freeze(['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'audio/mpeg', 'audio/mp4', 'audio/mp3', 'audio/wav', 'audio/m4a']);
   const statuses = ['draft', 'publishing', 'published', 'failed'];
   const phases = ['review', 'submitting', 'unknown', 'indexing', 'published', 'cancelled', 'failed', 'not-received'];
   const pendingPhases = ['review', 'submitting', 'unknown', 'indexing'];
@@ -42,9 +43,15 @@
   }
 
   function validItem(item, actor) {
+    const tags = content?.normalizeTags?.(item?.tags) || [];
     return item && typeof item.id === 'string' && item.id && item.authorBapId === actor && typeof item.blobId === 'string' && item.blobId &&
       typeof item.originalName === 'string' && typeof item.title === 'string' && typeof item.note === 'string' &&
       allowedTypes.includes(item.mime) && kindOf(item.mime) === item.kind && Number.isFinite(item.size) && item.size > 0 &&
+      (item.tags === undefined || (Array.isArray(item.tags) && item.tags.every(tag => typeof tag === 'string') &&
+        JSON.stringify(tags) === JSON.stringify(item.tags) && tags.every(tag => !content?.validateTag?.(tag)))) &&
+      (item.width === undefined || (Number.isFinite(item.width) && item.width > 0)) &&
+      (item.height === undefined || (Number.isFinite(item.height) && item.height > 0)) &&
+      (item.duration === undefined || (Number.isFinite(item.duration) && item.duration > 0)) &&
       statuses.includes(item.status) && typeof item.createdAt === 'string' && typeof item.updatedAt === 'string';
   }
 
@@ -87,8 +94,12 @@
 
   function updateItem(storage, actor, id, patch) {
     storage = getStorage(storage);
-    if (!patch || typeof patch !== 'object' || Array.isArray(patch) || Object.keys(patch).some(key => !['title', 'note'].includes(key)) ||
-        Object.values(patch).some(value => typeof value !== 'string')) return fail('mediaInvalid');
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch) || Object.keys(patch).some(key => !['title', 'note', 'tags'].includes(key)) ||
+        Object.entries(patch).some(([key, value]) => key === 'tags' ? !Array.isArray(value) || value.some(tag => typeof tag !== 'string') : typeof value !== 'string')) return fail('mediaInvalid');
+    if (patch.tags) {
+      const tags = content?.normalizeTags?.(patch.tags) || [];
+      if (tags.length !== patch.tags.length || tags.some((tag, index) => tag !== patch.tags[index]) || tags.some(tag => content?.validateTag?.(tag))) return fail('mediaInvalid');
+    }
     let items;
     try { items = readItems(storage, actor); }
     catch { return fail('mediaStorage'); }
@@ -141,18 +152,13 @@
 
   function releaseSrc(item, url) {
     const blobId = typeof item === 'string' ? item : item?.blobId;
-    const urls = objectUrls.get(blobId);
-    if (!urls) return;
-    if (url) {
-      if (urls.delete(url)) root.URL?.revokeObjectURL?.(url);
-    } else {
-      for (const cached of urls) root.URL?.revokeObjectURL?.(cached);
-      objectUrls.delete(blobId);
-    }
-    if (!urls.size) objectUrls.delete(blobId);
+    const cached = objectUrls.get(blobId);
+    if (!cached || (url && url !== cached)) return;
+    root.URL?.revokeObjectURL?.(cached);
+    objectUrls.delete(blobId);
   }
 
-  async function addItem(actor, file, blob, storage) {
+  async function addItem(actor, file, blob, storage, metadata = {}) {
     const checked = validate(file);
     if (!checked.ok) return fail(checked.error);
     if (!actor || !blob || typeof blob.slice !== 'function' || blob.size !== checked.size || String(blob.type || '').trim().toLowerCase() !== checked.mime) {
@@ -161,19 +167,27 @@
     const timestamp = now();
     const id = newId('media');
     const item = {id, authorBapId: actor, title: file.name, note: '', originalName: file.name, mime: checked.mime,
-      size: checked.size, kind: checked.kind, status: 'draft', createdAt: timestamp, updatedAt: timestamp, blobId: id};
+      size: checked.size, kind: checked.kind, status: 'draft', createdAt: timestamp, updatedAt: timestamp, blobId: id, tags: []};
+    for (const key of ['width', 'height', 'duration']) if (Number.isFinite(metadata?.[key]) && metadata[key] > 0) item[key] = metadata[key];
     await putBlob(blob, id);
-    return saveItem(storage, actor, item);
+    try { return saveItem(storage, actor, item); }
+    catch (error) {
+      try { await removeBlob(id); }
+      catch (cleanupError) { console.warn('[Ownword media] orphan blob cleanup failed', {blobId: id, issue: cleanupError.message}); }
+      throw error;
+    }
   }
 
   async function getSrc(item) {
     if (!item?.blobId) return '';
+    if (objectUrls.has(item.blobId)) return objectUrls.get(item.blobId);
     try {
       const blob = await getBlob(item.blobId);
       if (!blob || typeof root.URL?.createObjectURL !== 'function') return '';
+      const cached = objectUrls.get(item.blobId);
+      if (cached) return cached;
       const url = root.URL.createObjectURL(blob);
-      if (!objectUrls.has(item.blobId)) objectUrls.set(item.blobId, new Set());
-      objectUrls.get(item.blobId).add(url);
+      objectUrls.set(item.blobId, url);
       return url;
     } catch { return ''; }
   }
@@ -184,27 +198,32 @@
 
   async function deleteItem(storage, actor, id) {
     storage = getStorage(storage);
-    let items;
-    try { items = readItems(storage, actor); }
+    let items, operations;
+    try { items = readItems(storage, actor); operations = readOperations(storage, actor); }
     catch { return fail('mediaStorage'); }
     const item = items.find(saved => saved.id === id);
     if (!item) return fail('mediaConflict');
     if (item.status === 'published') return fail('mediaConflict');
-    if (item.status === 'publishing') return fail('mediaPending');
-    await removeBlob(item.blobId);
+    if (item.status === 'publishing' || operations.some(operation => operation.itemId === id && pendingPhases.includes(operation.phase))) return fail('mediaPending');
     try { writeItems(storage, actor, items.filter(saved => saved.id !== id)); }
     catch { return fail('mediaStorage'); }
+    try { await removeBlob(item.blobId); }
+    catch (error) { console.warn('[Ownword media] blob cleanup failed after metadata delete', {blobId: item.blobId, issue: error.message}); }
     releaseSrc(item.blobId);
     return item;
   }
 
   function recordFor(item) {
-    const profile = identity?.resolveIdentity?.(item.authorBapId)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''};
+    const profile = item.publicAuthor || identity?.resolveIdentity?.(item.authorBapId)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''};
+    const publicTitle = typeof item.publicTitle === 'string' && item.publicTitle.trim() ? item.publicTitle : '';
+    const kindLabel = {image:'Image',video:'Video',audio:'Audio'}[item.kind] || 'Media';
+    const title = publicTitle || kindLabel + ' · ' + identity?.shortIdentifier?.(item.txid || '');
     return {
       id: item.id, rootContentId: item.id, revisionNo: 1, blobId: item.blobId,
       txid: item.txid, publicUrl: 'https://media.ownword.example/' + item.txid,
-      mime: item.mime, kind: item.kind, status: 'published', author: {...profile}, authorBapId: item.authorBapId,
-      title: item.publicTitle ?? item.title, content: item.publicContent ?? item.title,
+      mime: item.mime, kind: item.kind, size: item.size, status: 'published', author: {...profile}, authorBapId: item.authorBapId,
+      title, content: item.publicContent || publicTitle || title,
+      tags: content?.normalizeTags?.(item.publicTags ?? item.tags) || [],
       publishedAt: item.publishedAt, confirmation: 'pending', proof: 'valid', source: 'Local upload · prototype'
     };
   }
@@ -295,7 +314,13 @@
 
   function sameSnapshot(item, snapshot) {
     return snapshot && ['id', 'authorBapId', 'title', 'note', 'originalName', 'mime', 'size', 'kind', 'blobId']
-      .every(key => item[key] === snapshot[key]);
+      .every(key => item[key] === snapshot[key]) && JSON.stringify(content?.normalizeTags?.(item.tags) || []) === JSON.stringify(content?.normalizeTags?.(snapshot.tags) || []);
+  }
+
+  function signaturePayload(item, txid) {
+    const publicTitle = typeof item.publicTitle === 'string' && item.publicTitle.trim() ? item.publicTitle : '';
+    return {authorBapId: item.authorBapId, txid, kind: item.kind, mime: item.mime, size: item.size,
+      title: publicTitle, content: item.publicContent ?? '', tags: content?.normalizeTags?.(item.tags) || []};
   }
 
   function beginOperation(storage, actor, itemId) {
@@ -316,7 +341,26 @@
   function submitOperation(storage, op, signer) {
     if (!op || signer !== op.actor) return fail('mediaMismatch');
     storage = getStorage(storage);
-    return saveOperation(storage, {...op, phase: 'submitting', signature: 'sample'});
+    const current = currentOperation(storage, op);
+    if (current.phase !== 'review') return fail(current.phase === 'submitting' ? 'mediaPending' : 'mediaConflict');
+    let items;
+    try { items = readItems(storage, current.actor); }
+    catch { return fail('mediaStorage'); }
+    const item = items.find(saved => saved.id === current.itemId);
+    if (!item) return fail('mediaConflict');
+    if (item.status === 'published') return fail('mediaConflict');
+    if (item.status === 'publishing') return fail('mediaPending');
+    if (!sameSnapshot(item, current.snapshot)) return fail('mediaChanged');
+    const timestamp = now();
+    saveItem(storage, current.actor, {...item, status: 'publishing', updatedAt: timestamp});
+    try {
+      return saveOperation(storage, {...current, phase: 'submitting', signature: 'sample',
+        signaturePayload: signaturePayload(current.snapshot, current.txid), submittedAt: timestamp});
+    } catch (error) {
+      try { saveItem(storage, current.actor, {...item, updatedAt: timestamp}); }
+      catch (restoreError) { console.warn('[Ownword media] publishing state restore failed', {item: item.id, issue: restoreError.message}); }
+      throw error;
+    }
   }
 
   function operationResult(storage, op, item, record) {
@@ -326,7 +370,7 @@
   function acceptOperation(storage, op, indexed = true) {
     storage = getStorage(storage);
     const current = currentOperation(storage, op);
-    if (op.signature !== 'sample') return fail('mediaMismatch');
+    if (op.signature !== 'sample' || (current.signaturePayload && JSON.stringify(current.signaturePayload) !== JSON.stringify(signaturePayload(current.snapshot, current.txid)))) return fail('mediaMismatch');
     if (!['submitting', 'unknown', 'published', 'indexing'].includes(current.phase)) return fail(current.phase === 'review' ? 'mediaPending' : 'mediaConflict');
     let items;
     try { items = readItems(storage, current.actor); }
@@ -337,8 +381,10 @@
       if (item.txid !== current.txid) return fail('mediaConflict');
     } else if (!sameSnapshot(item, current.snapshot)) return fail('mediaChanged');
     const timestamp = now();
+    const publicTitle = typeof current.snapshot.publicTitle === 'string' && current.snapshot.publicTitle.trim() ? current.snapshot.publicTitle : '';
     const accepted = {...item, status: 'published', txid: current.txid, publishedAt: item.publishedAt || timestamp,
-      publicTitle: current.snapshot.title, publicContent: current.snapshot.title, updatedAt: timestamp};
+      publicTitle, publicContent: current.snapshot.publicContent ?? publicTitle, publicTags: content?.normalizeTags?.(current.snapshot.tags) || [],
+      publicAuthor: {...(identity?.resolveIdentity?.(current.actor)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''})}, updatedAt: timestamp};
     // 先落媒体记录对应的 item，再更新操作；后一步失败可按原操作查询恢复。
     saveItem(storage, current.actor, accepted);
     const operation = {...current, phase: indexed ? 'published' : 'indexing', recordId: accepted.id, issue: '', acceptedAt: timestamp};

@@ -243,13 +243,19 @@
     return entries.sort((a, b) => time(b.record || b.event).localeCompare(time(a.record || a.event)) || a.type.localeCompare(b.type) || (a.record?.txid || a.event?.txid).localeCompare(b.record?.txid || b.event?.txid));
   }
 
+  function validateActionState(events, actor, target, kind) {
+    const latest = state(events, actor, target);
+    if (kind === 'like' && latest.liked) throw Error('socialAlreadyLiked');
+    if (kind === 'unlike' && !latest.liked) throw Error('socialNotLiked');
+    if (kind === 'repost' && latest.reposted) throw Error('socialChanged');
+  }
   function beginOperation(value, actor, target, kind, content) {
     if (!validId(actor) || !validTxid(target)) throw Error('socialIdentity');
     if (!kinds.includes(kind)) throw Error('socialInvalid');
     if (kind === 'reply' && (typeof content !== 'string' || C.reviewError({content}))) throw Error('socialContent');
     const data = loadEvents(value), loaded = loadOperations(actor, value);
     if (loaded.operations.some(op => op.target === target && pending(op))) throw Error('socialPending');
-    if (kind === 'repost' && state(data.events, actor, target).reposted) throw Error('socialChanged');
+    validateActionState(data.events, actor, target, kind);
     const context = kind === 'reply' ? replyContext(data.events, target) : null;
     const socialCommentDepth = context ? Math.min(context.depth + 1, MAX_COMMENT_DEPTH) : 1;
     const id = 'social-' + (root.crypto?.randomUUID?.() || C.newId().replace('draft-', ''));
@@ -264,6 +270,7 @@
     const original = loaded.operations.find(item => item.id === op.id);
     if (!original || original.phase !== 'authorize') throw Error('socialPending');
     if (loaded.operations.some(item => item.id !== op.id && item.target === op.target && pending(item))) throw Error('socialPending');
+    validateActionState(loadEvents(value).events, original.actor, original.target, original.kind);
     const next = {...original, phase: 'submitting'};
     saveOperation(value, next);
     return next;
@@ -319,9 +326,19 @@
     return next;
   }
   function queryOperation(value, op, result) {
+    const loaded = loadOperations(op?.actor, value);
+    const original = loaded.operations.find(item => item.id === op?.id);
+    if (!original) throw Error('socialPending');
     const data = loadEvents(value);
-    if (data.events.some(event => event.id === op.id || event.txid === op.txid) || result === 'accepted') return acceptOperation(value, op, true);
-    const operation = {...op, phase: result === 'not-received' ? 'not-received' : 'unknown'};
+    if (result === 'accepted') return acceptOperation(value, original, true);
+    const event = data.events.find(item => item.id === original.id || item.txid === original.txid) || null;
+    if (['indexing', 'published'].includes(original.phase)) return {data, event, operation: original};
+    if (event) {
+      const operation = {...original, phase: event.indexed ? 'published' : 'indexing'};
+      saveOperation(value, operation);
+      return {data, event, operation};
+    }
+    const operation = {...original, phase: result === 'not-received' ? 'not-received' : 'unknown'};
     saveOperation(value, operation);
     return {data, event: null, operation};
   }

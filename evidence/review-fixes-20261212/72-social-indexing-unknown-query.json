@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "actor": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+      "id": "social-ea93f514-5023-49f4-b0ee-7736aedf7094",
+      "indexed": false,
+      "kind": "like",
+      "publishedAt": "2026-12-12T14:53:46.376Z",
+      "signature": "sample",
+      "target": "edab918fe38ba6f4398880ca64f1b394edab918fe38ba6f4398880ca64f1b394",
+      "txid": "caea93f514502349f4b0ee7736aedf7094000000000000000000000000000000"
+    }
+  ],
+  "message": "Accepted; the public stream is still syncing.",
+  "ops": {
+    "actor": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+    "createdAt": "2026-12-12T14:53:45.665Z",
+    "id": "social-ea93f514-5023-49f4-b0ee-7736aedf7094",
+    "kind": "like",
+    "phase": "indexing",
+    "target": "edab918fe38ba6f4398880ca64f1b394edab918fe38ba6f4398880ca64f1b394",
+    "txid": "caea93f514502349f4b0ee7736aedf7094000000000000000000000000000000"
+  }
+}

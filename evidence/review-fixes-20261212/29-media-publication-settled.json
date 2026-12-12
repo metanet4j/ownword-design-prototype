@@ -1,0 +1,11 @@
+{
+  "deleteDisabled": true,
+  "deleteProtection": "Published media cannot be deleted.",
+  "publicLink": "http://127.0.0.1:4311/#/content/eda3668c8aebedd442eb984e0f4c1f50eda3668c8aebedd442eb984e0f4c1f50",
+  "status": "published",
+  "tags": [
+    "MediaReview",
+    "Visual"
+  ],
+  "title": "LOCAL-ONLY Media Review Title"
+}

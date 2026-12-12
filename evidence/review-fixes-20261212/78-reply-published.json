@@ -1,0 +1,44 @@
+{
+  "body": "Skip to content\nownword\nFind identity\nMC\nMaya Chen\nDecember 12, 2026\nLike\n0\nReply\n1\nRepost\n0\n\nAction recorded.\n\nVideo\n\nVideo · eda6775b…32f302b\nDuration: 0:05\n\nSource: Local upload · prototype\n\nBAP ID\n2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD\nSignature and chain record\nNot verified\nAwaiting block confirmation\nMaya Chen\nComments\n1\nMC\nMaya Chen\nDec 12, 2026, 10:55 PM\nReply review draft\n\nThis draft must survive Cancel.\n\nReply\n0\n\nYour keys stay in your wallet.",
+  "replyEvents": [
+    {
+      "actor": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+      "id": "social-b918fafd-8558-491d-8f81-a22655a636bb",
+      "indexed": true,
+      "kind": "reply",
+      "publishedAt": "2026-12-12T14:55:40.648Z",
+      "record": {
+        "author": {
+          "bio": "Thinking in systems. Writing with intention.\nBuilding a more human internet.",
+          "image": "",
+          "name": "Maya Chen",
+          "type": "Person"
+        },
+        "authorBapId": "2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD",
+        "canReply": true,
+        "commentCount": 0,
+        "confirmation": "confirmed",
+        "content": "# Reply review draft\n\nThis draft must survive Cancel.",
+        "contentTxId": "eda6775b3be9672441ebf2caa32f302beda6775b3be9672441ebf2caa32f302b",
+        "encoding": "UTF-8",
+        "id": "content-social-b918fafd-8558-491d-8f81-a22655a636bb",
+        "mediaType": "text/markdown",
+        "proof": "valid",
+        "publishedAt": "2026-12-12T14:55:40.648Z",
+        "replyRootChildTxId": null,
+        "replyRootTxId": "cab918fafd8558491d8f81a22655a636bb000000000000000000000000000000",
+        "replyTo": "eda6775b3be9672441ebf2caa32f302beda6775b3be9672441ebf2caa32f302b",
+        "replyTxId": "0",
+        "revisionNo": 1,
+        "rootChildReply": false,
+        "rootContentId": "content-social-b918fafd-8558-491d-8f81-a22655a636bb",
+        "rootReply": true,
+        "status": "published",
+        "txid": "cab918fafd8558491d8f81a22655a636bb000000000000000000000000000000"
+      },
+      "signature": "sample",
+      "target": "eda6775b3be9672441ebf2caa32f302beda6775b3be9672441ebf2caa32f302b",
+      "txid": "cab918fafd8558491d8f81a22655a636bb000000000000000000000000000000"
+    }
+  ]
+}

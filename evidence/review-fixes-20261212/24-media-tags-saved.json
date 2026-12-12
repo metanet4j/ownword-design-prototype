@@ -1,0 +1,10 @@
+{
+  "message": "Library details saved.",
+  "note": "LOCAL-ONLY note must not become public",
+  "saveDisabled": true,
+  "tags": [
+    "MediaReview",
+    "Visual"
+  ],
+  "title": "LOCAL-ONLY Media Review Title"
+}

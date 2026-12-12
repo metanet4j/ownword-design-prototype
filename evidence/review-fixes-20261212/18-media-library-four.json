@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "id": "media-19d7c09e-01a5-4879-9fa9-704eb688561e",
+      "media": [
+        {
+          "complete": true,
+          "error": null,
+          "naturalHeight": 332,
+          "naturalWidth": 298,
+          "src": "blob:http://127.0.0.1:4311/b24106a2-c524-46f1-bb86-de9377857166",
+          "tag": "IMG"
+        }
+      ],
+      "status": "draft",
+      "text": "Images\npainted-hand.jpg\n\nimage/jpeg · 12 KiB\n\nLocal\n\nUsed in 0 posts"
+    },
+    {
+      "id": "media-2b5cbc51-5c79-492e-8903-987f445e4fab",
+      "media": [],
+      "status": "draft",
+      "text": "Audio\nAudio\n0:06\nfour-notes.wav\n\naudio/wav · 258 KiB · 0:06\n\nLocal\n\nUsed in 0 posts"
+    },
+    {
+      "id": "media-f25fbf77-f7ef-48d8-b9a2-ff7ca4cf4930",
+      "media": [],
+      "status": "draft",
+      "text": "Audio\nAudio\n0:06\nmime-fixture-review-tone.mp3\n\naudio/mpeg · 258 KiB · 0:06\n\nLocal\n\nUsed in 0 posts"
+    },
+    {
+      "id": "media-d955d689-921d-4068-a223-e2d2821fb77a",
+      "media": [],
+      "status": "draft",
+      "text": "Audio\nAudio\n0:06\nmime-fixture-review-tone.m4a\n\naudio/m4a · 258 KiB · 0:06\n\nLocal\n\nUsed in 0 posts"
+    }
+  ],
+  "storageKeys": [
+    "ownword-v100-media:2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD"
+  ]
+}

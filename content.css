@@ -404,3 +404,6 @@
 @media(max-width:600px){.content-tags-field{padding:var(--s2-spacing-150)}.content-tags-heading{align-items:flex-start;flex-direction:column;gap:2px}.content-tags-editor{gap:var(--s2-spacing-100)}.content-tags-input{flex-basis:100%}}
 .proof-tags{display:flex;align-items:center;gap:var(--s2-spacing-100);flex-wrap:wrap;padding-block:var(--s2-spacing-100);color:var(--s2d-content-subdued);font-size:12px}
 .proof-tags strong{color:var(--s2d-content-neutral);font-weight:600}
+.content-published-filter{display:flex;justify-content:flex-end;margin-bottom:var(--s2-spacing-200);}
+.content-published-filter .s2d-picker{min-width:220px;}
+@media(max-width:600px){.content-published-filter{justify-content:stretch}.content-published-filter .s2d-picker{width:100%;min-width:0}}

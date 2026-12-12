@@ -1,4 +1,7 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const M = require('./social-actions-model.js');
 const I = require('./model.js');
 
@@ -41,11 +44,28 @@ assert.equal(M.commentTree(events.events, target)[0].depth, 1);
 assert.equal(M.commentCount(events.events, target), 1);
 assert.equal(M.validRecord(seedReply.record, seedReply), true);
 
+assert.throws(() => M.beginOperation(storage, actor, target, 'like'), /socialAlreadyLiked/);
+assert.equal(M.loadOperations(actor, storage).operations.length, 0);
+const pendingLikeTarget = 'b1'.repeat(32);
+const pendingLike = M.beginOperation(storage, actor, pendingLikeTarget, 'like');
+assert.throws(() => M.beginOperation(storage, actor, pendingLikeTarget, 'like'), /socialPending/);
+M.cancelOperation(storage, pendingLike);
+assert.throws(() => M.beginOperation(storage, actor, pendingLikeTarget, 'unlike'), /socialNotLiked/);
+
 const second = 'd4'.repeat(32);
 const unlike = M.beginOperation(storage, actor, second, 'unlike');
 M.submitOperation(storage, unlike, actor);
 assert.equal(M.acceptOperation(storage, unlike).operation.phase, 'published');
 assert.equal(M.state(M.loadEvents(storage).events, actor, second).liked, false);
+assert.throws(() => M.beginOperation(storage, actor, second, 'unlike'), /socialNotLiked/);
+
+const recheckTarget = 'b2'.repeat(32);
+M.saveEvent(storage, {id: 'recheck-like', actor, target: recheckTarget, kind: 'like', txid: 'b3'.repeat(32), publishedAt: '2026-09-16T12:00:00Z', signature: 'sample', indexed: true});
+const recheckUnlike = M.beginOperation(storage, actor, recheckTarget, 'unlike');
+M.saveEvent(storage, {id: 'recheck-unlike', actor, target: recheckTarget, kind: 'unlike', txid: 'b4'.repeat(32), publishedAt: '2026-09-16T12:01:00Z', signature: 'sample', indexed: true});
+assert.throws(() => M.submitOperation(storage, recheckUnlike, actor), /socialNotLiked/);
+assert.equal(M.loadOperations(actor, storage).operations.find(op => op.id === recheckUnlike.id).phase, 'authorize');
+M.cancelOperation(storage, recheckUnlike);
 
 const repostTarget = require('./content-model.js').seed().records[1].txid;
 const repost = M.beginOperation(storage, other, repostTarget, 'repost');
@@ -172,13 +192,45 @@ assert.equal(M.loadEvents(storage).events.filter(event => event.id === reply.id)
 assert.throws(() => M.saveEvent(storage, {...accepted.event, id: 'conflicting-id'}), /socialConflict/);
 assert.throws(() => M.saveEvent(storage, {...accepted.event, record: {...accepted.event.record, content: 'Changed'}}), /socialConflict/);
 
-const unknown = M.beginOperation(storage, other, target, 'like');
+const unknownTarget = 'b5'.repeat(32);
+const unknown = M.beginOperation(storage, other, unknownTarget, 'like');
 M.submitOperation(storage, unknown, other);
 M.queryOperation(storage, unknown, 'unknown');
 assert.equal(M.loadOperations(other, storage).operations.find(op => op.id === unknown.id).phase, 'unknown');
 assert.equal(M.queryOperation(storage, unknown, 'accepted').operation.phase, 'published');
 
-const pending = M.beginOperation(storage, actor, target, 'like');
+const indexingTarget = 'b6'.repeat(32);
+const indexing = M.beginOperation(storage, other, indexingTarget, 'like');
+M.submitOperation(storage, indexing, other);
+const delayed = M.acceptOperation(storage, indexing, false);
+assert.equal(delayed.operation.phase, 'indexing');
+assert.equal(delayed.event.indexed, false);
+const stillIndexing = M.queryOperation(storage, indexing, 'unknown');
+assert.equal(stillIndexing.operation.phase, 'indexing');
+assert.equal(stillIndexing.event.indexed, false);
+assert.equal(M.loadEvents(storage).events.find(event => event.id === indexing.id).indexed, false);
+const notReceivedWhileIndexing = M.queryOperation(storage, indexing, 'not-received');
+assert.equal(notReceivedWhileIndexing.operation.phase, 'indexing');
+assert.equal(notReceivedWhileIndexing.event.indexed, false);
+assert.equal(M.loadOperations(other, storage).operations.find(op => op.id === indexing.id).phase, 'indexing');
+assert.equal(M.loadEvents(storage).events.find(event => event.id === indexing.id).indexed, false);
+const indexed = M.queryOperation(storage, indexing, 'accepted');
+assert.equal(indexed.operation.phase, 'published');
+assert.equal(indexed.event.indexed, true);
+assert.equal(M.queryOperation(storage, indexing, 'unknown').operation.phase, 'published');
+assert.equal(M.queryOperation(storage, indexing, 'not-received').operation.phase, 'published');
+assert.equal(M.loadEvents(storage).events.filter(event => event.id === indexing.id).length, 1);
+
+const notReceivedTarget = 'b7'.repeat(32);
+const notReceived = M.beginOperation(storage, other, notReceivedTarget, 'like');
+M.submitOperation(storage, notReceived, other);
+const notReceivedResult = M.queryOperation(storage, notReceived, 'not-received');
+assert.equal(notReceivedResult.operation.phase, 'not-received');
+assert.equal(notReceivedResult.event, null);
+assert.equal(M.loadEvents(storage).events.some(event => event.id === notReceived.id), false);
+
+const pendingTarget = 'b9'.repeat(32);
+const pending = M.beginOperation(storage, actor, pendingTarget, 'like');
 M.cancelOperation(storage, pending);
 assert.equal(M.loadOperations(actor, storage).operations.find(op => op.id === pending.id).phase, 'cancelled');
 
@@ -285,4 +337,98 @@ assert.equal(M.replyContext(syntheticEvents, 'a8'.repeat(32)), null);
 assert.equal(M.commentTree(null, syntheticTarget).length, 0);
 assert.equal(M.commentTree([null, {}, {kind: 'reply'}], syntheticTarget).length, 0);
 
-console.log('社交动作模型检查通过：点赞/取消点赞、转发去重、三层评论树、三级只读与展平、旧数据迁移、计数、重复/未知状态、损坏数据防御与重置。');
+function socialComponentRuntime() {
+  const slots = [];
+  let cursor = 0;
+  const React = {
+    createElement: (type, props, ...children) => ({type, props: {...props, children}}),
+    useState(initial) {
+      const index = cursor++;
+      if (!slots[index]) slots[index] = {value: typeof initial === 'function' ? initial() : initial};
+      return [slots[index].value, next => { slots[index].value = typeof next === 'function' ? next(slots[index].value) : next; }];
+    },
+    useRef(initial) {
+      const index = cursor++;
+      if (!slots[index]) slots[index] = {current: initial};
+      return slots[index];
+    },
+    useEffect() { cursor++; }
+  };
+  const context = {
+    React,
+    window: {},
+    OwnwordSocialModel: M,
+    OwnwordContentModel: require('./content-model.js'),
+    Button: 'Button', Field: 'Field', Modal: 'Modal', Identifier: 'Identifier', MarkdownBody: 'MarkdownBody', CommentList: 'CommentList', UiIcon: 'UiIcon',
+    document: {activeElement: null},
+    localStorage: storage,
+    sessionStorage: {getItem: () => null, setItem: () => {}, removeItem: () => {}},
+    requestAnimationFrame: callback => callback(),
+    setTimeout,
+    clearTimeout
+  };
+  const Babel = require('./vendor/babel.min.js');
+  const source = fs.readFileSync(path.join(__dirname, 'social-actions.jsx'), 'utf8');
+  const code = Babel.transform(source, {presets: ['react'], filename: 'social-actions.jsx'}).code;
+  vm.runInNewContext(code, context, {filename: 'social-actions.jsx'});
+  return {components: context.window, render(Component, props) { cursor = 0; return Component(props); }};
+}
+
+function findElements(node, predicate, found = []) {
+  if (Array.isArray(node)) {
+    for (const child of node) findElements(child, predicate, found);
+    return found;
+  }
+  if (!node || typeof node !== 'object' || !node.props) return found;
+  if (predicate(node)) found.push(node);
+  findElements(node.props.children, predicate, found);
+  return found;
+}
+
+const composerTarget = 'b8'.repeat(32);
+const componentProps = {
+  record: {txid: composerTarget, title: 'Composer target', content: '# Composer target'},
+  h: key => key, t: key => key, locale: 'en',
+  identity: {bapId: actor, profile: {name: 'Actor'}},
+  connected: true,
+  social: {
+    data: {events: M.loadEvents(storage).events, readFailure: false},
+    journal: {operations: [], readFailure: false},
+    storage: () => storage,
+    reload: () => {},
+    notify: () => {}
+  },
+  settings: {},
+  setSettings: () => {},
+  failCopy: () => {},
+  onAccountEvent: () => {}
+};
+const runtime = socialComponentRuntime();
+let componentTree = runtime.render(runtime.components.SocialActionBar, componentProps);
+assert.deepEqual(findElements(componentTree, node => node.props['data-social-action']).map(node => node.props['data-social-action']), ['like', 'reply', 'repost']);
+findElements(componentTree, node => node.props['data-social-action'] === 'reply')[0].props.onClick({});
+componentTree = runtime.render(runtime.components.SocialActionBar, componentProps);
+let composer = findElements(componentTree, node => node.type === runtime.components.ReplyComposer)[0];
+assert.ok(composer);
+assert.equal(composer.props.value, '');
+const replyDraft = '# Kept draft\n\nRestore this after Review.';
+composer.props.onChange(replyDraft);
+componentTree = runtime.render(runtime.components.SocialActionBar, componentProps);
+composer = findElements(componentTree, node => node.type === runtime.components.ReplyComposer)[0];
+composer.props.onReview(replyDraft);
+componentTree = runtime.render(runtime.components.SocialActionBar, componentProps);
+assert.equal(findElements(componentTree, node => node.type === runtime.components.ReplyComposer).length, 0);
+const reviewDialog = findElements(componentTree, node => node.type === runtime.components.SocialOperationDialog)[0];
+assert.equal(reviewDialog.props.operation.kind, 'reply');
+assert.equal(reviewDialog.props.operation.content, replyDraft);
+reviewDialog.props.onCancel();
+componentTree = runtime.render(runtime.components.SocialActionBar, componentProps);
+composer = findElements(componentTree, node => node.type === runtime.components.ReplyComposer)[0];
+assert.ok(composer);
+assert.equal(composer.props.value, replyDraft);
+
+const replyOnlyRuntime = socialComponentRuntime();
+const replyOnlyTree = replyOnlyRuntime.render(replyOnlyRuntime.components.SocialActionBar, {...componentProps, replyOnly: true});
+assert.deepEqual(findElements(replyOnlyTree, node => node.props['data-social-action']).map(node => node.props['data-social-action']), ['reply']);
+
+console.log('社交动作模型与组件检查通过：点赞/取消点赞去重与提交复核、查询相位、回复草稿恢复、replyOnly、三层评论树、三级只读与展平、旧数据迁移、计数、未知状态、损坏数据防御与重置。');

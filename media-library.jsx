@@ -79,19 +79,24 @@ function useMediaLibrary(actor, settings = {}) {
     if (settingsRef.current.mediaStorage === 'failure') throw new Error('mediaStorage');
     return localStorage;
   }, []);
-  const reload = React.useCallback(() => {
+  const reload = React.useCallback((notify = true) => {
     try {
       const store = storage();
       setData(M.load(actorRef.current, store));
       setJournal(M.loadOperations(actorRef.current, store));
-      window.dispatchEvent(new Event('ownword-media'));
+      if (notify) window.dispatchEvent(new Event('ownword-media'));
     } catch (error) {
       console.warn('[Ownword media] reload failed', {actor: actorRef.current, issue: error.message});
       setData(previous => ({...previous, readFailure: true}));
       setJournal(previous => ({...previous, readFailure: true}));
     }
   }, [storage]);
-  React.useEffect(() => {reload();}, [actor, settings.mediaStorage, reload]);
+  React.useEffect(() => {
+    reload();
+    const update = () => reload(false);
+    window.addEventListener('ownword-media', update);
+    return () => window.removeEventListener('ownword-media', update);
+  }, [actor, settings.mediaStorage, reload]);
   const notify = React.useCallback(message => setNotice(message || ''), []);
   const resolve = React.useCallback(records => M.resolveRecords(records), []);
   return {data, journal, reload, storage, notify, resolve};
@@ -103,12 +108,10 @@ function useMediaPreviews(items) {
   const signature = items.map(item => item.id).join('|');
   React.useEffect(() => {
     let active = true;
-    const resolved = [];
     setSources({});
     for (const item of items) {
       M.getSrc(item).then(src => {
-        if (!active) {if (src) M.releaseSrc(item, src); return;}
-        if (src) resolved.push({item, src});
+        if (!active) return;
         setSources(previous => ({...previous, [item.id]: src || ''}));
       }).catch(error => {
         if (!active) return;
@@ -116,7 +119,7 @@ function useMediaPreviews(items) {
         setSources(previous => ({...previous, [item.id]: ''}));
       });
     }
-    return () => {active = false; resolved.forEach(({item, src}) => M.releaseSrc(item, src));};
+    return () => {active = false;};
   }, [signature]);
   return sources;
 }
@@ -148,8 +151,12 @@ function mediaUsage(item, storage) {
   const record = mediaRecordFor(item, storage);
   if (!record) return {count: 0, record: null};
   const content = window.OwnwordContentModel?.load() || {records: [], drafts: []};
-  const count = [...(content.records || []), ...(content.drafts || [])].filter(entry => M.isReferenced(entry.content || '', record)).length;
+  const count = [...(content.records || []), ...(content.drafts || []).filter(entry => entry.authorBapId === item.authorBapId)]
+    .filter(entry => M.isReferenced(entry.content || '', record)).length;
   return {count, record};
+}
+function mediaPublicationPending(item, operations = []) {
+  return item?.status === 'publishing' || operations.some(operation => operation.itemId === item?.id && ['review', 'submitting', 'unknown', 'indexing'].includes(operation.phase));
 }
 function MediaStyleSheet() {return <style>{mediaLibraryCss}</style>;}
 function MediaState({item, h, t}) {
@@ -181,44 +188,74 @@ function MediaCard({item, src, h, t, locale, onOpen, actions, usage = 0}) {
   </li>;
 }
 
-function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, settings, setSettings, onAccountEvent, onInsert}) {
+function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, settings, setSettings, onAccountEvent, onInsert, selectedId, standalone=false}) {
   const library = useMediaLibrary(actor, settings);
   const label = key => mediaText(h, t, key);
   const [search, setSearch] = React.useState('');
   const [kind, setKind] = React.useState('all');
-  const [detailId, setDetailId] = React.useState(null);
+  const [detailId, setDetailId] = React.useState(selectedId || null);
+  const [uploadFiles, setUploadFiles] = React.useState(null);
   const [uploadOpen, setUploadOpen] = React.useState(false);
   const [pickerOpen, setPickerOpen] = React.useState(false);
   const [deleteId, setDeleteId] = React.useState(null);
   const sources = useMediaPreviews(library.data.items);
   React.useEffect(() => {setDetailId(null); setDeleteId(null); setUploadOpen(false); setPickerOpen(false); setSearch(''); setKind('all');}, [actor]);
+  React.useEffect(() => {setDetailId(selectedId || null);}, [selectedId, actor]);
+  function openDetail(id) {setDetailId(id); if (location.hash !== '#/media/' + encodeURIComponent(id)) location.hash = '/media/' + encodeURIComponent(id);}
+  function closeDetail() {setDetailId(null); if (location.hash.startsWith('#/media/')) location.hash = '/media';}
   const failed = library.data.readFailure || settings.media === 'failure';
   const items = settings.media === 'empty' ? [] : library.data.items;
   const query = search.trim().toLocaleLowerCase();
   const visible = items.filter(item => (kind === 'all' || item.kind === kind) && (!query || [item.title, item.originalName, item.note, item.mime].some(value => (value || '').toLocaleLowerCase().includes(query))));
   const deleteItem = items.find(item => item.id === deleteId);
   const deleteUsage = deleteItem ? mediaUsage(deleteItem, mediaStore(library)) : {count: 0};
-  const canDelete = ['draft', 'failed'].includes(deleteItem?.status) && !deleteUsage.count;
+  const canDelete = ['draft', 'failed'].includes(deleteItem?.status) && !deleteUsage.count && !mediaPublicationPending(deleteItem, library.journal.operations);
   function retry() {setSettings(previous => ({...previous, media: 'normal', mediaStorage: 'normal'})); library.reload();}
   if (!identity) return <><MediaStyleSheet/><section className="media-library" data-media-screen="gate"><div className="media-empty"><h1 className="task-title" tabIndex="-1">{label('mediaGateTitle')}</h1><p>{label(connected ? 'mediaGateUnpublished' : 'mediaGateBody')}</p><div className="action-row"><Button variant="accent" data-action="media-connect" onClick={connected ? onIdentity : onConnect}>{label(connected ? 'mediaSetupIdentity' : 'connect')}</Button></div></div></section></>;
   return <><MediaStyleSheet/><section className="media-library" data-media-screen="library" aria-label={label('mediaLibrary')}>
+    {standalone&&<h1 className="sr-only">{label('mediaLibrary')}</h1>}
+    <h2 className="sr-only">{label('mediaLibrary')}</h2>
     <div className="media-toolbar">
       <S2.SearchField UNSAFE_className="media-search" aria-label={label('mediaSearch')} placeholder={label('mediaSearch')} value={search} onChange={setSearch} data-action="media-search"/>
       <S2.Picker UNSAFE_className="media-type-picker" aria-label={label('mediaTypeLabel')} selectedKey={kind} onSelectionChange={setKind} data-action="media-type">{mediaKinds.map(value => <S2.PickerItem key={value} id={value}>{mediaKindLabel(h, t, value)}</S2.PickerItem>)}</S2.Picker>
-      <div className="media-toolbar-actions">{onInsert && <Button data-action="media-insert" onClick={() => setPickerOpen(true)}>{label('mediaInsert')}</Button>}<S2.FileTrigger acceptedFileTypes={window.OwnwordMediaModel.allowedTypes} allowsMultiple onSelect={() => setUploadOpen(true)}><Button variant="accent" data-action="media-upload"><UiIcon name="Upload"/>{label('mediaUpload')}</Button></S2.FileTrigger></div>
+      <div className="media-toolbar-actions">{onInsert && <Button data-action="media-insert" onClick={() => setPickerOpen(true)}>{label('mediaInsert')}</Button>}<S2.FileTrigger acceptedFileTypes={window.OwnwordMediaModel.allowedTypes} allowsMultiple onSelect={files => {setUploadFiles(files); setUploadOpen(true);}}><Button variant="accent" data-action="media-upload"><UiIcon name="Upload"/>{label('mediaUpload')}</Button></S2.FileTrigger></div>
     </div>
     <p className="media-limit" role="status" data-media-limit={window.OwnwordMediaModel.MAX_BYTES}>{label('mediaLimit').replace('{max}', mediaBytes(window.OwnwordMediaModel.MAX_BYTES, locale))}</p>
     {library.notice && <p className="draft-message" role="status" data-media-notice={library.notice}>{label(library.notice)}</p>}
-    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p><Button variant="accent" data-action="media-empty-upload" onClick={() => setUploadOpen(true)}>{label('mediaUpload')}</Button></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={setDetailId} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => setDetailId(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}<S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem></S2.ActionMenu>}/>)}</ul>}
+    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p><Button variant="accent" data-action="media-empty-upload" onClick={() => setUploadOpen(true)}>{label('mediaUpload')}</Button></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={openDetail} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => openDetail(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}<S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status) || mediaPublicationPending(item, library.journal.operations)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem></S2.ActionMenu>}/>)}</ul>}
   </section>
-  {uploadOpen && <MediaUploadDialog actor={actor} h={h} t={t} locale={locale} library={library} onClose={() => setUploadOpen(false)}/>}
+  {uploadOpen && <MediaUploadDialog actor={actor} h={h} t={t} locale={locale} library={library} initialFiles={uploadFiles} onClose={() => {setUploadOpen(false); setUploadFiles(null);}}/>}
   {pickerOpen && <MediaPickerDialog actor={actor} h={h} t={t} locale={locale} onClose={() => setPickerOpen(false)} onSelect={selection => {setPickerOpen(false); onInsert?.(selection);}}/>}
-  {detailId && <MediaDetailDialog actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={detailId} onClose={() => setDetailId(null)} onDeleted={() => {setDetailId(null); library.notify('mediaDeleted');}}/>}
-  {deleteItem && <Modal title={label('mediaDeleteTitle')} titleKey="media-delete" closeLabel={label('close')} onCancel={() => setDeleteId(null)}><p>{label(canDelete ? 'mediaDeleteBody' : !['draft', 'failed'].includes(deleteItem.status) ? 'mediaDeletePublished' : 'mediaDeleteReferenced')}</p><strong className="draft-dialog-title">{mediaTitle(deleteItem, h, t)}</strong><div className="action-row"><Button data-action="media-delete-cancel" onClick={() => setDeleteId(null)}>{label('cancel')}</Button><Button variant="negative" data-action="media-delete-confirm" disabled={!canDelete} onClick={async () => {try {await window.OwnwordMediaModel.deleteItem(library.storage(), actor, deleteItem.id); setDeleteId(null); library.reload(); library.notify('mediaDeleted');} catch (error) {library.notify(error.message === 'mediaStorage' ? 'mediaStorage' : 'mediaDeleteFailed');}}}>{label('mediaDelete')}</Button></div></Modal>}
+  {detailId && <MediaDetailDialog actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={detailId} onClose={closeDetail} onDeleted={() => {closeDetail(); library.notify('mediaDeleted');}}/>}
+  {deleteItem && <Modal title={label('mediaDeleteTitle')} titleKey="media-delete" closeLabel={label('close')} onCancel={() => setDeleteId(null)}><p>{label(canDelete ? 'mediaDeleteBody' : mediaPublicationPending(deleteItem, library.journal.operations) ? 'mediaDeletePending' : !['draft', 'failed'].includes(deleteItem.status) ? 'mediaDeletePublished' : 'mediaDeleteReferenced')}</p><strong className="draft-dialog-title">{mediaTitle(deleteItem, h, t)}</strong><div className="action-row"><Button data-action="media-delete-cancel" onClick={() => setDeleteId(null)}>{label('cancel')}</Button><Button variant="negative" data-action="media-delete-confirm" disabled={!canDelete} onClick={async () => {try {await window.OwnwordMediaModel.deleteItem(library.storage(), actor, deleteItem.id); setDeleteId(null); library.reload(); library.notify('mediaDeleted');} catch (error) {library.notify(error.message === 'mediaStorage' ? 'mediaStorage' : 'mediaDeleteFailed');}}}>{label('mediaDelete')}</Button></div></Modal>}
   </>;
 }
 
-function MediaUploadDialog({actor, h, t, locale, library, onClose}) {
+async function mediaFileMetadata(file) {
+  if (!file?.type || (!file.type.startsWith('image/') && !file.type.startsWith('video/') && !file.type.startsWith('audio/'))) return {};
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const image = file.type.startsWith('image/');
+    const probe = document.createElement(image ? 'img' : 'video');
+    let done = false;
+    const finish = details => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      probe.onload = probe.onerror = probe.onloadedmetadata = null;
+      if (!image) {probe.removeAttribute('src'); probe.load();}
+      URL.revokeObjectURL(url);
+      resolve(details);
+    };
+    const timer = setTimeout(() => finish({}), 3000);
+    probe.onload = () => finish({width: probe.naturalWidth, height: probe.naturalHeight});
+    probe.onerror = () => finish({});
+    probe.onloadedmetadata = () => finish({duration: probe.duration});
+    probe.src = url;
+  });
+}
+
+function MediaUploadDialog({actor, h, t, locale, library, initialFiles, onClose}) {
   const M = window.OwnwordMediaModel;
   const label = key => mediaText(h, t, key);
   const [entries, setEntries] = React.useState([]);
@@ -239,7 +276,8 @@ function MediaUploadDialog({actor, h, t, locale, library, onClose}) {
         if (!checked.ok) throw new Error(checked.error || 'mediaInvalid');
         if (entry.file.size > M.MAX_BYTES) throw new Error('mediaTooLarge');
         update(entry.id, {state: 'saving', progress: 55});
-        await M.addItem(actor, entry.file, entry.file, library.storage());
+        const metadata = await mediaFileMetadata(entry.file);
+        await M.addItem(actor, entry.file, entry.file, library.storage(), metadata);
         update(entry.id, {state: 'saved', progress: 100});
         return true;
       } catch (error) {
@@ -252,6 +290,12 @@ function MediaUploadDialog({actor, h, t, locale, library, onClose}) {
     library.reload();
     if (results.some(Boolean)) library.notify('mediaUploaded');
   }
+  const imported = React.useRef(false);
+  React.useEffect(() => {
+    if (imported.current) return;
+    imported.current = true;
+    if (initialFiles?.length) addFiles(initialFiles);
+  }, []);
   function dropped(event) {
     const files = event.dataTransfer?.files || event.nativeEvent?.dataTransfer?.files;
     if (files?.length) addFiles(files);
@@ -280,6 +324,7 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
   const item = library.data.items.find(entry => entry.id === itemId);
   const [title, setTitle] = React.useState(item?.title || '');
   const [note, setNote] = React.useState(item?.note || '');
+  const [tags, setTags] = React.useState(item?.tags || []);
   const [message, setMessage] = React.useState('');
   const [saving, setSaving] = React.useState(false);
   const [deleting, setDeleting] = React.useState(false);
@@ -291,14 +336,13 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
   const record = item ? mediaRecordFor(item, store) : null;
   const url = mediaPageUrl(item || {}, record);
   const [copyFeedback, copy] = useCopyValue(url, failCopy);
-  React.useEffect(() => {setTitle(item?.title || ''); setNote(item?.note || ''); setMessage(''); setConfirmDelete(false);}, [itemId, actor, Boolean(item)]);
+  React.useEffect(() => {setTitle(item?.title || ''); setNote(item?.note || ''); setTags(item?.tags || []); setMessage(''); setConfirmDelete(false);}, [itemId, actor, Boolean(item)]);
   if (publication) return <MediaPublicationDialog actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={itemId} onClose={() => setPublication(false)}/>;
   if (!item) return <Modal title={label('mediaMissing')} titleKey="media-missing" closeLabel={label('close')} onCancel={onClose}><MediaStyleSheet/><p>{label('mediaMissingBody')}</p><div className="action-row"><Button onClick={onClose}>{label('close')}</Button></div></Modal>;
   const usage = mediaUsage(item, store);
-  const publicationOperation = library.journal.operations.filter(operation => operation.itemId === item.id).at(-1);
-  const publicationPending = publicationOperation && ['review', 'submitting', 'unknown', 'indexing'].includes(publicationOperation.phase);
-  const dirty = title !== (item.title || '') || note !== (item.note || '');
-  const protectedFromDelete = !['draft', 'failed'].includes(item.status) || usage.count > 0;
+  const publicationPending = mediaPublicationPending(item, library.journal.operations);
+  const dirty = title !== (item.title || '') || note !== (item.note || '') || JSON.stringify(tags) !== JSON.stringify(item.tags || []);
+  const protectedFromDelete = !['draft', 'failed'].includes(item.status) || usage.count > 0 || publicationPending;
   const duration = mediaDuration(item.duration);
   const dimensions = item.width && item.height ? item.width + ' × ' + item.height : '';
   const proofSetting = settings.proof || 'record';
@@ -306,7 +350,7 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
   const confirmation = settings.proofConfirmation === 'record' ? (record?.confirmation || 'pending') : settings.proofConfirmation || 'record';
   async function save() {
     setSaving(true); setMessage('');
-    try {M.updateItem(library.storage(), actor, item.id, {title: title.trim(), note: note.trim()}); library.reload(); setMessage('mediaDetailsSaved');}
+    try {M.updateItem(library.storage(), actor, item.id, {title: title.trim(), note: note.trim(), tags: window.OwnwordContentModel.normalizeTags(tags)}); library.reload(); setMessage('mediaDetailsSaved');}
     catch (error) {console.warn('[Ownword media] details save failed', {item: item.id, issue: error.message}); setMessage(error.message === 'mediaStorage' ? 'mediaStorage' : 'mediaSaveFailed');}
     finally {setSaving(false);}
   }
@@ -329,6 +373,7 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
     <form className="media-detail-form" onSubmit={event => {event.preventDefault(); if (dirty && !saving) save();}}>
       <Field id="media-detail-title" label={label('mediaLocalTitle')} value={title} onChange={setTitle} maxLength={120}/>
       <Field id="media-detail-note" label={label('mediaLocalNote')} value={note} onChange={setNote} multiline maxLength={1000}/>
+      <TagsField value={tags} onChange={setTags} h={label} t={t} locale={locale}/>
       <div className="action-row"><Button type="submit" variant="accent" data-action="media-save-details" disabled={!dirty || saving}>{label(saving ? 'mediaSaving' : 'mediaSaveDetails')}</Button></div>
     </form>
     {message && <p className={message === 'mediaDetailsSaved' ? 'draft-message' : 'field-error'} role={message === 'mediaDetailsSaved' ? 'status' : 'alert'} data-media-detail-message={message}>{label(message)}</p>}
@@ -336,7 +381,7 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
       {['draft', 'failed'].includes(item.status) || publicationPending ? <Button variant="accent" data-action="media-publish" onClick={() => {if (!identity) {connected ? onIdentity({action: 'media-publish', itemId}) : onConnect(); return;} setPublication(true);}}>{label(publicationPending ? 'mediaCheckPublication' : 'mediaPublish')}</Button> : <><S2.Link variant="secondary" isStandalone href={url} target="_blank" rel="noopener noreferrer" data-action="media-view-public">{label('mediaViewPublic')}<UiIcon name="OpenIn"/></S2.Link><Button data-action="media-copy-link" onClick={copy}><UiIcon name={copyFeedback === 'copied' ? 'Checkmark' : 'Copy'}/>{label(copyFeedback === 'copied' ? 'mediaLinkCopied' : 'mediaCopyLink')}</Button></>}
       <Button variant="quiet" data-action="media-delete-request" disabled={protectedFromDelete || deleting} onClick={() => setConfirmDelete(true)}>{label('mediaDelete')}</Button>
     </div>
-    {protectedFromDelete && <p className="hint" data-media-delete-protection>{label(!['draft', 'failed'].includes(item.status) ? 'mediaDeletePublished' : 'mediaDeleteReferenced')}</p>}
+    {protectedFromDelete && <p className="hint" data-media-delete-protection>{label(publicationPending ? 'mediaDeletePending' : !['draft', 'failed'].includes(item.status) ? 'mediaDeletePublished' : 'mediaDeleteReferenced')}</p>}
     {copyFeedback === 'copyFailed' && <p className="field-error" role="alert">{label('copyManually')}</p>}
     {confirmDelete && <div className="media-delete-confirm" role="alert"><strong>{label('mediaDeleteTitle')}</strong><p>{label('mediaDeleteBody')}</p><div className="action-row"><Button data-action="media-delete-cancel" onClick={() => setConfirmDelete(false)}>{label('cancel')}</Button><Button variant="negative" data-action="media-delete-confirm" disabled={deleting} onClick={remove}>{label(deleting ? 'mediaDeleting' : 'mediaDelete')}</Button></div></div>}
     {item.status === 'published' && <details className="media-proof"><summary>{label('mediaProof')}</summary><div className="media-proof-body"><p>{label('proofSimulation')}</p><dl className="media-facts"><dt>{label('proofSignature')}</dt><dd data-media-proof={proof}>{label('proof-' + proof)}</dd><dt>{label('proofConfirmation')}</dt><dd data-media-confirmation={confirmation}>{label(confirmation === 'confirmed' ? 'confirmed' : 'pendingConfirmation')}</dd></dl>{record?.txid ? <Identifier id={record.txid} label={label('publishSampleTx')} copyLabel="copyTx" target="media-tx" t={t} failCopy={failCopy}/> : <p className="hint">{label('recordUnavailable')}</p>}</div></details>}
@@ -463,7 +508,7 @@ function MediaPublicationDialog({actor, h, t, locale, identity, connected, onCon
     <MediaStyleSheet/>
     {['review', 'wallet'].includes(view) && <div className="media-publication-preview"><MediaPreview item={item} src={sources[item.id]} h={h} t={t} detail/></div>}
     <p>{label(statusKey)}</p>
-    {['review', 'wallet'].includes(view) && <><dl className="media-facts" style={{marginTop: 'var(--s2-spacing-300)'}}><dt>{label('mediaLocalTitle')}</dt><dd>{mediaTitle(item, h, t)}</dd><dt>{label('mediaMime')}</dt><dd>{item.mime}</dd><dt>{label('mediaSize')}</dt><dd>{mediaBytes(item.size, locale)}</dd><dt>{label('mediaPublicationActor')}</dt><dd><Identifier compact id={actor} t={t} failCopy={failCopy} target="media-publication-actor"/></dd></dl><p className="hint" style={{marginTop: 'var(--s2-spacing-300)'}}>{label('mediaPublicationImpact')}</p><p className="hint">{label('publishSimulation')}</p></>}
+    {['review', 'wallet'].includes(view) && <><dl className="media-facts" style={{marginTop: 'var(--s2-spacing-300)'}}><dt>{label('mediaPublicTitle')}</dt><dd>{item.publicTitle || mediaKindLabel(h, t, item.kind) + ' · ' + (operation?.txid ? window.OwnwordModel.shortIdentifier(operation.txid) : '—')}</dd><dt>{label('mediaMime')}</dt><dd>{item.mime}</dd><dt>{label('mediaSize')}</dt><dd>{mediaBytes(item.size, locale)}</dd>{!!item.tags?.length && <><dt>{label('tags')}</dt><dd><TagChips tags={item.tags} h={label} t={t} locale={locale}/></dd></>}<dt>{label('mediaPublicationActor')}</dt><dd><Identifier compact id={actor} t={t} failCopy={failCopy} target="media-publication-actor"/></dd></dl><p className="hint" style={{marginTop: 'var(--s2-spacing-300)'}}>{label('mediaPublicationImpact')}</p><p className="hint">{label('publishSimulation')}</p></>}
     {view === 'submitting' && <div className="media-publication-status"><LoadingMark small/><p role="status">{label('mediaSubmittingBody')}</p></div>}
     {view === 'published' && <><div className="media-publication-links"><S2.Link variant="secondary" isStandalone href={url} target="_blank" rel="noopener noreferrer" data-action="media-publication-public">{label('mediaViewPublic')}<UiIcon name="OpenIn"/></S2.Link><Button data-action="media-publication-copy" onClick={copy}><UiIcon name={copyFeedback === 'copied' ? 'Checkmark' : 'Copy'}/>{label(copyFeedback === 'copied' ? 'mediaLinkCopied' : 'mediaCopyLink')}</Button></div><p className="publication-confirmation" style={{marginTop: 'var(--s2-spacing-300)'}}>{label(settings.proofConfirmation === 'confirmed' ? 'confirmed' : 'pendingConfirmation')}</p></>}
     {view === 'indexing' && <p className="hint" role="status">{label('mediaIndexingNote')}</p>}

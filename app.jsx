@@ -95,11 +95,11 @@ function App() {
     window.addEventListener('hashchange',restoreHome);return()=>window.removeEventListener('hashchange',restoreHome);
   }, []);
   React.useEffect(() => {
-    const activate = () => {if (!OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});};
+    const activate = () => {if (!OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history|media)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});};
     activate(); window.addEventListener('hashchange', activate);
     return () => window.removeEventListener('hashchange', activate);
   }, []);
-  React.useEffect(() => {if (!state.busy && !OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});}, [state.busy, state.wallet, state.published]);
+  React.useEffect(() => {if (!state.busy && !OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history|media)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});}, [state.busy, state.wallet, state.published]);
   React.useEffect(() => {
     const activate = () => {if (/^#\/(artifacts|artifact(?:-[a-z]+)?|find|identity-view)(\/|$)/.test(location.hash)) dispatch({type:'GO',page:'artifacts'});};
     activate();window.addEventListener('hashchange',activate);return()=>window.removeEventListener('hashchange',activate);
