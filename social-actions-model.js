@@ -7,10 +7,15 @@
   const operationKey = actor => operationPrefix + actor;
   const kinds = ['like', 'unlike', 'repost', 'reply'];
   const phases = ['authorize', 'submitting', 'unknown', 'indexing', 'published', 'not-received', 'cancelled', 'failed'];
+  const MAX_COMMENT_DEPTH = 3;
   const validId = value => typeof value === 'string' && /^[1-9A-HJ-NP-Za-km-z]{20,64}$/.test(value);
   const validTxid = value => typeof value === 'string' && /^[0-9a-f]{64}$/i.test(value);
+  const validCommentId = value => value === '0' || validTxid(value);
+  const validCommentCount = value => Number.isInteger(value) && value >= 0;
+  const validOptionalRootChild = value => value === undefined || value === null || validTxid(value);
+  const txidOr = (...values) => values.find(validTxid) || null;
   const pending = op => ['authorize', 'submitting', 'unknown', 'indexing'].includes(op?.phase);
-  const active = events => (Array.isArray(events) ? events : events?.events || []).filter(event => event.indexed && event.signature === 'sample');
+  const active = events => (Array.isArray(events) ? events : Array.isArray(events?.events) ? events.events : []).filter(event => event?.indexed && event.signature === 'sample');
   const time = value => value?.publishedAt || value?.createdAt || '';
   const byOldest = (a, b) => time(a).localeCompare(time(b)) || (a.id || a.txid).localeCompare(b.id || b.txid);
   const byNewest = (a, b) => byOldest(b, a);
@@ -32,14 +37,122 @@
     try { storage(value).setItem(key, JSON.stringify(data)); }
     catch { throw Error('socialStorage'); }
   }
+  function normalizeReplyRecord(record, target) {
+    if (!record || typeof record !== 'object') return record;
+    const replyTo = typeof record.replyTo === 'string' ? record.replyTo : validTxid(target) ? target : record.txid;
+    const rootReply = typeof record.rootReply === 'boolean' ? record.rootReply : true;
+    const rootChildReply = !rootReply && (typeof record.rootChildReply === 'boolean' ? record.rootChildReply : record.replyRootChildTxId === record.txid);
+    const replyTxId = rootReply ? '0' : txidOr(record.replyTxId, rootChildReply ? record.replyRootTxId : null, replyTo) || '0';
+    const replyRootTxId = rootReply ? record.txid : txidOr(record.replyRootTxId, rootChildReply ? replyTxId : null) || record.txid;
+    const replyRootChildTxId = rootReply ? null : rootChildReply ? record.txid : txidOr(record.replyRootChildTxId, replyTxId);
+    return {
+      ...record, replyTo,
+      contentTxId: txidOr(record.contentTxId, replyTo, record.txid),
+      rootReply, rootChildReply, canReply: rootReply || rootChildReply,
+      replyTxId, replyRootTxId, replyRootChildTxId,
+      commentCount: validCommentCount(record.commentCount) ? record.commentCount : 0
+    };
+  }
+  function canReply(record) {
+    const normalized = normalizeReplyRecord(record, record?.replyTo);
+    return !!(normalized?.rootReply || normalized?.rootChildReply);
+  }
   function validRecord(record, event) {
-    return record && typeof record.id === 'string' && record.txid === event.txid && record.authorBapId === event.actor && validId(record.authorBapId) && typeof record.content === 'string' && typeof record.publishedAt === 'string' && record.replyTo === event.target;
+    return !!(record && event && typeof record.id === 'string' && record.txid === event.txid && record.authorBapId === event.actor && validId(record.authorBapId) && typeof record.content === 'string' && typeof record.publishedAt === 'string' && record.replyTo === event.target
+      && (record.contentTxId === undefined || validTxid(record.contentTxId))
+      && (record.rootReply === undefined || typeof record.rootReply === 'boolean')
+      && (record.rootChildReply === undefined || typeof record.rootChildReply === 'boolean')
+      && (record.canReply === undefined || typeof record.canReply === 'boolean')
+      && (record.replyTxId === undefined || validCommentId(record.replyTxId))
+      && (record.replyRootTxId === undefined || validTxid(record.replyRootTxId))
+      && validOptionalRootChild(record.replyRootChildTxId)
+      && (record.commentCount === undefined || validCommentCount(record.commentCount)));
   }
   function validEvent(event) {
     return event && typeof event.id === 'string' && validId(event.actor) && validTxid(event.target) && validTxid(event.txid) && kinds.includes(event.kind) && event.signature === 'sample' && typeof event.indexed === 'boolean' && typeof event.publishedAt === 'string' && (event.kind !== 'reply' || validRecord(event.record, event));
   }
   function validOperation(op, actor) {
-    return op && typeof op.id === 'string' && op.actor === actor && validId(actor) && validTxid(op.target) && validTxid(op.txid) && kinds.includes(op.kind) && phases.includes(op.phase) && (op.kind !== 'reply' || typeof op.content === 'string');
+    return op && typeof op.id === 'string' && op.actor === actor && validId(actor) && validTxid(op.target) && validTxid(op.txid) && kinds.includes(op.kind) && phases.includes(op.phase) && (op.kind !== 'reply' || typeof op.content === 'string')
+      && (op.socialCommentDepth === undefined || Number.isInteger(op.socialCommentDepth) && op.socialCommentDepth >= 1 && op.socialCommentDepth <= MAX_COMMENT_DEPTH)
+      && (op.replyRootTxId === undefined || validTxid(op.replyRootTxId))
+      && validOptionalRootChild(op.replyRootChildTxId);
+  }
+
+  function commentIndexes(events) {
+    const rows = [], seen = new Set();
+    for (const event of active(events).filter(event => event.kind === 'reply' && validEvent(event)).sort(byOldest)) {
+      if (seen.has(event.txid) || event.target === event.txid) continue;
+      seen.add(event.txid);
+      rows.push({event, record: normalizeReplyRecord(event.record, event.target)});
+    }
+    const roots = new Map(), rootByTxid = new Map(), rowByTxid = new Map(rows.map(row => [row.event.txid, row]));
+    for (const row of rows) {
+      if (!row.record.rootReply) continue;
+      const group = roots.get(row.event.target) || [];
+      const node = {record: row.record, event: row.event, depth: 1, children: [], commentCount: 0};
+      group.push(node);
+      roots.set(row.event.target, group);
+      rootByTxid.set(row.event.txid, node);
+    }
+    const childByRoot = new Map();
+    for (const row of rows) {
+      const {record, event} = row;
+      if (record.rootReply || !record.rootChildReply) continue;
+      const root = rootByTxid.get(record.replyTxId) || rootByTxid.get(record.replyRootTxId);
+      if (!root || record.replyRootTxId !== root.event.txid) continue;
+      const node = {record, event, depth: 2, children: [], commentCount: 0};
+      root.children.push(node);
+      const children = childByRoot.get(root.event.txid) || new Map();
+      children.set(event.txid, node);
+      childByRoot.set(root.event.txid, children);
+    }
+    for (const row of rows) {
+      const {record, event} = row;
+      if (record.rootReply || record.rootChildReply) continue;
+      const root = rootByTxid.get(record.replyRootTxId);
+      const siblings = root ? childByRoot.get(root.event.txid) : null;
+      let parent = siblings?.get(record.replyRootChildTxId) || siblings?.get(record.replyTxId);
+      const ancestors = new Set([event.txid]);
+      let replyTo = record.replyTo;
+      while (!parent && validTxid(replyTo) && !ancestors.has(replyTo)) {
+        ancestors.add(replyTo);
+        const ancestor = rowByTxid.get(replyTo);
+        if (!ancestor) break;
+        if (ancestor.record.rootChildReply && ancestor.record.replyRootTxId === root?.event.txid) {
+          parent = siblings?.get(ancestor.event.txid);
+          break;
+        }
+        if (ancestor.record.rootReply) break;
+        replyTo = ancestor.record.replyTo;
+      }
+      if (!parent || parent.depth !== 2) continue;
+      parent.children.push({record, event, depth: MAX_COMMENT_DEPTH, children: [], commentCount: 0});
+    }
+    const byTxid = new Map();
+    for (const group of roots.values()) {
+      for (const root of group) {
+        byTxid.set(root.event.txid, root);
+        for (const child of root.children) {
+          byTxid.set(child.event.txid, child);
+          child.commentCount = child.children.length;
+          for (const reply of child.children) byTxid.set(reply.event.txid, reply);
+        }
+        root.commentCount = root.children.reduce((total, child) => total + 1 + child.commentCount, 0);
+      }
+    }
+    return {roots, byTxid};
+  }
+  function replyContext(events, target) {
+    return commentIndexes(events).byTxid.get(target) || null;
+  }
+  function commentTree(events, target) {
+    return commentIndexes(events).roots.get(target) || [];
+  }
+  function commentCount(events, target) {
+    const indexes = commentIndexes(events);
+    const context = indexes.byTxid.get(target);
+    if (context) return context.commentCount;
+    return (indexes.roots.get(target) || []).reduce((total, node) => total + 1 + node.commentCount, 0);
   }
 
   function seedEvents() {
@@ -102,7 +215,7 @@
     return {
       likeCount: [...likeStates(rows, target).values()].filter(kind => kind === 'like').length,
       repostCount: new Set(rows.filter(event => event.kind === 'repost').map(event => event.actor)).size,
-      replyCount: rows.filter(event => event.kind === 'reply').length
+      replyCount: commentCount(events, target)
     };
   }
   function state(events, actor, target) {
@@ -137,8 +250,11 @@
     const data = loadEvents(value), loaded = loadOperations(actor, value);
     if (loaded.operations.some(op => op.target === target && pending(op))) throw Error('socialPending');
     if (kind === 'repost' && state(data.events, actor, target).reposted) throw Error('socialChanged');
+    const context = kind === 'reply' ? replyContext(data.events, target) : null;
+    const socialCommentDepth = context ? Math.min(context.depth + 1, MAX_COMMENT_DEPTH) : 1;
     const id = 'social-' + (root.crypto?.randomUUID?.() || C.newId().replace('draft-', ''));
-    const op = {id, actor, target, kind, phase: 'authorize', createdAt: new Date().toISOString(), txid: id.replace(/[^a-f0-9]/gi, '').padEnd(64, '0').slice(0, 64), ...(kind === 'reply' ? {content} : {})};
+    const op = {id, actor, target, kind, phase: 'authorize', createdAt: new Date().toISOString(), txid: id.replace(/[^a-f0-9]/gi, '').padEnd(64, '0').slice(0, 64),
+      ...(kind === 'reply' ? {content, socialCommentDepth, ...(socialCommentDepth > 1 ? {replyRootTxId: context.record.replyRootTxId, replyRootChildTxId: socialCommentDepth === 2 ? null : context.record.replyRootChildTxId} : {})} : {})};
     saveOperation(value, op);
     return op;
   }
@@ -152,15 +268,25 @@
     saveOperation(value, next);
     return next;
   }
-  function eventFor(op, indexed) {
+  function eventFor(op, indexed, events = []) {
     const publishedAt = new Date().toISOString();
     const event = {id: op.id, actor: op.actor, target: op.target, kind: op.kind, txid: op.txid, publishedAt, signature: 'sample', indexed};
-    if (op.kind === 'reply') event.record = {
-      id: 'content-' + op.id, rootContentId: 'content-' + op.id, revisionNo: 1,
-      authorBapId: op.actor, author: {...(I.resolveIdentity(op.actor)?.profile || I.emptyProfile())}, content: op.content,
-      mediaType: 'text/markdown', encoding: 'UTF-8', status: 'published', publishedAt, txid: op.txid,
-      replyTo: op.target, confirmation: 'confirmed', proof: 'valid'
-    };
+    if (op.kind === 'reply') {
+      const context = replyContext(events, op.target);
+      const depth = context ? Math.min(context.depth + 1, MAX_COMMENT_DEPTH) : Number.isInteger(op.socialCommentDepth) && op.socialCommentDepth >= 1 && op.socialCommentDepth <= MAX_COMMENT_DEPTH ? op.socialCommentDepth : 1;
+      const replyRootTxId = depth === 1 ? op.txid : context ? context.record.replyRootTxId : txidOr(op.replyRootTxId) || op.txid;
+      const replyRootChildTxId = depth === 1 ? null : depth === 2 ? op.txid : context ? context.record.replyRootChildTxId : txidOr(op.replyRootChildTxId);
+      event.record = {
+        id: 'content-' + op.id, rootContentId: 'content-' + op.id, revisionNo: 1,
+        authorBapId: op.actor, author: {...(I.resolveIdentity(op.actor)?.profile || I.emptyProfile())}, content: op.content,
+        mediaType: 'text/markdown', encoding: 'UTF-8', status: 'published', publishedAt, txid: op.txid,
+        contentTxId: op.target, replyTo: op.target,
+        rootReply: depth === 1, rootChildReply: depth === 2, canReply: depth < MAX_COMMENT_DEPTH,
+        replyTxId: depth === 1 ? '0' : depth === 2 ? replyRootTxId : replyRootChildTxId || op.target,
+        replyRootTxId, replyRootChildTxId, commentCount: 0,
+        confirmation: 'confirmed', proof: 'valid'
+      };
+    }
     return event;
   }
   function acceptOperation(value, op, indexed = true) {
@@ -170,7 +296,7 @@
     const data = loadEvents(value);
     const prior = data.events.find(event => event.id === original.id || event.txid === original.txid);
     if (prior && (prior.id !== original.id || prior.txid !== original.txid)) throw Error('socialConflict');
-    const event = prior ? {...prior, indexed: prior.indexed || indexed} : eventFor(original, indexed);
+    const event = prior ? {...prior, indexed: prior.indexed || indexed} : eventFor(original, indexed, data.events);
     const next = saveEvent(value, event);
     const operation = {...original, phase: event.indexed ? 'published' : 'indexing'};
     saveOperation(value, operation);
@@ -214,7 +340,7 @@
     }
   }
 
-  const api = {eventKey, operationKey, loadEvents, saveEvent, loadOperations, saveOperation, pending, state, counts, replies, reposts, streamEntries, beginOperation, submitOperation, acceptOperation, cancelOperation, failOperation, queryOperation, reset};
+  const api = {MAX_COMMENT_DEPTH, eventKey, operationKey, loadEvents, saveEvent, loadOperations, saveOperation, pending, state, counts, replies, reposts, streamEntries, normalizeReplyRecord, replyContext, canReply, commentTree, commentCount, validRecord, eventFor, beginOperation, submitOperation, acceptOperation, cancelOperation, failOperation, queryOperation, reset};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordSocialModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

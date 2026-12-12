@@ -189,6 +189,7 @@
 
 .homepage-work-tags{margin-top:var(--s2-spacing-100);}
 .homepage-work-tags .content-tag-chips{flex-wrap:wrap}
+.homepage-comments-toggle{justify-self:start;min-height:44px}
 .social-action-bar {margin-top:var(--s2-spacing-200);}
 .social-action-buttons {gap:var(--s2-spacing-100) !important;}
 .social-action-bar-compact {margin-top:var(--s2-spacing-100);}

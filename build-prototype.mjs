@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {build,transform} from 'esbuild';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
-const pages=['components','content-editor','content-publication','content-reader','content-tags','media-library','content','artifact-compose','artifact-components','artifact-operations','artifact-transfer','artifact-detail','artifact-find','artifact','homepage','social-actions','button-matrix','app'].map(x=>x+'.jsx');
+const pages=['components','content-editor','content-publication','content-reader','content-tags','media-library','content','artifact-compose','artifact-components','artifact-operations','artifact-transfer','artifact-detail','artifact-find','artifact','homepage','social-actions','comment-list','button-matrix','app'].map(x=>x+'.jsx');
 const models=['model.js','content-model.js','media-model.js','artifact-model.js','homepage-model.js','social-actions-model.js','copy.js'];
 const css=['_ds/react-spectrum-s2/tokens/semantic.css','ownword-tokens.css','app.css','content.css','artifact.css','welcome.css','homepage.css','official-layout.css'];
 const tokens='_ds/react-spectrum-s2/tokens/s2-tokens.css';

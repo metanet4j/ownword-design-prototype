@@ -28,12 +28,13 @@ function MarkdownBody(props) {
   if (state === 'ready') return <ReadyMarkdownBody {...props}/>;
   return <div className="markdown-body" data-markdown-load={state}>{state === 'loading' ? <LoadingMark small label={props.t('readerLoading')}/> : <><p role="alert">{props.t('readerLoadFailed')}</p><Button data-action="reader-load-retry" onClick={() => setAttempt(value => value + 1)}>{props.t('retry')}</Button></>}</div>;
 }
-function ReadyMarkdownBody({source, t,media=false,mediaMap}) {
+function ReadyMarkdownBody({source, t,media=false,mediaMap,demoteHeadings=false}) {
   const resolvedSource=React.useMemo(()=>media&&mediaMap?source.replace(/https:\/\/media\.ownword\.example\/([0-9a-f]{64})/gi,(match,txid)=>mediaMap[txid]||match):source,[source,media,mediaMap]);
   const result = React.useMemo(() => OwnwordEditorTools.renderMarkdown(resolvedSource,{media}), [resolvedSource,media]);
+  const html=React.useMemo(()=>demoteHeadings?result.html.replace(/<h1(\s[^>]*)?>/g,'<h3$1>').replace(/<\/h1>/g,'</h3>').replace(/<h2(\s[^>]*)?>/g,'<h4$1>').replace(/<\/h2>/g,'</h4>'):result.html,[result.html,demoteHeadings]);
   const [failedMedia,setFailedMedia]=React.useState(false);
   React.useEffect(()=>setFailedMedia(false),[source]);
-  return <><div className="markdown-body" onErrorCapture={event=>{if(event.target.tagName==='IMG')setFailedMedia(true);}} ref={node=>node?.querySelector("h1")?.setAttribute("tabindex","-1")} dangerouslySetInnerHTML={{__html: result.html}}></div>{failedMedia&&<p className="content-syntax-note" role="alert" data-reader-media-error>{t('readerMediaFailed')}</p>}{result.unsupported && <p className="content-syntax-note">{t('markdownUnsupported')}</p>}</>;
+  return <><div className="markdown-body" onErrorCapture={event=>{if(event.target.tagName==='IMG')setFailedMedia(true);}} ref={node=>node?.querySelector("h1,h2,h3")?.setAttribute("tabindex","-1")} dangerouslySetInnerHTML={{__html: html}}></div>{failedMedia&&<p className="content-syntax-note" role="alert" data-reader-media-error>{t('readerMediaFailed')}</p>}{result.unsupported && <p className="content-syntax-note">{t('markdownUnsupported')}</p>}</>;
 }
 let editorLoading;
 function loadEditor() {

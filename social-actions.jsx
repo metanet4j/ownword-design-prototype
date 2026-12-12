@@ -210,6 +210,7 @@ function socialTargetId(record) {
 }
 
 function socialTargetTitle(record, label) {
+  if (record?.replyTo) return label('socialReply');
   return record?.title || OwnwordContentModel.title(record?.content || '') || label('socialUntitled');
 }
 
@@ -375,29 +376,8 @@ function ReplyContextLine({ record, h, t, locale }) {
   return <p className="social-reply-context" data-social-reply-context>{label('socialReplyingTo').replace('{name}', name)}</p>;
 }
 
-function RepliesSection({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent }) {
-  const label = key => socialText(locale, h, t, key);
-  const M = OwnwordSocialModel;
-  const target = socialTargetId(record);
-  const failed = !!social.data.readFailure;
-  const replies = failed ? [] : M.replies(social.data.events || [], target).map(event => event.record).filter(Boolean);
-  const count = failed ? '—' : M.counts(social.data.events || [], target)?.replyCount ?? replies.length;
-  return <section className="social-replies" data-social-replies={target} aria-busy={failed ? 'true' : undefined} style={{ display: 'grid', gap: 'var(--s2-spacing-300)', marginTop: 'var(--s2-spacing-400)' }}>
-    <h2>{label('socialReplies')} <span className="social-reply-count" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span></h2>
-    {failed ? <div role="alert" data-social-replies-state="error"><p>{label('socialReadFailure')}</p><Button data-social-replies-action="retry" onClick={() => social.reload()}>{label('socialRetry')}</Button></div> : replies.length === 0 ? <p className="social-replies-empty" data-social-replies-state="empty">{label('socialNoReplies')}</p> : <div className="social-reply-list">
-      {replies.map(reply => {
-        const when = socialDate(reply.publishedAt || reply.createdAt, locale);
-        return <article key={reply.id || reply.txid} className="social-reply" data-social-reply={reply.id || reply.txid} style={{ borderTop: '1px solid var(--s2d-border)', paddingTop: 'var(--s2-spacing-200)' }}>
-          <div className="social-reply-byline" style={{ display: 'flex', alignItems: 'center', gap: 'var(--s2-spacing-100)', flexWrap: 'wrap' }}>
-            <Portrait profile={reply.author || {}}/>
-            <strong>{socialAuthorName(reply, label)}</strong>
-            {when && <time dateTime={reply.publishedAt || reply.createdAt}>{when}</time>}
-          </div>
-          <MarkdownBody source={reply.content || ''} t={t} media/>
-        </article>;
-      })}
-    </div>}
-  </section>;
+function RepliesSection(props) {
+  return <CommentList {...props}/>;
 }
 
 function RepostStreamCard({ event, target, h, t, locale }) {
@@ -419,7 +399,7 @@ function RepostStreamCard({ event, target, h, t, locale }) {
   </article>;
 }
 
-function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false }) {
+function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false, replyOnly = false }) {
   const label = key => socialText(locale, h, t, key);
   const M = OwnwordSocialModel;
   const target = socialTargetId(record);
@@ -660,11 +640,9 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
   }
 
   const alertMessages = ['socialFailed', 'socialUnknown', 'socialStillUnknown', 'socialNotReceived', 'socialStorage', 'socialCancelStorage', 'socialReadFailure', 'socialOperationsError', 'socialIdentityChanged', 'socialReviewExpired', 'socialPending', 'socialSignatureMismatch', 'socialReplyEmpty', 'socialTargetMissing'];
-  return <div className={'social-action-bar' + (compact ? ' social-action-bar-compact' : '')} data-social-target={target} style={{ display: 'grid', gap: 'var(--s2-spacing-100)' }}>
-    <div className="social-action-buttons" role="group" aria-label={label('socialAction')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--s2-spacing-100)' }}>
-      {actionButton(state.liked ? 'unlike' : 'like', 'like', label(state.liked ? 'socialUnlike' : 'socialLike'), likeCount, !!state.liked)}
-      {actionButton('reply', 'reply', label('socialReply'), replyCount)}
-      {actionButton('repost', 'repost', label(state.reposted ? 'socialRepostedState' : 'socialRepost'), repostCount, !!state.reposted)}
+  return <div className={'social-action-bar'+(compact?' social-action-bar-compact':'')+(replyOnly?' social-action-bar-reply-only':'')} data-social-target={target} style={{ display: 'grid', gap: 'var(--s2-spacing-100)' }}>
+    <div className="social-action-buttons" role="group" aria-label={label(replyOnly?'socialReply':'socialAction')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--s2-spacing-100)' }}>
+      {replyOnly?actionButton('reply','reply',label('socialReply'),replyCount):<>{actionButton(state.liked?'unlike':'like','like',label(state.liked?'socialUnlike':'socialLike'),likeCount,!!state.liked)}{actionButton('reply','reply',label('socialReply'),replyCount)}{actionButton('repost','repost',label(state.reposted?'socialRepostedState':'socialRepost'),repostCount,!!state.reposted)}</>}
     </div>
     {waiting && <p className="hint" role="status" style={{ margin: 0 }}>{label(connected ? 'socialCompleteIdentity' : 'socialConnectWallet')}</p>}
     {social.data.readFailure && <div role="alert" data-social-error="events"><p style={{ margin: 0 }}>{label('socialReadFailure')}</p><Button data-social-action="retry-events" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
