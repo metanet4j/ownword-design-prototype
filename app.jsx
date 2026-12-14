@@ -278,16 +278,17 @@ function App() {
       {state.page === 'identity' && <section className="identity-page">
         <header className="identity-hero">
           <div className="identity-hero-main">
-            <p className="eyebrow identity-eyebrow">{t('myIdentity')}</p>
+            <h1 className="task-title identity-title" tabIndex="-1">{t('myIdentity')}</h1>
             <a className="identity-link" data-action="public" href={'#/identity/' + encodeURIComponent(bapId)} aria-label={t('viewPublicIdentity')} onClick={event => {event.preventDefault(); openArtifacts('identity-view', bapId);}}>
               <div className="identity-portrait" aria-hidden="true"><Portrait profile={state.profile} large/></div>
               <div className="identity-link-copy">
-                <h1 className="identity-name" tabIndex="-1"><span className="identity-name-text">{state.profile.name||t('complete')}</span><span className="identity-chevron" aria-hidden="true"><UiIcon name="ChevronRight"/></span></h1>
+                <span className="identity-name"><span className="identity-name-text">{state.profile.name||t('complete')}</span></span>
                 <div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div>
               </div>
             </a>
           </div>
           <div className="identity-hero-actions">
+            <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-public-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="public-view" aria-label={t('viewPublicIdentity')} onClick={()=>openArtifacts('identity-view', bapId)}><UiIcon name="OpenIn"/></Button><S2.Tooltip>{t('viewPublicIdentity')}</S2.Tooltip></S2.TooltipTrigger>
             <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-security-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="identity-security" aria-label={t('identitySecurity')} onClick={()=>dispatch({type:'GO',page:'security'})}><UiIcon name="Key"/></Button><S2.Tooltip>{t('identitySecurity')}</S2.Tooltip></S2.TooltipTrigger>
             <Button variant="quiet" className="btn-soft" UNSAFE_style={{minHeight:44}} data-action="edit" onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/>{t('editProfile')}</Button>
           </div>
@@ -297,7 +298,7 @@ function App() {
             <section className="profile-detail" aria-labelledby="identity-bio-heading"><h2 id="identity-bio-heading" className="sr-only">{t('bio')}</h2><p className="bio">{state.profile.bio||t('noBio')}</p></section>
           </section>
           <section className="identity-identifiers" aria-label={t('identityIdentifiers')}>
-            <Identifier compact id={bapId} t={t} failCopy={failCopy}/>
+            <Identifier id={bapId} t={t} failCopy={failCopy}/>
             <ArtifactSummary data={artifactStore.settings.list==='empty'?{...artifactStore.data,assets:[],bindings:[]}:artifactStore.data} bapId={bapId} t={t} onManage={()=>openArtifacts()} onOpen={id=>openArtifacts('artifact',id)}/>
           </section>
         </div>

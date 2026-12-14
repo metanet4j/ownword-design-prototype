@@ -441,7 +441,8 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-profile .profile-detail h3{font-size:var(--s2-font-size-75);font-weight:500;color:var(--s2d-text-muted);}
 .identity-profile .bio{font-size:var(--ownword-font-body);line-height:1.5;max-width:640px;}
 .identity-identifiers{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border-radius:var(--s2d-radius);background:var(--s2d-layer);padding:var(--s2-spacing-300);gap:var(--s2-spacing-300);}
-.identity-identifiers>.identifier{border:0;padding:0;margin:0;min-width:0;align-content:start;}
+.identity-identifiers{align-items:start;}
+.identity-identifiers>.identifier{border:0;padding:0;margin:0;min-width:0;align-content:start;align-items:start;}
 .identity-identifiers .identifier-value{align-items:center;gap:var(--s2-spacing-100);}
 .identity-identifiers .identifier-value code{font-size:min(var(--s2-font-size-100),14px);white-space:normal;overflow-wrap:anywhere;}
 .page-identity .identity-identifiers{background:transparent;border-block:1px solid var(--s2d-border);border-radius:0;padding-inline:0;}
@@ -452,9 +453,9 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 
 /* R08 identity hero: the person's name is the page H1; avatar + name form one link to the public profile. */
 .identity-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200);}
-.identity-hero-main{min-width:0;display:grid;gap:var(--s2-spacing-50);}
-.identity-eyebrow{margin:0;}
-.identity-link{display:inline-flex;align-items:center;gap:var(--s2-spacing-200);width:max-content;max-width:100%;margin:-8px;padding:8px;border-radius:var(--s2d-radius-xl);color:inherit;text-decoration:none;transition:background-color .12s ease;}
+.identity-hero-main{min-width:0;flex:1 1 auto;display:grid;gap:var(--s2-spacing-100);justify-items:start;}
+.identity-title{margin:0;}
+.identity-link{display:inline-flex;align-items:center;gap:var(--s2-spacing-200);max-width:100%;margin:-8px;padding:8px;border-radius:var(--s2d-radius-xl);color:inherit;text-decoration:none;transition:background-color .12s ease;}
 .identity-link:hover{background:var(--s2-gray-75);}
 .identity-link:hover .identity-portrait .portrait{box-shadow:0 0 0 2px var(--s2d-accent);}
 .identity-link:focus-visible{outline:2px solid var(--s2d-accent);outline-offset:2px;}
@@ -464,8 +465,6 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-link-copy{min-width:0;display:grid;gap:var(--s2-spacing-50);}
 .identity-name{display:flex;align-items:center;gap:var(--s2-spacing-100);margin:0;font-family:var(--s2d-font-family);font-size:20px;font-weight:500;line-height:1.3;letter-spacing:0;overflow-wrap:anywhere;color:var(--s2d-text);}
 .identity-name-text{white-space:normal;overflow-wrap:anywhere;}
-.identity-chevron{display:inline-flex;flex:none;color:var(--s2d-text-muted);}
-.identity-chevron svg{width:18px;height:18px;fill:currentColor;}
 .identity-hero-actions{display:flex;align-items:center;gap:var(--s2-spacing-100);flex:none;}
 .identity-page .identity-layout{margin-top:var(--s2-spacing-500);}
 .identity-page .identity-profile{padding:0 0 var(--s2-spacing-400);}

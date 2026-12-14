@@ -85,6 +85,7 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
   >
     <style>{`
       .comment-list{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:var(--s2-spacing-400);padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);color:var(--s2d-content-neutral);}
+      .comment-list:not(.comment-list-compact){max-width:min(760px,100%);margin-inline:auto;}
       .comment-list *,.comment-list *::before,.comment-list *::after{box-sizing:border-box;}
       .comment-list-heading{display:flex;align-items:baseline;gap:var(--s2-spacing-100);min-width:0;margin:0 0 var(--s2-spacing-300);}
       .comment-list-heading h2{margin:0;overflow-wrap:anywhere;}
