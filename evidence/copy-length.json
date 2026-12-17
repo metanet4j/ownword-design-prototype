@@ -3,7 +3,7 @@
     "en": 100,
     "zh": 40
   },
-  "longCount": 29,
+  "longCount": 32,
   "longest": [
     {
       "key": "artifactSubmissionMeaning",
@@ -20,18 +20,18 @@
       "zhLength": 66
     },
     {
-      "key": "artifactTransferImpact",
-      "en": "The current association will be rechecked and kept in history if it is no longer valid. Identity, content and relationships stay with you. The recipient is not automatically associated.",
-      "zh": "当前关联将重新核实；不再有效时保留为历史。身份、内容与关系仍属于你，接收者不会自动建立关联。",
+      "key": "artifactSignatureScope",
+      "en": "Every transaction requires a BAP identity signature. Transfers also require the owner spending signature. This prototype uses sample verification and does not create a real transaction.",
+      "zh": "每笔交易都必须有 BAP 身份签名；转移还须具备 owner 花费签名。本原型使用样例验证，不产生真实交易。",
       "enLength": 185,
-      "zhLength": 46
+      "zhLength": 54
     },
     {
       "key": "artifactImpact-transfer",
-      "en": "Transfer the NFT to the full recipient address below. Ownership and association will be checked after acceptance. Identity, content and relationships stay with the original BAP ID.",
-      "zh": "将 NFT 转给下方完整接收地址。接收后核实所有权与关联；Identity、内容和关系保留在原 BAP ID。",
-      "enLength": 180,
-      "zhLength": 55
+      "en": "The recipient BAP becomes the owner immediately after acceptance. The previous Current association becomes historical, and the recipient is not automatically associated.",
+      "zh": "交易接受后，接收 BAP 立即成为 owner。原 Current 关联转入历史，接收方不会自动建立关联。",
+      "enLength": 169,
+      "zhLength": 53
     },
     {
       "key": "readerMissingBody",
@@ -48,13 +48,6 @@
       "zhLength": 38
     },
     {
-      "key": "artifactTransferVerified",
-      "en": "Ownership verified. The original association, if no longer valid, is preserved in history. No recipient identity was automatically associated.",
-      "zh": "所有权已核实。原关联不再有效时已转入历史，未自动关联接收者身份。",
-      "enLength": 142,
-      "zhLength": 32
-    },
-    {
       "key": "artifactHistoricalKey",
       "en": "Historical signature: verified with the identity key effective when this transaction was signed. Later key rotation does not invalidate it.",
       "zh": "历史签名：按签名发生时有效的身份密钥验证。后续密钥轮换不使历史签名失效。",
@@ -67,6 +60,13 @@
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactTransferEffect",
+      "en": "Ownership is updated. The previous Current association is now historical; the recipient must bind the Artifact again to make it Current.",
+      "zh": "归属已更新。原 Current 关联已转入历史；接收方需重新 BIND 才能设为 Current。",
+      "enLength": 136,
+      "zhLength": 49
     },
     {
       "key": "writerBody-unavailable",
@@ -83,6 +83,13 @@
       "zhLength": 47
     },
     {
+      "key": "BAP_SIGNATURE_REQUIRED",
+      "en": "BAP_SIGNATURE_REQUIRED: A BAP identity signature is required in addition to the owner spending signature. Nothing was submitted.",
+      "zh": "BAP_SIGNATURE_REQUIRED：除 owner 花费签名外，还必须提供 BAP 身份签名。未提交交易。",
+      "enLength": 128,
+      "zhLength": 58
+    },
+    {
       "key": "publishUnknownBody",
       "en": "This operation may have been received. Check its result before publishing again; the original text and identity are retained.",
       "zh": "本次操作可能已被接收。请先查询结果，再决定是否重新发布；原始正文与作者已保留。",
@@ -95,6 +102,13 @@
       "zh": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
       "enLength": 123,
       "zhLength": 30
+    },
+    {
+      "key": "artifactTransferImpact",
+      "en": "The recipient BAP becomes the owner. The previous Current association becomes historical; the recipient must bind again.",
+      "zh": "接收 BAP 成为 owner，原 Current 关联转入历史；接收方需重新 BIND。",
+      "enLength": 120,
+      "zhLength": 45
     },
     {
       "key": "rotationHistory",
@@ -125,25 +139,11 @@
       "zhLength": 26
     },
     {
-      "key": "editorVisualHint",
-      "en": "Edit directly in the text. Visual changes update Markdown formatting; use Source to preserve its exact syntax.",
-      "zh": "直接编辑正文。可视化修改会更新 Markdown 排版；需要保留原始写法时使用源码。",
-      "enLength": 110,
-      "zhLength": 42
-    },
-    {
-      "key": "artifactRemoveImpact",
-      "en": "Only the current association ends. The Artifact, BAP Identity, association history and Proof remain available.",
-      "zh": "本次只结束当前关联。Artifact、BAP Identity、关联历史与 Proof 均保留。",
-      "enLength": 110,
-      "zhLength": 48
-    },
-    {
-      "key": "draftReadFailed",
-      "en": "Saved drafts could not be read. Existing storage has not been replaced. Try again when storage is available.",
-      "zh": "无法读取已保存的草稿，原有存储未被覆盖。请在存储恢复后重试。",
-      "enLength": 108,
-      "zhLength": 30
+      "key": "artifactSelectBody",
+      "en": "Choose an Artifact owned by this BAP. Your Current association changes only after the new association succeeds.",
+      "zh": "选择此 BAP 拥有的 Artifact。新关联成功后，才替换 Current。",
+      "enLength": 111,
+      "zhLength": 40
     }
   ],
   "long": [
@@ -162,18 +162,18 @@
       "zhLength": 66
     },
     {
-      "key": "artifactTransferImpact",
-      "en": "The current association will be rechecked and kept in history if it is no longer valid. Identity, content and relationships stay with you. The recipient is not automatically associated.",
-      "zh": "当前关联将重新核实；不再有效时保留为历史。身份、内容与关系仍属于你，接收者不会自动建立关联。",
+      "key": "artifactSignatureScope",
+      "en": "Every transaction requires a BAP identity signature. Transfers also require the owner spending signature. This prototype uses sample verification and does not create a real transaction.",
+      "zh": "每笔交易都必须有 BAP 身份签名；转移还须具备 owner 花费签名。本原型使用样例验证，不产生真实交易。",
       "enLength": 185,
-      "zhLength": 46
+      "zhLength": 54
     },
     {
       "key": "artifactImpact-transfer",
-      "en": "Transfer the NFT to the full recipient address below. Ownership and association will be checked after acceptance. Identity, content and relationships stay with the original BAP ID.",
-      "zh": "将 NFT 转给下方完整接收地址。接收后核实所有权与关联；Identity、内容和关系保留在原 BAP ID。",
-      "enLength": 180,
-      "zhLength": 55
+      "en": "The recipient BAP becomes the owner immediately after acceptance. The previous Current association becomes historical, and the recipient is not automatically associated.",
+      "zh": "交易接受后，接收 BAP 立即成为 owner。原 Current 关联转入历史，接收方不会自动建立关联。",
+      "enLength": 169,
+      "zhLength": 53
     },
     {
       "key": "readerMissingBody",
@@ -190,13 +190,6 @@
       "zhLength": 38
     },
     {
-      "key": "artifactTransferVerified",
-      "en": "Ownership verified. The original association, if no longer valid, is preserved in history. No recipient identity was automatically associated.",
-      "zh": "所有权已核实。原关联不再有效时已转入历史，未自动关联接收者身份。",
-      "enLength": 142,
-      "zhLength": 32
-    },
-    {
       "key": "artifactHistoricalKey",
       "en": "Historical signature: verified with the identity key effective when this transaction was signed. Later key rotation does not invalidate it.",
       "zh": "历史签名：按签名发生时有效的身份密钥验证。后续密钥轮换不使历史签名失效。",
@@ -209,6 +202,13 @@
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactTransferEffect",
+      "en": "Ownership is updated. The previous Current association is now historical; the recipient must bind the Artifact again to make it Current.",
+      "zh": "归属已更新。原 Current 关联已转入历史；接收方需重新 BIND 才能设为 Current。",
+      "enLength": 136,
+      "zhLength": 49
     },
     {
       "key": "writerBody-unavailable",
@@ -225,6 +225,13 @@
       "zhLength": 47
     },
     {
+      "key": "BAP_SIGNATURE_REQUIRED",
+      "en": "BAP_SIGNATURE_REQUIRED: A BAP identity signature is required in addition to the owner spending signature. Nothing was submitted.",
+      "zh": "BAP_SIGNATURE_REQUIRED：除 owner 花费签名外，还必须提供 BAP 身份签名。未提交交易。",
+      "enLength": 128,
+      "zhLength": 58
+    },
+    {
       "key": "publishUnknownBody",
       "en": "This operation may have been received. Check its result before publishing again; the original text and identity are retained.",
       "zh": "本次操作可能已被接收。请先查询结果，再决定是否重新发布；原始正文与作者已保留。",
@@ -237,6 +244,13 @@
       "zh": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
       "enLength": 123,
       "zhLength": 30
+    },
+    {
+      "key": "artifactTransferImpact",
+      "en": "The recipient BAP becomes the owner. The previous Current association becomes historical; the recipient must bind again.",
+      "zh": "接收 BAP 成为 owner，原 Current 关联转入历史；接收方需重新 BIND。",
+      "enLength": 120,
+      "zhLength": 45
     },
     {
       "key": "rotationHistory",
@@ -267,6 +281,13 @@
       "zhLength": 26
     },
     {
+      "key": "artifactSelectBody",
+      "en": "Choose an Artifact owned by this BAP. Your Current association changes only after the new association succeeds.",
+      "zh": "选择此 BAP 拥有的 Artifact。新关联成功后，才替换 Current。",
+      "enLength": 111,
+      "zhLength": 40
+    },
+    {
       "key": "editorVisualHint",
       "en": "Edit directly in the text. Visual changes update Markdown formatting; use Source to preserve its exact syntax.",
       "zh": "直接编辑正文。可视化修改会更新 Markdown 排版；需要保留原始写法时使用源码。",
@@ -288,13 +309,6 @@
       "zhLength": 30
     },
     {
-      "key": "artifactDefaultBinding",
-      "en": "Create first, then review the association separately. Number status does not affect association eligibility.",
-      "zh": "先创建，再单独核对关联。编号状态不影响关联资格。",
-      "enLength": 108,
-      "zhLength": 24
-    },
-    {
       "key": "artifactImpact-remove",
       "en": "This changes only the association. It does not destroy the NFT, delete your Identity or transfer the asset.",
       "zh": "只改变关联，不销毁 NFT，不删除 Identity，也不转移资产。",
@@ -309,18 +323,11 @@
       "zhLength": 32
     },
     {
-      "key": "artifactSelectBody",
-      "en": "Choose an Artifact you control. Your current association changes only after the new association succeeds.",
-      "zh": "选择当前钱包可控制的 Artifact。新关联成功后，才替换当前铭文编号。",
-      "enLength": 105,
-      "zhLength": 37
-    },
-    {
-      "key": "artifactTransferIntro",
-      "en": "Send this Artifact to a wallet address. BAP Identity, content and relationships do not transfer with it.",
-      "zh": "将此 Artifact 转给钱包地址。BAP Identity、内容和关系不随资产转移。",
-      "enLength": 104,
-      "zhLength": 44
+      "key": "BAP_ADDRESS_UNAVAILABLE",
+      "en": "BAP_ADDRESS_UNAVAILABLE: This BAP has no signable Artifact address. Choose another BAP or try again later.",
+      "zh": "BAP_ADDRESS_UNAVAILABLE：此 BAP 没有可签名的 Artifact 地址。请选择其他 BAP 或稍后重试。",
+      "enLength": 106,
+      "zhLength": 65
     },
     {
       "key": "artifactLocalScope",
@@ -342,6 +349,20 @@
       "zh": "正文或身份已变化，或本次确认已失效。请回到草稿重新检查发布。",
       "enLength": 101,
       "zhLength": 30
+    },
+    {
+      "key": "artifactTransferIntro",
+      "en": "Choose the BAP identity that will own this Artifact. OwnWord resolves its Artifact address.",
+      "zh": "选择接收此 Artifact 的 BAP 身份，OwnWord 会解析其 Artifact 地址。",
+      "enLength": 91,
+      "zhLength": 49
+    },
+    {
+      "key": "artifactCreatedOwner",
+      "en": "The creator BAP is the initial owner. This Artifact is not associated as Current yet.",
+      "zh": "创建者 BAP 是初始 owner。此 Artifact 尚未关联为 Current。",
+      "enLength": 85,
+      "zhLength": 43
     },
     {
       "key": "mediaLimit",

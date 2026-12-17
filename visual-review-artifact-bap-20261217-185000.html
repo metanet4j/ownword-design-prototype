@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnWord · Artifact BAP 归属与转移对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);line-height:1.7}
+  .wrap{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .hero,.card{border:1px solid var(--s2d-border);border-radius:16px;background:var(--s2d-layer-raised);padding:24px}
+  .hero{background:var(--s2-blue-100)}
+  .card{margin-top:16px;background:var(--s2d-background)}
+  h1{margin:0 0 8px;font-size:28px;line-height:1.3;letter-spacing:-.02em}
+  h2{margin:0 0 12px;font-size:20px;line-height:1.4}
+  h3{margin:16px 0 8px;font-size:16px}
+  p{margin:8px 0}.muted{color:var(--s2d-text-muted)}
+  .tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;background:var(--s2-blue-200);color:var(--s2-blue-1200);font-size:12px;font-weight:700}
+  .tag.ok{background:#e3f5ec;color:#05834e}.tag.warn{background:var(--s2-gray-100);color:var(--s2-gray-800)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  figure{margin:0;border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  figcaption{padding:8px 12px;border-bottom:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px}
+  figure img{display:block;width:100%;height:auto}
+  a{color:var(--s2-accent-color-900)}
+  code{font-family:var(--s2d-font-mono);font-size:13px;overflow-wrap:anywhere}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--s2d-border)}
+  th{color:var(--s2d-text-muted);font-size:12px}
+  .scroll{overflow-x:auto;max-width:100%}
+  .note{padding:16px;border-radius:12px;background:var(--s2-blue-100);color:var(--s2-blue-1200);font-size:14px;margin-top:16px}
+  @media(max-width:860px){.wrap{padding:20px 16px 64px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="muted">OwnWord 原型 · artifact-bap-prototype · v1.0.0-r7</p>
+    <h1>Artifact BAP 归属与转移已实现并验证</h1>
+    <p>归属改为 <code>ownerBapId</code>：CREATE 的创建者 BAP 是初始 owner；BIND 只选择 Current；TRANSFER 以接收 BAP 为目标，交易接受后立即更新归属并使旧 Current 失效。</p>
+    <p class="muted">改前基线：<code>10201c5 / v1.0.0-r6</code>。改后：当前工作区 <code>v1.0.0-r7</code>。方案页：<a href="design-proposal-artifact-bap-20261217-183000.html">design-proposal-artifact-bap-20261217-183000.html</a>。</p>
+    <p><span class="tag ok">已实现并验证</span> <span class="tag warn">待胡先生验收</span></p>
+    <p class="muted">审阅入口：<a href="http://127.0.0.1:4311/#/artifacts">当前原型 · My Artifacts</a> · <a href="http://127.0.0.1:4311/design-proposal-artifact-bap-20261217-183000.html">方案页</a></p>
+  </header>
+
+  <section class="card">
+    <h2>目标核验</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>编号</th><th>已确认目标</th><th>实际结果</th><th>证据</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>CREATE 显示创建者 BAP 为初始 owner，不自动 BIND</td><td>Review 与结果页显示 Initial owner BAP、Artifact created · not associated；提供独立 Continue to association</td><td>final-create-review / final-create-result</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A2</td><td>转移只选择接收 BAP，并显示解析出的 BAP Artifact 地址</td><td>S2 Picker 选择 North Studio；只读展示完整 BAP 与 signing 地址；无地址输入框</td><td>final-transfer-selected</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A3</td><td>Review 明确 BAP 身份签名与 owner 花费签名</td><td>Required signatures 同时列出两类签名；缺 BAP 签名显示 BAP_SIGNATURE_REQUIRED</td><td>final-transfer-review / error-signature-required</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A4</td><td>广播成功后直接显示已转移给接收 BAP</td><td>结果显示 Transferred to BAP、新 ownerBapId 与 current outpoint；无归属待确认或恢复卡</td><td>final-transfer-result</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A5</td><td>详情与库存展示 ownerBapId、outpoint 与 Current</td><td>库存卡显示 Owner BAP 与 Current outpoint；Current 概览显示归属与 outpoint；详情持有页显示 Current state、ownerBapId、outpoint 与链上控制地址</td><td>final-inventory / final-after-transfer-detail</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A6</td><td>BAP 无地址时阻止转移</td><td>选择接收 BAP 后立即显示 BAP_ADDRESS_UNAVAILABLE，不进入可签名状态</td><td>final-error-address-unavailable</td><td><span class="tag ok">通过</span></td></tr>
+        <tr><td>A7</td><td>en/zh 同步，build/check 通过，截图可复核</td><td>1011 个双语 key、13 个 Artifact 模型组通过；build/check exit 0；1440×1000 与 390×844 截图已保存</td><td>下方验证记录</td><td><span class="tag ok">通过</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>库存与详情：地址只表达链上控制</h2>
+    <div class="grid">
+      <figure><figcaption>改前 · v1.0.0-r6 · 地址归属</figcaption><img src="evidence/artifact-bap-prototype-20261217/before-inventory.png" alt="改前库存"></figure>
+      <figure><figcaption>改后 · v1.0.0-r7 · ownerBapId 与 Current</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-inventory.png" alt="改后库存"></figure>
+      <figure><figcaption>改前 · 持有页只展示 owner 地址</figcaption><img src="evidence/artifact-bap-prototype-20261217/before-ownership.png" alt="改前持有页"></figure>
+      <figure><figcaption>改后 · Owner BAP / Current outpoint / Current state</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-after-transfer-detail.png" alt="改后持有页"></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>创建：初始 owner 与 Current 分开</h2>
+    <div class="grid">
+      <figure><figcaption>CREATE Review · 创建者 BAP 是初始 owner</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-create-review.png" alt="创建 Review"></figure>
+      <figure><figcaption>CREATE 结果 · 已创建，未关联</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-create-result.png" alt="创建结果"></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>转移：BAP 选择、双签名与即时生效</h2>
+    <div class="grid">
+      <figure><figcaption>改前 · 输入接收地址</figcaption><img src="evidence/artifact-bap-prototype-20261217/before-transfer.png" alt="改前转移页"></figure>
+      <figure><figcaption>改后 · 选择接收 BAP，地址由 OwnWord 解析</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-transfer-selected.png" alt="改后转移页"></figure>
+      <figure><figcaption>TRANSFER Review · BAP 身份签名 + owner 花费签名</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-transfer-review.png" alt="转移 Review"></figure>
+      <figure><figcaption>TRANSFER 结果 · 已转移给接收 BAP</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-transfer-result.png" alt="转移结果"></figure>
+      <figure><figcaption>原 owner · 资产已不在库存，Current 失效</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-after-transfer-old-inventory.png" alt="原 owner 库存"></figure>
+      <figure><figcaption>接收 BAP · 资产进入库存，可独立 BIND</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-after-transfer-new-inventory.png" alt="接收 BAP 库存"></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>错误态与手机布局</h2>
+    <div class="grid">
+      <figure><figcaption>BAP_ADDRESS_UNAVAILABLE</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-error-address-unavailable.png" alt="地址不可用"></figure>
+      <figure><figcaption>BAP_SIGNATURE_REQUIRED</figcaption><img src="evidence/artifact-bap-prototype-20261217/error-signature-required.png" alt="缺少 BAP 签名"></figure>
+      <figure><figcaption>390×844 · 转移页无横向溢出</figcaption><img src="evidence/artifact-bap-prototype-20261217/final-transfer-mobile.png" alt="手机转移页"></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>操作验证与门禁</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>检查</th><th>命令 / 操作</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>基线</td><td><code>./init.sh baseline</code></td><td>exit 0；后端 9 / 54 / 484 run，前端 typecheck、lint、499 tests 通过（19 skip）</td></tr>
+        <tr><td>构建</td><td><code>npm run build</code></td><td>exit 0；官方 S2 1.6.0 运行时与 CSS 已打包</td></tr>
+        <tr><td>完整检查</td><td><code>npm run check</code></td><td>exit 0；146 模型断言、13 Artifact 模型组、1011 双语 key、组件边界通过</td></tr>
+        <tr><td>CREATE</td><td>连接 → 创建 → Review → 签名 → 批准</td><td>初始 ownerBapId 正确；未自动 BIND；结果页显示未关联</td></tr>
+        <tr><td>BIND</td><td>库存 → Review &amp; set current → 签名 → 批准</td><td>Current 更新；原 Current 转历史；ownerBapId 不变</td></tr>
+        <tr><td>TRANSFER</td><td>选择接收 BAP → Review → 双签名 → 批准</td><td>ownerBapId、owner 地址、outpoint 立即更新；旧 Current 失效；接收 BAP 库存可见</td></tr>
+        <tr><td>错误态</td><td>地址不可用 / 缺 BAP 身份签名</td><td>分别显示 BAP_ADDRESS_UNAVAILABLE / BAP_SIGNATURE_REQUIRED；未产生成功结果</td></tr>
+        <tr><td>手机</td><td>390×844 转移页</td><td><code>document.documentElement.scrollWidth &lt;= innerWidth</code> 为 true</td></tr>
+      </tbody>
+    </table></div>
+    <h3>未验证范围</h3>
+    <p class="muted">本轮是原型验证，未连接真实钱包、未产生真实链上交易；中文与深色主题未逐页截图复核；未运行全量浏览器回归。S2 绑定与官方包来源已由构建清单和检查脚本核实。</p>
+  </section>
+</main>
+</body>
+</html>
