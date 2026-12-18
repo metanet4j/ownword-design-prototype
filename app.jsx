@@ -95,11 +95,11 @@ function App() {
     window.addEventListener('hashchange',restoreHome);return()=>window.removeEventListener('hashchange',restoreHome);
   }, []);
   React.useEffect(() => {
-    const activate = () => {if (!OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});};
+    const activate = () => {if (!OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history|media)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});};
     activate(); window.addEventListener('hashchange', activate);
     return () => window.removeEventListener('hashchange', activate);
   }, []);
-  React.useEffect(() => {if (!state.busy && !OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});}, [state.busy, state.wallet, state.published]);
+  React.useEffect(() => {if (!state.busy && !OwnwordHomepageModel.publicRoute(location.hash) && /^#\/(content|write|review|publish|read|history|media)(\/|$)/.test(location.hash)) dispatch({type: 'GO', page: 'content'});}, [state.busy, state.wallet, state.published]);
   React.useEffect(() => {
     const activate = () => {if (/^#\/(artifacts|artifact(?:-[a-z]+)?|find|identity-view)(\/|$)/.test(location.hash)) dispatch({type:'GO',page:'artifacts'});};
     activate();window.addEventListener('hashchange',activate);return()=>window.removeEventListener('hashchange',activate);
@@ -239,7 +239,7 @@ function App() {
     </div></header>}
     {state.page==='welcome'&&<Dome label={t('domeLabel')} />}
     <main id="main" data-screen-label={state.page} data-modal={state.modal || ""} data-busy={state.busy || ""} data-incomplete={state.incomplete ? "true" : "false"} tabIndex="-1" onPointerDown={pulseHero}>
-      <HomepageWorkspace resumeIntent={homepageResume} onResumeConsumed={()=>setHomepageResume(null)} connectionCancelled={state.notice==='connectCancelled'} onAccountEvent={action=>{setHomepageSettings(s=>({...s,relationshipAccount:'none'}));if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={intent=>{pendingHomepageTarget.current=intent;navigate('setup');}} artifactData={artifactStore.data} active={state.page==='homepage'||state.page!=='welcome'&&OwnwordHomepageModel.publicRoute(location.hash)} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile,transaction:state.transaction}:null} locale={locale} t={t} settings={homepageSettings} setSettings={setHomepageSettings} failCopy={failCopy}/>
+      <HomepageWorkspace resumeIntent={homepageResume} onResumeConsumed={()=>setHomepageResume(null)} connectionCancelled={state.notice==='connectCancelled'} onAccountEvent={action=>{setHomepageSettings(s=>({...s,relationshipAccount:'none',socialAccount:'none'}));if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={intent=>{pendingHomepageTarget.current=intent;navigate('setup');}} artifactData={artifactStore.data} active={state.page==='homepage'||state.page!=='welcome'&&OwnwordHomepageModel.publicRoute(location.hash)} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile,transaction:state.transaction}:null} locale={locale} t={t} settings={homepageSettings} setSettings={setHomepageSettings} failCopy={failCopy}/>
       <ArtifactWorkspace resolveIdentity={id=>OwnwordModel.resolveIdentity(id,state.published?{bapId,profile:state.profile,transaction:state.transaction}:null)} onAccountEvent={action=>{if(action==='switch')switchAccount(true);else disconnect(true);}} connected={state.wallet} ref={artifactRef} active={state.page==='artifacts'} identity={state.wallet&&state.published&&!state.incomplete?{bapId,profile:state.profile}:null} locale={locale} t={t} store={artifactStore} onConnect={()=>dispatch({type:'CONNECT'})} onIdentity={()=>navigate(state.wallet?(state.published&&!state.incomplete?'identity':'setup'):'welcome')} failCopy={failCopy}/>
       <ContentWorkspace connected={state.wallet} published={state.published} resolving={state.busy==='resolving'} onAccountEvent={action=>{setContentSettings(s=>({...s,account:"none"}));if(action==="switch")switchAccount(true);else disconnect(true);}} failCopy={failCopy} ref={contentRef} active={state.page === 'content' && markdownState === 'ready'} identity={state.wallet && state.published && !state.incomplete ? {bapId, profile: state.profile} : null} locale={locale} t={t} settings={contentSettings} setSettings={setContentSettings} onConnect={() => dispatch({type: 'CONNECT'})} onIdentity={() => navigate(state.wallet ? (state.published && !state.incomplete ? 'identity' : 'setup') : 'welcome')} />
       {state.page === 'content' && markdownState !== 'ready' && <section className="content-gate" data-content-load={markdownState}><h1 className="task-title" tabIndex="-1">{t('myContent')}</h1>{markdownState === 'error' ? <><p role="alert">{t('readerLoadFailed')}</p><Button data-action="reader-load-retry" onClick={() => setMarkdownAttempt(value => value + 1)}>{t('retry')}</Button></> : <LoadingMark small label={t('readerLoading')}/>}</section>}
@@ -278,16 +278,17 @@ function App() {
       {state.page === 'identity' && <section className="identity-page">
         <header className="identity-hero">
           <div className="identity-hero-main">
-            <p className="eyebrow identity-eyebrow">{t('myIdentity')}</p>
+            <h1 className="task-title identity-title" tabIndex="-1">{t('myIdentity')}</h1>
             <a className="identity-link" data-action="public" href={'#/identity/' + encodeURIComponent(bapId)} aria-label={t('viewPublicIdentity')} onClick={event => {event.preventDefault(); openArtifacts('identity-view', bapId);}}>
               <div className="identity-portrait" aria-hidden="true"><Portrait profile={state.profile} large/></div>
               <div className="identity-link-copy">
-                <h1 className="identity-name" tabIndex="-1"><span className="identity-name-text">{state.profile.name||t('complete')}</span><span className="identity-chevron" aria-hidden="true"><UiIcon name="ChevronRight"/></span></h1>
+                <span className="identity-name"><span className="identity-name-text">{state.profile.name||t('complete')}</span></span>
                 <div className="identity-meta"><span>{t(state.profile.type)}</span><S2.StatusLight variant="positive">{t('published')}</S2.StatusLight></div>
               </div>
             </a>
           </div>
           <div className="identity-hero-actions">
+            <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-public-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="public-view" aria-label={t('viewPublicIdentity')} onClick={()=>openArtifacts('identity-view', bapId)}><UiIcon name="OpenIn"/></Button><S2.Tooltip>{t('viewPublicIdentity')}</S2.Tooltip></S2.TooltipTrigger>
             <S2.TooltipTrigger><Button iconOnly variant="quiet" className="identity-security-icon" UNSAFE_style={{minWidth:44,minHeight:44,borderRadius:20}} data-action="identity-security" aria-label={t('identitySecurity')} onClick={()=>dispatch({type:'GO',page:'security'})}><UiIcon name="Key"/></Button><S2.Tooltip>{t('identitySecurity')}</S2.Tooltip></S2.TooltipTrigger>
             <Button variant="quiet" className="btn-soft" UNSAFE_style={{minHeight:44}} data-action="edit" onClick={()=>dispatch({type:'EDIT'})}><UiIcon name="Edit"/>{t('editProfile')}</Button>
           </div>
@@ -297,7 +298,7 @@ function App() {
             <section className="profile-detail" aria-labelledby="identity-bio-heading"><h2 id="identity-bio-heading" className="sr-only">{t('bio')}</h2><p className="bio">{state.profile.bio||t('noBio')}</p></section>
           </section>
           <section className="identity-identifiers" aria-label={t('identityIdentifiers')}>
-            <Identifier compact id={bapId} t={t} failCopy={failCopy}/>
+            <Identifier id={bapId} t={t} failCopy={failCopy}/>
             <ArtifactSummary data={artifactStore.settings.list==='empty'?{...artifactStore.data,assets:[],bindings:[]}:artifactStore.data} bapId={bapId} t={t} onManage={()=>openArtifacts()} onOpen={id=>openArtifacts('artifact',id)}/>
           </section>
         </div>
@@ -316,6 +317,7 @@ function App() {
       <p className="hint">{t('accountEventHint')}</p>
       <ArtifactSettings store={artifactStore} settings={artifactStore.settings} setSettings={artifactStore.setSettings} t={t}/>
       <HomepageSettings settings={homepageSettings} setSettings={setHomepageSettings} locale={locale}/>
+      <SocialSettings settings={homepageSettings} setSettings={setHomepageSettings} locale={locale} t={t}/>
       <ContentSettings settings={contentSettings} setSettings={setContentSettings} t={t} />
       <label className="check-row"><input type="checkbox" checked={failCopy} onChange={e => setFailCopy(e.target.checked)} />{t('failClipboard')}</label><div className="action-row">{state.wallet && <><Button onClick={resolveAgain}>{t('resolveAgain')}</Button><Button data-action="simulate-switch" onClick={() => switchAccount(true)}>{t('accountSwitch')}</Button><Button data-action="simulate-disconnect" onClick={() => disconnect(true)}>{t('disconnect')}</Button></>}<Button data-action="reset-session" onClick={resetSession}>{t('reset')}</Button></div></section>}
     {state.modal && <Modal context={state.modal === 'discard' || (state.modal === 'connect' && scenario === 'missing') ? 'OWNWORD' : t('walletAuthorization')} closeLabel={t('close')} titleKey={state.modal === 'connect' ? (scenario === 'missing' ? 'missingTitle' : 'connectTitle') : state.modal === 'discard' ? 'discardTitle' : state.modal === 'create' ? 'createTitle' : state.modal === 'rotate' ? 'rotationAuthorize' : 'saveTitle'} title={t(state.modal === 'connect' ? (scenario === 'missing' ? 'missingTitle' : 'connectTitle') : state.modal === 'discard' ? 'discardTitle' : state.modal === 'create' ? 'createTitle' : state.modal === 'rotate' ? 'rotationAuthorize' : 'saveTitle')} onCancel={() => dispatch({type: state.modal === 'discard' ? 'STAY' : 'CANCEL'})}>

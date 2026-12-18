@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0-r5",
+  "session": "review-fixes-20261212-r5-retest",
+  "summary": {"pass": 4, "fail": 0},
+  "items": [
+    {"name": "Editor Insert media preview naturalWidth>0", "status": "pass", "naturalWidth": 298, "naturalHeight": 332, "evidence": ["retest-08-editor-preview.json", "retest-09-editor-preview.png"]},
+    {"name": "Private reader image displays", "status": "pass", "naturalWidth": 298, "naturalHeight": 332, "evidence": ["retest-10-private-reader.json", "retest-11-private-reader.png"]},
+    {"name": "Media scoped axe 390/320", "status": "pass", "violations390": 0, "violations320": 0, "evidence": ["retest-12-media-region-390-axe.json", "retest-14-media-region-320-axe.json"]},
+    {"name": "Media deep-link full-page axe 390/320", "status": "pass", "violations390": 0, "violations320": 0, "evidence": ["retest-19-media-deeplink-390-axe.json", "retest-20-media-deeplink-320-axe.json"]}
+  ]
+}

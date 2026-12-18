@@ -2,14 +2,14 @@
 (function(root) {
   const I = typeof module !== 'undefined' ? require('./model.js') : root.OwnwordModel;
   const C = typeof module !== 'undefined' ? require('./content-model.js') : root.OwnwordContentModel;
-  const defaults = {profile:'normal',content:'normal',relationship:'normal',proof:'record'};
+  const defaults = {profile:'normal',content:'normal',relationship:'normal',proof:'record',socialOutcome:'success',socialQuery:'accepted',socialIndex:'normal',socialStorage:'normal',socialAccount:'none'};
   const additionalIds=['4','5','6','7'].map(value=>value.repeat(34));
   const additionalProfiles=[I.emptyProfile(),{name:'Eli Park',type:'Person',bio:'Field notes, photographs, and small discoveries.',image:''},{name:'Jules Morgan',type:'Person',bio:'Listening for the everyday.',image:''},{name:'Aster Library',type:'Organization',bio:'A shared collection of independent writing.',image:''}];
-  const publicRoute = hash => /^#\/(?:identity\/|content\/|share\/)/.test(hash);
+  const publicRoute = hash => /^#\/(?:identity\/|content\/|share\/|tag\/)/.test(hash);
   function parseRoute(hash) {
-    const match = /^#\/(identity|content|share)\/([^/?#]+)(?:\/(following|followers|history))?$/.exec(hash);
+    const match = /^#\/(identity|content|share|tag)\/([^/?#]+)(?:\/(following|followers|history))?$/.exec(hash);
     if (!match) return {kind:'invalid',id:''};
-    try {return {kind:match[1] === 'share' ? 'share' : match[1] === 'content' ? match[3]==='history'?'history':'content' : match[3] || 'identity',id:decodeURIComponent(match[2])};}
+    try {return {kind:match[1] === 'share' ? 'share' : match[1] === 'content' ? match[3]==='history'?'history':'content' : match[1] === 'tag' ? 'tag' : match[3] || 'identity',id:decodeURIComponent(match[2])};}
     catch {return {kind:'invalid',id:''};}
   }
   const validId = id => /^[1-9A-HJ-NP-Za-km-z]{20,64}$/.test(id);
@@ -33,7 +33,7 @@
       {...original,id:'private-draft',txid:'18'.repeat(32),status:'draft',content:'# Private notebook'}
     ].map(record=>record.mime?{source:'MDN CC0 media example',...record}:record);
   }
-  function records() {return [...C.load().records,...contentFixtures()];}
+  function records() {return [...C.load().records,...contentFixtures(),...(root.OwnwordMediaModel?.records?.(root.localStorage)||[])];}
   const kind = record => record.mime?.startsWith('image/')?'image':record.mime?.startsWith('video/')?'video':record.mime?.startsWith('audio/')?'audio':'blog';
   function stream(author,all=records()) {
     const groups=new Map();

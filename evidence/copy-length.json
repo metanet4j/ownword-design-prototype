@@ -3,8 +3,36 @@
     "en": 100,
     "zh": 40
   },
-  "longCount": 12,
+  "longCount": 32,
   "longest": [
+    {
+      "key": "artifactSubmissionMeaning",
+      "en": "The transaction was submitted to the network. This does not confirm inclusion in a block. The Inscription Number becomes stable after 6 confirmations of its inscription transaction; transfer confirmations are separate.",
+      "zh": "交易已提交到网络，尚不代表已写入区块。铭文编号在其交易达到 6 个确认后稳定；转移交易的确认数单独计算。",
+      "enLength": 218,
+      "zhLength": 52
+    },
+    {
+      "key": "artifactResetBody",
+      "en": "Clear v0.3.0 Artifact drafts, uploaded images, local assets, associations and operation records in this browser, then restore sample Artifacts. Earlier identity and content storage will be kept.",
+      "zh": "清除此浏览器中的 v0.3.0 Artifact 草稿、上传图片、本地资产、关联及操作记录，恢复样例资产。旧版身份与内容存储会保留。",
+      "enLength": 194,
+      "zhLength": 66
+    },
+    {
+      "key": "artifactSignatureScope",
+      "en": "Every transaction requires a BAP identity signature. Transfers also require the owner spending signature. This prototype uses sample verification and does not create a real transaction.",
+      "zh": "每笔交易都必须有 BAP 身份签名；转移还须具备 owner 花费签名。本原型使用样例验证，不产生真实交易。",
+      "enLength": 185,
+      "zhLength": 54
+    },
+    {
+      "key": "artifactImpact-transfer",
+      "en": "The recipient BAP becomes the owner immediately after acceptance. The previous Current association becomes historical, and the recipient is not automatically associated.",
+      "zh": "交易接受后，接收 BAP 立即成为 owner。原 Current 关联转入历史，接收方不会自动建立关联。",
+      "enLength": 169,
+      "zhLength": 53
+    },
     {
       "key": "readerMissingBody",
       "en": "This link may point to content created in another browser. Demo publications are stored only in the browser that created them. You can read a built-in sample instead.",
@@ -20,11 +48,25 @@
       "zhLength": 38
     },
     {
+      "key": "artifactHistoricalKey",
+      "en": "Historical signature: verified with the identity key effective when this transaction was signed. Later key rotation does not invalidate it.",
+      "zh": "历史签名：按签名发生时有效的身份密钥验证。后续密钥轮换不使历史签名失效。",
+      "enLength": 139,
+      "zhLength": 36
+    },
+    {
       "key": "readerLocalScope",
       "en": "Demo publication: built-in samples are shareable. New demo content can be reopened in this browser; it is not retrieved from a live chain.",
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactTransferEffect",
+      "en": "Ownership is updated. The previous Current association is now historical; the recipient must bind the Artifact again to make it Current.",
+      "zh": "归属已更新。原 Current 关联已转入历史；接收方需重新 BIND 才能设为 Current。",
+      "enLength": 136,
+      "zhLength": 49
     },
     {
       "key": "writerBody-unavailable",
@@ -34,11 +76,18 @@
       "zhLength": 52
     },
     {
-      "key": "writerBody-busy",
-      "en": "Continue editing there, or close that tab and retry here. This keeps your drafts and publication records from replacing each other.",
-      "zh": "请在原页面继续编辑，或关闭原页面后在此重试，避免草稿和发布记录相互覆盖。",
+      "key": "artifactWriterBody-busy",
+      "en": "Finish or leave the Artifact workspace in that tab. This page will resume automatically, keeping your drafts and transactions safe.",
+      "zh": "请在原页面完成操作或离开 Artifact 工作区。此页面会自动恢复，避免覆盖草稿和交易记录。",
       "enLength": 131,
-      "zhLength": 36
+      "zhLength": 47
+    },
+    {
+      "key": "BAP_SIGNATURE_REQUIRED",
+      "en": "BAP_SIGNATURE_REQUIRED: A BAP identity signature is required in addition to the owner spending signature. Nothing was submitted.",
+      "zh": "BAP_SIGNATURE_REQUIRED：除 owner 花费签名外，还必须提供 BAP 身份签名。未提交交易。",
+      "enLength": 128,
+      "zhLength": 58
     },
     {
       "key": "publishUnknownBody",
@@ -46,6 +95,27 @@
       "zh": "本次操作可能已被接收。请先查询结果，再决定是否重新发布；原始正文与作者已保留。",
       "enLength": 125,
       "zhLength": 39
+    },
+    {
+      "key": "artifactJournalFailed",
+      "en": "The operation record could not be saved. Nothing new will be submitted. If already submitted, query the original operation.",
+      "zh": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
+      "enLength": 123,
+      "zhLength": 30
+    },
+    {
+      "key": "artifactTransferImpact",
+      "en": "The recipient BAP becomes the owner. The previous Current association becomes historical; the recipient must bind again.",
+      "zh": "接收 BAP 成为 owner，原 Current 关联转入历史；接收方需重新 BIND。",
+      "enLength": 120,
+      "zhLength": 45
+    },
+    {
+      "key": "rotationHistory",
+      "en": "New signatures use the updated key. Earlier signatures are verified using the key that was valid when they were signed.",
+      "zh": "新签名使用更新后的密钥；历史签名按签名时有效的密钥验证。",
+      "enLength": 119,
+      "zhLength": 28
     },
     {
       "key": "publishStorage",
@@ -62,92 +132,50 @@
       "zhLength": 35
     },
     {
-      "key": "editorVisualHint",
-      "en": "Edit directly in the text. Visual changes update Markdown formatting; use Source to preserve its exact syntax.",
-      "zh": "直接编辑正文。可视化修改会更新 Markdown 排版；需要保留原始写法时使用源码。",
-      "enLength": 110,
-      "zhLength": 42
-    },
-    {
-      "key": "draftReadFailed",
-      "en": "Saved drafts could not be read. Existing storage has not been replaced. Try again when storage is available.",
-      "zh": "无法读取已保存的草稿，原有存储未被覆盖。请在存储恢复后重试。",
-      "enLength": 108,
-      "zhLength": 30
-    },
-    {
-      "key": "contentGateBody",
-      "en": "Connect your wallet and prepare your identity to open your drafts. Public writing is always readable.",
-      "zh": "连接钱包并准备好身份后，即可打开草稿。公开文章无需连接钱包即可阅读。",
-      "enLength": 101,
-      "zhLength": 34
-    },
-    {
-      "key": "reviewExpired",
-      "en": "Review this draft again before signing. The text or identity has changed, or this review has expired.",
-      "zh": "正文或身份已变化，或本次确认已失效。请回到草稿重新检查发布。",
-      "enLength": 101,
-      "zhLength": 30
-    },
-    {
-      "key": "draftSaveFailedBody",
-      "en": "Your latest words are still on this page. Storage is unavailable. Keep this page open and try again.",
-      "zh": "最新正文仍保留在页面中。暂时无法写入存储，请保持页面打开并重试。",
-      "enLength": 100,
-      "zhLength": 32
-    },
-    {
-      "key": "proofSimulation",
-      "en": "Sample evidence for this prototype. No cryptographic verification or live chain query is performed.",
-      "zh": "以下为原型证据样例，未执行真实密码学验证或链上查询。",
-      "enLength": 99,
+      "key": "artifactAwaitNumber",
+      "en": "Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.",
+      "zh": "正在等待铭文编号。现在即可关联，编号会在确认后显示。",
+      "enLength": 115,
       "zhLength": 26
     },
     {
-      "key": "editorTooLong",
-      "en": "This draft exceeds the prototype limit of 100 KiB. Shorten it before reviewing. Your text is kept.",
-      "zh": "正文超过原型的 100 KiB 上限，请缩短后检查发布。全文已保留。",
-      "enLength": 98,
-      "zhLength": 34
-    },
-    {
-      "key": "sampleDataNote",
-      "en": "Identity and chain records are sample data. Authorization dialogs represent the external wallet.",
-      "zh": "身份与链上记录均为示例数据。授权弹窗代表外部钱包界面。",
-      "enLength": 96,
-      "zhLength": 27
-    },
-    {
-      "key": "importReplaceBody",
-      "en": "The imported Markdown will replace the current text. Export a copy first if you want to keep it.",
-      "zh": "导入的 Markdown 将替换当前正文。如需保留，请先导出一份副本。",
-      "enLength": 96,
-      "zhLength": 35
-    },
-    {
-      "key": "editorVisualUnsupported",
-      "en": "This text contains syntax that needs to be preserved. Continue in Source to edit the full text.",
-      "zh": "此内容包含需保留的原始语法，请在源码模式编辑全文。",
-      "enLength": 95,
-      "zhLength": 25
-    },
-    {
-      "key": "nextResultHint",
-      "en": "Applies once after approving a connection, creation or update. Cancelling keeps this setting.",
-      "zh": "批准连接、创建或更新后生效一次；取消授权会保留此设置。",
-      "enLength": 93,
-      "zhLength": 27
-    },
-    {
-      "key": "markdownUnsupported",
-      "en": "This text includes syntax outside the supported set. It is shown as text; no media is loaded.",
-      "zh": "正文包含暂不支持的语法，已按文字展示，不加载媒体。",
-      "enLength": 93,
-      "zhLength": 25
+      "key": "artifactSelectBody",
+      "en": "Choose an Artifact owned by this BAP. Your Current association changes only after the new association succeeds.",
+      "zh": "选择此 BAP 拥有的 Artifact。新关联成功后，才替换 Current。",
+      "enLength": 111,
+      "zhLength": 40
     }
   ],
   "long": [
     {
+      "key": "artifactSubmissionMeaning",
+      "en": "The transaction was submitted to the network. This does not confirm inclusion in a block. The Inscription Number becomes stable after 6 confirmations of its inscription transaction; transfer confirmations are separate.",
+      "zh": "交易已提交到网络，尚不代表已写入区块。铭文编号在其交易达到 6 个确认后稳定；转移交易的确认数单独计算。",
+      "enLength": 218,
+      "zhLength": 52
+    },
+    {
+      "key": "artifactResetBody",
+      "en": "Clear v0.3.0 Artifact drafts, uploaded images, local assets, associations and operation records in this browser, then restore sample Artifacts. Earlier identity and content storage will be kept.",
+      "zh": "清除此浏览器中的 v0.3.0 Artifact 草稿、上传图片、本地资产、关联及操作记录，恢复样例资产。旧版身份与内容存储会保留。",
+      "enLength": 194,
+      "zhLength": 66
+    },
+    {
+      "key": "artifactSignatureScope",
+      "en": "Every transaction requires a BAP identity signature. Transfers also require the owner spending signature. This prototype uses sample verification and does not create a real transaction.",
+      "zh": "每笔交易都必须有 BAP 身份签名；转移还须具备 owner 花费签名。本原型使用样例验证，不产生真实交易。",
+      "enLength": 185,
+      "zhLength": 54
+    },
+    {
+      "key": "artifactImpact-transfer",
+      "en": "The recipient BAP becomes the owner immediately after acceptance. The previous Current association becomes historical, and the recipient is not automatically associated.",
+      "zh": "交易接受后，接收 BAP 立即成为 owner。原 Current 关联转入历史，接收方不会自动建立关联。",
+      "enLength": 169,
+      "zhLength": 53
+    },
+    {
       "key": "readerMissingBody",
       "en": "This link may point to content created in another browser. Demo publications are stored only in the browser that created them. You can read a built-in sample instead.",
       "zh": "此链接可能来自另一浏览器。新发布的演示内容只保存在发布时使用的浏览器中，你也可以阅读内置样例。",
@@ -162,11 +190,25 @@
       "zhLength": 38
     },
     {
+      "key": "artifactHistoricalKey",
+      "en": "Historical signature: verified with the identity key effective when this transaction was signed. Later key rotation does not invalidate it.",
+      "zh": "历史签名：按签名发生时有效的身份密钥验证。后续密钥轮换不使历史签名失效。",
+      "enLength": 139,
+      "zhLength": 36
+    },
+    {
       "key": "readerLocalScope",
       "en": "Demo publication: built-in samples are shareable. New demo content can be reopened in this browser; it is not retrieved from a live chain.",
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactTransferEffect",
+      "en": "Ownership is updated. The previous Current association is now historical; the recipient must bind the Artifact again to make it Current.",
+      "zh": "归属已更新。原 Current 关联已转入历史；接收方需重新 BIND 才能设为 Current。",
+      "enLength": 136,
+      "zhLength": 49
     },
     {
       "key": "writerBody-unavailable",
@@ -176,11 +218,18 @@
       "zhLength": 52
     },
     {
-      "key": "writerBody-busy",
-      "en": "Continue editing there, or close that tab and retry here. This keeps your drafts and publication records from replacing each other.",
-      "zh": "请在原页面继续编辑，或关闭原页面后在此重试，避免草稿和发布记录相互覆盖。",
+      "key": "artifactWriterBody-busy",
+      "en": "Finish or leave the Artifact workspace in that tab. This page will resume automatically, keeping your drafts and transactions safe.",
+      "zh": "请在原页面完成操作或离开 Artifact 工作区。此页面会自动恢复，避免覆盖草稿和交易记录。",
       "enLength": 131,
-      "zhLength": 36
+      "zhLength": 47
+    },
+    {
+      "key": "BAP_SIGNATURE_REQUIRED",
+      "en": "BAP_SIGNATURE_REQUIRED: A BAP identity signature is required in addition to the owner spending signature. Nothing was submitted.",
+      "zh": "BAP_SIGNATURE_REQUIRED：除 owner 花费签名外，还必须提供 BAP 身份签名。未提交交易。",
+      "enLength": 128,
+      "zhLength": 58
     },
     {
       "key": "publishUnknownBody",
@@ -188,6 +237,27 @@
       "zh": "本次操作可能已被接收。请先查询结果，再决定是否重新发布；原始正文与作者已保留。",
       "enLength": 125,
       "zhLength": 39
+    },
+    {
+      "key": "artifactJournalFailed",
+      "en": "The operation record could not be saved. Nothing new will be submitted. If already submitted, query the original operation.",
+      "zh": "操作记录保存失败，不提交新操作；若已提交，请查询原操作结果。",
+      "enLength": 123,
+      "zhLength": 30
+    },
+    {
+      "key": "artifactTransferImpact",
+      "en": "The recipient BAP becomes the owner. The previous Current association becomes historical; the recipient must bind again.",
+      "zh": "接收 BAP 成为 owner，原 Current 关联转入历史；接收方需重新 BIND。",
+      "enLength": 120,
+      "zhLength": 45
+    },
+    {
+      "key": "rotationHistory",
+      "en": "New signatures use the updated key. Earlier signatures are verified using the key that was valid when they were signed.",
+      "zh": "新签名使用更新后的密钥；历史签名按签名时有效的密钥验证。",
+      "enLength": 119,
+      "zhLength": 28
     },
     {
       "key": "publishStorage",
@@ -204,6 +274,20 @@
       "zhLength": 35
     },
     {
+      "key": "artifactAwaitNumber",
+      "en": "Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.",
+      "zh": "正在等待铭文编号。现在即可关联，编号会在确认后显示。",
+      "enLength": 115,
+      "zhLength": 26
+    },
+    {
+      "key": "artifactSelectBody",
+      "en": "Choose an Artifact owned by this BAP. Your Current association changes only after the new association succeeds.",
+      "zh": "选择此 BAP 拥有的 Artifact。新关联成功后，才替换 Current。",
+      "enLength": 111,
+      "zhLength": 40
+    },
+    {
       "key": "editorVisualHint",
       "en": "Edit directly in the text. Visual changes update Markdown formatting; use Source to preserve its exact syntax.",
       "zh": "直接编辑正文。可视化修改会更新 Markdown 排版；需要保留原始写法时使用源码。",
@@ -211,11 +295,46 @@
       "zhLength": 42
     },
     {
+      "key": "artifactRemoveImpact",
+      "en": "Only the current association ends. The Artifact, BAP Identity, association history and Proof remain available.",
+      "zh": "本次只结束当前关联。Artifact、BAP Identity、关联历史与 Proof 均保留。",
+      "enLength": 110,
+      "zhLength": 48
+    },
+    {
       "key": "draftReadFailed",
       "en": "Saved drafts could not be read. Existing storage has not been replaced. Try again when storage is available.",
       "zh": "无法读取已保存的草稿，原有存储未被覆盖。请在存储恢复后重试。",
       "enLength": 108,
       "zhLength": 30
+    },
+    {
+      "key": "artifactImpact-remove",
+      "en": "This changes only the association. It does not destroy the NFT, delete your Identity or transfer the asset.",
+      "zh": "只改变关联，不销毁 NFT，不删除 Identity，也不转移资产。",
+      "enLength": 107,
+      "zhLength": 34
+    },
+    {
+      "key": "mediaPublicImpact",
+      "en": "This publishes the media, MIME type and author identity. The file cannot be overwritten after publication.",
+      "zh": "本操作将公开媒体、MIME 类型和作者身份。发布后不能覆盖文件。",
+      "enLength": 106,
+      "zhLength": 32
+    },
+    {
+      "key": "BAP_ADDRESS_UNAVAILABLE",
+      "en": "BAP_ADDRESS_UNAVAILABLE: This BAP has no signable Artifact address. Choose another BAP or try again later.",
+      "zh": "BAP_ADDRESS_UNAVAILABLE：此 BAP 没有可签名的 Artifact 地址。请选择其他 BAP 或稍后重试。",
+      "enLength": 106,
+      "zhLength": 65
+    },
+    {
+      "key": "artifactLocalScope",
+      "en": "This demo asset may belong to another browser or have been cleared. No on-chain recovery is simulated.",
+      "zh": "此演示资产可能在另一浏览器创建，或已清除。本原型不声称可从链上恢复。",
+      "enLength": 102,
+      "zhLength": 34
     },
     {
       "key": "contentGateBody",
@@ -230,6 +349,27 @@
       "zh": "正文或身份已变化，或本次确认已失效。请回到草稿重新检查发布。",
       "enLength": 101,
       "zhLength": 30
+    },
+    {
+      "key": "artifactTransferIntro",
+      "en": "Choose the BAP identity that will own this Artifact. OwnWord resolves its Artifact address.",
+      "zh": "选择接收此 Artifact 的 BAP 身份，OwnWord 会解析其 Artifact 地址。",
+      "enLength": 91,
+      "zhLength": 49
+    },
+    {
+      "key": "artifactCreatedOwner",
+      "en": "The creator BAP is the initial owner. This Artifact is not associated as Current yet.",
+      "zh": "创建者 BAP 是初始 owner。此 Artifact 尚未关联为 Current。",
+      "enLength": 85,
+      "zhLength": 43
+    },
+    {
+      "key": "mediaLimit",
+      "en": "JPEG, PNG, WebP, MP4, WebM, MPEG, MP4 audio, MP3, WAV, M4A · up to 20 MiB per file",
+      "zh": "JPEG、PNG、WebP、MP4、WebM、MPEG、MP4 音频、MP3、WAV、M4A · 每个文件最多 20 MiB",
+      "enLength": 82,
+      "zhLength": 62
     }
   ]
 }

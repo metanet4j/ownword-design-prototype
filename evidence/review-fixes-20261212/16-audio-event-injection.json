@@ -1,0 +1,20 @@
+[
+  {
+    "mimeFixture": true,
+    "name": "mime-fixture-review-tone.mp3",
+    "size": 264644,
+    "type": "audio/mpeg"
+  },
+  {
+    "mimeFixture": true,
+    "name": "mime-fixture-review-tone.m4a",
+    "size": 264644,
+    "type": "audio/m4a"
+  },
+  {
+    "mimeFixture": false,
+    "name": "four-notes.wav",
+    "size": 264644,
+    "type": "audio/wav"
+  }
+]

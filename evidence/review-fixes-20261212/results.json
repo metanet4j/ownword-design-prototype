@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0-r5",
+  "preview": "http://127.0.0.1:4311/",
+  "session": "review-fixes-20261212-r5",
+  "summary": {"pass": 10, "fail": 3, "unverified": 0},
+  "items": [
+    {"id": 1, "name": "Media upload immediately updates tab count", "status": "pass", "evidence": ["15-image-only-upload.json", "17-audio-upload-results.json", "48-video-upload.json"]},
+    {"id": 2, "name": "Editor Insert media preview naturalWidth>0", "status": "fail", "actual": "img src=null, naturalWidth=0", "evidence": ["36-editor-insert-preview.json", "37-editor-insert-preview.png"]},
+    {"id": 3, "name": "Private reader displays image", "status": "fail", "actual": "img node exists but src=null, naturalWidth=0; broken image", "evidence": ["42-private-reader-image.json", "43-private-reader-image.png"]},
+    {"id": 4, "name": "Media deep link opens detail", "status": "pass", "evidence": ["119-media-deeplink-clean.json", "120-media-deeplink-clean.png"]},
+    {"id": 5, "name": "Media Tags edit/save/publish/public detail/tag results", "status": "pass", "evidence": ["24-media-tags-saved.json", "31-media-public-detail.json", "33-media-tag-results.json"]},
+    {"id": 6, "name": "Published tag filter", "status": "pass", "evidence": ["46-published-tag-filter.json"]},
+    {"id": 7, "name": "Tags-only autosave", "status": "pass", "evidence": ["40-tags-only-autosave.json"]},
+    {"id": 8, "name": "Local title stays private; public title is type + short TxID", "status": "pass", "evidence": ["31-media-public-detail.json", "52-mp3-public-reader.json", "55-m4a-public-reader.json", "58-video-public-reader.json"]},
+    {"id": 9, "name": "Delete disabled during pending publication", "status": "pass", "evidence": ["50-pending-delete-disabled.json"]},
+    {"id": 10, "name": "MP3/M4A upload and public reader not unsupported", "status": "pass", "scope": "explicit MIME fixtures; codec playback not claimed", "evidence": ["16-audio-event-injection.json", "52-mp3-public-reader.json", "55-m4a-public-reader.json"]},
+    {"id": 11, "name": "Duplicate Like, indexing unknown, Reply Review Cancel", "status": "pass", "evidence": ["72-social-indexing-unknown-query.json", "76-reply-cancel-restores-draft.json", "82-duplicate-like-guard.json"]},
+    {"id": 12, "name": "Responder homepage reply card title is Reply", "status": "pass", "evidence": ["80-responder-reply-card.json", "81-responder-reply-card.png"]},
+    {"id": 13, "name": "390/320 overflow and axe", "status": "fail", "actual": "overflow passes; Media scoped axe heading-order at both widths; media deep-link shell page-has-heading-one", "evidence": ["107-axe-summary.txt", "111-media-region-390-axe.json", "112-media-region-320-axe.json"]}
+  ],
+  "limitations": [
+    "agent-browser native upload produced zero-byte files in this sandbox; used DataTransfer with real input/change events and same-origin fixture bytes",
+    "MP3/M4A are explicitly labeled MIME fixtures with WAV bytes; upload and reader unsupported-state verified, not codec playback"
+  ]
+}

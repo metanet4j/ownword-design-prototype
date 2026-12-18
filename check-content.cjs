@@ -64,6 +64,17 @@ assert.equal(M.proofResult({...original,authorBapId:authorB},'valid'),'failed');
 assert.equal(M.proofResult({...original,txid:'00'.repeat(32)},'valid'),'failed');
 assert.equal(M.proofResult({...original,id:'unknown'},'valid'),'unverified');
 console.log('C10 proof sample states and tampered text / author / transaction guards passed');
+assert.deepEqual(M.normalizeTags([' Notes ','notes','Process']),['Notes','Process']);
+assert.equal(M.validateTag('x'.repeat(25)),'tagLong');
+assert.equal(M.reviewError({content:'正文',tags:['a','b','c','d','e','f']}),'tagLimit');
+assert.notEqual(M.reviewError({...revision,tags:['new-tag']},M.seed().records),'revisionUnchanged');
+const taggedReview={...review,tags:['notes','process']};
+const taggedOp={...M.newOperation(taggedReview,'success'),phase:'broadcasting',txid:'ab'.repeat(32)};
+const taggedData={...M.seed(),operations:[taggedOp]};
+const taggedResult=M.acceptPublication(storage,taggedData,taggedOp,'pending');
+assert.deepEqual(taggedResult.records[0].tags,['notes','process']);
+assert.equal(M.proofResult({...taggedResult.records[0],tags:['altered']},'valid',taggedResult.operations),'failed');
+console.log('T01 tag normalization, limits, revision and proof guards passed');
 
 const diskA=M.draft(authorA,'# 磁盘原稿'), diskB=M.draft(authorB,'# 身份 B 原稿');
 const unsavedA={...diskA,content:'# 未保存的中文\r\n\r\n正文。\r\n'}, newB=M.draft(authorB,'# B 的未保存新稿');

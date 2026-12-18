@@ -1,0 +1,24 @@
+{
+  "tabs": [
+    "Drafts 1",
+    "Published 2",
+    "Media 4"
+  ],
+  "upload": [
+    {
+      "name": "mime-fixture-review-tone.mp3",
+      "state": "saved",
+      "text": "mime-fixture-review-tone.mp3\naudio/mpeg · 258 KiB\n\nStored in this browser"
+    },
+    {
+      "name": "mime-fixture-review-tone.m4a",
+      "state": "saved",
+      "text": "mime-fixture-review-tone.m4a\naudio/m4a · 258 KiB\n\nStored in this browser"
+    },
+    {
+      "name": "four-notes.wav",
+      "state": "saved",
+      "text": "four-notes.wav\naudio/wav · 258 KiB\n\nStored in this browser"
+    }
+  ]
+}

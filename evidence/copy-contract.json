@@ -1,10 +1,12 @@
 {
-  "passed": 4,
+  "passed": 6,
   "checks": [
-    "363 keys defined in both languages",
+    "1011 keys defined in both languages",
+    "BAP ownership and transfer keys present",
+    "transfer copy describes BAP ownership and required signatures",
     "no empty strings",
     "10 forbidden terms absent from both languages",
     "no duplicated long sentences"
   ],
-  "keys": 363
+  "keys": 1011
 }

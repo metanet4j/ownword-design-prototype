@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Upload probe</title><input id="file" type="file" accept="image/jpeg"><p id="result">none</p><script>document.getElementById('file').addEventListener('change',e=>{document.getElementById('result').textContent=[...e.target.files].map(f=>f.name+':'+f.size+':'+f.type).join(',')})</script></html>

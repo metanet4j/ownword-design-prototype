@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OwnWord 1.0.0 · Content 多媒体管理方案</title>
+  <link rel="icon" href="brand/ownword-small.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="_ds/react-spectrum-s2/styles.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --proposal-page: var(--s2d-surface-base);
+      --proposal-surface: var(--s2d-surface-layer-1);
+      --proposal-text: var(--s2d-content-neutral);
+      --proposal-muted: var(--s2d-content-subdued);
+      --proposal-line: color-mix(in srgb, var(--proposal-text) 18%, transparent);
+      --proposal-soft: color-mix(in srgb, var(--proposal-text) 7%, transparent);
+      --proposal-accent: var(--s2d-action-accent);
+      --proposal-positive: var(--s2d-status-positive);
+      --proposal-negative: var(--s2d-action-negative);
+      --proposal-radius: var(--s2d-radius-large, 10px);
+      --proposal-font: var(--s2d-font-family, "Adobe Clean", "Noto Sans SC", sans-serif);
+      --proposal-serif: var(--s2d-font-serif, "Songti SC", serif);
+    }
+    html[data-color-scheme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--proposal-page);
+      color: var(--proposal-text);
+      font-family: var(--proposal-font);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: var(--proposal-accent); text-underline-offset: 3px; }
+    img { max-width: 100%; }
+    .proposal-shell { max-width: 1320px; margin: 0 auto; padding: 0 32px 80px; }
+    .proposal-topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      min-height: 72px; padding: 12px 0;
+      background: color-mix(in srgb, var(--proposal-page) 92%, transparent);
+      border-bottom: 1px solid var(--proposal-line);
+      backdrop-filter: blur(12px);
+    }
+    .proposal-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .proposal-brand img { width: 32px; height: 32px; }
+    .proposal-brand strong { font-size: 18px; letter-spacing: -0.02em; }
+    .proposal-brand span { color: var(--proposal-muted); font-size: 13px; }
+    .proposal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .proposal-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid var(--proposal-line); background: var(--proposal-surface); color: var(--proposal-text);
+      text-decoration: none; font-weight: 600;
+    }
+    .proposal-button:hover { background: var(--proposal-soft); }
+    .proposal-button.primary { border-color: transparent; background: var(--proposal-accent); color: var(--s2-gray-25); }
+    .proposal-button.quiet { border-color: transparent; background: transparent; }
+    .proposal-button.icon { width: 44px; padding: 0; }
+    .proposal-button img { width: 20px; height: 20px; }
+    .proposal-hero { padding: 64px 0 36px; max-width: 900px; }
+    .proposal-kicker { margin: 0 0 12px; color: var(--proposal-accent); font-weight: 700; font-size: 13px; }
+    .proposal-hero h1 { margin: 0; font: 600 clamp(34px, 5vw, 56px)/1.12 var(--proposal-serif); letter-spacing: -0.035em; }
+    .proposal-hero .lead { margin: 20px 0 0; max-width: 70ch; color: var(--proposal-muted); font-size: 18px; line-height: 1.75; }
+    .proposal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .proposal-chip {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px;
+      border: 1px solid var(--proposal-line); border-radius: 999px; background: var(--proposal-surface);
+      color: var(--proposal-muted); font-size: 13px;
+    }
+    .proposal-chip.status { color: var(--proposal-accent); border-color: color-mix(in srgb, var(--proposal-accent) 35%, transparent); }
+    .proposal-section { padding: 40px 0; border-top: 1px solid var(--proposal-line); }
+    .proposal-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .proposal-section h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .proposal-section h3 { margin: 0 0 8px; font-size: 18px; }
+    .proposal-section p { margin: 0 0 12px; }
+    .proposal-section .muted { color: var(--proposal-muted); }
+    .proposal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .proposal-panel { padding: 24px; border: 1px solid var(--proposal-line); border-radius: var(--proposal-radius); background: var(--proposal-surface); }
+    .proposal-panel p:last-child { margin-bottom: 0; }
+    .proposal-list { margin: 0; padding-left: 20px; color: var(--proposal-muted); }
+    .proposal-list li + li { margin-top: 6px; }
+    .compare-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr); gap: 24px; align-items: start; }
+    .compare-card { overflow: hidden; border: 1px solid var(--proposal-line); border-radius: 14px; background: var(--proposal-surface); }
+    .compare-card header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--proposal-line); }
+    .compare-card header strong { font-size: 14px; }
+    .compare-card header span { color: var(--proposal-muted); font-size: 12px; }
+    .compare-card .shot { display: block; width: 100%; height: auto; background: var(--s2-gray-100); }
+    .compare-card footer { padding: 14px 18px; color: var(--proposal-muted); font-size: 13px; border-top: 1px solid var(--proposal-line); }
+    .proposal-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .proposal-control {
+      min-height: 40px; padding: 0 14px; border: 1px solid var(--proposal-line); border-radius: 999px;
+      background: var(--proposal-surface); color: var(--proposal-muted); font-weight: 600; font-size: 13px;
+    }
+    .proposal-control[aria-pressed="true"] { color: var(--s2-gray-25); border-color: var(--proposal-accent); background: var(--proposal-accent); }
+    .app-frame { border: 1px solid var(--proposal-line); border-radius: 14px; overflow: hidden; background: var(--proposal-surface); box-shadow: 0 18px 50px color-mix(in srgb, var(--s2-black) 8%, transparent); }
+    .app-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 24px; border-bottom: 1px solid var(--proposal-line); }
+    .app-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .app-brand img { width: 28px; height: 28px; }
+    .app-topbar-right { display: flex; align-items: center; gap: 16px; color: var(--proposal-muted); font-size: 13px; }
+    .app-topbar-right .workspace { display: flex; align-items: center; gap: 8px; color: var(--proposal-text); font-weight: 600; }
+    .app-topbar-right .workspace img { width: 18px; height: 18px; }
+    .app-main { max-width: 1120px; margin: 0 auto; padding: 36px 32px 48px; }
+    .app-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+    .app-heading h2 { margin: 0; font-size: 30px; letter-spacing: -0.03em; }
+    .app-heading p { margin: 6px 0 0; color: var(--proposal-muted); }
+    .app-author { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 16px 18px; margin-top: 24px; border-radius: var(--proposal-radius); background: var(--proposal-soft); }
+    .app-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--proposal-text) 14%, transparent); color: var(--proposal-text); font-size: 12px; font-weight: 700; }
+    .app-author small { display: block; color: var(--proposal-muted); font-size: 12px; }
+    .app-author strong { display: block; font-size: 14px; }
+    .app-bap { display: flex; align-items: center; gap: 10px; color: var(--proposal-muted); font-size: 12px; }
+    .app-bap code { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-tabs { display: flex; gap: 24px; margin-top: 28px; border-bottom: 1px solid var(--proposal-line); }
+    .app-tab { position: relative; min-height: 48px; padding: 0 2px; border: 0; background: transparent; color: var(--proposal-muted); font-weight: 600; }
+    .app-tab[aria-selected="true"] { color: var(--proposal-text); }
+    .app-tab[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--proposal-text); }
+    .app-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 20px; }
+    .app-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-height: 44px; padding: 0 14px; border: 2px solid var(--proposal-line); border-radius: 8px; background: var(--proposal-surface); }
+    .app-search:focus-within { outline: 2px solid var(--proposal-accent); outline-offset: 2px; }
+    .app-search img { width: 18px; height: 18px; opacity: 0.7; }
+    .app-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--proposal-text); }
+    .app-select { min-height: 44px; padding: 0 34px 0 14px; border: 2px solid var(--proposal-line); border-radius: 8px; background: var(--proposal-surface); color: var(--proposal-text); }
+    .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .media-card { min-width: 0; border: 1px solid var(--proposal-line); border-radius: var(--proposal-radius); background: var(--proposal-surface); overflow: hidden; }
+    .media-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+    .media-open:focus-visible { outline: 3px solid var(--proposal-accent); outline-offset: -3px; }
+    .media-preview { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--proposal-soft); color: var(--proposal-muted); }
+    .media-preview > img { width: 100%; height: 100%; object-fit: cover; }
+    .media-preview.neutral img { width: 44px; height: 44px; opacity: 0.75; }
+    .media-type { position: absolute; inset-inline-start: 12px; inset-block-start: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--proposal-surface) 92%, transparent); color: var(--proposal-text); font-size: 12px; font-weight: 600; }
+    .media-type img { width: 16px; height: 16px; }
+    .play-mark { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--proposal-surface) 90%, transparent); }
+    .play-mark img { width: 22px; height: 22px; }
+    .media-body { padding: 16px; }
+    .media-title-row { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .media-title { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+    .media-more { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--proposal-muted); }
+    .media-more:hover { background: var(--proposal-soft); }
+    .media-more img { width: 20px; height: 20px; }
+    .media-facts { margin: 6px 0 12px; color: var(--proposal-muted); font-size: 13px; }
+    .media-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 9px; border-radius: 999px; background: var(--proposal-soft); color: var(--proposal-text); font-size: 12px; font-weight: 650; }
+    .status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--status-color, currentColor); }
+    .status-badge.published { --status-color: var(--proposal-positive); background: color-mix(in srgb, var(--proposal-positive) 10%, transparent); }
+    .status-badge.local { --status-color: var(--proposal-accent); background: color-mix(in srgb, var(--proposal-accent) 10%, transparent); }
+    .status-badge.failed { --status-color: var(--proposal-negative); background: color-mix(in srgb, var(--proposal-negative) 10%, transparent); }
+    .media-usage { color: var(--proposal-muted); font-size: 12px; }
+    .app-state { display: grid; place-items: center; min-height: 320px; padding: 40px 20px; border: 1px dashed var(--proposal-line); border-radius: var(--proposal-radius); text-align: center; }
+    .app-state img { width: 64px; height: 64px; margin-bottom: 12px; }
+    .app-state h3 { margin: 0 0 8px; font-size: 20px; }
+    .app-state p { max-width: 46ch; margin: 0 0 20px; color: var(--proposal-muted); }
+    .app-state[hidden], .media-grid[hidden] { display: none; }
+    .proposal-note { margin: 16px 0 0; color: var(--proposal-muted); font-size: 13px; }
+    .flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: flow; }
+    .flow-step { position: relative; padding: 20px; border: 1px solid var(--proposal-line); border-radius: var(--proposal-radius); background: var(--proposal-surface); counter-increment: flow; }
+    .flow-step::before { content: counter(flow); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 14px; border-radius: 50%; background: var(--proposal-accent); color: var(--s2-gray-25); font-size: 13px; font-weight: 700; }
+    .flow-step h3 { font-size: 16px; }
+    .flow-step p { color: var(--proposal-muted); font-size: 14px; }
+    .state-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .state-card { padding: 20px; border: 1px solid var(--proposal-line); border-radius: var(--proposal-radius); background: var(--proposal-surface); }
+    .state-card p { color: var(--proposal-muted); font-size: 14px; }
+    .acceptance-table, .decision-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .acceptance-table th, .acceptance-table td, .decision-table th, .decision-table td { padding: 14px 12px; border-bottom: 1px solid var(--proposal-line); text-align: left; vertical-align: top; }
+    .acceptance-table th, .decision-table th { color: var(--proposal-muted); font-size: 12px; font-weight: 650; }
+    .acceptance-table td:first-child { white-space: nowrap; font-weight: 700; color: var(--proposal-accent); }
+    .decision-table td:first-child { width: 22%; font-weight: 700; }
+    .decision-table td:nth-child(2) { width: 48%; color: var(--proposal-muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--proposal-line); border-radius: var(--proposal-radius); background: var(--proposal-surface); }
+    .decision-status { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--proposal-accent) 10%, transparent); color: var(--proposal-accent); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    dialog {
+      width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0;
+      border: 1px solid var(--proposal-line); border-radius: 16px; background: var(--proposal-surface); color: var(--proposal-text);
+      box-shadow: 0 28px 90px color-mix(in srgb, var(--s2-black) 24%, transparent);
+    }
+    dialog::backdrop { background: color-mix(in srgb, var(--s2-black) 45%, transparent); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--proposal-line); }
+    .dialog-head h2 { margin: 0; font-size: 22px; }
+    .dialog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--proposal-muted); font-size: 24px; }
+    .dialog-close:hover { background: var(--proposal-soft); }
+    .dialog-body { padding: 24px; }
+    .dialog-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--proposal-line); }
+    .dropzone { display: grid; place-items: center; min-height: 220px; padding: 28px; border: 2px dashed var(--proposal-line); border-radius: 12px; text-align: center; background: var(--proposal-page); }
+    .dropzone img { width: 64px; height: 64px; margin-bottom: 12px; }
+    .dropzone h3 { margin: 0 0 6px; }
+    .dropzone p { margin: 0 0 18px; color: var(--proposal-muted); }
+    .upload-types { margin-top: 16px; color: var(--proposal-muted); font-size: 13px; text-align: center; }
+    .selected-files { display: grid; gap: 8px; margin-top: 16px; }
+    .selected-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--proposal-line); border-radius: 8px; font-size: 14px; }
+    .selected-file.failed { color: var(--proposal-negative); }
+    .detail-preview { display: grid; place-items: center; min-height: 260px; margin-bottom: 20px; border-radius: 10px; overflow: hidden; background: var(--proposal-soft); }
+    .detail-preview img { max-height: 420px; width: auto; max-width: 100%; }
+    .detail-preview video, .detail-preview audio { width: 100%; }
+    .detail-audio { padding: 40px 24px; }
+    .detail-audio img { width: 56px; height: 56px; margin-bottom: 20px; }
+    .detail-facts { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 16px; margin: 0; font-size: 14px; }
+    .detail-facts dt { color: var(--proposal-muted); }
+    .detail-facts dd { margin: 0; overflow-wrap: anywhere; }
+    .proposal-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--proposal-line); color: var(--proposal-muted); font-size: 13px; }
+    @media (max-width: 1080px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-grid, .state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .proposal-shell { padding-inline: 18px; }
+      .proposal-topbar { align-items: flex-start; }
+      .proposal-brand span { display: none; }
+      .proposal-hero { padding-top: 40px; }
+      .proposal-hero .lead { font-size: 16px; }
+      .proposal-grid, .media-grid, .flow-grid, .state-grid { grid-template-columns: 1fr; }
+      .proposal-section-head, .app-heading { align-items: flex-start; flex-direction: column; }
+      .app-main { padding: 24px 18px 32px; }
+      .app-topbar { padding-inline: 18px; }
+      .app-topbar-right > span { display: none; }
+      .app-author { grid-template-columns: 40px minmax(0, 1fr); }
+      .app-bap { grid-column: 1 / -1; }
+      .app-bap code { max-width: 220px; }
+      .app-tabs { gap: 18px; overflow-x: auto; }
+      .app-tab { white-space: nowrap; }
+      .detail-facts { grid-template-columns: 1fr; gap: 4px; }
+      .detail-facts dd { margin-bottom: 10px; }
+      .decision-table td:first-child, .decision-table td:nth-child(2) { width: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="s2">
+  <div class="proposal-shell">
+    <header class="proposal-topbar">
+      <div class="proposal-brand">
+        <img src="brand/ownword-mark.svg" alt="" aria-hidden="true">
+        <div><strong>ownword</strong> <span>/ 1.0.0 design proposal</span></div>
+      </div>
+      <div class="proposal-actions">
+        <a class="proposal-button quiet" href="index.html#/content">当前原型</a>
+        <span class="proposal-button quiet" title="_task/system-design/spec/prd/v1.0.0/content/设计文档-Content多媒体管理-v1.0.0-20261211-101700.md">设计文档</span>
+        <button class="proposal-button icon" id="theme-toggle" type="button" aria-label="切换浅色或深色" title="切换浅色或深色">
+          <img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Contrast_20_N.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="proposal-hero">
+        <p class="proposal-kicker">OwnWord 1.0.0 · Content</p>
+        <h1>多媒体文件管理</h1>
+        <p class="lead">在现有 Content 工作台中增加媒体库、上传、独立发布和文章引用。图片、视频、音频都作为标准 Content Post 管理；本版不扩展为通用附件系统。</p>
+        <div class="proposal-meta">
+          <span class="proposal-chip status">待确认 · needs-review</span>
+          <span class="proposal-chip">基线 fbe812f · v0.4.0-r22</span>
+          <span class="proposal-chip">目标 v1.0.0-r1</span>
+          <span class="proposal-chip">Spectrum S2 1.6.0</span>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="goal-title">
+        <div class="proposal-section-head">
+          <div><h2 id="goal-title">目标与边界</h2><p class="muted">先把“管理媒体”与“发布媒体”分成两个清晰步骤，再复用已有 Content 发布和阅读能力。</p></div>
+        </div>
+        <div class="proposal-grid">
+          <article class="proposal-panel"><h3>用户要完成什么</h3><ul class="proposal-list"><li>上传并预览图片、视频、音频</li><li>整理本地标题、备注和使用情况</li><li>签名发布独立媒体</li><li>把已发布媒体插入 Markdown</li></ul></article>
+          <article class="proposal-panel"><h3>本版包含</h3><ul class="proposal-list"><li>Media 标签与独立媒体库</li><li>多文件上传、校验与暂存</li><li>独立媒体发布与公开详情</li><li>图片内联、音视频链接</li><li>统一预览、阅读和错误状态</li></ul></article>
+          <article class="proposal-panel"><h3>本版不包含</h3><ul class="proposal-list"><li>任意附件、文档或压缩包</li><li>剪辑、转码、滤镜、AI 说明</li><li>文件夹、标签或专辑</li><li>文章与媒体原子发布</li><li>覆盖或删除已发布内容</li></ul></article>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="compare-title">
+        <div class="proposal-section-head">
+          <div><h2 id="compare-title">当前与拟议效果</h2><p class="muted">左侧是当前真实页面；右侧是可交互的静态方案示意，不会修改产品原型。</p></div>
+        </div>
+        <div class="compare-grid">
+          <figure class="compare-card" style="margin:0">
+            <header><strong>当前 · Content 工作台</strong><span>1440 × 1000</span></header>
+            <a href="evidence/media-design-20261211/baseline-content-1440.png"><img class="shot" src="evidence/media-design-20261211/baseline-content-1440.png" alt="当前 Content 工作台，只有 Drafts 和 Published 两个标签"></a>
+            <footer>已有文字草稿、发布、阅读和版本历史；没有媒体库，私有阅读默认不加载图片。</footer>
+          </figure>
+
+          <div>
+            <div class="proposal-controls" aria-label="方案状态切换">
+              <button class="proposal-control" type="button" data-view="library" aria-pressed="true">媒体库</button>
+              <button class="proposal-control" type="button" data-view="empty" aria-pressed="false">空状态</button>
+              <button class="proposal-control" type="button" data-view="error" aria-pressed="false">加载失败</button>
+              <button class="proposal-control" type="button" data-view="upload" aria-pressed="false">上传</button>
+            </div>
+            <div class="app-frame" id="app-frame">
+              <div class="app-topbar">
+                <div class="app-brand"><img src="brand/ownword-mark.svg" alt="" aria-hidden="true"><span>ownword</span></div>
+                <div class="app-topbar-right"><span>Your keys stay in your wallet.</span><span class="workspace"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_AppsAll_20_N.svg" alt="" aria-hidden="true">My content</span></div>
+              </div>
+              <div class="app-main">
+                <div class="app-heading">
+                  <div><h2>My content</h2><p>A place for drafts. A record of your published words.</p></div>
+                  <button class="proposal-button primary" type="button">New draft</button>
+                </div>
+                <div class="app-author">
+                  <div class="app-avatar" aria-hidden="true">MC</div>
+                  <div><small>Writing as</small><strong>Maya Chen</strong></div>
+                  <div class="app-bap"><span>BAP ID</span><code>2FjJxP9rMwqeBZQ3KxL2wZsLbS7xw8bVpD</code></div>
+                </div>
+                <div class="app-tabs" role="tablist" aria-label="Content sections">
+                  <button class="app-tab" type="button" role="tab" aria-selected="false">Drafts 1</button>
+                  <button class="app-tab" type="button" role="tab" aria-selected="false">Published 2</button>
+                  <button class="app-tab" type="button" role="tab" aria-selected="true">Media 3</button>
+                </div>
+                <div class="app-toolbar">
+                  <label class="app-search"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Search_20_N.svg" alt="" aria-hidden="true"><input id="media-search" type="search" placeholder="Search media" aria-label="Search media"></label>
+                  <select class="app-select" id="media-filter" aria-label="Filter media type"><option value="all">All types</option><option value="image">Images</option><option value="video">Video</option><option value="audio">Audio</option></select>
+                  <button class="proposal-button primary" type="button" data-open-upload><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Upload_20_N.svg" alt="" aria-hidden="true">Upload media</button>
+                </div>
+
+                <div class="media-grid" id="media-grid">
+                  <article class="media-card" data-type="image" data-search="colour held in a hand painted-hand jpg">
+                    <button class="media-open" type="button" data-detail="image" data-title="Colour, held in a hand" data-status="Published" data-status-class="published" data-mime="image/jpeg" data-size="12 KB" data-usage="Used in 1 post" data-src="fixtures/homepage/painted-hand.jpg">
+                      <div class="media-preview"><img src="fixtures/homepage/painted-hand.jpg" alt="A painted hand holding colour"><span class="media-type"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Image_20_N.svg" alt="" aria-hidden="true">Image</span></div>
+                      <div class="media-body"><div class="media-title-row"><h3 class="media-title">Colour, held in a hand</h3></div><p class="media-facts">JPEG · 12 KB · 298 × 332</p><div class="media-status-row"><span class="status-badge published">Published</span><span class="media-usage">Used in 1 post</span></div></div>
+                    </button>
+                  </article>
+                  <article class="media-card" data-type="video" data-search="a breeze in the garden flower mp4">
+                    <button class="media-open" type="button" data-detail="video" data-title="A breeze in the garden" data-status="Local" data-status-class="local" data-mime="video/mp4" data-size="1.1 MB" data-usage="Not used" data-src="fixtures/homepage/flower.mp4">
+                      <div class="media-preview neutral"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Video_20_N.svg" alt="" aria-hidden="true"><span class="media-type"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Video_20_N.svg" alt="" aria-hidden="true">Video</span><span class="play-mark"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Play_20_N.svg" alt="" aria-hidden="true"></span></div>
+                      <div class="media-body"><div class="media-title-row"><h3 class="media-title">A breeze in the garden</h3><span class="media-more" aria-hidden="true"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_More_20_N.svg" alt=""></span></div><p class="media-facts">MP4 · 1.1 MB</p><div class="media-status-row"><span class="status-badge local">Local</span><span class="media-usage">Not used</span></div></div>
+                    </button>
+                  </article>
+                  <article class="media-card" data-type="audio" data-search="four notes one idea wav">
+                    <button class="media-open" type="button" data-detail="audio" data-title="Four notes, one idea" data-status="Published" data-status-class="published" data-mime="audio/wav" data-size="264 KB" data-usage="Not used" data-src="fixtures/homepage/four-notes.wav">
+                      <div class="media-preview neutral"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_AudioWave_20_N.svg" alt="" aria-hidden="true"><span class="media-type"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_AudioWave_20_N.svg" alt="" aria-hidden="true">Audio</span></div>
+                      <div class="media-body"><div class="media-title-row"><h3 class="media-title">Four notes, one idea</h3><span class="media-more" aria-hidden="true"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_More_20_N.svg" alt=""></span></div><p class="media-facts">WAV · 264 KB</p><div class="media-status-row"><span class="status-badge published">Published</span><span class="media-usage">Not used</span></div></div>
+                    </button>
+                  </article>
+                </div>
+
+                <div class="app-state" id="empty-state" hidden>
+                  <img src="_ds/react-spectrum-s2/assets/illustrations/linear/S2_lin_dropToUpload_96.svg" alt="" aria-hidden="true">
+                  <h3>Your media library is empty</h3><p>Upload images, video or audio. Files stay in this browser until you publish them.</p>
+                  <button class="proposal-button primary" type="button" data-open-upload>Upload media</button>
+                </div>
+                <div class="app-state" id="error-state" hidden>
+                  <img src="_ds/react-spectrum-s2/assets/illustrations/linear/S2_lin_cloudUpload_96.svg" alt="" aria-hidden="true">
+                  <h3>Media could not be loaded</h3><p>Your files are still in this browser. Retry the library read; no media has been deleted.</p>
+                  <button class="proposal-button primary" type="button" data-view="library">Retry</button>
+                </div>
+                <p class="proposal-note">静态方案示意：搜索、筛选、详情和上传弹层可操作；不会写入媒体库或发布任何内容。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="flow-title">
+        <div class="proposal-section-head"><div><h2 id="flow-title">关键流程</h2><p class="muted">媒体先发布，文章再引用；每一步都复用现有 Content 的确认、签名和结果语义。</p></div></div>
+        <div class="flow-grid">
+          <article class="flow-step"><h3>Upload</h3><p>选择或拖入文件，逐项校验格式和大小，暂存到当前 Identity 的媒体库。</p></article>
+          <article class="flow-step"><h3>Organize</h3><p>预览文件，编辑本地标题和备注，查看被哪些草稿或文章引用。</p></article>
+          <article class="flow-step"><h3>Publish</h3><p>Review 当前身份与公开影响，签名并发布独立媒体，获得公开地址和 Proof。</p></article>
+          <article class="flow-step"><h3>Reference</h3><p>文章插入已发布媒体：图片内联，视频和音频链接到独立媒体页。</p></article>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="states-title">
+        <div class="proposal-section-head"><div><h2 id="states-title">必须表达的状态</h2><p class="muted">上传、保存和播放是操作状态；Content 发布状态继续遵循核心认知。</p></div></div>
+        <div class="state-grid">
+          <article class="state-card"><span class="status-badge local">Local</span><h3 style="margin-top:12px">已暂存</h3><p>可预览和整理，尚未公开发布。文章不能引用。</p></article>
+          <article class="state-card"><span class="status-badge">Publishing</span><h3 style="margin-top:12px">发布中</h3><p>阻止重复提交；离开后按原操作恢复或查询。</p></article>
+          <article class="state-card"><span class="status-badge published">Published</span><h3 style="margin-top:12px">已发布</h3><p>有独立公开页和 Proof；文件与 MIME 不可覆盖。</p></article>
+          <article class="state-card"><span class="status-badge failed">Action needed</span><h3 style="margin-top:12px">需要处理</h3><p>格式、读取或保存失败时说明原因，并保留可恢复内容。</p></article>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="acceptance-title">
+        <div class="proposal-section-head"><div><h2 id="acceptance-title">验收摘要</h2><p class="muted">完整 Given / When / Then 见设计文档第 10 节；本轮尚未执行功能验收。</p></div></div>
+        <div class="table-wrap"><table class="acceptance-table"><thead><tr><th>编号</th><th>验收结果</th></tr></thead><tbody>
+          <tr><td>M01–M04</td><td>媒体库可搜索筛选；有效文件入库；无效文件被拒绝；本地资料按身份保存；删除保护正确。</td></tr>
+          <tr><td>M05</td><td>独立媒体走完 Review、签名、发布和 Proof；取消、失败、未知不会重复发布。</td></tr>
+          <tr><td>M06–M07</td><td>文章只能引用已发布媒体；预览、Review、私有阅读和公开阅读结果一致。</td></tr>
+          <tr><td>M08–M09</td><td>图片可查看，音视频实际播放；离开停止；新媒体进入现有公开主页。</td></tr>
+          <tr><td>M10 / X01</td><td>身份隔离正确；320px、键盘、中英、浅深主题下主要操作可达。</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="decisions-title">
+        <div class="proposal-section-head"><div><h2 id="decisions-title">需要胡先生确认</h2><p class="muted">推荐项已写入方案；确认后再修改核心认知和产品原型。</p></div></div>
+        <div class="table-wrap"><table class="decision-table"><thead><tr><th>决策</th><th>推荐</th><th>状态</th></tr></thead><tbody>
+          <tr><td>1.0.0 范围</td><td>首个正式版本包含 Identity、Artifact、Content（Markdown + 媒体）与公开主页读取；Relationship 写能力维持现状。</td><td><span class="decision-status">待确认</span></td></tr>
+          <tr><td>发布顺序</td><td>先发布媒体，再插入文章；不做原子发布和回滚。</td><td><span class="decision-status">待确认</span></td></tr>
+          <tr><td>公开元数据</td><td>库标题和备注仅本地；公开媒体使用协议可验证信息，替代文本随 Markdown 签名。</td><td><span class="decision-status">待确认</span></td></tr>
+          <tr><td>格式与上限</td><td>JPEG / PNG / WebP、MP4 / WebM、MP3 / WAV / M4A；原型每个文件 20 MiB，生产上限后验冻结。</td><td><span class="decision-status">待确认</span></td></tr>
+        </tbody></table></div>
+      </section>
+    </main>
+
+    <footer class="proposal-footer">
+      <span>OwnWord 1.0.0 · Content media management · 2026-12-11</span>
+      <span><a href="index.html#/content">打开当前原型</a> · 完整设计：_task/system-design/spec/prd/v1.0.0/content/设计文档-Content多媒体管理-v1.0.0-20261211-101700.md</span>
+    </footer>
+  </div>
+
+  <dialog id="upload-dialog" aria-labelledby="upload-title">
+    <div class="dialog-head"><h2 id="upload-title">Upload media</h2><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+    <div class="dialog-body">
+      <div class="dropzone">
+        <img src="_ds/react-spectrum-s2/assets/illustrations/linear/S2_lin_dropToUpload_96.svg" alt="" aria-hidden="true">
+        <h3>Drop files here</h3><p>Each file is checked before it is added to your library.</p>
+        <button class="proposal-button primary" type="button" id="choose-files">Choose files</button>
+        <input id="media-files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.mp3,.wav,.m4a" hidden>
+      </div>
+      <p class="upload-types">JPEG, PNG, WebP, MP4, WebM, MP3, WAV, M4A · Prototype limit 20 MiB per file</p>
+      <div class="selected-files" id="selected-files" hidden></div>
+      <p class="proposal-note">方案页只展示选择结果，不执行真实校验、存储或发布。</p>
+    </div>
+    <div class="dialog-foot"><button class="proposal-button" type="button" data-close-dialog>Cancel</button></div>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title">Media detail</h2><button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button></div>
+    <div class="dialog-body">
+      <div class="detail-preview" id="detail-preview"></div>
+      <dl class="detail-facts">
+        <dt>Status</dt><dd id="detail-status"></dd>
+        <dt>Type</dt><dd id="detail-mime"></dd>
+        <dt>Size</dt><dd id="detail-size"></dd>
+        <dt>Usage</dt><dd id="detail-usage"></dd>
+        <dt>Library title</dt><dd>Stored in this browser only; not a public protocol field.</dd>
+      </dl>
+    </div>
+    <div class="dialog-foot"><button class="proposal-button" type="button" data-close-dialog>Close</button></div>
+  </dialog>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle.addEventListener('click', function () {
+        const next = root.dataset.colorScheme === 'dark' ? 'light' : 'dark';
+        root.dataset.colorScheme = next;
+        root.style.colorScheme = next;
+      });
+
+      const grid = document.getElementById('media-grid');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const viewButtons = document.querySelectorAll('[data-view]');
+      function setView(view) {
+        viewButtons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.view === view)); });
+        grid.hidden = view !== 'library';
+        emptyState.hidden = view !== 'empty';
+        errorState.hidden = view !== 'error';
+        if (view === 'upload') openDialog(document.getElementById('upload-dialog'));
+      }
+      viewButtons.forEach(function (button) { button.addEventListener('click', function () { setView(button.dataset.view); }); });
+
+      const search = document.getElementById('media-search');
+      const filter = document.getElementById('media-filter');
+      function applyFilter() {
+        const query = search.value.trim().toLowerCase();
+        const type = filter.value;
+        let visible = 0;
+        grid.querySelectorAll('.media-card').forEach(function (card) {
+          const matches = (type === 'all' || card.dataset.type === type) && (!query || card.dataset.search.includes(query));
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        if (!visible && !grid.hidden) setView('empty');
+        else if (visible && grid.hidden) setView('library');
+      }
+      search.addEventListener('input', applyFilter);
+      filter.addEventListener('change', applyFilter);
+
+      const uploadDialog = document.getElementById('upload-dialog');
+      const detailDialog = document.getElementById('detail-dialog');
+      function openDialog(dialog) { if (!dialog.open) dialog.showModal(); }
+      document.querySelectorAll('[data-open-upload]').forEach(function (button) { button.addEventListener('click', function () { openDialog(uploadDialog); }); });
+      document.querySelectorAll('[data-close-dialog]').forEach(function (button) { button.addEventListener('click', function () { button.closest('dialog').close(); }); });
+      [uploadDialog, detailDialog].forEach(function (dialog) {
+        dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+      });
+      detailDialog.addEventListener('close', function () {
+        detailDialog.querySelectorAll('video, audio').forEach(function (player) { player.pause(); });
+      });
+
+      const fileInput = document.getElementById('media-files');
+      const chooseFiles = document.getElementById('choose-files');
+      const selectedFiles = document.getElementById('selected-files');
+      chooseFiles.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        selectedFiles.hidden = false;
+        selectedFiles.replaceChildren();
+        Array.from(fileInput.files).forEach(function (file) {
+          const row = document.createElement('div');
+          row.className = 'selected-file';
+          const name = document.createElement('span');
+          name.textContent = file.name;
+          const size = document.createElement('span');
+          size.textContent = file.size < 1000000 ? Math.max(1, Math.round(file.size / 1000)) + ' KB' : (file.size / 1000000).toFixed(1) + ' MB';
+          row.append(name, size);
+          selectedFiles.append(row);
+        });
+      });
+
+      const detailPreview = document.getElementById('detail-preview');
+      document.querySelectorAll('[data-detail]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const kind = button.dataset.detail;
+          document.getElementById('detail-title').textContent = button.dataset.title;
+          document.getElementById('detail-status').textContent = button.dataset.status;
+          document.getElementById('detail-mime').textContent = button.dataset.mime;
+          document.getElementById('detail-size').textContent = button.dataset.size;
+          document.getElementById('detail-usage').textContent = button.dataset.usage;
+          detailPreview.replaceChildren();
+          detailPreview.className = 'detail-preview' + (kind === 'audio' ? ' detail-audio' : '');
+          if (kind === 'image') {
+            const image = document.createElement('img');
+            image.src = button.dataset.src;
+            image.alt = button.dataset.title;
+            detailPreview.append(image);
+          } else if (kind === 'video') {
+            const video = document.createElement('video');
+            video.controls = true;
+            video.preload = 'metadata';
+            video.src = button.dataset.src;
+            detailPreview.append(video);
+          } else {
+            const icon = document.createElement('img');
+            icon.src = '_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_AudioWave_20_N.svg';
+            icon.alt = '';
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'metadata';
+            audio.src = button.dataset.src;
+            detailPreview.append(icon, audio);
+          }
+          openDialog(detailDialog);
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

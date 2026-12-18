@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnWord · 评论修复方案 R29</title>
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+.p-body{margin:0;background:var(--s2-background-layer-1-color,#f8f8f8);color:var(--s2d-text,#292929);font-family:var(--s2d-font-family,system-ui,sans-serif);font-size:16px;line-height:1.7}
+.p-wrap{max-width:1180px;margin:0 auto;padding:40px 32px 96px}
+.p-hero,.p-card{background:var(--s2-background-base-color,#fff);border:1px solid var(--s2d-border,#e1e1e1);border-radius:16px;padding:24px}
+.p-hero{background:var(--s2-blue-100,#f5f9ff)}
+.p-card{margin-top:16px}
+.p-h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.p-h2{margin:0 0 12px;font-size:20px;font-weight:600;line-height:1.4}
+.p-h3{margin:16px 0 8px;font-size:16px;font-weight:600}
+.p-muted{color:var(--s2d-text-muted,#505050)}
+.p-tag{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;background:var(--s2-blue-200,#e5f0fe);color:var(--s2-blue-1200,#1d3ecf);font-size:12px;font-weight:700;letter-spacing:.04em}
+.p-tag.warn{background:var(--s2-gray-100,#e9e9e9);color:var(--s2-gray-800,#292929)}
+.p-tag.ok{background:#e3f5ec;color:#05834e}
+.p-id{display:inline-grid;place-items:center;min-width:44px;height:28px;margin-right:10px;padding:0 8px;border-radius:8px;background:var(--s2-accent-color-900,#3b63fb);color:#fff;font-weight:700;font-size:14px}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.p-grid.single{grid-template-columns:1fr}
+.p-fig{margin:0;border:1px solid var(--s2d-border,#e1e1e1);border-radius:12px;overflow:hidden;background:var(--s2-background-base-color,#fff)}
+.p-fig figcaption{padding:8px 12px;font-size:12px;color:var(--s2d-text-muted,#505050);border-bottom:1px solid var(--s2d-border,#e1e1e1)}
+.p-fig img{display:block;width:100%;height:auto}
+.p-spec{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.p-spec li{padding-left:16px;position:relative}
+.p-spec li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--s2d-text-muted,#505050)}
+.p-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.p-table th,.p-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--s2d-border,#e1e1e1)}
+.p-table th{font-weight:600;color:var(--s2d-text-muted,#505050);font-size:13px}
+.p-scroll{overflow-x:auto;max-width:100%}
+.p-body code{overflow-wrap:anywhere}
+.p-mock{min-width:0;max-width:100%}
+.p-mock .p-row{flex-wrap:wrap}
+.p-mock *{min-width:0}
+.p-note{margin-top:16px;padding:16px;border-radius:12px;background:var(--s2-blue-100,#f5f9ff);color:#1d3ecf;font-size:14px}
+.p-mock{border:1px solid var(--s2d-border,#e1e1e1);border-radius:12px;background:var(--s2-background-base-color,#fff);padding:20px}
+.p-mock-label{font-size:12px;color:var(--s2d-text-muted,#505050);margin-bottom:12px}
+.p-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:16px;border:1px solid var(--s2d-border,#e1e1e1);background:var(--s2-background-base-color,#fff);color:var(--s2d-text,#292929);font:500 16px/1 var(--s2d-font-family,system-ui,sans-serif)}
+.p-btn.icon{min-width:44px;padding:0;justify-content:center}
+.p-btn.soft{background:var(--s2-gray-75,#f3f3f3);border-color:transparent}
+.p-btn.accent{background:var(--s2-accent-color-900,#3b63fb);border-color:transparent;color:#fff}
+.p-btn img,.p-ico{width:20px;height:20px;flex:none}
+.p-portrait{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--s2-gray-100,#e9e9e9);color:var(--s2-gray-800,#292929);font-size:16px;font-weight:600;flex:none}
+.p-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s2-positive-color-900,#05834e);margin-right:6px}
+.p-mono{font-family:var(--s2d-font-mono,monospace);font-size:14px}
+.p-serif{font-family:var(--s2d-font-serif,Georgia,serif)}
+.p-row{display:flex;align-items:center;gap:12px}
+.p-col{display:grid;gap:4px;min-width:0}
+.p-sep{height:1px;background:var(--s2d-border,#e1e1e1);margin:16px 0}
+.p-eyebrow{font-size:12px;color:var(--s2d-text-muted,#505050);font-weight:600}
+.p-title{font-size:25px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0}
+.p-name{font-size:20px;font-weight:500;line-height:1.3}
+.p-act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:16px;color:var(--s2d-text,#292929);font-size:16px}
+.p-act.active{color:var(--s2-accent-color-900,#3b63fb);font-weight:600}
+.p-act .count{color:var(--s2d-text-muted,#505050);font-size:12px;font-weight:500}
+.p-act.active .count{color:inherit}
+.p-axis{position:relative;height:150px;border:1px dashed var(--s2d-border,#e1e1e1);border-radius:8px;background:var(--s2-gray-50,#f8f8f8)}
+.p-axis .col{position:absolute;top:10px;bottom:10px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.p-axis .rail{background:var(--s2-gray-100,#e9e9e9);color:var(--s2-gray-600,#717171)}
+.p-axis .main{background:var(--s2-blue-200,#e5f0fe);color:var(--s2-blue-1200,#1d3ecf)}
+.p-axis .bad{background:#fde7e4;color:#9c2113}
+.p-links a{color:var(--s2-accent-color-900,#3b63fb)}
+@media(max-width:860px){.p-wrap{padding:20px 16px 64px}.p-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2 p-body">
+<main class="p-wrap">
+
+<header class="p-hero">
+  <p class="p-eyebrow">OwnWord 原型 · 评论修复方案 · R29（待确认）</p>
+  <h1 class="p-h1">15 条未解决评论的修复方案</h1>
+  <p>评论来源为原型评审服务 <code class="p-mono">.prototype-review/comments.json</code>：共 34 条线程，15 条未解决。其中 8 条是 2026-12-14 在当前版本 <code class="p-mono">v1.0.0-r5</code>（提交 <code class="p-mono">5985f61</code>）上新增，7 条是 2026-12-09 在 <code class="p-mono">v0.4.0-r12</code> 上提出、由 R20 处理过但线程未关闭。</p>
+  <p>本轮范围：修复 A 组 8 条与 B 组 2 条残留；C 组 5 条经核查已在当前版本落地，建议在评论线程回复后由胡先生确认关闭。方案确认前不修改业务原型。</p>
+  <p class="p-muted">依据：核心认知（共有 / Identity / Content / Artifact / Relationship）、《OwnWord 设计与设计系统》、R20 评论跟进记录、Spectrum S2 1.6.0（<code class="p-mono">@react-spectrum/s2@1.6.0</code>，原型运行时直接打包）。截图条件：1366×633、en、light，与评论记录一致。</p>
+  <p class="p-links">审阅入口：<a href="http://127.0.0.1:4311/">当前原型</a> · <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a> · <a href="http://127.0.0.1:4311/#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3">内容详情页</a> · 评论服务 <a href="http://127.0.0.1:44689/design/KhXzfVgTN-nzRbrRERLpDyuo_XrBpP9M/">打开评审</a></p>
+</header>
+
+<section class="p-card">
+  <h2 class="p-h2">评论总览</h2>
+  <div class="p-scroll"><table class="p-table">
+    <thead><tr><th>编号</th><th>评论</th><th>页面</th><th>用户原话</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td><span class="p-tag">A01</span></td><td><code class="p-mono">c_975b442c03</code></td><td><code class="p-mono">/</code> My Identity</td><td>这里收敛，和其他风格保持一致</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A02</span></td><td><code class="p-mono">c_ad72800a79</code></td><td><code class="p-mono">/</code> My Identity</td><td>这个为啥这么小</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A03</span></td><td><code class="p-mono">c_a5f8320167</code></td><td><code class="p-mono">/</code> BAP ID 区</td><td>布局不对</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A04</span></td><td><code class="p-mono">c_133d21c58e</code></td><td><code class="p-mono">/#/artifacts</code></td><td>这里太宽，要优化下</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A05</span></td><td><code class="p-mono">c_8f86fd0ad2</code></td><td><code class="p-mono">/#/content</code></td><td>这个继续阅读可以优化下</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A06</span></td><td><code class="p-mono">c_24155070c7</code></td><td>公开身份页内容卡片</td><td>这里不美观，排版不对</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A07</span></td><td><code class="p-mono">c_2cd24be47d</code></td><td><code class="p-mono">/#/content/{txid}</code></td><td>整个评论偏离了，没有居中</td><td>修复</td></tr>
+      <tr><td><span class="p-tag">A08</span></td><td><code class="p-mono">c_50fa2d299f</code></td><td><code class="p-mono">/#/find</code></td><td>排版需要优化，可以和 identity 详情页布局一样吗</td><td>修复</td></tr>
+      <tr><td><span class="p-tag warn">B01</span></td><td><code class="p-mono">c_dffb9cfc73</code></td><td><code class="p-mono">/#/identity/3GkA…</code></td><td>这里显示的是干啥</td><td>修残留</td></tr>
+      <tr><td><span class="p-tag warn">B02</span></td><td><code class="p-mono">c_e9424f61f2</code></td><td>公开身份页头</td><td>这一些为什么必须显示，放在这里又占用空间，也很丑</td><td>修残留</td></tr>
+      <tr><td><span class="p-tag ok">C</span></td><td><code class="p-mono">c_d8ed8e8150</code> <code class="p-mono">c_ab9504c5f9</code> <code class="p-mono">c_4c75d6a695</code> <code class="p-mono">c_16d3eb5d97</code> <code class="p-mono">c_a3612d321b</code></td><td>名单 / 公开身份 / 阅读页 / 内容页</td><td>新标签页、分享按钮、签名区、居中</td><td>已落地，回复待关闭</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="p-card" id="A01">
+  <h2 class="p-h2"><span class="p-id">A01</span>My Identity · 查看公开主页入口收敛</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_975b442c03</code> · 元素 <code class="p-mono">#main &gt; section &gt; header &gt; div:nth-of-type(1) &gt; a</code> · 用户原话：“这里收敛，和其他风格保持一致”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · v1.0.0-r5</figcaption><img src="evidence/comment-triage-20261214/01-my-identity-1366.png" alt="My Identity 当前页头"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 页头（1366 宽示意）</div>
+      <h1 class="p-title">My Identity</h1>
+      <div class="p-row" style="margin-top:12px;justify-content:space-between;align-items:flex-start">
+        <span class="p-row" style="align-items:flex-start">
+          <span class="p-portrait">MC</span>
+          <span class="p-col">
+            <span class="p-name">Maya Chen</span>
+            <span class="p-muted" style="font-size:14px">Person</span>
+            <span style="font-size:14px"><i class="p-dot"></i>Published</span>
+          </span>
+        </span>
+        <span class="p-row">
+          <button class="p-btn icon" aria-label="View public profile"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_OpenIn_20_N.svg" alt=""></button>
+          <button class="p-btn icon" aria-label="Identity security"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Key_20_N.svg" alt=""></button>
+          <button class="p-btn soft"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Edit_20_N.svg" alt="">Edit Profile</button>
+        </span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">头像与姓名仍是进入公开主页的链接（悬停浅底、键盘可达），行内不再放裸箭头；查看公开主页改为右侧 44px 图标按钮，与 Identity security、Edit Profile 同组同规格。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li>页头链接 <code class="p-mono">a.identity-link</code> 内含头像、姓名和一个 20px chevron，是页面唯一的裸图标链接。</li>
+    <li><code class="p-mono">.identity-link{width:max-content;max-width:100%}</code> 与父级 <code class="p-mono">.identity-hero-main</code> 的 grid 宽度互相依赖，实测主区宽度塌缩到 190px，姓名“Maya Chen”被挤成两行。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：移除姓名行内 chevron；在 <code class="p-mono">.identity-hero-actions</code> 增加 44×44 S2 图标按钮（OpenIn，<code class="p-mono">aria-label="View public profile"</code>），与 Identity security 图标按钮并列；同时修正主区宽度塌缩，姓名恢复单行（长姓名仍可换行）。</li>
+    <li><strong>备选</strong>：保留行内提示，但把 chevron 换成姓名下方的文字链接“View public profile”。仍与其他页面的图标按钮风格不一致。</li>
+  </ul>
+  <h3 class="p-h3">验收 A01</h3>
+  <ul class="p-spec">
+    <li>姓名在 1366 与 1440 下单行显示，长姓名仍可换行且不裁切。</li>
+    <li>查看公开主页入口为 44px 图标按钮，鼠标与键盘均可进入公开身份页，悬停与聚焦有可见反馈。</li>
+    <li>页头不再出现裸 chevron；三个操作视觉规格一致。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A02">
+  <h2 class="p-h2"><span class="p-id">A02</span>My Identity · 页面标题层级</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_ad72800a79</code> · 元素 <code class="p-mono">p.eyebrow.identity-eyebrow</code> · 用户原话：“这个为啥这么小”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · “My Identity” 为 15px/650 眉题</figcaption><img src="evidence/comment-triage-20261214/01-my-identity-1366.png" alt="My Identity 标题当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 页面标题与身份名分层</div>
+      <h1 class="p-title">My Identity</h1>
+      <p class="p-muted" style="margin:8px 0 0;font-size:14px">页面标题与其他工作区一致（<code class="p-mono">--ownword-font-title</code>、600）；身份名保持 R25 方案 C 的 20px/500。</p>
+      <div class="p-sep"></div>
+      <div class="p-row"><span class="p-portrait">MC</span><span class="p-col"><span class="p-name">Maya Chen</span><span class="p-muted" style="font-size:14px">Person · Published</span></span></div>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li>“My Identity” 当前是 <code class="p-mono">p.eyebrow</code>（15px/650、灰字），而 My Artifacts、My content、Find identity 的页面标题是 <code class="p-mono">h1</code>（<code class="p-mono">--ownword-font-title</code>、600）。</li>
+    <li>页面 <code class="p-mono">h1</code> 实际是姓名，导致文档标题层级与视觉层级不一致。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：“My Identity” 提升为页面标题 <code class="p-mono">h1</code>，字号、字重、左对齐与其他工作区页面一致；姓名改为 <code class="p-mono">h2</code>，保持 R25 方案 C 的桌面 20px / 手机 18px、字重 500。</li>
+    <li><strong>备选</strong>：保持眉题，仅把字号提到 18px。改动小，但与其他页面的标题层级仍不一致。</li>
+  </ul>
+  <h3 class="p-h3">验收 A02</h3>
+  <ul class="p-spec">
+    <li>“My Identity” 的字号、字重与 My Artifacts / My content 页面标题一致，并作为页面 <code class="p-mono">h1</code>。</li>
+    <li>姓名规格不变（R25 方案 C），手机 390 下姓名 18px、头像 48px。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A03">
+  <h2 class="p-h2"><span class="p-id">A03</span>My Identity · 标识区两列对齐</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_a5f8320167</code> · 用户原话：“布局不对”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 左列单行贴上、右列三行居中</figcaption><img src="evidence/comment-triage-20261214/01-my-identity-1366.png" alt="标识区当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 两列顶部对齐同一基线</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start">
+        <div class="p-col">
+          <span class="p-eyebrow">BAP ID</span>
+          <span class="p-row"><code class="p-mono">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="p-btn icon" aria-label="Copy full BAP ID"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Copy_20_N.svg" alt=""></button></span>
+        </div>
+        <div class="p-col">
+          <span class="p-eyebrow">Inscription Number</span>
+          <span class="p-row"><strong style="font-size:22px">165</strong><span style="font-size:14px"><i class="p-dot"></i>Stable</span></span>
+          <span><button class="p-btn" style="min-height:40px">View Artifact</button></span>
+        </div>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">两列标签同一行、值同一行；左列不再垂直居中留白，操作按钮仍贴右下。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">.identity-identifiers</code> 两列高度都是 121px，左列 BAP ID 只有一行内容却垂直居中，右列三行内容垂直居中，两列的标签与值不在同一基线。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：两列改为顶部对齐（<code class="p-mono">align-items:start</code>），左列结构与右列一致（标签行 + 值行），BAP ID 标签与 Inscription Number 标签同行、值同行。</li>
+    <li><strong>备选</strong>：改为单列上下排，BAP ID 行占满宽度，Inscription Number 在下一行。信息更松散，与公开身份页的标识行结构不同。</li>
+  </ul>
+  <h3 class="p-h3">验收 A03</h3>
+  <ul class="p-spec">
+    <li>两列标签与值在同一水平线，1366 / 1440 / 390 下均成立。</li>
+    <li>BAP ID 完整值可复制，复制反馈位置不破坏对齐。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A04">
+  <h2 class="p-h2"><span class="p-id">A04</span>Artifacts · 状态筛选控件</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_133d21c58e</code> · 元素 <code class="p-mono">label &gt; select[data-artifact-filter]</code> · 用户原话：“这里太宽，要优化下”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 原生 select，114px 宽、方角、系统灰底</figcaption><img src="evidence/comment-triage-20261214/02-artifacts-1366.png" alt="Artifacts 筛选当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · S2 Picker，与视图切换同高同风格</div>
+      <div class="p-row" style="justify-content:space-between;border-bottom:1px solid var(--s2d-border,#e1e1e1);padding-bottom:12px">
+        <span class="p-row" style="gap:24px;flex-wrap:wrap"><strong style="border-bottom:2px solid var(--s2d-text,#292929);padding-bottom:10px;white-space:nowrap">Held by this wallet 2</strong><span class="p-muted" style="white-space:nowrap">Your association history 1</span></span>
+        <span class="p-row">
+          <span class="p-col" style="gap:2px">
+            <span class="p-eyebrow">Filter by status</span>
+            <button class="p-btn" style="min-width:132px;justify-content:space-between"><span>All</span><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_ChevronDown_20_N.svg" alt=""></button>
+          </span>
+          <span class="p-row" style="border:1px solid var(--s2d-border,#e1e1e1);border-radius:16px;padding:2px;background:var(--s2-gray-50,#f8f8f8)">
+            <button class="p-btn icon soft" aria-label="Card view" aria-pressed="true"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_AppsAll_20_N.svg" alt=""></button>
+            <button class="p-btn icon" aria-label="List view"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_ViewList_20_N.svg" alt=""></button>
+          </span>
+        </span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">筛选改为官方 S2 <code class="p-mono">Picker</code>（1.6.0 已提供）：44px 高、圆角与边框同视图切换，宽度按当前值自适应，不再由最长选项“Number pending”撑宽。示意仅表达规格，最终以官方组件为准。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li>控件是原生 <code class="p-mono">&lt;select&gt;</code>（<code class="p-mono">appearance:auto</code>、方角、系统灰底、13.33px 字号），宽度 114px 由最长选项决定。</li>
+    <li>同一行右侧的视图切换是 S2 按钮组（圆角 16px、44px 高），两种风格并排。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：换用官方 S2 <code class="p-mono">Picker</code>，标签“Filter by status”，宽度按内容自适应，与视图切换同高同风格；需在 <code class="p-mono">official-s2.jsx</code> 补充封装并通过组件边界检查。</li>
+    <li><strong>备选</strong>：保留原生 select，收窄宽度并统一字体、圆角与边框。改动小，但仍不是 S2 组件。</li>
+  </ul>
+  <h3 class="p-h3">验收 A04</h3>
+  <ul class="p-spec">
+    <li>筛选控件与视图切换同高（44px）、同圆角与边框风格，宽度不超出当前值所需。</li>
+    <li>四个选项可选，键盘可操作，390 / 320 下不换行溢出。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A05">
+  <h2 class="p-h2"><span class="p-id">A05</span>Content · 草稿行入口</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_8f86fd0ad2</code> · 元素 <code class="p-mono">#main &gt; section &gt; div:nth-of-type(3) &gt; div &gt; div:nth-of-type(2) &gt; ul &gt; li &gt; a</code> · 用户原话：“这个继续阅读可以优化下”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 整行可点，行内另有蓝色“Continue writing”</figcaption><img src="evidence/comment-triage-20261214/03-content-1366.png" alt="草稿行当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 行尾图标按钮，去掉重复动作文字</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--s2d-border,#e1e1e1)">
+        <div class="p-col">
+          <span class="p-serif" style="font-size:20px;font-weight:600">A space for unfinished thoughts</span>
+          <span class="p-muted" style="font-size:15px">Some ideas need room before they need an audience. Keep the original words. Make the author visible. Leave room for what comes next.</span>
+        </div>
+        <div class="p-col" style="align-items:flex-end;gap:8px">
+          <span class="p-muted" style="font-size:12px">Draft · Sep 17</span>
+          <span class="p-row">
+            <button class="p-btn icon" aria-label="Continue writing"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Edit_20_N.svg" alt=""></button>
+            <button class="p-btn icon" aria-label="Draft options"><img src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_More_20_N.svg" alt=""></button>
+          </span>
+        </div>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">整行仍可点击进入编辑器；行内蓝色动作文字移除，改为行尾 44px 图标按钮；菜单按钮同步到 44px。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li>整行 <code class="p-mono">a.content-row</code> 已是链接，行内右侧又有一个蓝色 16px/600 的“Continue writing”文字（默认透明，悬停或聚焦淡入，触控常显），同一目标两个入口。</li>
+    <li>文字动作的链接风格与全站按钮不一致；右上角菜单按钮为 40px，低于 44px 命中区标准。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：移除行内动作文字，行尾放 44px 图标按钮（Edit，<code class="p-mono">aria-label="Continue writing"</code>）与 44px 菜单按钮；整行点击保留。</li>
+    <li><strong>备选</strong>：保留文字但改为 S2 quiet 按钮样式。仍与整行点击重复。</li>
+  </ul>
+  <h3 class="p-h3">验收 A05</h3>
+  <ul class="p-spec">
+    <li>草稿行只有一个可见动作入口，命中区不小于 44px，键盘可达。</li>
+    <li>悬停、聚焦与触控三种情况下动作可见性一致；390 / 320 无横向溢出。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A06">
+  <h2 class="p-h2"><span class="p-id">A06</span>公开身份页 · 社交动作排版</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_24155070c7</code> · 元素为内容卡片社交动作区第一个按钮 · 用户原话：“这里不美观，排版不对”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 已点赞态为深色实心块，图标看不清</figcaption><img src="evidence/comment-triage-20261214/05-public-identity-1366.png" alt="社交动作当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 三个动作同一形态，按下态只改图标与颜色</div>
+      <div class="p-col" style="gap:12px">
+        <span class="p-eyebrow">主页卡片（compact）</span>
+        <span class="p-row">
+          <span class="p-act active"><svg class="p-ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10,18c-.48877,0-.97754-.16016-1.38574-.48047h0c-1.58594-1.24414-5.20264-4.51172-6.37451-6.42871-.93262-1.52539-1.25293-3.41309-.85693-5.04883.33984-1.4043,1.16211-2.53711,2.37842-3.27832,1.37402-.83887,3.02295-.99707,4.30176-.41309.66016.30176,1.36328.82715,1.92871,1.4209.57812-.62988,1.27295-1.13965,1.96729-1.42969,1.31152-.55176,2.95264-.3877,4.28027.42188,1.21582.74121,2.03809,1.87402,2.37793,3.27832.396,1.63574.07568,3.52344-.85693,5.04883-1.16943,1.91309-4.78711,5.18262-6.37451,6.42871-.40771.32031-.89697.48047-1.38574.48047Z"/></svg><span class="count">2</span></span>
+          <span class="p-act"><img class="p-ico" src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Comment_20_N.svg" alt=""><span class="count">1</span></span>
+          <span class="p-act"><img class="p-ico" src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Refresh_20_N.svg" alt=""><span class="count">1</span></span>
+        </span>
+        <span class="p-muted" style="font-size:14px">View 1 comments</span>
+        <div class="p-sep"></div>
+        <span class="p-eyebrow">内容详情（非 compact）</span>
+        <span class="p-row">
+          <span class="p-act active"><svg class="p-ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10,18c-.48877,0-.97754-.16016-1.38574-.48047h0c-1.58594-1.24414-5.20264-4.51172-6.37451-6.42871-.93262-1.52539-1.25293-3.41309-.85693-5.04883.33984-1.4043,1.16211-2.53711,2.37842-3.27832,1.37402-.83887,3.02295-.99707,4.30176-.41309.66016.30176,1.36328.82715,1.92871,1.4209.57812-.62988,1.27295-1.13965,1.96729-1.42969,1.31152-.55176,2.95264-.3877,4.28027.42188,1.21582.74121,2.03809,1.87402,2.37793,3.27832.396,1.63574.07568,3.52344-.85693,5.04883-1.16943,1.91309-4.78711,5.18262-6.37451,6.42871-.40771.32031-.89697.48047-1.38574.48047Z"/></svg>Unlike<span class="count">2</span></span>
+          <span class="p-act"><img class="p-ico" src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Comment_20_N.svg" alt="">Reply<span class="count">1</span></span>
+          <span class="p-act"><img class="p-ico" src="_ds/react-spectrum-s2/assets/workflow-icons/S2_Icon_Refresh_20_N.svg" alt="">Repost<span class="count">1</span></span>
+        </span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">按下态不再换成深色实心块：图标填充、文字与计数用强调色；compact 下不再额外插入对勾；动作行与“View N comments”同一左边界。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">social-actions.jsx</code> 的按钮变体是 <code class="p-mono">compact ? 'quiet' : pressed ? 'secondary' : 'quiet'</code>，已点赞态变成深色实心块，与旁边两个 quiet 动作形态不一致、宽度跳动。</li>
+    <li>已点赞图标通过 <code class="p-mono">&lt;img&gt;</code> 引用固定色 SVG（<code class="p-mono">fill: var(--iconPrimary, #222)</code>），<code class="p-mono">&lt;img&gt;</code> 拿不到页面主题变量，在深色 secondary 底上对比不足；compact 下还额外插入对勾图标。</li>
+    <li>“View 1 comments” 与动作行左边界不齐。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：三个动作统一为 quiet 形态（图标 + 计数；非 compact 带文字）；按下态不换底色，改为填充图标 + 强调色文字与计数；图标改为 inline SVG 或 CSS mask，跟随 <code class="p-mono">currentColor</code>，浅深色主题都成立；compact 去掉额外对勾；动作行与评论入口共用同一左边界。</li>
+    <li><strong>备选</strong>：保留 secondary 按下态，只修图标着色与对齐。状态切换时仍有明显的块状跳变。</li>
+  </ul>
+  <h3 class="p-h3">验收 A06</h3>
+  <ul class="p-spec">
+    <li>三个动作在未按与已按两种状态下高度、宽度与图标尺寸一致。</li>
+    <li>已按态图标与文字在浅色与深色主题下对比度达标（axe 无 violations）。</li>
+    <li>动作行与“View N comments”左边界一致；390 / 320 无横向溢出。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A07">
+  <h2 class="p-h2"><span class="p-id">A07</span>内容详情 · 评论列表与正文同轴</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_2cd24be47d</code> · 元素 <code class="p-mono">section.comment-list</code> · 用户原话：“整个评论偏离了，没有居中”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 评论列表宽 1184px 贴左，正文列 720px 居中</figcaption><img src="evidence/comment-triage-20261214/06b-content-detail-comments-1366.png" alt="评论列表当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 评论列表跟随 720px 阅读列</div>
+      <div class="p-axis">
+        <span class="col rail" style="left:0;width:19.6%">左轨 232</span>
+        <span class="col main" style="left:19.6%;width:60.8%">正文列 720 · 评论列表同宽同轴</span>
+        <span class="col rail" style="left:80.4%;width:19.6%">右轨 232</span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">公开内容详情页的评论列表改为 <code class="p-mono">max-width: var(--reader-main-width); margin-inline: auto</code>，与工具栏、作者、正文、签名区共享同一中线；主页卡片内的 compact 评论列表保持原样。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">.comment-list{width:100%;max-width:100%}</code> 跟随 1184px 的阅读容器并左对齐（实测 x=91、宽 1184），而正文列是 720px 居中（x=323–1043）。</li>
+    <li>R20 的 C03 只统一了正文、工具栏与签名区，评论列表是 R27 新增，未纳入同一轴。</li>
+  </ul>
+  <h3 class="p-h3">验收 A07</h3>
+  <ul class="p-spec">
+    <li>1366 与 1440 下评论列表左右边界与正文列一致。</li>
+    <li>三级评论缩进与回复按钮不变；390 / 320 无横向溢出。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="A08">
+  <h2 class="p-h2"><span class="p-id">A08</span>Find · 采用身份详情页布局</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_50fa2d299f</code> · 用户原话：“排版需要优化，可以和 identity 详情页布局一样吗”</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 内容靠左 640px，下方大片空白</figcaption><img src="evidence/comment-triage-20261214/04-find-1366.png" alt="Find 页当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 960px 内容轴 + 身份详情页结构</div>
+      <h1 class="p-title">Find identity</h1>
+      <p class="p-muted" style="margin:8px 0 16px;font-size:15px">Look up a public identity by its Inscription Number or BAP ID.</p>
+      <div class="p-col" style="gap:6px">
+        <span class="p-eyebrow">Inscription Number or BAP ID</span>
+        <span class="p-row"><span style="flex:1;min-height:44px;border:1px solid var(--s2d-border,#e1e1e1);border-radius:8px;background:var(--s2-background-base-color,#fff)"></span><button class="p-btn accent">Find</button></span>
+        <span class="p-muted" style="font-size:13px">Enter the complete ID. Numbers can start with #.</span>
+      </div>
+      <div class="p-sep"></div>
+      <div class="p-row" style="justify-content:space-between;align-items:flex-start">
+        <span class="p-row" style="align-items:flex-start"><span class="p-portrait">NS</span><span class="p-col"><span class="p-eyebrow">Public identity</span><span class="p-name">North Studio</span><span class="p-row"><code class="p-mono">3GkA8rRt…wEeNs</code></span></span></span>
+        <span class="p-col" style="align-items:flex-end"><span class="p-eyebrow">Inscription Number</span><span class="p-row"><strong style="font-size:22px">3072</strong><span style="font-size:14px"><i class="p-dot"></i>Stable</span></span></span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">页头、搜索行与结果区共用 960px 内容轴；结果区沿用身份详情页的标识行结构（左侧头像 + 姓名 + BAP ID，右侧 Inscription Number 与状态）。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">.artifact-find-heading</code> 与 <code class="p-mono">.artifact-search</code> 都是 <code class="p-mono">max-width:640px</code>，搜索行固定 480px + 按钮，整页左对齐，下方留白。</li>
+    <li>结果区是独立的两栏结构，与公开身份详情页的页头、标识行、分割线不一致。</li>
+  </ul>
+  <h3 class="p-h3">方案</h3>
+  <ul class="p-spec">
+    <li><strong>推荐</strong>：按公开身份详情页重排——960px 居中内容轴；页头标题与说明同规格；搜索行与结果区同轴；结果区采用身份页标识行结构（头像 48px、姓名 20px/500、eyebrow 标签、左侧 BAP ID、右侧 Inscription Number 与状态）。</li>
+    <li><strong>备选</strong>：保持左对齐，仅把宽度统一到 720px 阅读列。改动小，但与身份详情页仍不同构。</li>
+  </ul>
+  <h3 class="p-h3">验收 A08</h3>
+  <ul class="p-spec">
+    <li>Find 页内容轴与公开身份详情页一致（960px 居中），页头、搜索行、结果区同轴。</li>
+    <li>查找成功、未找到、输入无效三种状态布局稳定；390 / 320 无横向溢出。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="B01">
+  <h2 class="p-h2"><span class="p-id">B01</span>关系反馈不再出现内部长句</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_dffb9cfc73</code>（2026-12-09）· 用户原话：“这里显示的是干啥” · R20 C06 已处理常驻长句，残留一处分支</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 公开身份页头已无常驻长句</figcaption><img src="evidence/comment-triage-20261214/09-relationship-changed-1366.png" alt="关系页当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 动作被拦截时的具体反馈</div>
+      <div class="p-col" style="gap:10px">
+        <span class="p-row"><button class="p-btn accent">Follow</button><button class="p-btn">Add friend</button></span>
+        <span class="p-muted" style="font-size:14px">You already follow North Studio.</span>
+        <span class="p-muted" style="font-size:14px">This identity already sent you a friend request.</span>
+      </div>
+      <p class="p-muted" style="margin:16px 0 0;font-size:14px">任何分支都不再回落到 “The relationship changed. Check the latest state before confirming.”；待核实状态保留一行状态与查询入口。</p>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">homepage.jsx:104</code>：<code class="p-mono">request</code> 动作在最新好友状态既不是 <code class="p-mono">friends</code> 也不是 <code class="p-mono">sent</code> 时，仍回落到 <code class="p-mono">relationshipChanged</code> 长句。</li>
+  </ul>
+  <h3 class="p-h3">验收 B01</h3>
+  <ul class="p-spec">
+    <li>关注、取消关注、申请好友三个动作在关系已变化时都显示具体短句，不出现内部术语。</li>
+    <li>过时关系不会打开 Review 或提交交易。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="B02">
+  <h2 class="p-h2"><span class="p-id">B02</span>公开身份页头不再显示关系交易详情</h2>
+  <p class="p-muted">评论 <code class="p-mono">c_e9424f61f2</code>（2026-12-09）· 用户原话：“这一些为什么必须显示，放在这里又占用空间，也很丑” · R20 C08 已处理名单页，页头残留</p>
+  <div class="p-grid">
+    <figure class="p-fig"><figcaption>当前 · 名单页已无 Relationship details</figcaption><img src="evidence/comment-triage-20261214/07-following-1366.png" alt="名单页当前状态"></figure>
+    <div class="p-mock">
+      <div class="p-mock-label">拟议 · 页头与名单页同一收敛规则</div>
+      <div class="p-col" style="gap:10px">
+        <span class="p-row"><button class="p-btn accent">Follow</button><button class="p-btn">Add friend</button></span>
+        <span class="p-muted" style="font-size:14px">页头只保留关系动作与必要状态；交易 Proof、成功结果块与好友记录移入现有详情弹层。</span>
+      </div>
+    </div>
+  </div>
+  <h3 class="p-h3">现状根因</h3>
+  <ul class="p-spec">
+    <li><code class="p-mono">homepage.jsx:50</code> 的页头 <code class="p-mono">&lt;RelationshipActions&gt;</code> 未传 <code class="p-mono">compact</code>，存在样例签名操作时页头仍渲染 “Relationship details” 折叠块与结果块；名单页（<code class="p-mono">homepage.jsx:201</code>）已传。</li>
+  </ul>
+  <h3 class="p-h3">验收 B02</h3>
+  <ul class="p-spec">
+    <li>公开身份页头在普通与样例签名两种场景下都不出现 Relationship details 与交易 Proof 块。</li>
+    <li>好友详情仍可在弹层查看；待核实状态保留一行状态与查询入口。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="C">
+  <h2 class="p-h2"><span class="p-id">C</span>已落地的 5 条：建议回复后由胡先生关闭</h2>
+  <div class="p-scroll"><table class="p-table">
+    <thead><tr><th>评论</th><th>用户诉求</th><th>当前实现</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td><code class="p-mono">c_d8ed8e8150</code></td><td>名单里打开别人主页应新开标签页</td><td>名单行链接 <code class="p-mono">target="_blank" rel="noopener noreferrer"</code>（本人行同页）</td><td>DOM 实测 + <code class="p-mono">homepage.jsx:201</code></td></tr>
+      <tr><td><code class="p-mono">c_ab9504c5f9</code></td><td>公开身份页 Copy link 换成分享</td><td>页头为 S2 Share 按钮，系统分享优先、降级复制</td><td>页面快照 + <code class="p-mono">app.jsx:215</code></td></tr>
+      <tr><td><code class="p-mono">c_4c75d6a695</code></td><td>阅读页 Copy link 换成分享</td><td>阅读工具栏首位为 Share 按钮，复制降级保留</td><td>页面快照 + <code class="p-mono">content-reader.jsx:12</code></td></tr>
+      <tr><td><code class="p-mono">c_16d3eb5d97</code></td><td>阅读页签名区美观优化</td><td>单层浅底面板，收起为一行状态条（签名状态、确认状态、作者），技术详情后置</td><td>页面快照 + <code class="p-mono">content-reader.jsx:100</code></td></tr>
+      <tr><td><code class="p-mono">c_a3612d321b</code></td><td>内容页整体没有居中</td><td>正文、工具栏、作者、签名区已共用 720px 居中列与等宽轨道</td><td>页面快照；评论列表未跟随见 A07</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p-note">这 5 条建议在评论线程回复实现位置与证据后，由胡先生确认关闭；A07 修复后 <code class="p-mono">c_a3612d321b</code> 的“整体居中”才完整成立。</p>
+</section>
+
+<section class="p-card" id="spec">
+  <h2 class="p-h2">交互、状态与验证范围</h2>
+  <ul class="p-spec">
+    <li>状态覆盖：悬停、键盘聚焦、按下/已按、加载、失败与空态；所有新增图标按钮带 <code class="p-mono">aria-label</code>，命中区不小于 44px。</li>
+    <li>主题与语言：浅色与深色、en 与 zh 都要核对；协议标识值不翻译、不缩略复制值。</li>
+    <li>视口：1366（与评论一致）、1440、390、320；320 无横向溢出。</li>
+    <li>门禁：<code class="p-mono">npm run build</code> 与 <code class="p-mono">npm run check</code>；受影响页面 axe 无新增 violations。</li>
+    <li>按原型验证范围，每个受影响页面验证一个正常场景与一个相关边界场景，并保存改前改后同条件截图；不默认全量回归。</li>
+  </ul>
+</section>
+
+<section class="p-card" id="confirm">
+  <h2 class="p-h2">待确认</h2>
+  <div class="p-scroll"><table class="p-table">
+    <thead><tr><th>编号</th><th>需要胡先生决定</th><th>推荐</th></tr></thead>
+    <tbody>
+      <tr><td>A01</td><td>移除行内 chevron + 右侧图标按钮，还是保留行内提示</td><td>移除 + 图标按钮</td></tr>
+      <tr><td>A02</td><td>“My Identity” 提升为页面标题，还是只加大眉题</td><td>提升为页面标题</td></tr>
+      <tr><td>A03</td><td>两列顶部对齐，还是改为单列上下排</td><td>两列顶部对齐</td></tr>
+      <tr><td>A04</td><td>换用 S2 Picker，还是收窄原生 select</td><td>S2 Picker</td></tr>
+      <tr><td>A05</td><td>行尾图标按钮，还是保留文字动作</td><td>图标按钮</td></tr>
+      <tr><td>A06</td><td>统一 quiet + 强调色按下态，还是保留深色按下态</td><td>统一 quiet</td></tr>
+      <tr><td>A08</td><td>是否按身份详情页重排 Find</td><td>按身份详情页重排</td></tr>
+      <tr><td>范围</td><td>本轮是否同时修 B01 / B02 残留，并回复 C 组 5 条</td><td>一起处理</td></tr>
+    </tbody>
+  </table></div>
+  <p class="p-note">确认后按 A01–A03（My Identity）、A04（Artifacts）、A05（Content）、A06–A07（公开身份与内容详情）、A08（Find）、B01–B02（关系）分批实施并提交，原型版本递增为 <code class="p-mono">v1.0.0-r6</code>，完成后交付改后对照页。</p>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnWord · 评论修复对照 R29</title>
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+.v-body{margin:0;background:var(--s2-background-layer-1-color,#f8f8f8);color:var(--s2d-text,#292929);font-family:var(--s2d-font-family,system-ui,sans-serif);font-size:16px;line-height:1.7}
+.v-wrap{max-width:1180px;margin:0 auto;padding:40px 32px 96px}
+.v-hero,.v-card{background:var(--s2-background-base-color,#fff);border:1px solid var(--s2d-border,#e1e1e1);border-radius:16px;padding:24px}
+.v-hero{background:var(--s2-blue-100,#f5f9ff)}
+.v-card{margin-top:16px}
+.v-h1{margin:0 0 8px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.v-h2{margin:0 0 12px;font-size:20px;font-weight:600;line-height:1.4}
+.v-h3{margin:16px 0 8px;font-size:16px;font-weight:600}
+.v-muted{color:var(--s2d-text-muted,#505050)}
+.v-tag{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;background:var(--s2-blue-200,#e5f0fe);color:var(--s2-blue-1200,#1d3ecf);font-size:12px;font-weight:700;letter-spacing:.04em}
+.v-tag.ok{background:#e3f5ec;color:#05834e}
+.v-tag.warn{background:var(--s2-gray-100,#e9e9e9);color:var(--s2-gray-800,#292929)}
+.v-id{display:inline-grid;place-items:center;min-width:44px;height:28px;margin-right:10px;padding:0 8px;border-radius:8px;background:var(--s2-accent-color-900,#3b63fb);color:#fff;font-weight:700;font-size:14px}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.v-fig{margin:0;border:1px solid var(--s2d-border,#e1e1e1);border-radius:12px;overflow:hidden;background:var(--s2-background-base-color,#fff)}
+.v-fig figcaption{padding:8px 12px;font-size:12px;color:var(--s2d-text-muted,#505050);border-bottom:1px solid var(--s2d-border,#e1e1e1)}
+.v-fig img{display:block;width:100%;height:auto}
+.v-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.v-table th,.v-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--s2d-border,#e1e1e1)}
+.v-table th{font-weight:600;color:var(--s2d-text-muted,#505050);font-size:13px}
+.v-scroll{overflow-x:auto;max-width:100%}
+.v-note{margin-top:16px;padding:16px;border-radius:12px;background:var(--s2-blue-100,#f5f9ff);color:#1d3ecf;font-size:14px}
+.v-mono{font-family:var(--s2d-font-mono,monospace);font-size:14px;overflow-wrap:anywhere}
+.v-links a{color:var(--s2-accent-color-900,#3b63fb)}
+@media(max-width:860px){.v-wrap{padding:20px 16px 64px}.v-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="s2 v-body">
+<main class="v-wrap">
+
+<header class="v-hero">
+  <p class="v-muted" style="font-size:12px;font-weight:600">OwnWord 原型 · 评论修复对照 · R29</p>
+  <h1 class="v-h1">15 条未解决评论的修复结果</h1>
+  <p>按已确认方案实施 A01–A08 与 B01–B02；C 组 5 条经核查已在改前版本落地。改前基线为 <code class="v-mono">v1.0.0-r5</code>（提交 <code class="v-mono">5985f61</code>），改后为当前工作区构建，尚未提交。</p>
+  <p class="v-muted">方案页：<a class="v-links" href="design-proposal-comment-fixes-20261214-192619.html">design-proposal-comment-fixes-20261214-192619.html</a> · 截图条件：1366×633、en、light，与评论记录一致。</p>
+  <p class="v-links">审阅入口：<a href="http://127.0.0.1:4311/">当前原型</a> · <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a> · <a href="http://127.0.0.1:4311/#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3">内容详情页</a> · <a href="http://127.0.0.1:4311/#/find">Find</a> · <a href="http://127.0.0.1:4311/#/artifacts">Artifacts</a></p>
+</header>
+
+<section class="v-card">
+  <h2 class="v-h2">目标核验</h2>
+  <div class="v-scroll"><table class="v-table">
+    <thead><tr><th>编号</th><th>已确认目标</th><th>实际结果</th><th>证据</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td><span class="v-tag">A01</span></td><td>移除行内 chevron，查看公开主页改为 44px 图标按钮，姓名恢复单行</td><td>页头右侧新增 OpenIn 图标按钮（44×44），姓名单行，主区宽度 712px（原 190px）</td><td>改后截图 + 几何实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A02</span></td><td>“My Identity” 提升为页面标题，姓名保持 R25 方案 C</td><td>页面 h1 为 28px/600，姓名 20px/500 单行</td><td>改后截图 + 计算样式</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A03</span></td><td>标识区两列顶部对齐，标签同行、值同行</td><td>左列改为标签 + 值两行，两列顶部同为 y=296</td><td>改后截图 + 几何实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A04</span></td><td>筛选控件换用 S2 Picker，与视图切换同高同风格</td><td>官方 Picker（size L），触发器 160×50，视图切换 96×50</td><td>改后截图 + 几何实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A05</span></td><td>去掉行内动作文字，改行尾 44px 图标按钮</td><td>行尾为 Edit 图标按钮（44×44，aria-label 含标题）与菜单按钮，无蓝色动作文字</td><td>改后截图 + DOM 实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A06</span></td><td>三个动作统一形态，按下态不换底色，图标可着色</td><td>三个按钮均 50×44、背景透明；已按态图标与计数为强调色；动作行与评论入口同左边界（x=251）</td><td>实际点赞后截图 + 计算样式</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A07</span></td><td>评论列表与正文列同轴</td><td>评论列表 x=303、宽 760，与正文标题块完全对齐</td><td>改后截图 + 几何实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag">A08</span></td><td>Find 页采用身份详情页的 960px 内容轴</td><td>页头、搜索行与结果区同为 x=203、宽 960；姓名 20px/500</td><td>改后截图 + 几何实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+      <tr><td><span class="v-tag warn">B01</span></td><td>关系反馈不再出现内部长句</td><td>request 分支在 friend 为 received / none 时改用新短句；常驻长句已不存在</td><td>代码改动 + copy 契约检查通过</td><td><span class="v-tag warn">已实现，未实机触发</span></td></tr>
+      <tr><td><span class="v-tag warn">B02</span></td><td>公开身份页头不再显示 Relationship details 与交易 Proof</td><td>实际关注成功后页头无 details、无结果块，只有 Unfollow / Add friend</td><td>实际关注流程 + DOM 实测</td><td><span class="v-tag ok">已实现</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="v-card" id="A01">
+  <h2 class="v-h2"><span class="v-id">A01</span><span class="v-id">A02</span><span class="v-id">A03</span>My Identity 页头与标识区</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · v1.0.0-r5</figcaption><img src="evidence/comment-triage-20261214/01-my-identity-1366.png" alt="My Identity 改前"></figure>
+    <figure class="v-fig"><figcaption>改后</figcaption><img src="evidence/comment-triage-20261214/after-a01-a03-1366.png" alt="My Identity 改后"></figure>
+  </div>
+  <p class="v-muted">页面标题提升为 h1；行内 chevron 移除，查看公开主页改为右侧图标按钮；姓名恢复单行；标识区两列顶部对齐。</p>
+</section>
+
+<section class="v-card" id="A04">
+  <h2 class="v-h2"><span class="v-id">A04</span>Artifacts 状态筛选</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 原生 select</figcaption><img src="evidence/comment-triage-20261214/02-artifacts-1366.png" alt="Artifacts 改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 官方 S2 Picker</figcaption><img src="evidence/comment-triage-20261214/after-a04-artifacts-1366.png" alt="Artifacts 改后"></figure>
+  </div>
+  <p class="v-muted">筛选改为 S2 Picker（size L），触发器 160×50，与视图切换同高同风格；宽度固定为可容纳最长选项的最小值。</p>
+</section>
+
+<section class="v-card" id="A05">
+  <h2 class="v-h2"><span class="v-id">A05</span>Content 草稿行入口</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 行内蓝色动作文字</figcaption><img src="evidence/comment-triage-20261214/03-content-1366.png" alt="Content 改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 行尾图标按钮</figcaption><img src="evidence/comment-triage-20261214/after-a05-content-1366.png" alt="Content 改后"></figure>
+  </div>
+  <p class="v-muted">整行仍可点击；行内动作文字移除，改为行尾 44px 图标按钮与 44px 菜单按钮。</p>
+</section>
+
+<section class="v-card" id="A06">
+  <h2 class="v-h2"><span class="v-id">A06</span>公开身份页社交动作</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 已点赞为深色实心块</figcaption><img src="evidence/comment-triage-20261214/05-public-identity-1366.png" alt="社交动作改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 实际点赞后的已按态</figcaption><img src="evidence/comment-triage-20261214/after-a06-liked-1366.png" alt="社交动作改后"></figure>
+  </div>
+  <p class="v-muted">三个动作统一为 quiet 形态；已按态不换底色，图标与计数用强调色；图标改为 inline SVG 跟随 currentColor；动作行与“View N comments”同一左边界。</p>
+</section>
+
+<section class="v-card" id="A07">
+  <h2 class="v-h2"><span class="v-id">A07</span>内容详情评论列表</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 1184px 贴左</figcaption><img src="evidence/comment-triage-20261214/06b-content-detail-comments-1366.png" alt="评论列表改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 与正文同轴</figcaption><img src="evidence/comment-triage-20261214/after-a07-comments-1366.png" alt="评论列表改后"></figure>
+  </div>
+  <p class="v-muted">公开内容详情页的评论列表跟随 760px 阅读列，与正文、签名区同一中线；主页卡片内的 compact 列表不变。</p>
+</section>
+
+<section class="v-card" id="A08">
+  <h2 class="v-h2"><span class="v-id">A08</span>Find 页布局</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 640px 限宽</figcaption><img src="evidence/comment-triage-20261214/04-find-1366.png" alt="Find 改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 960px 内容轴</figcaption><img src="evidence/comment-triage-20261214/after-a08-find-1366.png" alt="Find 改后"></figure>
+  </div>
+  <p class="v-muted">页头、搜索行与结果区共用 960px 内容轴；姓名规格与身份详情页一致（20px/500）。</p>
+</section>
+
+<section class="v-card" id="B">
+  <h2 class="v-h2"><span class="v-id">B01</span><span class="v-id">B02</span>关系反馈与页头收敛</h2>
+  <div class="v-grid">
+    <figure class="v-fig"><figcaption>改前 · 名单页已合规，页头仍有残留分支</figcaption><img src="evidence/comment-triage-20261214/07-following-1366.png" alt="关系改前"></figure>
+    <figure class="v-fig"><figcaption>改后 · 实际关注成功后的公开身份页头</figcaption><img src="evidence/comment-triage-20261214/after-b02-relationship-1366.png" alt="关系改后"></figure>
+  </div>
+  <p class="v-muted">页头传 compact 后不再渲染 Relationship details 与结果块；request 分支在好友状态为 received / none 时改用具体短句。</p>
+</section>
+
+<section class="v-card">
+  <h2 class="v-h2">操作验证与门禁</h2>
+  <table class="v-table">
+    <thead><tr><th>检查</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td><code class="v-mono">npm run build</code></td><td>通过</td></tr>
+      <tr><td><code class="v-mono">npm run check</code></td><td>通过（模型、Content、Media、copy 契约、Artifact、Homepage、社交、组件边界）</td></tr>
+      <tr><td>实际点赞流程（Like → Review → 签名）</td><td>走通，已按态样式符合方案</td></tr>
+      <tr><td>实际关注流程（Follow → Review → 签名 → 批准）</td><td>走通，页头无 Relationship details 与结果块</td></tr>
+      <tr><td>1366 / 390 / 320 横向溢出</td><td>公开身份页、内容详情页、Find 页均为 0</td></tr>
+    </tbody>
+  </table>
+  <h3 class="v-h3">未验证项</h3>
+  <ul class="v-muted" style="margin:0;padding-left:20px;font-size:14px">
+    <li>B01 的两条新短句未实机触发：需要构造“关系已变化且好友状态为 received / none”的场景，代码改动与 copy 契约已通过。</li>
+    <li>深色主题与中文未在本轮逐页复核；受影响页面的 axe 检查未重跑。</li>
+    <li>Picker 的四个选项切换未逐一截图，仅验证默认态与几何。</li>
+  </ul>
+</section>
+
+<section class="v-card">
+  <h2 class="v-h2">状态</h2>
+  <p>本轮实现与代理验证已完成，等待胡先生视觉验收。原型改动尚未提交：<code class="v-mono">feature_list.json</code> 记录的 PRD 版本为 <code class="v-mono">v0.1</code>，而最近提交使用 <code class="v-mono">(PRD v1.0.0_20261211-101700)</code>，按规则需确认后再提交。</p>
+  <p class="v-note">C 组 5 条（名单新标签页、公开身份页分享、阅读页分享、阅读页签名区、内容页居中）在改前版本已落地，建议在评论线程回复实现位置与证据后由胡先生关闭。</p>
+</section>
+
+</main>
+</body>
+</html>

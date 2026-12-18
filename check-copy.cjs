@@ -17,6 +17,21 @@ const zh = Object.keys(copy.zh);
 assert.deepEqual(en.slice().sort(), zh.slice().sort(), 'en and zh must define the same keys');
 results.push(`${en.length} keys defined in both languages`);
 
+for (const key of ['BAP_SIGNATURE_REQUIRED', 'BAP_ADDRESS_UNAVAILABLE', 'artifactOwnerBap', 'artifactCurrentOutpoint', 'artifactBapArtifactAddress', 'artifactSpendSignature']) {
+  assert.ok(copy.en[key] && copy.zh[key], `missing BAP transfer copy: ${key}`);
+}
+results.push('BAP ownership and transfer keys present');
+
+assert.match(copy.en.artifactSignatureScope, /BAP identity signature/i);
+assert.match(copy.en.artifactSignatureScope, /owner spending signature/i);
+for (const key of ['artifactTransferIntro', 'artifactImpact-transfer', 'artifactTransferPending', 'artifactTransferVerified']) {
+  assert(!/ownership pending|recipient address|being verified/i.test(copy.en[key]), `stale transfer copy: ${key}`);
+}
+for (const key of ['artifactTransferIntro', 'artifactImpact-transfer', 'artifactTransferPending', 'artifactTransferVerified']) {
+  assert(!/归属待确认|所有权待核实|接收地址/.test(copy.zh[key]), `stale transfer copy: ${key}`);
+}
+results.push('transfer copy describes BAP ownership and required signatures');
+
 const empty = [...en, ...zh].filter(key => !String(copy.en[key] || copy.zh[key] || '').trim());
 assert.deepEqual(empty, [], `empty strings: ${empty.join(', ')}`);
 results.push('no empty strings');
