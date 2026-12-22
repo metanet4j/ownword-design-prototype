@@ -38,7 +38,7 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       data-comment-readonly={replyAllowed?'false':'true'}
     >
       <header className="comment-byline">
-        <Portrait profile={profile}/>
+        {authorId ? <IdentityHomeLink bapId={authorId} profile={profile} size="sm" className="comment-avatar-link" label={t('readerViewAuthor')+' · '+name}><IdentityAvatar profile={profile} size="sm"/></IdentityHomeLink> : <IdentityAvatar profile={profile} size="sm"/>}
         <div className="comment-person">
           <strong data-comment-author-name>{name}</strong>
           {when&&<time dateTime={publishedAt}>{when}</time>}
@@ -97,8 +97,6 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       .comment-item{min-width:0;max-width:100%;padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);overflow-wrap:anywhere;}
       .comment-tree>.comment-item:first-child{padding-top:0;border-top:0;}
       .comment-byline{display:flex;align-items:center;gap:var(--s2-spacing-100);min-width:0;max-width:100%;}
-      .comment-byline .portrait{width:36px;height:36px;flex:0 0 36px;}
-      .comment-byline .portrait span{font-size:14px;}
       .comment-person{display:grid;flex:1 1 120px;min-width:0;gap:2px;}
       .comment-person strong{min-width:0;overflow-wrap:anywhere;}
       .comment-person time{font-size:12px;line-height:1.4;color:var(--s2d-content-subdued);}
@@ -119,7 +117,6 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       .comment-list-compact .comment-item{padding-top:var(--s2-spacing-200);}
       .comment-list-compact .comment-children{gap:var(--s2-spacing-100);margin-top:var(--s2-spacing-100);}
       .comment-list-compact .comment-children>.comment-item{padding-top:var(--s2-spacing-100);}
-      .comment-list-compact .comment-byline .portrait{width:32px;height:32px;flex-basis:32px;}
       .comment-list-compact .comment-body{margin-top:var(--s2-spacing-50);font-size:14px;}
       .comment-list-compact .comment-actions{margin-top:var(--s2-spacing-50);}
       @media(max-width:600px){

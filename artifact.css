@@ -386,8 +386,6 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
 .artifact-find-person-heading { grid-column:1; grid-row:1; display:flex; align-items:center; gap:var(--s2-spacing-300); }
 .artifact-find-person-heading>div { min-width:0; display:grid; gap:var(--s2-spacing-50); }
 .artifact-find-person h2 { font-size:20px; font-weight:500; line-height:1.3; }
-.artifact-find-person .portrait { width:48px; height:48px; background:var(--s2-gray-100); color:var(--s2-gray-800); box-shadow:none; }
-.artifact-find-person .portrait span { font:500 var(--ownword-font-heading)/1 var(--s2d-font-family); }
 .artifact-find-result .identifier { border:0; padding:0; }
 .artifact-find-person>.identifier { grid-column:1/-1; grid-row:2; }
 .artifact-find-result .identifier-value code { flex:initial; overflow-wrap:anywhere; white-space:normal; overflow:visible; }

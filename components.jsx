@@ -69,6 +69,52 @@ function Portrait({profile, large = false}) {
     {profile.image && !imageFailed ? <img src={profile.image} alt={profile.name || 'Avatar'} onError={()=>setImageFailed(true)} /> : initials ? <span role="img" aria-label={profile.name}>{initials}</span> : <span className="portrait-placeholder" role="img" aria-label="Avatar"><UiIcon name="User"/></span>}
   </div>;
 }
+// 单一身份图像尺度；页面不再各自覆盖 .portrait 尺寸。
+function IdentityAvatar({profile, size = 'md', className = ''}) {
+  return <span className={'identity-avatar ' + className} data-size={size}><Portrait profile={profile}/></span>;
+}
+function identityHomeHash(bapId) {return '#/identity/' + encodeURIComponent(bapId);}
+// 所有可点击的个人图像都回到该身份的公开主页；已在该主页时回到顶部并聚焦姓名。
+function IdentityHomeLink({bapId, profile, size = 'md', label, className = '', children, onActivate, onClick, ...props}) {
+  const href = identityHomeHash(bapId);
+  const accessible = label || profile?.name || 'Homepage';
+  function activate(event) {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onClick?.(event);
+    if (onActivate) {onActivate(event); return;}
+    if (location.hash === href) {
+      window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      document.querySelector('.homepage h1')?.focus({preventScroll: true});
+      return;
+    }
+    openPublicRoute('identity', bapId);
+  }
+  return <a {...props} href={href} className={'identity-home-link ' + className} aria-label={accessible} title={accessible} onClick={activate}>{children || <IdentityAvatar profile={profile} size={size}/>}</a>;
+}
+function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, status, bio, facts, nameAs = 'h2', nameTabIndex, actions, avatarLabel, avatarAction}) {
+  const Name = nameAs;
+  return <header className={'identity-summary identity-summary-' + variant}>
+    <IdentityHomeLink bapId={bapId} profile={profile} size="lg" label={avatarLabel} className="identity-summary-avatar" data-action={avatarAction}/>
+    <div className="identity-summary-main">
+      <div className="identity-summary-title">
+        <Name className="identity-summary-name" tabIndex={nameTabIndex}>{name}</Name>
+        {typeLabel && <span className="profile-type">{typeLabel}</span>}
+        {status}
+      </div>
+      {bio && <p className="bio">{bio}</p>}
+    </div>
+    {actions && <div className="identity-summary-actions">{actions}</div>}
+    {facts && <div className="identity-summary-facts">{facts}</div>}
+  </header>;
+}
+function IdentityRecord({bapId, t, failCopy, children, action, className = '', displayValue, copyStyles}) {
+  return <section className={'identity-record ' + className} aria-label={t('identityIdentifiers')}>
+    <Identifier compact id={bapId} displayValue={displayValue} copyStyles={copyStyles} t={t} failCopy={failCopy}/>
+    <div className="identity-record-main">{children}</div>
+    {action && <div className="identity-record-action">{action}</div>}
+  </section>;
+}
 function Dome({label}) {
   const [pulse, setPulse] = React.useState(0);
   const [lit, setLit] = React.useState(false);
@@ -147,13 +193,13 @@ function useDismissable(open, onClose, ref, focusSelector='button') {
     };
   }, [open, onClose, ref, focusSelector]);
 }
-function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',returnFocus}) {
+function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',returnFocus,size='M',contentClassName=''}) {
   React.useEffect(()=>()=>{if(returnFocus)requestAnimationFrame(()=>{if(returnFocus.isConnected&&!document.querySelector('[role="dialog"]'))returnFocus.focus({preventScroll:true});});},[returnFocus]);
   function flatten(nodes){return React.Children.toArray(nodes).flatMap(child=>React.isValidElement(child)&&child.type===React.Fragment?flatten(child.props.children):[child]);}
   const parts=flatten(children),actions=parts.filter(child=>React.isValidElement(child)&&child.props.className==='action-row');
-  return <S2.DialogContainer onDismiss={onCancel}><S2.Dialog size="M" isDismissible={!actions.length} aria-label={title} data-modal-title={titleKey||''}>
+  return <S2.DialogContainer onDismiss={onCancel}><S2.Dialog size={size} isDismissible={!actions.length} aria-label={title} data-modal-title={titleKey||''}>
     <S2.Heading slot="title">{title}</S2.Heading><S2.Header>{context}</S2.Header>
-    <S2.Content><div className="ownword-dialog-content">{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
+    <S2.Content><div className={'ownword-dialog-content ' + contentClassName}>{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
     <S2.ButtonGroup>{actions.flatMap(child=>React.Children.toArray(child.props.children))}</S2.ButtonGroup>
   </S2.Dialog></S2.DialogContainer>;
 }
@@ -303,7 +349,7 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
     </div>
   </div>;
 }
-Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
+Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, IdentityAvatar, IdentityHomeLink, IdentitySummary, IdentityRecord, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
 
 function IdentitySignatureProof({bapId,signer,signature='unverified',keyEpoch,t,failCopy}) {
   return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier compact id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier compact id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;

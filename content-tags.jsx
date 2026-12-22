@@ -106,7 +106,6 @@ function TagsField({value, onChange, h, t, locale, suggestions = []}) {
       </div>
     </div>
     <div className="content-tags-footer">
-      <span className="hint">{h('tagHint')}</span>
       <span className="content-tags-count" role="status" aria-live="polite" data-tag-count-label>{tags.length} / {MAX_CONTENT_TAGS}</span>
     </div>
     {!!availableSuggestions.length && <div className="content-tags-suggestions" role="group" aria-label={h('tagSuggestions')}>
