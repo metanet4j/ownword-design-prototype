@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-23T17:12:00+08:00",
+  "url": "http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0",
+  "prototypeVersion": "v1.0.0-r13",
+  "viewport": {"width": 390, "height": 844},
+  "state": "Proof tab selected",
+  "observed": {
+    "pageHeight": 2934.640625,
+    "inscriptionIdWidth": 0,
+    "inscriptionIdHeight": 1626.28125,
+    "copyButtonTop": 1566.4375,
+    "compactOuterBorder": "1px solid rgb(225, 225, 225)",
+    "disclosureOuterBorder": "1px solid rgb(218, 218, 218)"
+  },
+  "minimalExperiment": [
+    {"change": "width:100%!important", "valueWidth": 0, "valueHeight": 1626.28125},
+    {"change": "min-width:100%!important", "valueWidth": 324, "valueHeight": 73.921875},
+    {"change": "flex:0 0 auto!important", "valueWidth": 653.0625, "valueHeight": 24.640625},
+    {"change": "parent display:block", "valueWidth": 316.640625, "valueHeight": 74.375}
+  ],
+  "conclusion": "Proof 的线条来自 ChainRecord 自身的卡片与证据格样式；手机长标识逐字符换行来自 compact 纵向 flex 布局中 code 元素的自动宽度坍缩。"
+}

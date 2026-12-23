@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Proof · 开放证据列表方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page h3{margin:0;font-size:15px;font-weight:600}
+  .kicker{margin:0;color:var(--s2d-text-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .lead{max-width:90ch;margin:10px 0 0;color:var(--s2d-text-muted);line-height:1.8}
+  .decision{margin-top:18px;padding:14px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);line-height:1.75}
+  .decision b{color:var(--s2d-accent)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{color:var(--s2d-text-muted);font-size:13px}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{margin:0;padding:10px 14px;border-bottom:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;font-weight:600}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{color:inherit}
+  .stage{margin-top:16px;padding:28px;border:1px solid var(--s2d-border);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .mock{width:960px;max-width:100%;margin:auto;padding:32px 40px 40px;background:var(--s2d-background);border:1px solid var(--s2d-border);border-radius:12px;box-shadow:0 14px 36px rgb(0 0 0 / 5%)}
+  .mock-title{margin:0 0 24px;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+  .proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin:0}
+  .proof-field{min-width:0}
+  .proof-field.wide{grid-column:1/-1}
+  .proof-field dt{margin-bottom:8px;color:var(--s2d-text-muted);font-size:12px;font-weight:500}
+  .proof-field dd{display:grid;gap:10px;min-width:0;margin:0}
+  .proof-field code{display:block;width:100%;min-width:0;color:var(--s2d-text);font-family:var(--s2d-font-mono);font-size:13px;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .copy{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;justify-self:start;padding:0 12px;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2d-background);color:var(--s2d-text);font:500 12px/1 var(--s2d-font-family);cursor:pointer}
+  .copy svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+  .tx{margin-top:32px}
+  .tx summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0;color:var(--s2d-text);font-size:14px;font-weight:500;list-style:none;cursor:pointer}
+  .tx summary::-webkit-details-marker{display:none}
+  .tx summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+  .tx[open] summary::after{transform:rotate(45deg)}
+  .status{display:inline-flex;align-items:center;gap:6px;color:var(--s2d-positive);font-size:12px;font-weight:600;white-space:nowrap}
+  .status svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tx-body{display:grid;gap:18px;padding:20px 0 0}
+  .tx-body code{display:block;width:100%;font-family:var(--s2d-font-mono);font-size:13px;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .mobile{width:390px;max-width:100%;min-height:640px;margin:auto;padding:24px 18px 32px;background:var(--s2d-background);border:1px solid var(--s2d-border);border-radius:24px;box-shadow:0 14px 36px rgb(0 0 0 / 8%)}
+  .mobile .mock-title{font-size:18px;margin-bottom:22px}
+  .mobile .proof-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .mobile .proof-field.wide{grid-column:auto}
+  .mobile .tx{margin-top:28px}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--s2d-border);text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  td:first-child{color:var(--s2d-text-muted);white-space:nowrap}
+  code.inline{font-family:var(--s2d-font-mono);font-size:12px}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .mobile-shot{width:390px;max-width:100%;margin:16px auto 0}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}.stage{padding:16px}}
+  @media(max-width:600px){.page{padding:24px 16px 64px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.mock{padding:24px 20px 32px}.proof-grid{grid-template-columns:minmax(0,1fr);gap:24px}.proof-field.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">Artifact Proof · 2026-12-23 · v1.0.0-r13 复测</p>
+  <h1>去掉证据卡片，让长标识正常换行</h1>
+  <p class="lead">上一轮已经移除了 Tab 外层卡片，但 Proof 内容仍由 ChainRecord 的卡片边框、证据格竖线和交易记录外框组成。手机端还存在一个独立的布局缺陷：Inscription ID 的计算宽度为 0，64 个字符被排成每行一个字符。</p>
+  <div class="decision"><b>已确认：</b>胡先生 2026-12-23 选择按推荐方案实施。范围仅限 Artifact 详情页的 Proof 区域：移除卡片外框与格线，用标签、间距和换行组织证据；保留页面头部与 Tab 的两条结构线，以及复制按钮和签名状态的语义轮廓。</div>
+
+  <section>
+    <div class="section-head"><h2>当前效果</h2><span>1440 · en / light · Proof</span></div>
+    <div class="shot"><p class="cap"><em>改前：</em>Proof 区域仍有卡片外框、证据格竖线和交易记录外框；标题重复出现</p><img src="evidence/artifact-proof-open-20261223/before-proof-1440.png" alt="当前 Artifact Proof 桌面页面"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>手机端异常</h2><span>390 · en / light · Proof</span></div>
+    <p class="lead">同一页面在 390px 下高约 2935px。Inscription ID 的 <code class="inline">code</code> 元素计算宽度为 0，字符逐个溢出；复制按钮被推到长串字符下方。最小样式实验确认：只设 <code class="inline">width:100%</code> 无效，设 <code class="inline">min-width:100%</code> 后宽度恢复为 324px，元素高度从 1626px 降到 74px。</p>
+    <div class="shot mobile-shot"><p class="cap"><em>改前：</em>长标识逐字符换行 <a href="evidence/artifact-proof-open-20261223/before-proof-390.png" target="_blank" rel="noreferrer">查看原图</a></p><img src="evidence/artifact-proof-open-20261223/before-proof-390.png" alt="当前 Artifact Proof 手机页面，长标识逐字符换行"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>拟定效果 · 开放证据列表</h2><span>推荐 · 桌面</span></div>
+    <div class="stage">
+      <div class="mock" aria-label="Artifact Proof 开放证据列表桌面示意">
+        <h2 class="mock-title">Proof &amp; transaction records</h2>
+        <dl class="proof-grid">
+          <div class="proof-field"><dt>Inscription ID</dt><dd><code>0000000000000000000000000000000000000000000000000000000000000000a5_0</code><button class="copy" type="button" aria-label="复制完整 Inscription ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy full value</button></dd></div>
+          <div class="proof-field"><dt>Ordinal Number - satoshi position</dt><dd><code>100165</code></dd></div>
+          <div class="proof-field"><dt>Current Outpoint</dt><dd><code>0000000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+          <div class="proof-field"><dt>Origin</dt><dd><code>000000000000000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+          <div class="proof-field wide"><dt>Permanent Artifact link</dt><dd><code>http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+        </dl>
+        <details class="tx" open>
+          <summary><span>Creation transaction</span><span class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Signature valid</span></summary>
+          <div class="tx-body"><code>0000000000000000000000000000000000000000000000000000000000000000a5_0</code></div>
+        </details>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>结构线：</b>Proof 内部不再使用卡片边框、格线或竖线；页面只保留头部与 Tab 的两条结构线。</li>
+      <li><b>阅读顺序：</b>Inscription ID → Ordinal → Current Outpoint → Origin → 永久链接 → 交易记录。</li>
+      <li><b>长标识：</b>每个值独占所在列的完整宽度，按字符安全换行；复制仍取完整原值。</li>
+      <li><b>重复标题：</b>页面已有 Proof 标题，移除 ChainRecord 内部同名标题。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>拟定效果 · 手机</h2><span>390 · 单列</span></div>
+    <div class="stage">
+      <div class="mobile" aria-label="Artifact Proof 开放证据列表手机示意">
+        <h2 class="mock-title">Proof &amp; transaction records</h2>
+        <dl class="proof-grid">
+          <div class="proof-field"><dt>Inscription ID</dt><dd><code>0000000000000000000000000000000000000000000000000000000000000000a5_0</code><button class="copy" type="button" aria-label="复制完整 Inscription ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy full value</button></dd></div>
+          <div class="proof-field"><dt>Ordinal Number - satoshi position</dt><dd><code>100165</code></dd></div>
+          <div class="proof-field"><dt>Current Outpoint</dt><dd><code>0000000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+          <div class="proof-field"><dt>Origin</dt><dd><code>000000000000000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+          <div class="proof-field"><dt>Permanent Artifact link</dt><dd><code>http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0</code></dd></div>
+        </dl>
+        <details class="tx">
+          <summary><span>Creation transaction</span><span class="status"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Signature valid</span></summary>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>验收项</h2><span>待确认后实施</span></div>
+    <table>
+      <tr><th>编号</th><th>可观察结果</th></tr>
+      <tr><td>E1</td><td>Proof 内无卡片外框、背景容器、格线或竖线；页面仅保留头部与 Tab 结构线。</td></tr>
+      <tr><td>E2</td><td>桌面证据为两列，手机为单列；标签与值顶部对齐，间距一致。</td></tr>
+      <tr><td>E3</td><td>页面标题不重复；交易记录仍可展开，签名状态与复制操作保留。</td></tr>
+      <tr><td>E4</td><td>390px 下 Inscription ID 按完整列宽换行，计算宽度大于 0，不再逐字符排列。</td></tr>
+      <tr><td>E5</td><td>1440/390 无横向溢出；复制、Tab 键盘操作与展开行为正常；Proof axe 0 violations。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>范围与依据</h2><span>仅 Artifact 详情 / Proof</span></div>
+    <ul class="notes">
+      <li><b>产品依据：</b>Artifact 详情按内容、持有、Proof、历史分层；Proof 保留 Inscription ID、Ordinal、Origin、Current Outpoint、交易与签名证据。</li>
+      <li><b>设计依据：</b>协议细节通过 Proof 渐进披露；同级信息用对齐与间距组织，结构线只表达真实分组。</li>
+      <li><b>实现范围：</b>仅调整 Artifact Proof 的 ChainRecord 呈现与手机长标识宽度，不改其他页面的 ChainRecord。</li>
+      <li><b>设计系统：</b>沿用项目绑定的 Spectrum S2 1.6.0、现有 Token、Tabs、Disclosure 与按钮行为。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>审阅入口</h2><span>等待胡先生确认</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0">当前 Artifact 详情</a><a href="http://127.0.0.1:4311/visual-review-my-identity-open-20261223-134329.html">上一轮对照页</a></div>
+    <p class="lead">确认后按 E1–E5 实施，并交付同条件改后截图与对照页。</p>
+  </section>
+</main>
+</body>
+</html>
