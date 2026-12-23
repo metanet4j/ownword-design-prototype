@@ -43,13 +43,27 @@
 </head>
 <body>
 <main class="review">
-  <p class="eyebrow">对照 · 2026-12-23 · v1.0.0-r8</p>
+  <p class="eyebrow">对照 · 2026-12-23 · v1.0.0-r9</p>
   <h1>Identity 详情与媒体库布局：改前 / 改后</h1>
   <p class="lead">本轮把身份页收为<b>一个身份摘要 + 一条记录区</b>，把媒体页收为<b>独立分区</b>，把媒体详情/上传/发布改为<b>有明确主操作和返回位置</b>的弹窗，并用同一个 <b>IdentityHomeLink</b> 统一所有可导航个人图像。以下是同条件改前/改后截图与逐项核验。</p>
   <div class="meta">
-    <b>原型版本：</b>v1.0.0-r8 · 提交 <code>8db6ce8</code>（改前 v1.0.0-r7 · cafdbfd） · <b>内容版本：</b>v0.1 / v0.4.0 / v1.0.0 · <b>设计系统：</b>Spectrum S2 1.6.0<br>
+    <b>原型版本：</b>v1.0.0-r9 · 提交 <code>8db6ce8</code> + 本轮删除返回修复（改前 v1.0.0-r7 · cafdbfd） · <b>内容版本：</b>v0.1 / v0.4.0 / v1.0.0 · <b>设计系统：</b>Spectrum S2 1.6.0<br>
     <b>已确认方案：</b><a href="design-proposal-identity-media-layout-20261223-013500.html">design-proposal-identity-media-layout-20261223-013500.html</a>
   </div>
+
+  <section>
+    <div class="section-head"><h2>本轮复测修正</h2><span>2026-12-23 · 4311 实际预览</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>复测</em>：My Identity，864px 内容轴与 48px 头像</p><img src="evidence/identity-media-redesign-20261222/after/recheck-my-identity-1440.png" alt="复测 My Identity"></div>
+      <div class="shot"><p class="cap"><em>复测</em>：390px 媒体详情，底栏主操作可见</p><img src="evidence/identity-media-redesign-20261222/after/recheck-media-detail-390.png" alt="复测移动端媒体详情"></div>
+    </div>
+    <ul class="notes">
+      <li><b>删除返回：</b>复测发现媒体详情删除后同时执行两次关闭，可能退过媒体列表。已由子组件只通知父级、父级唯一关闭；删除后 URL 回到 <code>#/content</code>，弹窗关闭，焦点落到 Media library 标题。</li>
+      <li><b>弹窗交互：</b>键盘 Enter 打开详情；Escape 关闭后 URL 回到 <code>#/content</code>，焦点返回卡片；浏览器后退关闭并返回卡片焦点。390px 详情弹窗底栏 Publish media 可见，页面无横向溢出。</li>
+      <li><b>头像：</b>My Identity 头像进入对应公开主页；同页头像回到顶部并聚焦姓名。统一组件仍为 <code>IdentityHomeLink</code>。</li>
+      <li><b>本轮证据：</b><code>recheck-*.png</code> 与 <code>recheck-axe-*.json</code> 位于原 after 目录。公开身份 axe 0 violations、1 个背景重叠待人工复核；媒体详情 axe 0 violations、0 incomplete。</li>
+    </ul>
+  </section>
 
   <section>
     <div class="section-head"><h2>1. 身份页</h2><span>1440 × 1000 · en / light</span></div>
@@ -162,13 +176,13 @@
   <section>
     <div class="section-head"><h2>6. 操作与验证记录</h2><span>实际执行</span></div>
     <ul class="notes">
-      <li><b>构建：</b><code>SWC_NATIVE_BINDING_CACHE=... npm run build</code> 通过；<code>npm run check</code> 通过（1021 copy keys、146 模型断言、Content/Media/Artifact/Homepage/社交/组件边界）。</li>
+      <li><b>构建：</b><code>SWC_NATIVE_BINDING_CACHE=... npm run build</code> 通过；<code>npm run check</code> 通过（1023 copy keys、146 模型断言、Content/Media/Artifact/Homepage/社交/组件边界）。</li>
       <li><b>媒体交互：</b>上传 → 1 saved · 0 failed → 打开详情；备注标签可读；Escape 关闭、焦点回到 <code>.media-card-open</code>；浏览器后退关闭；URL 从 <code>#/media/:id</code> 回到 <code>#/content</code>。发布 Review → 钱包 → 标题单行；详情 800×812 内容完整。</li>
       <li><b>头像：</b>公开页滚动 600 后点击头像 → scrollY=0，activeElement 为 H1.identity-summary-name；阅读署名进入作者主页；评论头像进入评论者主页；关系名单进入对应身份；My Identity 头像进入公开身份。</li>
       <li><b>axe（wcag2a/wcag2aa）：</b>公开身份 0 violations（1 incomplete：tag chip 背景重叠）；My Identity 0/0；媒体空态 0/0；上传空态 0/1；媒体库有项 0/1；媒体详情 0/1；发布检查/钱包 0/1；中文深色公开页 0/2、媒体详情 0/0。incomplete 均为背景被另一元素覆盖导致的对比度无法判定，保留人工复核。</li>
       <li><b>溢出：</b>1440 / 900 / 768 / 390 / 320 的公开身份、My Identity、媒体库与详情/上传/发布均无横向滚动；390/320 公开身份 scrollWidth = innerWidth。</li>
       <li><b>中文深色：</b>公开身份 1440、My Identity 1440、媒体库 1440、媒体详情 1440 已截图；标签、记录区、底栏动作可读。</li>
-      <li><b>未验证：</b>真实读屏播报、真实钱包/链上交易、所有状态组合与动画的逐帧检查；BAP 铭文与发布仍为原型样例数据。</li>
+      <li><b>未验证：</b>真实读屏播报、真实钱包/链上交易、所有状态组合与动画的逐帧检查；BAP 铭文与发布仍为原型样例数据。<code>./init.sh</code> 仍报告 4 个既有自定义 Token 引用未解析，本轮以任务规定的 <code>npm run build</code> 与 <code>npm run check</code> 为构建门禁。</li>
       <li><b>已知边界：</b>媒体详情在 390 首屏聚焦预览与文件事实，字段需向下滚动；上传忙时 Done 禁用并提示保持页面打开；作者条的 “Writing as” 头像是身份状态，不是导航入口；关系/评论中的头像进入对应身份主页，符合统一回主页语义。</li>
     </ul>
   </section>
@@ -176,9 +190,9 @@
   <section>
     <div class="section-head"><h2>7. 入口</h2><span>当前原型与证据</span></div>
     <div class="entry">
-      <a href="http://127.0.0.1:4315/">原型首页</a>
-      <a href="http://127.0.0.1:4315/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a>
-      <a href="http://127.0.0.1:4315/#/content">My content / Media</a>
+      <a href="http://127.0.0.1:4311/">原型首页</a>
+      <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a>
+      <a href="http://127.0.0.1:4311/#/content">My content / Media</a>
       <a href="design-proposal-identity-media-layout-20261223-013500.html">本轮方案</a>
     </div>
     <p class="note">改前截图：evidence/identity-media-redesign-20261222/baseline；改后：evidence/identity-media-redesign-20261222/after；axe JSON 同目录。用户视觉验收前保持 needs-review。</p>

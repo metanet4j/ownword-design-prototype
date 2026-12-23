@@ -2,7 +2,7 @@
   "mode": "production",
   "version": {
     "schemaVersion": 2,
-    "prototypeVersion": "v1.0.0-r8",
+    "prototypeVersion": "v1.0.0-r9",
     "carrier": {
       "version": "v1.0.0",
       "baseline": "fbe812f",
@@ -26,10 +26,10 @@
   "runtime": "official @react-spectrum/s2@1.6.0",
   "react": "19.3.0",
   "inputs": {
-    "package.json": "1c4158358e26cc6b2eb359133f92ba94daed7c78c48fe39b3f929f98242b7a52",
+    "package.json": "1f9db8158fc2aca2d2fcb1c64f4dd2857dd8e64bad39347058891ab70d8db902",
     "package-lock.json": "4547d446e3f659afbc49e97959c322c45428258c1046d753549cc2974387d577",
     "build-prototype.mjs": "dbed5e945e2bf174fdf0c710ad9c20f7381e104e280b9d0bfd219252740267b1",
-    "version.json": "1449902df7f9a0c614e3d72eaa9383ce4389e0ef1bc050ebd70eaf849705b526",
+    "version.json": "9095a5a943d02329fb860438d6ee53ac7b777ff972f4c301fd1f9dd3ace3a69f",
     "official-s2.jsx": "37a8379261d7348aa2de644b219eadc9a2862df2d3c23565bf4957139489fa3d",
     "index.template.html": "cc16061aa3cff62ad2c24e51eb084d0943d25b36727dd8113d47a1d2f799a019",
     "editor-tools.js": "1cb211ea1ac2e77a002d881eed0b58735b5d436979b479ca660868a28f699ef8",
@@ -49,7 +49,7 @@
     "content-publication.jsx": "36a11ab91aedd22aa4f4a25d19c6ea0095f33c0997a9ae49ef41b4d5d6c23000",
     "content-reader.jsx": "83681d2b7609bfac4226ea3dcf002b3054f30ebf104d02183cec7544a96869ea",
     "content-tags.jsx": "207990517dee12831536a5e8b645c23306407bddfac284eaa560047723b1b19f",
-    "media-library.jsx": "c2c45f4e90abc279f9effb799c6cc97fb1bab719097859c580af1f3c3c70cbee",
+    "media-library.jsx": "0c6e1b83d3aea240ab0eb13daced0fcff3a101483f86096c06f2ae5a872cbaca",
     "content.jsx": "93bc82eaa4f212b7ffde8026e107da34b0d49d5a251ec69c6691140a3c999174",
     "artifact-compose.jsx": "099cde38e256ade202deeac642c7475a70963da839c9f8c3feaaf08075dc2034",
     "artifact-components.jsx": "2f8767b57219d900b5d8808fe39870301a8857239212cbb01202a167aa2a05a5",
@@ -73,12 +73,12 @@
     "official-layout.css": "913da5123ad06c79bb9f9a1b296f5b95b80c0023e7ce2299c1f7ec0ad4320aae"
   },
   "outputs": {
-    "vendor/runtime.js": "2bfd824b27988c9ce759d658f8d82e8088dad4347aa7ae1fdf5325a2528c5741",
+    "vendor/runtime.js": "15eeab1083e71033f4b10e9cf9f2fb03b401baf51569b3aff18041f213739e87",
     "vendor/runtime.css": "a982d0385eb1653359de3c3e6c6e9aa56b00807dd1f74809908cfb4db1e10561",
     "vendor/styles.css": "88c1761f6feee9f90a898e77600c083ac52691b1f53fa0e4cb4fadab972242a8",
     "vendor/markdown-tools.js": "ef8d3e3e8894546d36437edfcc4c8b807d5c1e86478828cd937b20c523e6c29a",
     "vendor/editor-tools.js": "0e3b482f938ebe95c870e2b940b7be268a0e020852cefcff5a62fe211dbb9253",
-    "index.html": "86bd3237f44667028bb3ab84697c1f4f382aff3e0c75e7d5345e665875dc5f7e"
+    "index.html": "1cdd52e7e0ffca42151782a83d1d38d52b28b4ba2d121e6c57da98734b1c4c5a"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",
