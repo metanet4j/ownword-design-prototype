@@ -47,6 +47,12 @@
   .icon-button:focus-visible,.text-button:focus-visible,.record-disclosure summary:focus-visible{outline:2px solid var(--s2d-focus);outline-offset:2px}
   .icon-button svg{width:18px;height:18px}
   .record-body{padding:24px 22px 20px}
+  .record-body.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:start}
+  .record-primary{min-width:0}
+  .record-primary .primary-value-row{flex-direction:column;align-items:flex-start;gap:12px}
+  .record-primary .copy-action{margin-top:2px}
+  .record-evidence{min-width:0;padding-left:28px;border-left:1px solid var(--cr-border)}
+  .record-evidence .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
   .primary-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--cr-muted);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
   .primary-value-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-width:0}
   .primary-value{min-width:0;margin:0;font-family:var(--s2d-font-mono);font-size:21px;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--s2-gray-900)}
@@ -143,8 +149,8 @@
   .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--cr-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
   .entry a:hover{background:var(--s2-gray-75)}
-  @media(max-width:900px){.criteria,.examples{grid-template-columns:1fr}.stage{padding:16px}.rules{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:600px){.page{padding:24px 16px 64px}.page h1{font-size:27px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.record-header{align-items:flex-start}.record-header-actions{gap:4px}.record-kind-copy span{display:none}.evidence-grid{grid-template-columns:1fr}.proof-body{grid-template-columns:1fr}.proof-row:nth-child(n){padding:11px 0;border-left:0}.ledger-primary{grid-template-columns:1fr}.ledger-grid{grid-template-columns:1fr}.primary-value{font-size:16px}.primary-value.number{font-size:32px}.copy-action{width:100%;justify-content:center}.record-footer{align-items:stretch}.footer-actions{width:100%}.footer-actions .text-button{flex:1}}
+  @media(max-width:900px){.criteria,.examples{grid-template-columns:1fr}.stage{padding:16px}.rules{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.record-body.split{grid-template-columns:1fr}.record-evidence{padding-left:0;border-left:0}.record-primary .primary-value-row{flex-direction:row;align-items:flex-start}.record-evidence .evidence-grid{margin-top:22px}}
+  @media(max-width:600px){.page{padding:24px 16px 64px}.page h1{font-size:27px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.record-header{align-items:flex-start}.record-header-actions{gap:4px}.record-kind-copy span{display:none}.evidence-grid{grid-template-columns:1fr}.proof-body{grid-template-columns:1fr}.proof-row:nth-child(n){padding:11px 0;border-left:0}.ledger-primary{grid-template-columns:1fr}.ledger-grid{grid-template-columns:1fr}.primary-value{font-size:16px}.primary-value.number{font-size:32px}.copy-action{width:100%;justify-content:center}.record-footer{align-items:stretch}.footer-actions{width:100%}.footer-actions .text-button{flex:1}.record-primary .primary-value-row{flex-direction:column;align-items:flex-start}}
   @media(prefers-reduced-motion:reduce){.record-disclosure summary::after{transition:none}}
 </style>
 </head>
@@ -181,18 +187,20 @@
             <button class="icon-button" aria-label="打开技术 Proof"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
-        <div class="record-body">
-          <p class="primary-label">BAP ID</p>
-          <div class="primary-value-row"><code class="primary-value">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="copy-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>Copy BAP ID</button></div>
-          <p class="copy-feedback" role="status">Copied / Couldn't copy 固定高度反馈区</p>
-          <dl class="evidence-grid">
+        <div class="record-body split">
+          <div class="record-primary">
+            <p class="primary-label">BAP ID</p>
+            <div class="primary-value-row"><code class="primary-value">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="copy-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>Copy BAP ID</button></div>
+            <p class="copy-feedback" role="status">Copied / Couldn't copy 固定高度反馈区</p>
+          </div>
+          <div class="record-evidence"><dl class="evidence-grid">
             <div class="evidence-item"><dt>Signature</dt><dd><span class="status valid">Valid</span></dd></div>
             <div class="evidence-item"><dt>Confirmations</dt><dd>6 <span class="muted">Confirmed</span></dd></div>
             <div class="evidence-item"><dt>Block height</dt><dd>891,240</dd></div>
             <div class="evidence-item"><dt>Source</dt><dd>Public index</dd></div>
             <div class="evidence-item"><dt>Coverage</dt><dd>Full history</dd></div>
             <div class="evidence-item"><dt>Last observed</dt><dd>Dec 22, 2026, 14:30</dd></div>
-          </dl>
+          </dl></div>
         </div>
         <div class="record-footer"><p class="record-footer-note">Signature proves ownership by this identity, not real-world identity.</p><div class="footer-actions"><button class="text-button">View public profile</button></div></div>
         <details class="record-disclosure"><summary>Technical proof</summary><div class="proof-body">
@@ -205,8 +213,8 @@
     </div>
     <div class="rules">
       <div class="rule"><strong>记录头</strong><p>左侧说明“这是什么记录”，右侧只放一个总体状态和详情入口。状态不重复出现在每个字段旁。</p></div>
-      <div class="rule"><strong>主事实</strong><p>标签小、值大、复制动作明确。BAP ID / TxID 用等宽字体；铭文编号用大号表格数字，成为视觉锚点。</p></div>
-      <div class="rule"><strong>证据网格</strong><p>最多 6 个字段，三列桌面、两列平板、一列手机。字段顺序固定：签名 → 确认 → 区块 → 来源 → 覆盖 → 观测。</p></div>
+      <div class="rule"><strong>主事实</strong><p>桌面左栏只放主标识与复制动作；BAP ID / TxID 用等宽字体，铭文编号用大号表格数字。移动端恢复为顶部主事实。</p></div>
+      <div class="rule"><strong>证据网格</strong><p>桌面右栏两列，最多 6 个字段；平板与手机顺序堆叠。字段顺序固定：签名 → 确认 → 区块 → 来源 → 覆盖 → 观测。</p></div>
       <div class="rule"><strong>技术 Proof</strong><p>默认收起，只保留 signer、key epoch、原始交易与观测时间。展开不改变记录头与主事实位置。</p></div>
     </div>
   </section>
