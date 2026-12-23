@@ -92,21 +92,34 @@ function IdentityHomeLink({bapId, profile, size = 'md', label, className = '', c
   }
   return <a {...props} href={href} className={'identity-home-link ' + className} aria-label={accessible} title={accessible} onClick={activate}>{children || <IdentityAvatar profile={profile} size={size}/>}</a>;
 }
-function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, status, bio, facts, nameAs = 'h2', nameTabIndex, actions, avatarLabel, avatarAction}) {
+function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, status, bio, primaryRecord, secondaryRecord, facts, nameAs = 'h2', nameTabIndex, actions, avatarLabel, avatarAction}) {
   const Name = nameAs;
   return <header className={'identity-summary identity-summary-' + variant}>
-    <IdentityHomeLink bapId={bapId} profile={profile} size="lg" label={avatarLabel} className="identity-summary-avatar" data-action={avatarAction}/>
-    <div className="identity-summary-main">
-      <div className="identity-summary-title">
-        <Name className="identity-summary-name" tabIndex={nameTabIndex}>{name}</Name>
-        {typeLabel && <span className="profile-type">{typeLabel}</span>}
-        {status}
+    <div className="identity-profile-head">
+      <IdentityHomeLink bapId={bapId} profile={profile} size="xl" label={avatarLabel} className="identity-summary-avatar" data-action={avatarAction}/>
+      <div className="identity-summary-main">
+        <div className="identity-summary-title">
+          <Name className="identity-summary-name" tabIndex={nameTabIndex}>{name}</Name>
+          {typeLabel && <span className="profile-type">{typeLabel}</span>}
+          {status}
+        </div>
       </div>
-      {bio && <p className="bio">{bio}</p>}
+      {actions && <div className="identity-summary-actions">{actions}</div>}
     </div>
-    {actions && <div className="identity-summary-actions">{actions}</div>}
-    {facts && <div className="identity-summary-facts">{facts}</div>}
+    {primaryRecord && <div className="identity-profile-primary">{primaryRecord}</div>}
+    {bio && <p className="identity-profile-bio">{bio}</p>}
+    {secondaryRecord && <div className="identity-profile-secondary">{secondaryRecord}</div>}
+    {facts && <div className="identity-profile-secondary">{facts}</div>}
   </header>;
+}
+function IdentityBapRecord({bapId,t,failCopy,target='identity-bap'}) {
+  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
+}
+function IdentityArtifactRecord({bapId,artifactData,t,failCopy,onManage,onOpen,onDetails,target='identity-artifact'}) {
+  const M=OwnwordArtifactModel,binding=M.current(artifactData,bapId),asset=artifactData.assets.find(item=>item.id===binding?.assetId),validity=M.bindingState(artifactData,binding),state=asset?M.numberState(asset):'',known=!artifactData.readFailure&&validity==='valid'&&['assigned','stable'].includes(state);
+  const status=artifactData.readFailure?{state:'unknown',label:t('artifactAssociationUnavailable')}:known?{state:state==='stable'?'stable':'accepted',label:t('artifactNumber-'+state)}:{state:'unknown',label:t(binding?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')};
+  const action=asset&&validity==='valid'?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>onOpen(asset.id)}><UiIcon name="FileText"/>{t('artifactView')}</Button>:!artifactData.readFailure&&(asset||onManage)?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(onDetails?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>:null;
+  return <ChainRecord variant="compact" data-homepage-digital={known?state:undefined} status={status} primary={known?{label:t('inscriptionNumber'),value:String(asset.number),displayValue:'#'+asset.number,kind:'number',copyLabel:t('artifactCopyNumber')}:undefined} actions={<div className="identity-record-actions">{action}{onDetails&&<Button variant="quiet" data-homepage-action="details" onClick={onDetails}>{t('detailsShort')}</Button>}</div>} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityRecord({bapId, t, failCopy, children, action, className = '', displayValue, copyStyles}) {
   return <section className={'identity-record ' + className} aria-label={t('identityIdentifiers')}>
@@ -281,12 +294,12 @@ function Identifier({id, t, failCopy = false, label = 'BAP ID', contextualHelp, 
     <div className="identifier-value"><code title={id} aria-label={shown!==id?id:undefined}>{feedback==='copyFailed'?id:shown}</code><CopyButton styles={copyStyles} data-action={'copy-' + target} onClick={copy} label={copyName} feedback={feedback} t={t}/></div>
   </div>;
 }
-function ChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {
+function LegacyChainRecord({transaction, bapId, t, failCopy, target = 'tx'}) {
   return <>
-    {transaction&&bapId&&<IdentitySignatureProof bapId={bapId} signer={transaction.blockHeight?OwnwordArtifactModel.historicalSignerFor(bapId):OwnwordArtifactModel.signerFor(bapId)} signature="valid" keyEpoch={transaction.blockHeight?'historical-key-at-creation':'effective-at-signing'} t={t} failCopy={failCopy}/>}
+    {transaction&&bapId&&<IdentitySignatureProof bapId={bapId} signer={transaction.blockHeight?OwnwordArtifactModel.historicalSignerFor(bapId):OwnwordArtifactModel.signerFor(bapId)} signature={transaction.signature||'unverified'} keyEpoch={transaction.blockHeight?'historical-key-at-creation':'effective-at-signing'} t={t} failCopy={failCopy}/>}
     <dl className="chain-facts">
       <div><dt>{t('blockHeight')}</dt><dd data-chain="block">{transaction && transaction.blockHeight ? transaction.blockHeight.toLocaleString('en-US') : t('pendingBlock')}</dd></div>
-      <div><dt>{t('confirmation')}</dt><dd data-chain="confirmation">{t(transaction && transaction.blockHeight ? 'confirmed' : 'pendingConfirmation')}</dd></div>
+      <div><dt>{t('confirmation')}</dt><dd data-chain="confirmation">{t(transaction && (transaction.confirmations > 0 || transaction.blockHeight != null) ? 'confirmed' : 'pendingConfirmation')}</dd></div>
     </dl>
     {transaction ? <Identifier id={transaction.txid} label={t('publicationTx')} copyLabel="copyTx" target={target} t={t} failCopy={failCopy} /> : <p className="hint">{t('recordUnavailable')}</p>}
   </>;
@@ -344,12 +357,12 @@ function IdentityCard({profile, id, t, failCopy, transaction, rotating, setRotat
     <div className="chain-disclosure">
       <Button variant="quiet" className="disclosure-toggle" data-action="toggle-chain-record" aria-expanded={recordOpen} aria-controls="chain-record-details" onClick={() => setRecordOpen(value => !value)}>{t(recordOpen ? 'hideChainRecord' : 'viewChainRecord')}<UiIcon name="ChevronDown"/></Button>
       <div id="chain-record-details" hidden={!recordOpen}>
-        {recordOpen && <ChainRecord bapId={id} transaction={transaction} t={t} failCopy={failCopy} target="tx-details" />}
+        {recordOpen && <LegacyChainRecord bapId={id} transaction={transaction} t={t} failCopy={failCopy} target="tx-details" />}
       </div>
     </div>
   </div>;
 }
-Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, IdentityAvatar, IdentityHomeLink, IdentitySummary, IdentityRecord, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
+Object.assign(window, {S2, BrandMark, LoadingMark, Button, Field, Portrait, IdentityAvatar, IdentityHomeLink, IdentitySummary, IdentityBapRecord, IdentityArtifactRecord, IdentityRecord, Dome, Modal, Toast, CopyButton, useCopyValue, Identifier, IdentityCard, useDismissable});
 
 function IdentitySignatureProof({bapId,signer,signature='unverified',keyEpoch,t,failCopy}) {
   return <div className="identity-signature-proof" data-identity-signature={signature}><p>{t('artifactProof-'+signature)}</p><Identifier compact id={bapId} label={t('artifactOperationIdentity')} t={t} failCopy={failCopy}/>{signer&&<Identifier compact id={signer} label={t('artifactSigner')} copyLabel="artifactCopyFull" target="signer" t={t} failCopy={failCopy}/>}<p className="hint">{t(keyEpoch==='historical-key-at-creation'?'artifactHistoricalKey':'artifactEffectiveKey')}</p></div>;

@@ -1,4 +1,4 @@
-/* 仅供高保真原型使用；媒体字节存 IndexedDB，本地元数据存 localStorage。 */
+/* 仅供高保真原型使用；旧路径存 IndexedDB/localStorage，staged 路径先签名上链、后上传服务端。 */
 (function (root) {
   const identity = typeof module !== 'undefined' ? require('./model.js') : root.OwnwordModel;
   const content = typeof module !== 'undefined' ? require('./content-model.js') : root.OwnwordContentModel;
@@ -179,6 +179,7 @@
   }
 
   async function getSrc(item) {
+    if (item?.status === 'staged' && typeof item.src === 'string') return item.src;
     if (!item?.blobId) return '';
     if (objectUrls.has(item.blobId)) return objectUrls.get(item.blobId);
     try {
@@ -213,7 +214,7 @@
     return item;
   }
 
-  function recordFor(item) {
+  function recordFor(item, source = 'Local upload · prototype') {
     const profile = item.publicAuthor || identity?.resolveIdentity?.(item.authorBapId)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''};
     const publicTitle = typeof item.publicTitle === 'string' && item.publicTitle.trim() ? item.publicTitle : '';
     const kindLabel = {image:'Image',video:'Video',audio:'Audio'}[item.kind] || 'Media';
@@ -224,7 +225,7 @@
       mime: item.mime, kind: item.kind, size: item.size, status: 'published', author: {...profile}, authorBapId: item.authorBapId,
       title, content: item.publicContent || publicTitle || title,
       tags: content?.normalizeTags?.(item.publicTags ?? item.tags) || [],
-      publishedAt: item.publishedAt, confirmation: 'pending', proof: 'valid', source: 'Local upload · prototype'
+      publishedAt: item.publishedAt, confirmation: 'pending', proof: 'valid', source
     };
   }
 
@@ -363,6 +364,80 @@
     }
   }
 
+  function stageItem(actor, file, metadata = {}) {
+    const checked = validate(file);
+    if (!checked.ok) return fail(checked.error);
+    if (!actor) return fail('mediaMismatch');
+    const tags = content?.normalizeTags?.(metadata?.tags) || [];
+    if (metadata?.tags !== undefined && (!Array.isArray(metadata.tags) || tags.length !== metadata.tags.length ||
+        tags.some((tag, index) => tag !== metadata.tags[index]) || tags.some(tag => content?.validateTag?.(tag)))) return fail('mediaInvalid');
+    if ((metadata?.publicTitle !== undefined && typeof metadata.publicTitle !== 'string') ||
+        (metadata?.publicContent !== undefined && typeof metadata.publicContent !== 'string')) return fail('mediaInvalid');
+    const timestamp = now();
+    const id = newId('media');
+    const item = {id, authorBapId: actor, title: file.name, note: '', originalName: file.name, mime: checked.mime,
+      size: checked.size, kind: checked.kind, status: 'staged', createdAt: timestamp, updatedAt: timestamp, blobId: id, tags, file};
+    for (const key of ['width', 'height', 'duration']) if (Number.isFinite(metadata?.[key]) && metadata[key] > 0) item[key] = metadata[key];
+    if (metadata?.publicTitle !== undefined) item.publicTitle = metadata.publicTitle;
+    if (metadata?.publicContent !== undefined) item.publicContent = metadata.publicContent;
+    if (typeof metadata?.src === 'string') item.src = metadata.src;
+    return item;
+  }
+
+  function stagedSnapshot(item, actor) {
+    const checked = validate(item?.file);
+    if (!actor || item?.authorBapId !== actor) return fail('mediaMismatch');
+    if (!checked.ok || item.status !== 'staged' || item.mime !== checked.mime || item.size !== checked.size || item.kind !== checked.kind ||
+        typeof item.id !== 'string' || !item.id || item.blobId !== item.id) return fail('mediaInvalid');
+    const {file, src, title, note, ...snapshot} = item;
+    return snapshot;
+  }
+
+  function beginStagedOperation(stagedItem, actor) {
+    const snapshot = stagedSnapshot(stagedItem, actor);
+    const id = newId('media-op');
+    const txid = id.replace(/[^a-f0-9]/gi, '').padEnd(32, '0').slice(0, 32).repeat(2);
+    return {id, actor, itemId: snapshot.id, phase: 'review', txid, snapshot, createdAt: now(),
+      signaturePayload: signaturePayload(snapshot, txid)};
+  }
+
+  function submitStagedOperation(operation, actor) {
+    if (!operation || actor !== operation.actor) return fail('mediaMismatch');
+    if (operation.phase !== 'review') return fail(operation.phase === 'submitting' ? 'mediaPending' : 'mediaConflict');
+    if (JSON.stringify(operation.signaturePayload) !== JSON.stringify(signaturePayload(operation.snapshot, operation.txid))) return fail('mediaMismatch');
+    return {...operation, phase: 'submitting', signature: 'sample', submittedAt: now()};
+  }
+
+  function acceptStagedOperation(operation) {
+    if (!operation || operation.signature !== 'sample' ||
+        JSON.stringify(operation.signaturePayload) !== JSON.stringify(signaturePayload(operation.snapshot, operation.txid))) return fail('mediaMismatch');
+    if (operation.phase !== 'submitting') return fail(operation.phase === 'review' ? 'mediaPending' : 'mediaConflict');
+    const acceptedAt = now();
+    const record = recordFor({...operation.snapshot, txid: operation.txid, publishedAt: acceptedAt}, 'Signed on-chain · prototype');
+    return {...operation, phase: 'accepted', record, acceptedAt};
+  }
+
+  async function uploadAcceptedOperation(storage, actor, operation, file, metadata = {}, uploader = async () => ({})) {
+    if (!operation || actor !== operation.actor || operation.phase !== 'accepted' || operation.signature !== 'sample' ||
+        JSON.stringify(operation.signaturePayload) !== JSON.stringify(signaturePayload(operation.snapshot, operation.txid))) return fail('mediaMismatch');
+    const snapshot = operation.snapshot;
+    if (!file || String(file.type || '').trim().toLowerCase() !== snapshot.mime || file.size !== snapshot.size) return fail('mediaInvalid');
+    let uploaded;
+    try {
+      if (typeof uploader !== 'function') return fail('mediaServerUpload');
+      uploaded = await uploader(file, {...metadata, ...operation.signaturePayload});
+    } catch { return fail('mediaServerUpload'); }
+    if (uploaded === false) return fail('mediaServerUpload');
+    const previewUrl = root.URL?.createObjectURL?.(file);
+    if (previewUrl) objectUrls.set(snapshot.id, previewUrl);
+    const timestamp = now();
+    const item = {...snapshot, title: snapshot.originalName, note: '', status: 'published', txid: operation.txid,
+      publishedAt: operation.acceptedAt || timestamp, updatedAt: timestamp,
+      publicAuthor: {...(identity?.resolveIdentity?.(actor)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''})}};
+    saveItem(storage, actor, item);
+    return {...operation, phase: 'published', item, record: recordFor(item, 'Server upload · prototype'), publishedAt: item.publishedAt};
+  }
+
   function operationResult(storage, op, item, record) {
     return {item: item || null, record: record || null, operation: op};
   }
@@ -456,7 +531,8 @@
 
   const api = {MAX_BYTES, allowedTypes, kindOf, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
     addItem, getSrc, releaseSrc, resolveRecords, records, reference, isReferenced, beginOperation, submitOperation, acceptOperation,
-    cancelOperation, failOperation, queryOperation, loadOperations, reset};
+    cancelOperation, failOperation, queryOperation, loadOperations, stageItem, beginStagedOperation, submitStagedOperation,
+    acceptStagedOperation, uploadAcceptedOperation, reset};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordMediaModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -570,20 +570,37 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-avatar[data-size="sm"] { --identity-avatar-size: 32px; }
 .identity-avatar[data-size="md"] { --identity-avatar-size: 40px; }
 .identity-avatar[data-size="lg"] { --identity-avatar-size: 48px; }
+.identity-avatar[data-size="xl"] { --identity-avatar-size: 72px; }
 .identity-avatar .portrait { width: 100%; height: 100%; }
 .identity-avatar .portrait span { font-family: var(--s2d-font-family); font-size: calc(var(--identity-avatar-size) * .33); font-weight: 600; }
 .identity-home-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; flex: none; }
 .identity-home-link:hover .portrait { box-shadow: 0 0 0 2px var(--s2d-accent), inset 0 0 0 1px var(--s2d-border); }
 .identity-home-link:focus-visible { outline: 2px solid var(--s2d-focus); outline-offset: 2px; }
-.identity-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--s2-spacing-300) var(--s2-spacing-200); align-items: start; min-width: 0; }
+.identity-summary { display: grid; min-width: 0; padding: var(--s2-spacing-400); border: 1px solid var(--s2d-border); border-radius: var(--s2d-radius-xl); background: var(--s2d-layer); }
+.identity-profile-head { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s2-spacing-300) var(--s2-spacing-200); align-items: start; min-width: 0; }
 .identity-summary-avatar { grid-column: 1; grid-row: 1; align-self: start; }
 .identity-summary-main { grid-column: 2; display: grid; gap: var(--s2-spacing-100); min-width: 0; }
 .identity-summary-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s2-spacing-50) var(--s2-spacing-100); min-width: 0; }
-.identity-summary-name { margin: 0; font-family: var(--s2d-font-family); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: 0; color: var(--s2d-text); overflow-wrap: anywhere; }
+.identity-summary-name { margin: 0; font-family: var(--s2d-font-family); font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--s2d-text); overflow-wrap: anywhere; }
 .identity-summary-title .profile-type { font-size: min(var(--s2-font-size-75), 12px); color: var(--s2d-text-muted); }
-.identity-summary .bio { max-width: 60ch; margin: 0; font-size: min(var(--ownword-font-body), 15px); line-height: 1.5; white-space: pre-line; color: var(--s2d-text); }
-.identity-summary-actions { grid-column: 3; display: flex; align-items: flex-start; justify-content: flex-end; gap: var(--s2-spacing-100); min-width: 0; }
+.identity-summary-actions { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: var(--s2-spacing-100); min-width: 0; }
 .identity-summary-actions-inner { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--s2-spacing-100); }
+.identity-profile-primary,.identity-profile-secondary { margin-top: var(--s2-spacing-200); padding-top: var(--s2-spacing-100); border-top: 1px solid var(--s2d-border); min-width: 0; }
+.identity-profile-bio { max-width: 60ch; margin: var(--s2-spacing-200) 0 0; padding-top: var(--s2-spacing-300); border-top: 1px solid var(--s2d-border); font-size: min(var(--ownword-font-body), 15px); line-height: 1.6; white-space: pre-line; color: var(--s2d-text); overflow-wrap: anywhere; }
+.identity-summary .chain-record-variant-compact { grid-template-columns: minmax(0, 1fr); padding: var(--s2-spacing-100) 0; border: 0; border-radius: 0; background: transparent; }
+.identity-summary .chain-record-compact-body { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto auto; gap: var(--s2-spacing-200); align-items: center; }
+.identity-summary .chain-record-primary { display: contents; }
+.identity-summary .chain-record-primary-label { grid-column: 1; grid-row: 1; margin: 0; color: var(--s2d-text-muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.identity-summary .chain-record-primary-row { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: var(--s2-spacing-200); min-width: 0; }
+.identity-summary .chain-record-primary-value { flex: 1 1 auto; min-width: 0; font-size: var(--s2-font-size-100); white-space: normal; overflow-wrap: anywhere; }
+.identity-summary .chain-record-primary-value[data-kind="number"] { font-size: 22px; }
+.identity-summary .chain-record-compact-body .chain-record-copy { width: auto; flex: 0 0 auto; }
+.identity-summary .chain-record-compact-body .chain-record-copy-action { width: 44px; padding-inline: var(--s2-spacing-100); }
+.identity-summary .chain-record-compact-body .chain-record-primary-value { flex: 1 1 auto; width: auto; min-width: 0; }
+.identity-summary .chain-record-copy-action span { display: none; }
+.identity-summary .chain-record-status { grid-column: 3; grid-row: 1; }
+.identity-summary .chain-record-actions { grid-column: 4; grid-row: 1; justify-content: flex-end; }
+.identity-summary .identity-record-actions { display: flex; align-items: center; gap: var(--s2-spacing-100); }
 .identity-record { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) auto; align-items: center; gap: var(--s2-spacing-100) var(--s2-spacing-300); margin-top: var(--s2-spacing-300); padding: var(--s2-spacing-200) 0; border-block: 1px solid var(--s2d-border); min-width: 0; }
 .identity-record > .identifier { padding: 0; margin: 0; border: 0; min-width: 0; }
 .identity-record-main { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2-spacing-200); min-width: 0; }
@@ -599,10 +616,6 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-page .identity-title { margin: 0 0 var(--s2-spacing-300); font-family: var(--s2d-font-family); font-size: var(--ownword-font-title); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
 .identity-page .identity-record { margin-top: var(--s2-spacing-400); }
 @media (max-width: 900px) {
-  .identity-summary { grid-template-columns: 48px minmax(0, 1fr); }
-  .identity-summary-main { grid-column: 2; }
-  .identity-summary-actions { grid-column: 2; justify-content: flex-start; width: 100%; margin-top: var(--s2-spacing-100); }
-  .identity-summary-private .identity-summary-actions { justify-content: flex-end; }
   .identity-record { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s2-spacing-100); }
   .identity-record > .identifier { grid-column: 1 / -1; }
   .identity-record-main { grid-column: 1; grid-row: 2; }
@@ -611,12 +624,6 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
   .identity-record-list > .identifier { grid-column: 1; }
 }
 @media (max-width: 650px) {
-  .identity-summary { gap: var(--s2-spacing-100) var(--s2-spacing-200); }
-  .identity-summary-main { display: contents; }
-  .identity-summary-title { grid-column: 2; grid-row: 1; align-content: center; }
-  .identity-summary .bio { grid-column: 1 / -1; grid-row: 2; }
-  .identity-summary-actions { grid-column: 1 / -1; grid-row: 3; }
-  .identity-summary-name { font-size: 18px; }
   .identity-record { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s2-spacing-100); margin-top: var(--s2-spacing-200); }
   .identity-record > .identifier { grid-column: 1 / -1; }
   .identity-record-main { grid-column: 1; grid-row: 2; }
@@ -631,25 +638,21 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 
 /* My Identity shares the public profile content axis (960px page, 864px content). */
 .identity-page { max-width: 864px; }
-.identity-page .identity-record { grid-template-columns: minmax(0, 1fr) auto; }
-@media (max-width: 650px) { .identity-page .identity-record { grid-template-columns: minmax(0, 1fr) auto; } }
-
-/* Identity facts live inside the profile block so the identity reads as one unit. */
-.identity-summary { padding-bottom: var(--s2-spacing-300); border-bottom: 1px solid var(--s2d-border); margin-bottom: var(--s2-spacing-300); }
-.identity-summary-facts { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
-.identity-summary-facts .identity-record { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) auto; align-items: center; gap: var(--s2-spacing-100) var(--s2-spacing-300); margin: var(--s2-spacing-100) 0 0; padding: var(--s2-spacing-100) 0 0; border: 0; border-top: 1px solid var(--s2d-border); }
-.identity-summary-facts .identity-record-list { grid-template-columns: minmax(0, 1fr); }
-.identity-summary-facts .identity-record-list > .identifier { grid-column: 1; }
-.identity-page .identity-summary-facts .identity-record { grid-template-columns: minmax(0, 1fr) auto; }
+.identity-page .identity-summary { margin-bottom: var(--s2-spacing-400); }
 @media (max-width: 900px) {
-  .identity-summary-actions { grid-row: 2; }
-  .identity-summary-facts { grid-row: 3; }
-  .identity-summary-facts .identity-record { grid-template-columns: minmax(0, 1fr) auto; }
-  .identity-summary-facts .identity-record > .identifier { grid-column: 1 / -1; }
-  .identity-summary-facts .identity-record-main { grid-column: 1; grid-row: 2; }
-  .identity-summary-facts .identity-record-action { grid-column: 2; grid-row: 2; }
+  .identity-profile-head { grid-template-columns: 72px minmax(0, 1fr); }
+  .identity-summary-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .identity-summary-private .identity-summary-actions { justify-content: flex-end; }
 }
 @media (max-width: 650px) {
-  .identity-summary-actions { grid-row: 3; }
-  .identity-summary-facts { grid-row: 4; }
+  .identity-avatar[data-size="xl"] { --identity-avatar-size: 56px; }
+  .identity-summary { padding: var(--s2-spacing-300); }
+  .identity-profile-head { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2-spacing-200); }
+  .identity-summary-name { font-size: 20px; }
+  .identity-summary-actions { grid-column: 1 / -1; }
+  .identity-summary .chain-record-compact-body { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2-spacing-100) var(--s2-spacing-200); }
+  .identity-summary .chain-record-primary-label { grid-column: 1 / -1; grid-row: 1; }
+  .identity-summary .chain-record-primary-row { grid-column: 1; grid-row: 2; }
+  .identity-summary .chain-record-status { grid-column: 2; grid-row: 2; }
+  .identity-summary .chain-record-actions { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
 }

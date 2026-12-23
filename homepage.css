@@ -231,7 +231,6 @@
 }
 
 /* Public identity summary uses the shared identity header; only the h1 type needs a public-page override. */
-.homepage .identity-summary-name { font-family: var(--s2d-font-family); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
 .homepage .identity-summary-title { margin-bottom: var(--s2-spacing-50); }
 .homepage .identity-summary-actions .homepage-social { max-width: 300px; }
 .homepage .identity-summary-actions .homepage-actions { padding-top: 0; }
@@ -242,7 +241,6 @@
   .homepage .identity-summary-public .relationship-connect-hint { text-align: left; }
 }
 @media (max-width: 600px) {
-  .homepage .identity-summary-name { font-size: 18px; }
   .homepage .identity-summary-actions .homepage-social { gap: var(--s2-spacing-50) var(--s2-spacing-200); }
   .homepage .identity-record { margin-top: var(--s2-spacing-200); }
 }
