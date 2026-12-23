@@ -27,7 +27,7 @@ window.ArtifactDetail=ArtifactDetail;
 function ArtifactRecordTabs({items,t}) {
   return <S2.Tabs aria-label={t('artifactRecords')} UNSAFE_className="artifact-records">
     <S2.TabList>{items.map(item=><S2.Tab id={item.id} key={item.id}>{t('artifactTab-'+item.id)}</S2.Tab>)}</S2.TabList>
-    {items.map(item=><S2.TabPanel id={item.id} key={item.id}><S2.Card styles={fullWidth} variant="quiet"><div className="artifact-record-panel"><h2>{item.title}</h2>{item.content}</div></S2.Card></S2.TabPanel>)}
+    {items.map(item=><S2.TabPanel id={item.id} key={item.id}><div className="artifact-record-panel"><h2>{item.title}</h2>{item.content}</div></S2.TabPanel>)}
   </S2.Tabs>;
 }
 
