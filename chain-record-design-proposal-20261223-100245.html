@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChainRecord · 证据护照设计提案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  :root{--cr-accent:var(--s2-accent-color-900);--cr-border:var(--s2d-border);--cr-border-strong:var(--s2d-border-strong);--cr-surface:var(--s2d-layer);--cr-raised:var(--s2d-layer-raised);--cr-muted:var(--s2d-text-muted);--cr-positive:var(--s2-positive-color-900);--cr-negative:var(--s2d-negative)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page h3{margin:0;font-size:15px;line-height:1.5;font-weight:600}
+  .kicker{margin:0;color:var(--cr-muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+  .lead{max-width:88ch;margin:10px 0 0;color:var(--cr-muted);font-size:15px;line-height:1.8}
+  .lead b{color:var(--s2d-text)}
+  .decision{margin-top:18px;padding:14px 16px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface);line-height:1.75}
+  .decision b{color:var(--cr-accent)}
+  section{margin-top:42px;padding-top:26px;border-top:1px solid var(--cr-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{color:var(--cr-muted);font-size:13px}
+  .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .criterion{padding:16px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+  .criterion strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+  .criterion p{margin:0;color:var(--cr-muted);font-size:13px;line-height:1.7}
+  .stage{margin-top:16px;padding:28px;border:1px solid var(--cr-border);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .record-shell{width:880px;max-width:100%;margin:auto;background:var(--s2d-background);border:1px solid var(--cr-border-strong);border-radius:14px;overflow:hidden;box-shadow:0 18px 48px rgb(0 0 0 / 8%)}
+  .record-header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 22px;border-bottom:1px solid var(--cr-border);background:var(--cr-surface)}
+  .record-kind{display:flex;align-items:center;gap:12px;min-width:0}
+  .record-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--cr-border-strong);border-radius:9px;color:var(--cr-accent);background:var(--cr-raised);flex:none}
+  .record-mark svg{width:19px;height:19px}
+  .record-kind-copy{display:grid;gap:1px;min-width:0}
+  .record-kind-copy strong{font-size:14px;font-weight:600}
+  .record-kind-copy span{font-size:12px;color:var(--cr-muted)}
+  .record-header-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .status{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:3px 10px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .status svg{width:14px;height:14px}
+  .status.valid{color:var(--cr-positive)}
+  .status.pending{color:var(--s2-gray-700)}
+  .status.failed{color:var(--cr-negative)}
+  .status.unknown{color:var(--s2-gray-700)}
+  .icon-button{width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--cr-muted);cursor:pointer}
+  .icon-button:hover{background:var(--s2-gray-75);color:var(--s2d-text)}
+  .icon-button:focus-visible,.text-button:focus-visible,.record-disclosure summary:focus-visible{outline:2px solid var(--s2d-focus);outline-offset:2px}
+  .icon-button svg{width:18px;height:18px}
+  .record-body{padding:24px 22px 20px}
+  .primary-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--cr-muted);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .primary-value-row{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-width:0}
+  .primary-value{min-width:0;margin:0;font-family:var(--s2d-font-mono);font-size:21px;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--s2-gray-900)}
+  .primary-value.number{font-family:var(--s2d-font-family);font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .copy-action{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-raised);color:var(--s2d-text);font:500 13px/1 var(--s2d-font-family);white-space:nowrap;cursor:pointer}
+  .copy-action:hover{background:var(--s2-gray-75)}
+  .copy-action svg{width:16px;height:16px}
+  .copy-feedback{min-height:20px;margin:4px 0 0;color:var(--cr-muted);font-size:12px}
+  .evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:22px 0 0;padding:0;border-top:1px solid var(--cr-border);border-left:1px solid var(--cr-border)}
+  .evidence-item{min-width:0;padding:14px 16px;border-right:1px solid var(--cr-border);border-bottom:1px solid var(--cr-border)}
+  .evidence-item dt{margin:0 0 5px;color:var(--cr-muted);font-size:12px}
+  .evidence-item dd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+  .evidence-item code{font-family:var(--s2d-font-mono);font-size:12px;overflow-wrap:anywhere}
+  .evidence-item .muted{color:var(--cr-muted);font-weight:400;font-size:12px}
+  .record-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--cr-border);background:var(--cr-surface)}
+  .record-footer-note{margin:0;color:var(--cr-muted);font-size:12px;line-height:1.6}
+  .footer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .text-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--s2d-text);font:500 13px/1 var(--s2d-font-family);text-decoration:none;cursor:pointer}
+  .text-button:hover{background:var(--s2-gray-75)}
+  .text-button.accent{background:var(--cr-accent);border-color:var(--cr-accent);color:#fff}
+  .text-button svg{width:16px;height:16px}
+  .record-disclosure{border-top:1px solid var(--cr-border)}
+  .record-disclosure summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;list-style:none;cursor:pointer;color:var(--cr-muted);font-size:13px;font-weight:500}
+  .record-disclosure summary::-webkit-details-marker{display:none}
+  .record-disclosure summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s ease}
+  .record-disclosure[open] summary::after{transform:rotate(45deg)}
+  .proof-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0 22px 18px;border-top:1px solid var(--cr-border)}
+  .proof-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--cr-border);font-size:13px}
+  .proof-row:nth-child(odd){padding-right:18px}
+  .proof-row:nth-child(even){padding-left:18px;border-left:1px solid var(--cr-border)}
+  .proof-row dt{color:var(--cr-muted)}
+  .proof-row dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .proof-row code{font-family:var(--s2d-font-mono);font-size:12px}
+  .mini-record{width:520px;max-width:100%;margin:auto;border:1px solid var(--cr-border-strong);border-radius:12px;background:var(--s2d-background);overflow:hidden}
+  .mini-record .record-header{min-height:56px;padding:10px 16px}
+  .mini-record .record-body{padding:18px 16px}
+  .mini-record .primary-value{font-size:16px}
+  .mini-record .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+  .mini-record .record-footer{padding:10px 16px}
+  .ledger{width:880px;max-width:100%;margin:auto;padding:28px;background:var(--s2d-background);border:1px solid var(--cr-border);border-radius:12px}
+  .ledger-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:2px solid var(--s2d-text)}
+  .ledger-head h3{font-size:18px}
+  .ledger-primary{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--cr-border)}
+  .ledger-label{color:var(--cr-muted);font-size:13px}
+  .ledger-value{font-family:var(--s2d-font-mono);font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+  .ledger-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:22px 0;border-bottom:1px solid var(--cr-border)}
+  .ledger-grid dt{color:var(--cr-muted);font-size:12px;margin-bottom:5px}
+  .ledger-grid dd{margin:0;font-size:14px}
+  .ledger-foot{display:flex;justify-content:space-between;gap:12px;padding-top:16px;color:var(--cr-muted);font-size:12px}
+  .index-record{width:720px;max-width:100%;margin:auto;padding:22px;border:1px solid var(--cr-border);border-radius:12px;background:var(--cr-surface)}
+  .index-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .index-top strong{font-size:14px}
+  .index-value{margin:18px 0;padding:18px 0;border-block:1px solid var(--cr-border);font-family:var(--s2d-font-mono);font-size:18px;overflow-wrap:anywhere}
+  .index-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--cr-muted);font-size:12px}
+  .compare{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  .compare th,.compare td{padding:11px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+  .compare th{color:var(--cr-muted);font-size:12px;font-weight:600}
+  .compare td:first-child{color:var(--cr-muted);white-space:nowrap}
+  .examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+  .example{border:1px solid var(--cr-border);border-radius:12px;background:var(--cr-surface);padding:18px;min-width:0}
+  .example h3{margin-bottom:14px}
+  .example .type{color:var(--cr-muted);font-size:12px;margin-bottom:6px}
+  .example .value{font-family:var(--s2d-font-mono);font-size:14px;overflow-wrap:anywhere;margin-bottom:14px}
+  .example .value.number{font-family:var(--s2d-font-family);font-size:28px;font-weight:600;line-height:1.1}
+  .example dl{display:grid;gap:8px;margin:0}
+  .example dl div{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--cr-border);font-size:12px}
+  .example dt{color:var(--cr-muted)}
+  .example dd{margin:0;text-align:right;overflow-wrap:anywhere}
+  .dark-stage{padding:28px;border-radius:14px;background:#111;color:#fff}
+  .dark-stage .record-shell{box-shadow:none}
+  .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .rule{padding:16px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+  .rule strong{display:block;margin-bottom:5px;font-size:14px}
+  .rule p{margin:0;color:var(--cr-muted);font-size:13px;line-height:1.7}
+  .mobile-frame{width:390px;max-width:100%;min-height:720px;margin:auto;padding:18px;border:1px solid var(--cr-border-strong);border-radius:24px;background:var(--s2d-background);box-shadow:0 18px 48px rgb(0 0 0 / 10%)}
+  .mobile-frame .record-shell{border-radius:12px}
+  .mobile-frame .record-header{padding:10px 14px;min-height:58px}
+  .mobile-frame .record-mark{width:30px;height:30px}
+  .mobile-frame .record-kind-copy span{display:none}
+  .mobile-frame .record-body{padding:18px 14px}
+  .mobile-frame .primary-value-row{flex-direction:column;gap:10px}
+  .mobile-frame .primary-value{font-size:16px}
+  .mobile-frame .primary-value.number{font-size:32px}
+  .mobile-frame .copy-action{width:100%;justify-content:center}
+  .mobile-frame .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+  .mobile-frame .evidence-item{padding:12px}
+  .mobile-frame .record-footer{padding:12px 14px;align-items:stretch}
+  .mobile-frame .footer-actions{width:100%}
+  .mobile-frame .footer-actions .text-button{flex:1}
+  .mobile-frame .record-disclosure summary{padding-inline:14px}
+  .mobile-frame .proof-body{grid-template-columns:1fr;padding-inline:14px}
+  .mobile-frame .proof-row:nth-child(n){padding:11px 0;border-left:0}
+  .note{margin-top:10px;color:var(--cr-muted);font-size:12px;line-height:1.7}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--cr-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  @media(max-width:900px){.criteria,.examples{grid-template-columns:1fr}.stage{padding:16px}.rules{grid-template-columns:1fr}.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.page{padding:24px 16px 64px}.page h1{font-size:27px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.record-header{align-items:flex-start}.record-header-actions{gap:4px}.record-kind-copy span{display:none}.evidence-grid{grid-template-columns:1fr}.proof-body{grid-template-columns:1fr}.proof-row:nth-child(n){padding:11px 0;border-left:0}.ledger-primary{grid-template-columns:1fr}.ledger-grid{grid-template-columns:1fr}.primary-value{font-size:16px}.primary-value.number{font-size:32px}.copy-action{width:100%;justify-content:center}.record-footer{align-items:stretch}.footer-actions{width:100%}.footer-actions .text-button{flex:1}}
+  @media(prefers-reduced-motion:reduce){.record-disclosure summary::after{transition:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">ChainRecord · 2026-12-23 · 格莱美级设计标准</p>
+  <h1>把链上信息做成一份“证据护照”</h1>
+  <p class="lead">ChainRecord 不适合继续做成表格行，也不该用一排同质卡片堆叠。更好的组织形式是：<b>一个记录头、一个主事实、一组证据、一个技术详情入口</b>。它既像一份可核验的档案，也像一件有分量的数字物证。</p>
+  <div class="decision"><b>推荐：</b>采用“证据护照”作为唯一组件体系，提供 Record、Compact、Disclosure 三个变体。身份、内容和 Artifact 共用同一结构，只替换主事实与证据字段。请确认后我再落入原型。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 格莱美级标准如何落到组件</h2><span>不是装饰，是完成度</span></div>
+    <div class="criteria">
+      <div class="criterion"><strong>One record, one truth</strong><p>每块记录只突出一个主事实：BAP ID、TxID 或铭文编号。其他信息不能与它争夺第一视线。</p></div>
+      <div class="criterion"><strong>Evidence has hierarchy</strong><p>状态在记录头，主值在主体，证据在网格，技术 Proof 在详情。用户按需深入，不被协议细节淹没。</p></div>
+      <div class="criterion"><strong>Typography is the craft</strong><p>协议值使用等宽字体，编号使用表格数字；标签、状态、说明各有固定字级与节奏。</p></div>
+      <div class="criterion"><strong>Restraint with a signature</strong><p>不靠渐变、发光或大色块。记忆点来自记录头、主值尺度和证据网格的精确比例。</p></div>
+      <div class="criterion"><strong>States are honest</strong><p>Valid、Pending、Failed、Unknown 都有文字与图标；Submitted、Accepted、Confirmed 不混为一个绿色状态。</p></div>
+      <div class="criterion"><strong>Details are finished</strong><p>复制反馈不跳动、长值可换行、焦点可见、44px 触控、深色主题与减少动效都可用。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 方向 A · Evidence Passport（推荐）</h2><span>有边界 / 有主次 / 可扩展</span></div>
+    <div class="stage">
+      <div class="record-shell" aria-label="证据护照桌面示意">
+        <div class="record-header">
+          <div class="record-kind">
+            <span class="record-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <div class="record-kind-copy"><strong>Identity record</strong><span>Public chain evidence</span></div>
+          </div>
+          <div class="record-header-actions">
+            <span class="status valid"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Valid</span>
+            <button class="icon-button" aria-label="打开技术 Proof"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        <div class="record-body">
+          <p class="primary-label">BAP ID</p>
+          <div class="primary-value-row"><code class="primary-value">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="copy-action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg>Copy BAP ID</button></div>
+          <p class="copy-feedback" role="status">Copied / Couldn't copy 固定高度反馈区</p>
+          <dl class="evidence-grid">
+            <div class="evidence-item"><dt>Signature</dt><dd><span class="status valid">Valid</span></dd></div>
+            <div class="evidence-item"><dt>Confirmations</dt><dd>6 <span class="muted">Confirmed</span></dd></div>
+            <div class="evidence-item"><dt>Block height</dt><dd>891,240</dd></div>
+            <div class="evidence-item"><dt>Source</dt><dd>Public index</dd></div>
+            <div class="evidence-item"><dt>Coverage</dt><dd>Full history</dd></div>
+            <div class="evidence-item"><dt>Last observed</dt><dd>Dec 22, 2026, 14:30</dd></div>
+          </dl>
+        </div>
+        <div class="record-footer"><p class="record-footer-note">Signature proves ownership by this identity, not real-world identity.</p><div class="footer-actions"><button class="text-button">View public profile</button></div></div>
+        <details class="record-disclosure"><summary>Technical proof</summary><div class="proof-body">
+          <div class="proof-row"><dt>Signer</dt><dd><code>03a7…91f2</code></dd></div>
+          <div class="proof-row"><dt>Key epoch</dt><dd>Historical key at creation</dd></div>
+          <div class="proof-row"><dt>Transaction ID</dt><dd><code>edaa33f3…5ca627f</code></dd></div>
+          <div class="proof-row"><dt>Observed at</dt><dd>Dec 22, 2026, 14:30 UTC</dd></div>
+        </div></details>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><strong>记录头</strong><p>左侧说明“这是什么记录”，右侧只放一个总体状态和详情入口。状态不重复出现在每个字段旁。</p></div>
+      <div class="rule"><strong>主事实</strong><p>标签小、值大、复制动作明确。BAP ID / TxID 用等宽字体；铭文编号用大号表格数字，成为视觉锚点。</p></div>
+      <div class="rule"><strong>证据网格</strong><p>最多 6 个字段，三列桌面、两列平板、一列手机。字段顺序固定：签名 → 确认 → 区块 → 来源 → 覆盖 → 观测。</p></div>
+      <div class="rule"><strong>技术 Proof</strong><p>默认收起，只保留 signer、key epoch、原始交易与观测时间。展开不改变记录头与主事实位置。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 同一组件，三种记录类型</h2><span>结构一致，主事实不同</span></div>
+    <div class="examples">
+      <div class="example"><h3>Identity</h3><p class="type">Primary fact</p><div class="value">2FfJxP9r…xw8bVpD</div><dl><div><dt>Signature</dt><dd>Valid</dd></div><div><dt>Confirmations</dt><dd>6</dd></div><div><dt>Source</dt><dd>Public index</dd></div></dl></div>
+      <div class="example"><h3>Content</h3><p class="type">Primary fact</p><div class="value">edaa33f3…5ca627f</div><dl><div><dt>Signature</dt><dd>Valid</dd></div><div><dt>Tags proof</dt><dd>Valid</dd></div><div><dt>Confirmations</dt><dd>Pending</dd></div></dl></div>
+      <div class="example"><h3>Artifact</h3><p class="type">Primary fact</p><div class="value number">#165</div><dl><div><dt>Number state</dt><dd>Stable</dd></div><div><dt>Binding</dt><dd>Valid</dd></div><div><dt>Confirmations</dt><dd>6</dd></div></dl></div>
+    </div>
+    <p class="note">统一的是组织方式，不是把不同领域的事实压成同一个数据模型。Content 保留 Tags Proof，Artifact 保留 Binding / Outpoint，Identity 保留 BAP ID 与签名路径。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 方向 B · Archive Ledger</h2><span>更编辑感 / 更轻 / 适合内嵌</span></div>
+    <div class="stage">
+      <div class="ledger" aria-label="档案账本示意">
+        <div class="ledger-head"><h3>Identity record</h3><span class="status valid">Valid</span></div>
+        <div class="ledger-primary"><div class="ledger-label">BAP ID</div><code class="ledger-value">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="copy-action">Copy</button></div>
+        <dl class="ledger-grid"><div><dt>Signature</dt><dd>Valid</dd></div><div><dt>Confirmations</dt><dd>6</dd></div><div><dt>Block height</dt><dd>891,240</dd></div><div><dt>Source</dt><dd>Public index</dd></div><div><dt>Coverage</dt><dd>Full history</dd></div><div><dt>Last observed</dt><dd>Dec 22, 2026</dd></div></dl>
+        <div class="ledger-foot"><span>Signature proves ownership by this identity.</span><button class="text-button">Technical proof</button></div>
+      </div>
+    </div>
+    <p class="note">优点：更接近档案排版，适合嵌入长文或详情页。缺点：记录边界较弱，状态与主事实的视觉锚点不如 Evidence Passport 明确。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 方向 C · Proof Capsule</h2><span>适合列表 / 收据 / 紧凑摘要</span></div>
+    <div class="stage">
+      <div class="index-record" aria-label="紧凑证据胶囊示意">
+        <div class="index-top"><strong>Publication record</strong><span class="status pending">Pending</span></div>
+        <div class="index-value">edaa33f3…5ca627f</div>
+        <div class="index-meta"><span>Signature valid · 0 confirmations</span><button class="text-button">Details</button></div>
+      </div>
+    </div>
+    <p class="note">优点：极小、适合操作回执。缺点：无法承载完整证据，不能作为详情页主组件。最终方案中它作为 Evidence Passport 的 Compact 变体存在，不单独成为第三套体系。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 移动端与深色完成度</h2><span>390px / Dark</span></div>
+    <div class="pair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
+      <div class="stage" style="margin-top:0">
+        <div class="mobile-frame" aria-label="证据护照手机示意">
+          <div class="record-shell">
+            <div class="record-header"><div class="record-kind"><span class="record-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.6"/></svg></span><div class="record-kind-copy"><strong>Identity record</strong><span>Public chain evidence</span></div></div><span class="status valid">Valid</span></div>
+            <div class="record-body"><p class="primary-label">BAP ID</p><div class="primary-value-row"><code class="primary-value">2FfJxP9r…xw8bVpD</code><button class="copy-action">Copy BAP ID</button></div><p class="copy-feedback" role="status">Copied</p><dl class="evidence-grid"><div class="evidence-item"><dt>Signature</dt><dd>Valid</dd></div><div class="evidence-item"><dt>Confirmations</dt><dd>6</dd></div><div class="evidence-item"><dt>Block height</dt><dd>891,240</dd></div><div class="evidence-item"><dt>Source</dt><dd>Public index</dd></div></dl></div>
+            <div class="record-footer"><div class="footer-actions"><button class="text-button">View public profile</button><button class="text-button accent">Technical proof</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage dark-stage" style="margin-top:0" data-color-scheme="dark">
+        <div class="record-shell" aria-label="证据护照深色示意">
+          <div class="record-header"><div class="record-kind"><span class="record-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.6"/></svg></span><div class="record-kind-copy"><strong>Artifact record</strong><span>Public chain evidence</span></div></div><span class="status valid">Stable</span></div>
+          <div class="record-body"><p class="primary-label">Inscription Number</p><div class="primary-value-row"><code class="primary-value number">#165</code><button class="copy-action">Copy number</button></div><p class="copy-feedback" role="status">Copied</p><dl class="evidence-grid"><div class="evidence-item"><dt>Binding</dt><dd>Valid</dd></div><div class="evidence-item"><dt>Confirmations</dt><dd>6</dd></div><div class="evidence-item"><dt>Source</dt><dd>Public index</dd></div></dl></div>
+          <details class="record-disclosure"><summary>Technical proof</summary><div class="proof-body"><div class="proof-row"><dt>Outpoint</dt><dd><code>edaa33f3…_0</code></dd></div><div class="proof-row"><dt>Observed at</dt><dd>Dec 22, 2026</dd></div></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 最终推荐</h2><span>Evidence Passport 体系</span></div>
+    <table class="compare">
+      <tr><th>维度</th><th>Evidence Passport</th><th>Archive Ledger</th><th>Proof Capsule</th></tr>
+      <tr><td>主事实识别</td><td>最强</td><td>中</td><td>中</td></tr>
+      <tr><td>证据承载</td><td>完整</td><td>完整</td><td>仅摘要</td></tr>
+      <tr><td>详情页适用</td><td>推荐</td><td>可用</td><td>不适用</td></tr>
+      <tr><td>列表 / 回执</td><td>Compact 变体</td><td>偏重</td><td>推荐</td></tr>
+      <tr><td>视觉记忆点</td><td>记录头＋主值＋证据网格</td><td>编辑式排版</td><td>轻量胶囊</td></tr>
+      <tr><td>过度设计风险</td><td>低</td><td>低</td><td>低</td></tr>
+    </table>
+    <div class="rules">
+      <div class="rule"><strong>对外组件</strong><p>ChainRecord 负责记录头、主事实、证据网格、操作与 Disclosure；Identifier 退为内部复制原语。</p></div>
+      <div class="rule"><strong>变体</strong><p>Record 用于详情页；Compact 用于身份摘要与回执；Disclosure 用于 Proof。三者共享同一套标签、状态和间距。</p></div>
+      <div class="rule"><strong>状态修正</strong><p>Valid 只来自验证结果；确认数读取对应交易记录；Observed at 不使用 createdAt 代替。</p></div>
+      <div class="rule"><strong>迁移顺序</strong><p>先 Identity 与公开主页，再 Content / Media Proof，最后 Artifact 详情与操作记录。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>8. 审阅入口</h2><span>等待确认</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/design-proposal-identity-profile-layout-20261223-094400.html">Identity 布局方案</a><a href="http://127.0.0.1:4311/">当前原型</a></div>
+    <p class="note">回复“采用证据护照”即可。若希望更编辑感，可选择 Archive Ledger；若只想要紧凑摘要，可选择 Proof Capsule。</p>
+  </section>
+</main>
+</body>
+</html>
