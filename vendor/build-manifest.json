@@ -2,7 +2,7 @@
   "mode": "production",
   "version": {
     "schemaVersion": 2,
-    "prototypeVersion": "v1.0.0-r10",
+    "prototypeVersion": "v1.0.0-r11",
     "carrier": {
       "version": "v1.0.0",
       "baseline": "fbe812f",
@@ -26,10 +26,10 @@
   "runtime": "official @react-spectrum/s2@1.6.0",
   "react": "19.3.0",
   "inputs": {
-    "package.json": "4755b585204ebfca87a4e4a2f74baf9637c9bebe0b0a11baad727b14241a303c",
+    "package.json": "7dd2149ff24d4a1d82bd12e9b47bb5d0173efe1c430728b4f673d4a7432c41d1",
     "package-lock.json": "4547d446e3f659afbc49e97959c322c45428258c1046d753549cc2974387d577",
     "build-prototype.mjs": "4233e124f7a8e31c662236467e4ef2caee73fdc4c33ae4758d1f8666c4f8b3ec",
-    "version.json": "1dc3c774d5ad8f4db097fb65f21159dd4941d41c9a2763af403d039b16de3fe3",
+    "version.json": "eabbc9998fcec99b820713527a80d2c440e4e9fc2ca30c75aa7d214db5ef3fb8",
     "official-s2.jsx": "37a8379261d7348aa2de644b219eadc9a2862df2d3c23565bf4957139489fa3d",
     "index.template.html": "cc16061aa3cff62ad2c24e51eb084d0943d25b36727dd8113d47a1d2f799a019",
     "editor-tools.js": "1cb211ea1ac2e77a002d881eed0b58735b5d436979b479ca660868a28f699ef8",
@@ -43,14 +43,14 @@
     "artifact-model.js": "7d77e8a16e13220ad7fa7c095f7fd235a962ad9370f72f8d29728653eaefe1b7",
     "homepage-model.js": "1de7e9c4bd05b8f5fbd01bd0a481b27163cf49f4e12d608bf7b624985121c0ec",
     "social-actions-model.js": "162618a264d2454464b96dd77917ec74cac97f2b75563d3fbbc6bd0dd2f5c47d",
-    "copy.js": "e805e508acd7a7e8ef7be143837313d07c20a4846fc993f39b1f27999526e560",
+    "copy.js": "1d99f17e2e1c71eabaf9ad3b9b462b47a745970e3aa302604066f8e47cb409d8",
     "components.jsx": "908e2ae619fd8d1aa80d3b91de0bfec22f2a49cc0671d5c24461dca4f5a0760a",
     "chain-record.jsx": "435dc05c6c066226c63932b8002f088e3de1dbacf490c5e8e584cf3eeaef9572",
     "content-editor.jsx": "c34603b6006fde910036a284717078f17af909648a3e0f9431f349f78c62f89b",
     "content-publication.jsx": "c8621c9def33ea8a4b395b7354c837ee290da517dffe0b3ac1304b051fa57ca9",
     "content-reader.jsx": "fa390b84d8ab84ae59787fc9d57ed444a3514c3bb1fd798e50ece3925269213f",
     "content-tags.jsx": "8c0df30f00b11ba70cbbed3babe1efb1223a2d437d0edae05b946ed5f3d263f4",
-    "media-library.jsx": "dbdd65e1c9fb517efbd224e7f5560370ae864fdbf5ecbfe497c7ca418e48ddec",
+    "media-library.jsx": "cc2a7a9091add5ebdbdbffe52a90ea18359818953378427b02af6dc65658d233",
     "content.jsx": "91496a886e60a8498652445bb075843b08244c2a0ce1d96969cc24a749e6d3be",
     "artifact-compose.jsx": "099cde38e256ade202deeac642c7475a70963da839c9f8c3feaaf08075dc2034",
     "artifact-components.jsx": "5fb71a32bbdf1d1232a5a61762e2bf7d90c1677e5d0be8d33f5f2e54194c5a1e",
@@ -75,12 +75,12 @@
     "official-layout.css": "913da5123ad06c79bb9f9a1b296f5b95b80c0023e7ce2299c1f7ec0ad4320aae"
   },
   "outputs": {
-    "vendor/runtime.js": "695bb7d3d74c39c57fb57e503a26e2e0918faa50d4f82b05f9113cfb3fba7d06",
+    "vendor/runtime.js": "3a1adc8d66699c386ce54300729602bbbbc385a9550f55c8676225937b635572",
     "vendor/runtime.css": "a982d0385eb1653359de3c3e6c6e9aa56b00807dd1f74809908cfb4db1e10561",
     "vendor/styles.css": "5dd7c52421a0b4a2e41b4906ba865aea98e15ff6dca72f459b83c8bc63ca62dd",
     "vendor/markdown-tools.js": "ef8d3e3e8894546d36437edfcc4c8b807d5c1e86478828cd937b20c523e6c29a",
     "vendor/editor-tools.js": "0e3b482f938ebe95c870e2b940b7be268a0e020852cefcff5a62fe211dbb9253",
-    "index.html": "43a3c8fe46d1d2022c5b10fcb91cf1dc5ffad259a3ac7c9cfc00d37736a7d68b"
+    "index.html": "5e48466d1c65af6f3e39ea6288a95aa583f54ba286e987cf61a480f0c9735e8a"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",

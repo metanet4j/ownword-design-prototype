@@ -236,13 +236,14 @@ function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onId
   const [uploadFiles, setUploadFiles] = React.useState(null);
   const [uploadOpen, setUploadOpen] = React.useState(false);
   const [deleteId, setDeleteId] = React.useState(null);
-  const [stagedItems, setStagedItems] = React.useState([]);
-  const stagedRef = React.useRef(stagedItems);
-  stagedRef.current = stagedItems;
-  React.useEffect(() => () => {for (const item of stagedRef.current) if (item.src) URL.revokeObjectURL(item.src);}, []);
+  const [publicationQueue, setPublicationQueue] = React.useState([]);
+  const publicationItem = publicationQueue[0] || null;
+  const queueRef = React.useRef(publicationQueue);
+  queueRef.current = publicationQueue;
+  React.useEffect(() => () => {for (const item of queueRef.current) if (item.src) URL.revokeObjectURL(item.src);}, []);
   const published = library.data.items.filter(item => item.status === 'published');
   const sources = useMediaPreviews(published);
-  React.useEffect(() => {setDetailId(null); setDeleteId(null); setUploadOpen(false); setSearch(''); setKind('all');}, [actor]);
+  React.useEffect(() => {setDetailId(null); setDeleteId(null); setUploadOpen(false); setPublicationQueue([]); setSearch(''); setKind('all');}, [actor]);
   React.useEffect(() => {setDetailId(selectedId || null);}, [selectedId, actor]);
   // 详情弹窗与地址栏同步：浏览器后退关闭弹窗，关闭时返回打开前的历史位置。
   React.useEffect(() => {
@@ -265,7 +266,7 @@ function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onId
     else history.replaceState(history.state, '', '#/media');
   }
   const failed = library.data.readFailure || settings.media === 'failure';
-  const items = settings.media === 'empty' && !stagedItems.length ? [] : [...stagedItems, ...published];
+  const items = settings.media === 'empty' ? [] : published;
   const query = search.trim().toLocaleLowerCase();
   const visible = items.filter(item => (kind === 'all' || item.kind === kind) && (!query || [item.title, item.originalName, item.note, item.mime].some(value => (value || '').toLocaleLowerCase().includes(query))));
   const deleteItem = items.find(item => item.id === deleteId);
@@ -287,10 +288,11 @@ function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onId
       <S2.Picker UNSAFE_className="media-type-picker" aria-label={label('mediaTypeLabel')} selectedKey={kind} onSelectionChange={setKind} data-action="media-type">{mediaKinds.map(value => <S2.PickerItem key={value} id={value}>{mediaKindLabel(h, t, value)}</S2.PickerItem>)}</S2.Picker>
     </div>}
     {library.notice && <p className="draft-message" role="status" data-media-notice={library.notice}>{label(library.notice)}</p>}
-    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><UiIcon name="Upload"/><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p><Button data-action="media-empty-upload" onClick={() => setUploadOpen(true)}>{label('mediaChooseFiles')}</Button></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={openDetail} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu size="L" aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => openDetail(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}{item.status === 'staged' ? ['accepted','unknown'].includes(item.operation?.phase) ? <S2.MenuItem id="action-needed" isDisabled>{label('mediaActionNeeded')}</S2.MenuItem> : <S2.MenuItem id="remove" isDestructive data-action="media-remove-staged" onAction={() => {if(item.src)URL.revokeObjectURL(item.src);setStagedItems(previous => previous.filter(entry => entry.id !== item.id));}}>{label('mediaRemoveStaged')}</S2.MenuItem> : <S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status) || mediaPublicationPending(item, library.journal.operations)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem>}</S2.ActionMenu>}/>)}</ul>}
+    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><UiIcon name="Upload"/><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p><Button data-action="media-empty-upload" onClick={() => setUploadOpen(true)}>{label('mediaChooseFiles')}</Button></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={openDetail} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu size="L" aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => openDetail(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}<S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status) || mediaPublicationPending(item, library.journal.operations)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem></S2.ActionMenu>}/>)}</ul>}
   </section>
-  {uploadOpen && <MediaUploadDialog actor={actor} h={h} t={t} locale={locale} initialFiles={uploadFiles} onStage={entries => setStagedItems(previous => [...previous, ...entries])} onClose={() => {setUploadOpen(false); setUploadFiles(null);}}/>}
-  {detailId && <MediaDetailDialog actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={detailId} stagedItem={stagedItems.find(item => item.id === detailId)} onUpdateStaged={(id,patch) => setStagedItems(previous => previous.map(item => item.id === id ? {...item, ...patch, updatedAt: new Date().toISOString()} : item))} onRemoveStaged={id => setStagedItems(previous => previous.filter(item => item.id !== id))} onStagedPublished={id => setStagedItems(previous => previous.filter(item => item.id !== id))} onClose={closeDetail} onDeleted={() => {closeDetail(); library.notify('mediaDeleted'); requestAnimationFrame(() => document.querySelector('.media-library-title')?.focus({preventScroll: true}));}}/>}
+  {uploadOpen && <MediaUploadDialog actor={actor} h={h} t={t} locale={locale} initialFiles={uploadFiles} onPublish={entries => {setPublicationQueue(entries); setUploadOpen(false); setUploadFiles(null);}} onClose={() => {setUploadOpen(false); setUploadFiles(null);}}/>}
+  {publicationItem && <MediaPublicationDialog key={publicationItem.id} actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={publicationItem.id} stagedItem={publicationItem} onUpdateStaged={(id,patch) => setPublicationQueue(previous => previous.map(item => item.id === id ? {...item, ...patch, updatedAt: new Date().toISOString()} : item))} onStagedPublished={id => setPublicationQueue(previous => previous.filter(item => item.id !== id))} onClose={() => setPublicationQueue([])}/>}
+  {detailId && <MediaDetailDialog actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={detailId} onClose={closeDetail} onDeleted={() => {closeDetail(); library.notify('mediaDeleted'); requestAnimationFrame(() => document.querySelector('.media-library-title')?.focus({preventScroll: true}));}}/>}
   {deleteItem && <Modal title={label('mediaDeleteTitle')} titleKey="media-delete" closeLabel={label('close')} onCancel={() => setDeleteId(null)}><p>{label(canDelete ? 'mediaDeleteBody' : mediaPublicationPending(deleteItem, library.journal.operations) ? 'mediaDeletePending' : !['draft', 'failed'].includes(deleteItem.status) ? 'mediaDeletePublished' : 'mediaDeleteReferenced')}</p><strong className="draft-dialog-title">{mediaTitle(deleteItem, h, t)}</strong><div className="action-row"><Button data-action="media-delete-cancel" onClick={() => setDeleteId(null)}>{label('cancel')}</Button><Button variant="negative" data-action="media-delete-confirm" disabled={!canDelete} onClick={async () => {try {await window.OwnwordMediaModel.deleteItem(library.storage(), actor, deleteItem.id); setDeleteId(null); library.reload(); library.notify('mediaDeleted');} catch (error) {library.notify(error.message === 'mediaStorage' ? 'mediaStorage' : 'mediaDeleteFailed');}}}>{label('mediaDelete')}</Button></div></Modal>}
   </>;
 
@@ -320,14 +322,13 @@ async function mediaFileMetadata(file) {
   });
 }
 
-function MediaUploadDialog({actor, h, t, locale, initialFiles, onStage, onClose}) {
+function MediaUploadDialog({actor, h, t, locale, initialFiles, onPublish, onClose}) {
   const M = window.OwnwordMediaModel;
   const label = key => mediaText(h, t, key);
   const [entries, setEntries] = React.useState([]);
   const returnFocus = React.useRef(document.activeElement);
   const active = React.useRef(true);
   React.useEffect(() => {active.current = true; return () => {active.current = false;};}, []);
-  const previews = React.useRef(new Map());
   const ready = entries.filter(entry => entry.state === 'ready').length;
   const failed = entries.filter(entry => entry.state === 'failed').length;
   const busy = entries.some(entry => entry.state === 'validating');
@@ -336,7 +337,6 @@ function MediaUploadDialog({actor, h, t, locale, initialFiles, onStage, onClose}
     const selected = Array.from(files || []).map(file => {
       const id = crypto.randomUUID?.() || 'upload-' + Date.now() + '-' + Math.random().toString(36).slice(2);
       const preview = URL.createObjectURL(file);
-      if (preview) previews.current.set(id, preview);
       return {id, file, name: file.name, type: file.type, size: file.size, preview, state: 'validating', progress: 15, error: ''};
     });
     if (!selected.length) return;
@@ -358,8 +358,7 @@ function MediaUploadDialog({actor, h, t, locale, initialFiles, onStage, onClose}
       }
     }));
     if (!active.current) return;
-    const staged = results.filter(Boolean);
-    if (staged.length) onStage(staged);
+    return results.filter(Boolean);
   }
   const imported = React.useRef(false);
   React.useEffect(() => {
@@ -387,7 +386,7 @@ function MediaUploadDialog({actor, h, t, locale, initialFiles, onStage, onClose}
       </div>
     </li>)}</ul>}
     {!!entries.length && <p className="media-upload-summary" role="status"><span>{label('mediaStagedSummary').replace('{ready}', ready).replace('{failed}', failed)}</span>{busy && <span className="hint">{label('mediaUploadKeepOpen')}</span>}</p>}
-    <div className="action-row"><Button data-action="media-upload-close" disabled={busy} onClick={onClose}>{label(busy ? 'mediaUploading' : 'mediaDone')}</Button></div>
+    <div className="action-row"><Button data-action="media-upload-close" disabled={busy} onClick={onClose}>{label('mediaCancel')}</Button><Button variant="accent" data-action="media-upload-publish" disabled={busy || !ready} onClick={() => onPublish(entries.filter(entry => entry.staged).map(entry => entry.staged))}>{label('mediaPublish')}</Button></div>
   </Modal>;
 }
 

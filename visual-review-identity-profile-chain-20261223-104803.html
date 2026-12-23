@@ -42,10 +42,10 @@
 </head>
 <body>
 <main class="review">
-  <p class="kicker">对照 · 2026-12-23 · v1.0.0-r10</p>
+  <p class="kicker">对照 · 2026-12-23 · v1.0.0-r11</p>
   <h1>Identity 详情、ChainRecord 与多媒体发布流</h1>
-  <p class="lead">Identity 详情采用 Profile Card：72px 头像、明确主操作、BAP ID 先于简介；链上信息统一为 Evidence Passport；多媒体移除 Local 暂存，改为先签名上链、后上传服务端。以下为同条件改前/改后截图与逐项核验。</p>
-  <div class="meta"><b>版本：</b>v1.0.0-r10 · <b>设计系统：</b>Spectrum S2 1.6.0 · <b>方案：</b><a href="design-proposal-identity-profile-layout-20261223-094400.html">Identity Profile Card</a> / <a href="chain-record-design-proposal-20261223-100245.html">Evidence Passport</a><br><b>授权：</b>胡先生 2026-12-23 要求 Identity 详情也重新设计，并指示多媒体移除 Local、先上链后上传服务端。</div>
+  <p class="lead">Identity 详情采用 Profile Card：72px 头像、明确主操作、BAP ID 先于简介；链上信息统一为 Evidence Passport；多媒体不进入暂存卡片，选择文件后直接进入发布 Review，一次确认完成签名、上链与服务端上传。以下为同条件改前/改后截图与逐项核验。</p>
+  <div class="meta"><b>版本：</b>v1.0.0-r11 · <b>设计系统：</b>Spectrum S2 1.6.0 · <b>方案：</b><a href="design-proposal-identity-profile-layout-20261223-094400.html">Identity Profile Card</a> / <a href="chain-record-design-proposal-20261223-100245.html">Evidence Passport</a><br><b>授权：</b>胡先生 2026-12-23 要求 Identity 详情也重新设计，并明确上链与服务端上传对用户是一步操作。</div>
 
   <section>
     <div class="section-head"><h2>1. Identity 详情与个人图像区</h2><span>1440 / 390 · en / light</span></div>
@@ -82,18 +82,18 @@
   </section>
 
   <section>
-    <div class="section-head"><h2>3. 多媒体发布流</h2><span>内存暂存 → 上链 → 服务端</span></div>
+    <div class="section-head"><h2>3. 多媒体发布流</h2><span>选择文件 → 一次确认 → 上链 → 服务端</span></div>
     <div class="pair">
       <div class="shot"><p class="cap"><em>改前</em>：Local 媒体与本地删除</p><img src="evidence/identity-media-redesign-20261222/baseline/media-library-1item-1440.png" alt="改前 Local 媒体库"></div>
-      <div class="shot"><p class="cap"><em>改后</em>：Ready to publish，仅当前页面内存</p><img src="evidence/identity-profile-redesign-20261223/media-library-staged.png" alt="改后内存暂存媒体"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：选择文件后直接进入发布 Review，无暂存卡片</p><img src="evidence/identity-profile-redesign-20261223/media-review-onestep.png" alt="改后一步发布 Review"></div>
     </div>
     <div class="pair">
       <div class="shot"><p class="cap"><em>服务端失败</em>：已上链，只提供 Retry upload</p><img src="evidence/identity-profile-redesign-20261223/media-server-upload-failed.png" alt="服务端上传失败"></div>
       <div class="shot"><p class="cap"><em>重试成功</em>：TxID 保持不变，状态 Published</p><img src="evidence/identity-profile-redesign-20261223/media-server-upload-retried.png" alt="服务端上传重试成功"></div>
     </div>
     <ul class="notes">
-      <li><b>移除 Local：</b>上传不写 localStorage / IndexedDB；刷新后未发布文件丢弃，已发布文件保留。</li>
-      <li><b>发布顺序：</b>Review → 签名 → 上链 → 服务端上传 → Published。</li>
+      <li><b>移除 Local：</b>上传不写 localStorage / IndexedDB，也不进入媒体库暂存区；刷新后未发布文件丢弃，已发布文件保留。</li>
+      <li><b>一步发布：</b>选择文件 → Review → 一次确认 → 签名、上链、服务端上传 → Published；多文件按队列依次进入下一 Review。</li>
       <li><b>失败恢复：</b>上链成功但服务端失败时保留 accepted operation；重试只上传，TxID 不变。未知结果可查询，确认接收后继续上传。</li>
     </ul>
   </section>
@@ -109,7 +109,7 @@
       <tr><td>B5 复制与状态</td><td>完整值复制、失败回退、固定反馈、文字＋图标状态</td><td>组件检查 / 页面截图</td><td><span class="ok">通过</span></td></tr>
       <tr><td>B6 响应式</td><td>1440 / 390 无横向溢出；BAP ID 移动端横向阅读</td><td>身份页与 Proof 截图</td><td><span class="ok">通过</span></td></tr>
       <tr><td>B7 构建与主题</td><td>build/check 通过；中文深色身份页已截图；axe 0 violations</td><td>下方验证汇总</td><td><span class="ok">通过</span></td></tr>
-      <tr><td>B8 移除 Local</td><td>上传不写 localStorage / IndexedDB；刷新后 staged 为 0</td><td>浏览器实际验证</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B8 移除 Local</td><td>上传不写 localStorage / IndexedDB，无暂存卡片；刷新后未发布文件丢弃</td><td>浏览器实际验证</td><td><span class="ok">通过</span></td></tr>
       <tr><td>B9 先上链后上传</td><td>服务端失败后重试成功，TxID 前后一致</td><td>失败 / 重试截图与输出</td><td><span class="ok">通过</span></td></tr>
     </table>
   </section>
@@ -120,7 +120,7 @@
       <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；1042 copy keys、146 模型断言、Content/Media/Artifact/Homepage/社交与组件边界通过。</li>
       <li><b>Identity：</b>My Identity 与公开身份 1440/390 无横向溢出；头像 72px / 56px；BAP ID 移动端宽度 256px，不再竖排。</li>
       <li><b>ChainRecord：</b>Content Proof 与 Artifact Proof 展开后 axe 均 0 violations、0 incomplete；My Identity 与公开身份摘要 axe 均 0/0。</li>
-      <li><b>多媒体：</b>staged 卡片出现时 localStorage media keys 为 0；刷新后 staged 为 0；服务端失败重试前后 TxID 均为 <code>edafd52f…b97002</code>；未知结果查询后继续上传并 Published。</li>
+      <li><b>多媒体：</b>发布 Review 出现时 localStorage media keys 为 0；刷新后未发布文件丢弃；服务端失败重试前后 TxID 均为 <code>edafd52f…b97002</code>；未知结果查询后继续上传并 Published；双文件队列自动进入下一 Review。</li>
       <li><b>待人工复核：</b>媒体详情弹窗 axe 0 violations、1 个背景重叠导致的 color-contrast incomplete；真实读屏、真实服务端上传与真实链上交易未验证。</li>
     </ul>
   </section>
