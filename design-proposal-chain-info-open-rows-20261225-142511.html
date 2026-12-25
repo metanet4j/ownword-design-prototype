@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>链上信息 · 开放行布局修复方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+  .s2{--ink:var(--s2d-text);--muted:var(--s2d-text-muted);--line:var(--s2d-border);--line-strong:var(--s2d-border-strong);--surface:var(--s2d-layer);--raised:var(--s2d-layer-raised);--accent:var(--s2d-accent);--positive:var(--s2d-positive);--negative:var(--s2d-negative);--notice:var(--s2d-notice)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--ink);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page h3{margin:0;font-size:15px;line-height:1.5;font-weight:600}
+  .page p{margin:0}
+  .kicker{margin:0;color:var(--muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+  .lead{max-width:88ch;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+  .lead b{color:var(--ink)}
+  .decision{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);line-height:1.75}
+  .decision b{color:var(--accent)}
+  section{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .section-head span{color:var(--muted);font-size:13px}
+  .prose{max-width:88ch;color:var(--ink)}
+  .prose p{margin:0 0 10px}
+  .prose ul{margin:0 0 10px;padding-left:20px}
+  .prose li{margin:0 0 6px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .cell{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+  .cell strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+  .cell p{color:var(--muted);font-size:13px;line-height:1.7}
+  .cell code{font-family:var(--s2d-font-mono);font-size:12px}
+  .table-wrap{max-width:100%;overflow-x:auto}
+  table.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  table.spec th,table.spec td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.spec th{color:var(--muted);font-size:12px;font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--muted)}
+  table.spec code{font-family:var(--s2d-font-mono);font-size:12px}
+  .stage{margin-top:16px;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .stage-caption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;color:var(--muted);font-size:12px}
+  .stage-caption b{color:var(--ink);font-size:13px}
+  .page-col{width:720px;max-width:100%;margin:auto;background:var(--s2d-background);padding:24px;border:1px solid var(--line);border-radius:12px}
+  .dialog{width:560px;max-width:100%;margin:auto;background:var(--s2d-background);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 18px 48px rgb(0 0 0 / 10%);overflow:hidden}
+  .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .dialog-head strong{font-size:18px;font-weight:600}
+  .dialog-body{padding:16px 20px 20px}
+  .phone{width:390px;max-width:100%;margin:auto;background:var(--s2d-background);border:1px solid var(--line-strong);border-radius:24px;overflow:hidden;box-shadow:0 18px 48px rgb(0 0 0 / 10%)}
+  .phone .dialog{border:0;border-radius:0;box-shadow:none;width:auto}
+  .dark-stage{padding:28px;border-radius:14px;background:#111;color-scheme:dark;--s2-color-scheme:dark;color:var(--ink)}
+  .dark-stage .page-col{background:rgb(17,17,17);border-color:rgb(67,67,67)}
+
+  /* ── 提案：开放证据行（无卡片） ───────────────────────── */
+  .rec{min-width:0;container-type:inline-size}
+  .rec + .rec{margin-top:var(--s2-spacing-500)}
+  .rec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:var(--s2-spacing-100)}
+  .rec-title{min-width:0}
+  .rec-title h3{font-size:var(--s2-font-size-100);font-weight:600;line-height:1.4}
+  .rec-title p{color:var(--muted);font-size:var(--s2-font-size-75);line-height:1.5}
+  .rec-rows{margin:0;border-top:1px solid var(--line)}
+  .rec-row{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:var(--s2-spacing-300);align-items:start;padding:var(--s2-spacing-200) 0;border-bottom:1px solid var(--line)}
+  .rec-row dt{padding-top:2px;color:var(--muted);font-size:var(--s2-font-size-75);line-height:1.5}
+  .rec-row dd{margin:0;min-width:0;font-size:var(--s2-font-size-100);line-height:1.5;overflow-wrap:anywhere}
+  .rec-row dd.mono{font-family:var(--s2d-font-mono);font-size:var(--s2-font-size-200);letter-spacing:-.01em}
+  .rec-row dd.muted{color:var(--muted);font-size:var(--s2-font-size-75)}
+  .rec-row dd.num{font-size:var(--s2-font-size-400);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+  .rec-row .row-action{display:flex;align-items:center;justify-content:flex-end}
+  .rec-copy{width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:var(--s2d-radius);background:transparent;color:var(--muted);cursor:pointer}
+  .rec-copy:hover{background:var(--s2-gray-75);color:var(--ink)}
+  .rec-copy:focus-visible,.rec-proof summary:focus-visible{outline:2px solid var(--s2d-focus);outline-offset:2px}
+  .rec-copy svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none}
+  .rec-feedback{min-height:20px;margin-top:var(--s2-spacing-50);color:var(--muted);font-size:var(--s2-font-size-75);line-height:20px}
+  .rec-note{padding:var(--s2-spacing-200) 0;color:var(--muted);font-size:var(--s2-font-size-75);line-height:1.6}
+  .rec-proof{border-bottom:1px solid var(--line)}
+  .rec-proof > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;list-style:none;cursor:pointer;color:var(--ink);font-size:var(--s2-font-size-100);font-weight:500}
+  .rec-proof > summary::-webkit-details-marker{display:none}
+  .rec-proof > summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s ease}
+  .rec-proof[open] > summary::after{transform:rotate(45deg)}
+  .rec-proof-body{padding-bottom:var(--s2-spacing-200)}
+  .rec-proof-body .rec-rows{border-top:0}
+  .rec-proof-body .rec-row:last-child{border-bottom:0}
+  .status{display:inline-flex;align-items:center;gap:var(--s2-spacing-100);color:var(--muted);font-size:var(--s2-font-size-75);font-weight:600;line-height:1.4;white-space:nowrap}
+  .status svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .status[data-state="valid"]{color:var(--positive)}
+  .status[data-state="failed"]{color:var(--negative)}
+  .status[data-state="stable"]{color:var(--accent)}
+  .status[data-state="accepted"]{color:var(--notice)}
+  .status[data-state="pending"],.status[data-state="unknown"]{color:var(--muted)}
+  .tag{display:inline-block;margin-right:8px;color:var(--positive);font-size:var(--s2-font-size-100)}
+
+  /* ── 当前效果截图 ───────────────────────── */
+  .shot{display:block;margin-top:12px}
+  .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--s2d-background)}
+  .shot.phone-shot img{max-width:390px;margin-inline:auto}
+  .shot figcaption{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+  .shot a{color:var(--accent)}
+  .problem-list{display:grid;gap:10px;margin-top:16px;padding:0;list-style:none}
+  .problem-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .problem-list b{font-family:var(--s2d-font-mono);font-size:13px;color:var(--accent)}
+  .problem-list p{font-size:13px;line-height:1.7}
+  .problem-list p span{color:var(--muted)}
+  .checklist{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}
+  .checklist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+  .checklist b{font-family:var(--s2d-font-mono);color:var(--accent)}
+  .ask{display:grid;gap:10px;margin-top:14px;padding:0;list-style:none}
+  .ask li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;line-height:1.7}
+  .ask li b{display:block;margin-bottom:4px;font-size:14px}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .meta{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.8}
+  .meta code{font-family:var(--s2d-font-mono)}
+  @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.stage{padding:16px}}
+  @media (max-width:600px){
+    .page{padding:24px 16px 64px}
+    .page h1{font-size:27px}
+    .section-head{align-items:flex-start;flex-direction:column;gap:4px}
+  }
+  /* 窄屏规则用容器查询：真实窄视口与 390 提案示意共用同一套规则。 */
+  @container (max-width:600px){
+    .rec-head{flex-direction:column;align-items:flex-start;gap:var(--s2-spacing-75)}
+    .rec-row{grid-template-columns:minmax(0,1fr) auto;gap:var(--s2-spacing-75) var(--s2-spacing-200)}
+    .rec-row dt{grid-column:1 / -1;padding-top:0}
+    .rec-row dd.mono{font-size:var(--s2-font-size-100)}
+    .rec-row dd.num{font-size:var(--s2-font-size-300)}
+  }
+  @media (prefers-reduced-motion:reduce){.rec-proof > summary::after{transition:none}}
+</style>
+</head>
+<body class="s2">
+<main class="page">
+  <p class="kicker">链上信息 · ChainRecord · 2026-12-25</p>
+  <h1>链上信息改成开放行，不再用卡片</h1>
+  <p class="lead">链上信息是页面的<b>证据附录</b>，不是与正文并列的模块。现在它被做成带边框、圆角和底色的卡片：在弹窗里形成盒中盒，窄屏下标题与标签被逐字挤断，窄列里状态标记溢出单元格。方案 A 把 ChainRecord 的三个变体统一改成<b>无框的开放行</b>，与已经确认的 My Identity、Artifact Proof 开放行语言一致。</p>
+  <div class="decision"><b>推荐方案 A（开放证据行）</b>：一组标题行 + 若干「标签 → 值」行 + 一个可折叠的技术 Proof；不画外框、圆角、底色。请确认第 10 节的三个待确认项后，我再改原型。</div>
+
+  <section id="scope">
+    <div class="section-head"><h2>1. 目标与范围</h2><span>改什么、不改什么</span></div>
+    <div class="prose">
+      <p><b>用户任务。</b>读者或作者在一处确认：这条链上信息属于哪个 Identity、是否已确认、状态是什么，并能复制完整原值。信息按「记录名与状态 → 主事实 → 证据项 → 技术 Proof」顺序阅读，协议细节按需展开。</p>
+      <p><b>本轮范围。</b>ChainRecord 组件的三个变体（record / compact / disclosure）及其全部实例，统一为开放行；并删除 <code>artifact.css</code> 里为 Artifact Proof 临时加的去卡片覆盖。</p>
+    </div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>实例</th><th>变体</th><th>当前形式</th><th>本轮</th></tr></thead>
+      <tbody>
+        <tr><td>公开主页 · Identity details 弹窗</td><td>record</td><td>卡片；1440 下证据列被压窄，390 下标题逐字换行</td><td>改</td></tr>
+        <tr><td>内容阅读页 · 签名与链上记录</td><td>disclosure</td><td>卡片；双层线条</td><td>改</td></tr>
+        <tr><td>内容发布结果 · 发布记录</td><td>disclosure</td><td>卡片</td><td>改</td></tr>
+        <tr><td>媒体库 · 已发布媒体 Proof</td><td>disclosure</td><td>卡片</td><td>改</td></tr>
+        <tr><td>媒体发布结果 · 发布记录</td><td>disclosure</td><td>卡片</td><td>改</td></tr>
+        <tr><td>Artifact 操作详情</td><td>disclosure</td><td>卡片</td><td>改</td></tr>
+        <tr><td>Artifact 转移结果（新 owner / outpoint）</td><td>compact ×2</td><td>卡片</td><td>改</td></tr>
+        <tr><td>Artifact 历史 · 关联身份</td><td>compact</td><td>卡片</td><td>改</td></tr>
+        <tr><td>Artifact 详情 · Proof 标签</td><td>compact + disclosure</td><td>已由 <code>artifact.css</code> 覆盖去卡片</td><td>改为组件默认，删除覆盖</td></tr>
+        <tr><td>My Identity / Identity security</td><td>compact</td><td>已是开放行（R33）</td><td>不改</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose" style="margin-top:14px">
+      <p><b>不改。</b>产品事实、状态语义与用词、页面信息架构、协议字段、复制返回完整原值的行为、弹窗与页面的进入方式。</p>
+      <p><b>依据。</b>共有核心认知 §2.2（协议细节通过 Details / Proof 渐进披露）、§4 不变量 10（展示可缩略，复制与协议输入必须用完整原值）、§10.5.2（状态不能只靠颜色；协议标识值不翻译、不本地化）；Identity v1.0.0 设计 §2.2（公开身份不显示 Proof 长块，保留 Details 弹层）；设计总指南 §3 四项原则；绑定 Spectrum S2 <code>1.6.0</code>（Token <code>14.15.0</code>）。</p>
+    </div>
+  </section>
+
+  <section id="current">
+    <div class="section-head"><h2>2. 当前问题</h2><span>真实截图 · 1440×900 / 390×844 · en · light</span></div>
+    <ul class="problem-list">
+      <li><b>P1</b><p>盒中盒：Identity details 弹窗本身已是容器，里面再放一张带边框圆角的卡片，页面出现两层容器。<span>截图 1、2。</span></p></li>
+      <li><b>P2</b><p>窄屏断裂：390 下记录标题被逐字换行成竖排，状态标记压住标题，证据网格被裁切。<span>截图 2。</span></p></li>
+      <li><b>P3</b><p>窄列挤压：1440 弹窗里证据网格两列过窄，标签与值逐字换行（Chain confirmatio n、Transacti on record unavailab le），状态标记溢出单元格。<span>截图 1。</span></p></li>
+      <li><b>P4</b><p>双层线条：卡片边框、页眉页脚分隔线、证据网格边框同时存在，同一信息块出现三套线条，密度噪音高。<span>截图 3。</span></p></li>
+      <li><b>P5</b><p>主值过大：TxID 用 21px 等宽加全宽复制按钮，一条记录占据大量纵向空间，长值折成两行。<span>截图 3。</span></p></li>
+      <li><b>P6</b><p>两套实现：<code>artifact.css</code> 用 <code>.artifact-proof-body &gt; .chain-record { border:0; border-radius:0; background:transparent }</code> 临时去卡片，组件本身仍是卡片，开放行语言没有沉淀到组件。</p></li>
+    </ul>
+    <div class="grid-2">
+      <figure class="shot" style="margin:0">
+        <a href="evidence/chain-layout-20261225/public-details-modal-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/public-details-modal-1440.png" alt="公开主页 Identity details 弹窗，1440 宽度：证据网格两列过窄，标签逐字换行，状态标记溢出单元格" width="1440" height="900" loading="lazy"></a>
+        <figcaption>截图 1 · 公开主页 Identity details 弹窗 · 1440×900。<a href="evidence/chain-layout-20261225/public-details-modal-1440.png" target="_blank" rel="noopener">查看原图</a></figcaption>
+      </figure>
+      <figure class="shot phone-shot" style="margin:0">
+        <a href="evidence/chain-layout-20261225/public-details-modal-390.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/public-details-modal-390.png" alt="同一弹窗在 390 宽度：记录标题逐字换行成竖排，状态标记压住标题" width="390" height="844" loading="lazy"></a>
+        <figcaption>截图 2 · 同一弹窗 · 390×844。<a href="evidence/chain-layout-20261225/public-details-modal-390.png" target="_blank" rel="noopener">查看原图</a></figcaption>
+      </figure>
+    </div>
+    <figure class="shot">
+      <a href="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" alt="内容阅读页签名与链上记录展开态：卡片边框、页眉页脚分隔线与证据网格边框叠加" width="1440" height="900" loading="lazy"></a>
+      <figcaption>截图 3 · 内容阅读页「签名与链上记录」展开态 · 1440×900。<a href="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" target="_blank" rel="noopener">查看原图</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="proposal">
+    <div class="section-head"><h2>3. 方案 A · 开放证据行（推荐）</h2><span>无外框 · 无圆角 · 无底色 · 靠行线与间距分组</span></div>
+    <div class="prose">
+      <p>一条记录 = 一个证据组：<b>标题行</b>（记录名 + 上下文 + 右侧状态）、<b>主事实行</b>（一个可复制的完整标识）、<b>证据行</b>（若干标签 → 值）、<b>技术 Proof</b>（原生 <code>details</code>，展开后是同样的行）。组与组之间用 32px 间距区分，组内用 1px 行线区分，不再画容器。</p>
+      <p>与现有页面的关系：My Identity 与 Artifact Proof 已经是开放行，本方案把它们沉淀为组件默认，其余实例自动对齐。对照截图：<a href="evidence/chain-layout-20261225/my-identity-1440.png" target="_blank" rel="noopener">My Identity</a>、<a href="evidence/chain-layout-20261225/artifact-proof-1440.png" target="_blank" rel="noopener">Artifact Proof</a>、<a href="evidence/chain-layout-20261225/identity-security-1440.png" target="_blank" rel="noopener">Identity security</a>。</p>
+    </div>
+
+    <div class="stage">
+      <p class="stage-caption"><b>提案 1 · 内容阅读页「签名与链上记录」（展开态）</b><span>720px 正文列 · 桌面</span></p>
+      <div class="page-col">
+        <div class="rec">
+          <div class="rec-head">
+            <div class="rec-title"><h3>Signature and chain record</h3><p>Confirmed · Maya Chen</p></div>
+            <span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Valid</span>
+          </div>
+          <dl class="rec-rows">
+            <div class="rec-row"><dt>TxID</dt><dd class="mono">c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy publication TxID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+            <div class="rec-row"><dt>Chain confirmation</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Confirmed</span></dd><div class="row-action"></div></div>
+            <div class="rec-row"><dt>Tags signature</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Valid</span> <span class="tag">#writing</span><span class="tag">#ownership</span></dd><div class="row-action"></div></div>
+            <div class="rec-row"><dt>Query sample source</dt><dd>Built-in public sample</dd><div class="row-action"></div></div>
+          </dl>
+          <p class="rec-note">Sample evidence for this prototype. No cryptographic verification or live chain query is performed.</p>
+          <details class="rec-proof" open>
+            <summary>Technical proof</summary>
+            <div class="rec-proof-body">
+              <dl class="rec-rows">
+                <div class="rec-row"><dt>Signature</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Signature valid</span></dd><div class="row-action"></div></div>
+                <div class="rec-row"><dt>Operation identity · BAP ID</dt><dd class="mono">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full BAP ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                <div class="rec-row"><dt>Transaction signer · address</dt><dd class="mono">1HB5XMLmzFVj8ALj6mfBsbifRoD4miY36v</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full Transaction signer · address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="stage-caption"><b>提案 2 · 公开主页 Identity details 弹窗</b><span>弹窗即容器，内部不再套卡片</span></p>
+      <div class="dialog" role="group" aria-label="Identity details 提案示意">
+        <div class="dialog-head"><strong>Identity details</strong><button type="button" class="rec-copy" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="dialog-body">
+          <div class="rec">
+            <div class="rec-head">
+              <div class="rec-title"><h3>Identity record</h3><p>Public chain evidence</p></div>
+              <span class="status" data-state="unknown"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.2a1.8 1.8 0 0 1 3.5.6c0 1.3-1.9 1.4-1.9 2.6M8 11.6h.01"/></svg>Identity signature not verified</span>
+            </div>
+            <dl class="rec-rows">
+              <div class="rec-row"><dt>BAP ID</dt><dd class="mono">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full BAP ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+              <div class="rec-row"><dt>Chain confirmation</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Confirmed</span></dd><div class="row-action"></div></div>
+              <div class="rec-row"><dt>Last successful observation</dt><dd class="muted">Transaction record unavailable</dd><div class="row-action"></div></div>
+            </dl>
+            <p class="rec-note">Prototype proof only. A valid identity signature does not certify a real person.</p>
+            <details class="rec-proof">
+              <summary>Technical proof</summary>
+              <div class="rec-proof-body">
+                <dl class="rec-rows">
+                  <div class="rec-row"><dt>TxID</dt><dd class="mono">7e3a91c4b8602fd59a6c4381de0752fb9014c8e6a3d5720b19f84e6c2a5037dd</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy publication TxID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                  <div class="rec-row"><dt>Operation identity · BAP ID</dt><dd class="mono">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full BAP ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                </dl>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="stage-caption"><b>提案 3 · 同一弹窗在 390 宽度</b><span>标签移到值上方，标题与状态不再互相挤压</span></p>
+      <div class="phone">
+        <div class="dialog" role="group" aria-label="Identity details 手机提案示意">
+          <div class="dialog-head"><strong>Identity details</strong><button type="button" class="rec-copy" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <div class="dialog-body">
+            <div class="rec">
+              <div class="rec-head">
+                <div class="rec-title"><h3>Identity record</h3><p>Public chain evidence</p></div>
+                <span class="status" data-state="unknown"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.2a1.8 1.8 0 0 1 3.5.6c0 1.3-1.9 1.4-1.9 2.6M8 11.6h.01"/></svg>Identity signature not verified</span>
+              </div>
+              <dl class="rec-rows">
+                <div class="rec-row"><dt>BAP ID</dt><dd class="mono">2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full BAP ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                <div class="rec-row"><dt>Chain confirmation</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Confirmed</span></dd><div class="row-action"></div></div>
+                <div class="rec-row"><dt>Last successful observation</dt><dd class="muted">Transaction record unavailable</dd><div class="row-action"></div></div>
+              </dl>
+              <p class="rec-note">Prototype proof only. A valid identity signature does not certify a real person.</p>
+              <details class="rec-proof">
+                <summary>Technical proof</summary>
+                <div class="rec-proof-body">
+                  <dl class="rec-rows">
+                    <div class="rec-row"><dt>TxID</dt><dd class="mono">7e3a91c4b8602fd59a6c4381de0752fb9014c8e6a3d5720b19f84e6c2a5037dd</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy publication TxID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <p class="stage-caption"><b>提案 4 · Artifact Proof：多条记录并列</b><span>组间距 32px · 组内行线 · 折叠行仍是行</span></p>
+      <div class="page-col" style="width:820px">
+        <div class="rec">
+          <div class="rec-head"><div class="rec-title"><h3>Proof &amp; transaction records</h3></div></div>
+          <dl class="rec-rows">
+            <div class="rec-row"><dt>Inscription ID</dt><dd class="mono">00000000000000000000000000000000000000000000000000000000000000a5_0</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy full value"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+            <div class="rec-row"><dt>Ordinal Number · satoshi position</dt><dd class="num">100165</dd><div class="row-action"></div></div>
+            <div class="rec-row"><dt>Origin</dt><dd class="mono">00000000000000000000000000000000000000000000000000000000000000a5_0</dd><div class="row-action"></div></div>
+            <div class="rec-row"><dt>Current Outpoint</dt><dd class="mono">00000000000000000000000000000000000000000000000000000000000000a5_0</dd><div class="row-action"></div></div>
+            <div class="rec-row"><dt>Permanent Artifact link</dt><dd class="mono">http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0</dd><div class="row-action"></div></div>
+          </dl>
+        </div>
+        <div class="rec">
+          <div class="rec-head">
+            <div class="rec-title"><h3>Creation transaction</h3></div>
+            <span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Signature valid</span>
+          </div>
+          <details class="rec-proof" style="border-top:1px solid var(--line)">
+            <summary>Transaction details</summary>
+            <div class="rec-proof-body">
+              <dl class="rec-rows">
+                <div class="rec-row"><dt>TxID</dt><dd class="mono">7e3a91c4b8602fd59a6c4381de0752fb9014c8e6a3d5720b19f84e6c2a5037dd</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy publication TxID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+                <div class="rec-row"><dt>Confirmations</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Confirmed</span></dd><div class="row-action"></div></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="states">
+    <div class="section-head"><h2>4. 交互与状态</h2><span>状态语义不变，只改呈现</span></div>
+    <div class="prose">
+      <p>状态仍为图标 + 文字双编码，颜色沿用现有语义色；Submitted / Accepted / Confirmed 不合并。开放行去掉状态胶囊的边框，避免在行线之外再出现一个框。</p>
+    </div>
+    <div class="stage">
+      <p class="stage-caption"><b>六种状态</b><span>图标 + 文字 · 不只靠颜色</span></p>
+      <div class="page-col">
+        <div class="rec">
+        <dl class="rec-rows" style="border-top:1px solid var(--line)">
+          <div class="rec-row"><dt>valid</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Signature valid</span></dd><div class="row-action"></div></div>
+          <div class="rec-row"><dt>pending</dt><dd><span class="status" data-state="pending"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Awaiting block confirmation</span></dd><div class="row-action"></div></div>
+          <div class="rec-row"><dt>failed</dt><dd><span class="status" data-state="failed"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m5.8 5.8 4.4 4.4m0-4.4-4.4 4.4"/></svg>Verification failed</span></dd><div class="row-action"></div></div>
+          <div class="rec-row"><dt>unknown</dt><dd><span class="status" data-state="unknown"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.4 6.2a1.8 1.8 0 0 1 3.5.6c0 1.3-1.9 1.4-1.9 2.6M8 11.6h.01"/></svg>Identity signature not verified</span></dd><div class="row-action"></div></div>
+          <div class="rec-row"><dt>stable</dt><dd><span class="status" data-state="stable"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="2"/><path d="m5.5 8 1.7 1.7L10.5 6"/></svg>Stable</span></dd><div class="row-action"></div></div>
+          <div class="rec-row"><dt>accepted</dt><dd><span class="status" data-state="accepted"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 8 3l5.5 5.5M4.5 7v6h7V7M6.8 13V9.5h2.4V13"/></svg>Accepted</span></dd><div class="row-action"></div></div>
+        </dl>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="cell"><strong>复制</strong><p>行尾 44×44 图标按钮，<code>aria-label</code> 写明字段（如 Copy full BAP ID）。点击复制完整原值；成功后图标换成对勾，行内 <code>role="status"</code> 文本显示 Copied，反馈区固定 20px，不引起行高跳动。</p></div>
+      <div class="cell"><strong>复制失败</strong><p>按钮下方显示「Copy unavailable. Select the full value to copy it manually.」，值保持完整可选中，不静默失败。</p></div>
+      <div class="cell"><strong>空值与未知</strong><p>缺失值显示既有文案（如 Transaction record unavailable），用 muted 样式；不补造 TxID、时点或确认数。</p></div>
+      <div class="cell"><strong>Proof 展开</strong><p>保持原生 <code>details</code>：Enter / Space 可开合，焦点环 2px，展开后是同样的开放行，不换一套排版。</p></div>
+      <div class="cell"><strong>长值</strong><p>主事实值完整显示并允许换行（<code>overflow-wrap: anywhere</code>），不截断、不加千位分隔符、不本地化。</p></div>
+      <div class="cell"><strong>窄屏</strong><p>≤600px：标签移到值上方，标题行改为纵向堆叠，状态独占一行；仍无卡片、无横向滚动。</p></div>
+    </div>
+  </section>
+
+  <section id="dark">
+    <div class="section-head"><h2>5. 深色主题</h2><span>同一套 Token，无额外配色</span></div>
+    <div class="dark-stage">
+      <div class="page-col">
+        <div class="rec">
+          <div class="rec-head">
+            <div class="rec-title"><h3>Signature and chain record</h3><p>Confirmed · Maya Chen</p></div>
+            <span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Valid</span>
+          </div>
+          <dl class="rec-rows">
+            <div class="rec-row"><dt>TxID</dt><dd class="mono">c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3</dd><div class="row-action"><button type="button" class="rec-copy" aria-label="Copy publication TxID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+            <div class="rec-row"><dt>Chain confirmation</dt><dd><span class="status" data-state="valid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Confirmed</span></dd><div class="row-action"></div></div>
+          </dl>
+          <p class="rec-note">Sample evidence for this prototype. No cryptographic verification or live chain query is performed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alternatives">
+    <div class="section-head"><h2>6. 备选与取舍</h2><span>为什么不选它们</span></div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>方向</th><th>做法</th><th>取舍</th></tr></thead>
+      <tbody>
+        <tr><td>A · 开放证据行（推荐）</td><td>标题行 + 标签/值行 + 可折叠 Proof，无容器</td><td>与 My Identity、Artifact Proof 已有语言一致；单条与多条记录都成立；窄屏只需堆叠标签</td></tr>
+        <tr><td>B · 时间线</td><td>每条链上记录一个节点，竖线串联</td><td>同一区域出现 ≥3 条同类交易时更有序列感；单条记录时留白过多，竖线还会与页面中轴、评论列表的竖线冲突。本轮不做</td></tr>
+        <tr><td>C · 表格</td><td>每条记录一行，列对比</td><td>长标识值必须缩略才排得下，与「复制用完整原值」冲突；手机端需要横向滚动。R32 已否决</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="spec">
+    <div class="section-head"><h2>7. 规格</h2><span>影响结果的数值</span></div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>元素</th><th>规格</th><th>Token / 说明</th></tr></thead>
+      <tbody>
+        <tr><td>记录容器</td><td>无 border / radius / background / shadow</td><td>与 <code>.chain-record</code> 现有卡片样式相反</td></tr>
+        <tr><td>标题行</td><td>记录名 14px/600；上下文 12px muted；状态右对齐</td><td><code>--s2-font-size-100</code> / <code>--s2-font-size-75</code> / <code>--s2d-text-muted</code></td></tr>
+        <tr><td>行</td><td>三列 <code>176px / 1fr / auto</code>，列间距 16px，上下内边距 12px，1px 下边线</td><td><code>--s2-spacing-300</code> / <code>--s2-spacing-200</code> / <code>--s2d-border</code></td></tr>
+        <tr><td>标签</td><td>12px muted，顶对齐</td><td><code>--s2-font-size-75</code></td></tr>
+        <tr><td>值</td><td>14px；主事实标识 16px 等宽；编号类主值 20px 表格数字</td><td><code>--s2-font-size-100</code> / <code>--s2-font-size-200</code> + <code>--s2d-font-mono</code> / <code>--s2-font-size-400</code></td></tr>
+        <tr><td>复制按钮</td><td>44×44，图标 20px，透明底，hover <code>--s2-gray-75</code>，焦点 2px</td><td><code>--s2d-radius</code> / <code>--s2d-focus</code></td></tr>
+        <tr><td>状态</td><td>图标 14px + 文字 12px/600，无边框</td><td>语义色沿用 <code>--s2d-positive</code> 等</td></tr>
+        <tr><td>说明行</td><td>12px muted，上下 12px</td><td><code>--s2d-text-muted</code></td></tr>
+        <tr><td>Proof 摘要行</td><td>最小高度 48px，14px/500，右侧折角指示</td><td>原生 <code>details</code></td></tr>
+        <tr><td>组间距</td><td>32px</td><td><code>--s2-spacing-500</code></td></tr>
+        <tr><td>窄屏 ≤600px</td><td>标签移到值上方；标题行纵向堆叠；主值 14px、编号 18px</td><td>无横向滚动</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="acceptance">
+    <div class="section-head"><h2>8. 验收项</h2><span>确认后按编号实施</span></div>
+    <ul class="checklist">
+      <li><b>A1</b><span>所有 ChainRecord 实例不再有外框、圆角、底色；弹窗内不再出现盒中盒。</span></li>
+      <li><b>A2</b><span>390 与 320 宽度下标题、状态、标签、值不逐字换行、不溢出、不重叠，无横向滚动。</span></li>
+      <li><b>A3</b><span>主事实行显示完整原值并可复制，复制返回完整原值；长值换行不截断。</span></li>
+      <li><b>A4</b><span>六种状态保持图标 + 文字双编码，语义与文案不变；Accepted 与 Confirmed 不合并。</span></li>
+      <li><b>A5</b><span>证据项改为标签/值开放行，桌面三列、≤600px 堆叠；不再使用带边框的证据网格。</span></li>
+      <li><b>A6</b><span>技术 Proof 仍为原生 details，键盘可操作，展开后使用同样的开放行。</span></li>
+      <li><b>A7</b><span>复制成功与失败都有可感知反馈，且不引起行高跳动。</span></li>
+      <li><b>A8</b><span>深浅主题、en / zh 下 Token 表现一致，文字对比度满足 WCAG AA。</span></li>
+      <li><b>A9</b><span>删除 <code>artifact.css</code> 中 <code>.artifact-proof-body &gt; .chain-record</code> 的去卡片覆盖，Artifact Proof 改用组件默认。</span></li>
+      <li><b>A10</b><span>不改变产品事实、状态语义、页面信息架构与协议字段；My Identity 与 Identity security 保持现状。</span></li>
+    </ul>
+  </section>
+
+  <section id="selfcheck">
+    <div class="section-head"><h2>9. 自评</h2><span>设计总指南 §3 四项原则</span></div>
+    <div class="grid-2">
+      <div class="cell"><strong>秩序清晰</strong><p>所有记录使用同一套标签列宽、行线与间距；标题、状态、值的对齐基准在三个变体间一致，不再有卡片与网格两套结构。</p></div>
+      <div class="cell"><strong>关系可感知</strong><p>行线表达「同一条记录的字段」，32px 组间距表达「不同记录」；主事实行因等宽字号与复制按钮被识别为第一视线。</p></div>
+      <div class="cell"><strong>密度适当</strong><p>去掉容器后同屏可多显示约一条记录的证据项；协议细节仍折叠在 Proof 里，正文阅读不被淹没。</p></div>
+      <div class="cell"><strong>表达准确</strong><p>状态用图标 + 文字 + 语义色；不新增装饰；长值完整显示，复制用完整原值，与核心认知 §4 不变量 10 一致。</p></div>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="section-head"><h2>10. 审阅入口与待确认</h2><span>确认后开工</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4311/" target="_blank" rel="noopener">当前原型</a>
+      <a href="http://127.0.0.1:4311/design-proposal-chain-info-open-rows-20261225-142511.html" target="_blank" rel="noopener">本方案页</a>
+      <a href="evidence/chain-layout-20261225/" target="_blank" rel="noopener">基准截图目录</a>
+    </div>
+    <p class="meta">基准：原型 <code>v1.0.0-r14</code> · HEAD <code>2cab510</code> · 分支 <code>codex/prototype-v0.1.0</code> · 绑定 Spectrum S2 <code>1.6.0</code>（Token <code>14.15.0</code>，官方 runtime）。截图条件：1440×900 与 390×844，en，light，数据为原型内置样例；截图保存在 <code>evidence/chain-layout-20261225/</code>。方案页中的提案为静态示意，交互按第 4 节说明。</p>
+    <ul class="ask">
+      <li><b>Q1 · 范围</b>是否按第 1 节覆盖全部 ChainRecord 实例（含媒体库、发布结果、Artifact 操作与转移），还是先只修公开主页弹窗与内容阅读页？</li>
+      <li><b>Q2 · 状态标记</b>是否按提案去掉状态胶囊的边框，只保留图标 + 文字？保留胶囊也可以，但会在开放行里多出一个框。</li>
+      <li><b>Q3 · 主事实值</b>主事实行是否统一显示完整原值？当前 Identity 页面在窄屏会缩略显示（如 <code>2FfJxP9r…xw8bVpD</code>）并保留复制完整值。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
