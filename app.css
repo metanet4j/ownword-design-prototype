@@ -588,24 +588,21 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .identity-profile-primary,.identity-profile-secondary { margin: 0; padding: 0; border: 0; min-width: 0; }
 .identity-profile-primary { margin-top: var(--s2-spacing-500); }
 .identity-profile-bio { max-width: 62ch; margin: var(--s2-spacing-300) 0 0; padding: 0; border: 0; font-size: min(var(--ownword-font-body), 15px); line-height: 1.7; white-space: pre-line; color: var(--s2d-text); overflow-wrap: anywhere; }
-.identity-summary .chain-record-variant-compact { grid-template-columns: minmax(0, 1fr); min-height: 76px; padding: var(--s2-spacing-400) 0; border: 0; border-bottom: 1px solid var(--s2d-border); border-radius: 0; background: transparent; }
+/* 身份摘要：链上信息保持单行开放行（标签 | 值 | 复制 | 状态 | 操作），不引入卡片。 */
+.identity-summary .chain-record-variant-compact { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--s2-spacing-200); min-height: 76px; padding: var(--s2-spacing-400) 0; border-bottom: 1px solid var(--s2d-border); }
 .identity-profile-primary .chain-record-variant-compact { border-top: 1px solid var(--s2d-border); }
-.identity-summary .chain-record-compact-body { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto auto; gap: var(--s2-spacing-200); align-items: center; }
-.identity-summary .chain-record-primary { display: contents; }
-.identity-summary .chain-record-primary-label { grid-column: 1; grid-row: 1; margin: 0; color: var(--s2d-text-muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-.identity-summary .chain-record-primary-row { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: var(--s2-spacing-200); min-width: 0; }
-.identity-summary .chain-record-primary-value { flex: 1 1 auto; min-width: 0; font-size: var(--s2-font-size-100); white-space: normal; overflow-wrap: anywhere; }
+.identity-summary .chain-record-header,
+.identity-summary .chain-record-rows,
+.identity-summary .chain-record-row { display: contents; }
+.identity-summary .chain-record-kind { display: none; }
+.identity-summary .chain-record-row dt { grid-column: 1; grid-row: 1; padding-top: 0; font-size: 13px; font-weight: 400; }
+.identity-summary .chain-record-row dd { grid-column: 2; grid-row: 1; min-width: 0; }
+.identity-summary .chain-record-row-action { grid-column: 3; grid-row: 1; }
+.identity-summary .chain-record-status { grid-column: 4; grid-row: 1; }
+.identity-summary .chain-record-actions { grid-column: 5; grid-row: 1; justify-content: flex-end; padding-bottom: 0; }
+.identity-summary .chain-record-primary-value { font-size: var(--s2-font-size-100); }
 .identity-summary .chain-record-primary-value[data-kind="number"] { font-size: 22px; }
-.identity-summary .chain-record-compact-body .chain-record-copy { width: auto; flex: 0 0 auto; }
-.identity-summary .chain-record-compact-body .chain-record-copy-action { width: 44px; padding-inline: var(--s2-spacing-100); }
-.identity-summary .chain-record-compact-body .chain-record-primary-value { flex: 1 1 auto; width: auto; min-width: 0; }
-.identity-summary .chain-record-copy-action span { display: none; }
-.identity-summary .chain-record-status { grid-column: 3; grid-row: 1; }
-.identity-summary .chain-record-actions { grid-column: 4; grid-row: 1; justify-content: flex-end; }
 .identity-summary .identity-record-actions { display: flex; align-items: center; gap: var(--s2-spacing-100); }
-.identity-profile-primary .chain-record-primary-row { display: contents; }
-.identity-profile-primary .chain-record-primary-value { grid-column: 2; grid-row: 1; }
-.identity-profile-primary .chain-record-copy { grid-column: 3; grid-row: 1; }
 .identity-record { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) auto; align-items: center; gap: var(--s2-spacing-100) var(--s2-spacing-300); margin-top: var(--s2-spacing-300); padding: var(--s2-spacing-200) 0; border-block: 1px solid var(--s2d-border); min-width: 0; }
 .identity-record > .identifier { padding: 0; margin: 0; border: 0; min-width: 0; }
 .identity-record-main { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2-spacing-200); min-width: 0; }
@@ -654,13 +651,11 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
   .identity-profile-head { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2-spacing-200); }
   .identity-summary-name { font-size: 21px; }
   .identity-summary-actions { grid-column: 1 / -1; }
-  .identity-summary .chain-record-compact-body { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2-spacing-100) var(--s2-spacing-200); }
-  .identity-summary .chain-record-primary-label { grid-column: 1 / -1; grid-row: 1; }
-  .identity-summary .chain-record-primary-row { grid-column: 1; grid-row: 2; }
-  .identity-summary .chain-record-status { grid-column: 2; grid-row: 2; }
-  .identity-summary .chain-record-actions { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; }
+  .identity-summary .chain-record-variant-compact { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2-spacing-100) var(--s2-spacing-200); }
+  .identity-summary .chain-record-row dt { grid-column: 1 / -1; grid-row: 1; }
+  .identity-summary .chain-record-row dd { grid-column: 1; grid-row: 2; }
+  .identity-summary .chain-record-row-action { grid-column: 2; grid-row: 2; }
+  .identity-summary .chain-record-status { grid-column: 1 / -1; grid-row: 3; }
+  .identity-summary .chain-record-actions { grid-column: 1 / -1; grid-row: 4; justify-content: flex-start; }
   .identity-profile-primary { margin-top: var(--s2-spacing-400); }
-  .identity-profile-primary .chain-record-primary-row { display: contents; }
-  .identity-profile-primary .chain-record-primary-value { grid-column: 1; grid-row: 2; }
-  .identity-profile-primary .chain-record-copy { grid-column: 2; grid-row: 2; }
 }

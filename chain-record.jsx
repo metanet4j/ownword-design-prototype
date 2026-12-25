@@ -1,4 +1,4 @@
-// Evidence Passport: one record, one primary fact, then evidence and technical proof.
+// 链上信息：开放证据行。不画卡片容器，靠行线与间距分组；协议细节用原生 details 渐进披露。
 const chainRecordStatusLabels = {
   valid: 'Valid', pending: 'Pending', failed: 'Failed', unknown: 'Unknown', stable: 'Stable', accepted: 'Accepted'
 };
@@ -23,19 +23,14 @@ function ChainRecordStatus({status}) {
   return <span className="chain-record-status" data-state={state}><ChainRecordStatusIcon state={state}/>{label}</span>;
 }
 
-function ChainRecordMark() {
-  return <span className="chain-record-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 12h6M12 9v6"/></svg></span>;
-}
-
 function ChainRecordCopy({primary, feedback, copy, t, target}) {
   const copyLabel = primary.copyLabel || t?.('copy') || 'Copy';
   return <div className="chain-record-copy">
     <button type="button" className="chain-record-copy-action" onClick={copy}
-      aria-label={copyLabel} data-action={primary.copyAction || 'copy-' + (target || 'record')} data-copy-target={target==='homepage-bap'?'bap':target || 'record'} data-copy-feedback={feedback || ''}>
-      {window.UiIcon ? <window.UiIcon name={feedback === 'copied' ? 'Checkmark' : 'Copy'}/> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true" focusable="false">{feedback === 'copied' ? <path d="m5 12 4 4L19 6"/> : <><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></>}</svg>}
-      <span>{copyLabel}</span>
+      aria-label={copyLabel} title={copyLabel} data-action={primary.copyAction || 'copy-' + (target || 'record')} data-copy-target={target==='homepage-bap'?'bap':target || 'record'} data-copy-feedback={feedback || ''}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true" focusable="false">{feedback === 'copied' ? <path d="m5 12 4 4L19 6"/> : <><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></>}</svg>
     </button>
-    <p className="chain-record-copy-feedback" role="status">{feedback === 'copied' ? t?.('copied') || 'Copied' : feedback === 'copyFailed' ? t?.('copyManually') || 'Copy unavailable. Select the full value to copy it manually.' : ''}</p>
+    <p className="chain-record-copy-feedback" role="status" data-state={feedback || ''}>{feedback === 'copied' ? t?.('copied') || 'Copied' : feedback === 'copyFailed' ? t?.('copyManually') || 'Copy unavailable. Select the full value to copy it manually.' : ''}</p>
   </div>;
 }
 
@@ -45,93 +40,71 @@ function ChainRecordPrimary({primary, t, failCopy, target}) {
   const value = primary.displayValue ?? primary.value;
   const copyable = primary.value !== undefined && primary.value !== null && primary.value !== '';
   const shown = feedback === 'copyFailed' ? primary.value : value;
-  return <div className="chain-record-primary">
-    {primary.label && <p className="chain-record-primary-label">{primary.label}</p>}
-    <div className="chain-record-primary-row">
-      {shown !== undefined && shown !== null && <code className="chain-record-primary-value" data-kind={primary.kind || 'identifier'}>{shown}</code>}
-      {copyable && <ChainRecordCopy primary={primary} feedback={feedback} copy={copy} t={t} target={target}/>}
-    </div>
+  return <div className="chain-record-row">
+    <dt>{primary.label}</dt>
+    <dd>{shown !== undefined && shown !== null && <code className="chain-record-primary-value" data-kind={primary.kind || 'identifier'}>{shown}</code>}</dd>
+    <div className="chain-record-row-action">{copyable && <ChainRecordCopy primary={primary} feedback={feedback} copy={copy} t={t} target={target}/>}</div>
   </div>;
 }
 
-function ChainRecordEvidence({evidence}) {
-  if (!evidence?.length) return null;
-  return <dl className="chain-record-evidence-grid">
-    {evidence.map((item, index) => <div className="chain-record-evidence-item" key={item.id || index}>
+function ChainRecordRows({primary, evidence, t, failCopy, target}) {
+  const rows = evidence?.length ? evidence : [];
+  if (!primary && !rows.length) return null;
+  return <dl className="chain-record-rows">
+    <ChainRecordPrimary primary={primary} t={t} failCopy={failCopy} target={target}/>
+    {rows.map((item, index) => <div className="chain-record-row" key={item.id || index}>
       <dt>{item.label}</dt>
       <dd className={item.muted ? 'chain-record-evidence-muted' : undefined}>
         {item.status && <ChainRecordStatus status={item.status}/>}
         {item.value !== undefined && item.value !== null && <span className="chain-record-evidence-value">{item.value}</span>}
         {item.code && <code>{item.code}</code>}
       </dd>
+      <div className="chain-record-row-action"/>
     </div>)}
   </dl>;
+}
+
+function ChainRecordHeader({title, context, status}) {
+  if (!title && !context && !status) return null;
+  return <div className="chain-record-header">
+    <div className="chain-record-kind">
+      {title && <h3>{title}</h3>}
+      {context && <p>{context}</p>}
+    </div>
+    <ChainRecordStatus status={status}/>
+  </div>;
 }
 
 function ChainRecordProof({proof, t}) {
   if (!proof) return null;
   const label = t?.('technicalProof') || 'Technical proof';
-  return <details className="chain-record-disclosure">
+  return <details className="chain-record-proof">
     <summary><span>{label}</span></summary>
     <div className="chain-record-proof-body">{proof}</div>
   </details>;
 }
 
-function ChainRecordBody({primary, evidence, actions, note, t, failCopy, target}) {
-  if (!primary && !evidence?.length && !actions && !note) return null;
+function ChainRecordBody({primary, evidence, actions, note, proof, t, failCopy, target}) {
   return <>
-    <div className="chain-record-body">
-      <ChainRecordPrimary primary={primary} t={t} failCopy={failCopy} target={target}/>
-      <ChainRecordEvidence evidence={evidence}/>
-    </div>
-    {(note || actions) && <div className="chain-record-footer">
-      {note && <p className="chain-record-note">{note}</p>}
-      {actions && <div className="chain-record-actions">{actions}</div>}
-    </div>}
+    <ChainRecordRows primary={primary} evidence={evidence} t={t} failCopy={failCopy} target={target}/>
+    {note && <p className="chain-record-note">{note}</p>}
+    {actions && <div className="chain-record-actions">{actions}</div>}
+    <ChainRecordProof proof={proof} t={t}/>
   </>;
-}
-
-function ChainRecordHeader({title, context, status}) {
-  if (!title && !context && !status) return null;
-  return <header className="chain-record-header">
-    <div className="chain-record-kind">
-      <ChainRecordMark/>
-      {(title || context) && <div className="chain-record-kind-copy">
-        {title && <h3>{title}</h3>}
-        {context && <p>{context}</p>}
-      </div>}
-    </div>
-    <ChainRecordStatus status={status}/>
-  </header>;
 }
 
 function ChainRecordComponent({title, context, status, primary, evidence, note, actions, proof, variant = 'record', t, failCopy, target, ...props}) {
   const shared = {primary, evidence, actions, note, proof, t, failCopy, target};
-  if (variant === 'disclosure') return <details {...props} className="chain-record chain-record-variant-disclosure" data-state={status?.state || status || undefined}>
+  const state = status?.state || status || undefined;
+  if (variant === 'disclosure') return <details {...props} className="chain-record chain-record-variant-disclosure" data-state={state}>
     <summary className="chain-record-disclosure-summary">
-      <span className="chain-record-disclosure-label">{title || context || t?.('chainRecord') || 'Chain record'}</span>
-      {title && context && <span className="chain-record-disclosure-context">{context}</span>}
-      <ChainRecordStatus status={status}/>
+      <ChainRecordHeader title={title || t?.('chainRecord') || 'Chain record'} context={title ? context : undefined} status={status}/>
     </summary>
-    <div className="chain-record-disclosure-body">
-      <ChainRecordBody {...shared}/>
-      {proof && <div className="chain-record-proof-body">{proof}</div>}
-    </div>
+    <div className="chain-record-disclosure-body"><ChainRecordBody {...shared}/></div>
   </details>;
-  if (variant === 'compact') return <article {...props} className="chain-record chain-record-variant-compact" aria-label={title || undefined} data-state={status?.state || status || undefined}>
-    {title && <div className="chain-record-compact-heading"><h3>{title}</h3></div>}
-    <div className="chain-record-compact-body">
-      <ChainRecordPrimary primary={primary} t={t} failCopy={failCopy} target={target}/>
-      <ChainRecordEvidence evidence={evidence}/>
-      <ChainRecordStatus status={status}/>
-      {actions && <div className="chain-record-actions">{actions}</div>}
-    </div>
-    {note && <p className="chain-record-note">{note}</p>}
-  </article>;
-  return <article {...props} className="chain-record chain-record-variant-record" aria-label={title || undefined} data-state={status?.state || status || undefined}>
+  return <article {...props} className={'chain-record chain-record-variant-' + variant} aria-label={title || undefined} data-state={state}>
     <ChainRecordHeader title={title} context={context} status={status}/>
     <ChainRecordBody {...shared}/>
-    <ChainRecordProof proof={proof} t={t}/>
   </article>;
 }
 

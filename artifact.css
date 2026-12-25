@@ -341,32 +341,7 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
 .artifact-record-panel .artifact-facts{display:grid;gap:var(--s2-spacing-300);}
 .artifact-record-panel .artifact-facts dl{padding:0;}
 .artifact-proof-body{display:grid;gap:var(--s2-spacing-500);min-width:0;}
-.artifact-proof-body>.chain-record{border:0;border-radius:0;background:transparent;box-shadow:none;}
-.artifact-proof-body>.chain-record-variant-compact{display:block;padding:0;}
-.artifact-proof-body .chain-record-compact-body,
-.artifact-proof-body .chain-record-disclosure-body>.chain-record-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--s2-spacing-500);align-items:start;min-width:0;}
-.artifact-proof-body .chain-record-primary-row{display:grid;gap:var(--s2-spacing-200);min-width:0;}
-.artifact-proof-body .chain-record-primary-value{width:100%;min-width:100%;}
-.artifact-proof-body .chain-record-copy{width:auto;max-width:100%;justify-self:start;}
-.artifact-proof-body .chain-record-copy-action{width:auto;justify-self:start;}
-.artifact-proof-body .chain-record-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2-spacing-300) var(--s2-spacing-400);border:0;}
-.artifact-proof-body .chain-record-evidence-item{padding:0;border:0;}
-.artifact-proof-body .chain-record-evidence-item dd{display:grid;gap:var(--s2-spacing-100);}
-.artifact-proof-body .chain-record-evidence-value{display:block;width:100%;min-width:0;overflow-wrap:anywhere;}
-.artifact-proof-body>.chain-record-variant-disclosure{padding:0;}
-.artifact-proof-body .chain-record-disclosure-summary{padding:0;min-height:56px;}
-.artifact-proof-body .chain-record-disclosure-body>.chain-record-body{padding:var(--s2-spacing-300) 0 0;}
-.artifact-proof-body .chain-record-disclosure-body>.chain-record-proof-body{padding:var(--s2-spacing-300) 0 0;border:0;}
 .artifact-proof-body .identity-signature-proof{display:grid;gap:var(--s2-spacing-200);}
-@media(max-width:900px){
- .artifact-proof-body .chain-record-compact-body,
- .artifact-proof-body .chain-record-disclosure-body>.chain-record-body{grid-template-columns:minmax(0,1fr);}
- .artifact-proof-body .chain-record-evidence-grid{grid-template-columns:minmax(0,1fr);}
-}
-@media(max-width:600px){
- .artifact-proof-body .chain-record-copy,
- .artifact-proof-body .chain-record-copy-action{width:auto;max-width:100%;}
-}
 @media(max-width:700px){
  .artifact-heading{flex-wrap:wrap;gap:var(--s2-spacing-200);}
  .artifact-current-overview{grid-template-columns:1fr;gap:var(--s2-spacing-300);padding:var(--s2-spacing-400);}

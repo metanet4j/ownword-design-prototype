@@ -113,9 +113,7 @@ function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, s
   </header>;
 }
 function IdentityBapRecord({bapId,t,failCopy,target='identity-bap'}) {
-  const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
-  React.useEffect(()=>{const query=matchMedia('(max-width:650px)'),sync=()=>setNarrow(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
-  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,displayValue:narrow?OwnwordModel.shortIdentifier(bapId):undefined,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
+  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityArtifactRecord({bapId,artifactData,t,failCopy,onManage,onOpen,onDetails,target='identity-artifact'}) {
   const M=OwnwordArtifactModel,binding=M.current(artifactData,bapId),asset=artifactData.assets.find(item=>item.id===binding?.assetId),validity=M.bindingState(artifactData,binding),state=asset?M.numberState(asset):'',known=!artifactData.readFailure&&validity==='valid'&&['assigned','stable'].includes(state);
