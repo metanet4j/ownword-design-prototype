@@ -132,11 +132,11 @@ assert.deepEqual({
   commentCount: acceptedThird.event.record.commentCount
 }, {
   contentTxId: acceptedSecond.event.txid, replyTo: acceptedSecond.event.txid,
-  rootReply: false, rootChildReply: false, canReply: false,
+  rootReply: false, rootChildReply: false, canReply: true,
   replyTxId: acceptedSecond.event.txid, replyRootTxId: accepted.event.txid,
   replyRootChildTxId: acceptedSecond.event.txid, commentCount: 0
 });
-assert.equal(M.canReply(acceptedThird.event.record), false);
+assert.equal(M.canReply(acceptedThird.event.record), true);
 assert.equal(M.replyContext(M.loadEvents(storage).events, acceptedThird.event.txid).depth, 3);
 
 const flattenedReply = M.beginOperation(storage, other, acceptedThird.event.txid, 'reply', '# Flattened third level\n\nStill belongs to the second level.');
@@ -149,7 +149,7 @@ assert.equal(acceptedFlattened.event.record.contentTxId, acceptedThird.event.txi
 assert.equal(acceptedFlattened.event.record.replyTxId, acceptedSecond.event.txid);
 assert.equal(acceptedFlattened.event.record.replyRootTxId, accepted.event.txid);
 assert.equal(acceptedFlattened.event.record.replyRootChildTxId, acceptedSecond.event.txid);
-assert.equal(acceptedFlattened.event.record.canReply, false);
+assert.equal(acceptedFlattened.event.record.canReply, true);
 const directThirdEvent = M.eventFor(flattenedReply, false);
 assert.equal(directThirdEvent.record.replyTxId, acceptedSecond.event.txid);
 assert.equal(directThirdEvent.record.replyRootChildTxId, acceptedSecond.event.txid);
@@ -431,4 +431,4 @@ const replyOnlyRuntime = socialComponentRuntime();
 const replyOnlyTree = replyOnlyRuntime.render(replyOnlyRuntime.components.SocialActionBar, {...componentProps, replyOnly: true});
 assert.deepEqual(findElements(replyOnlyTree, node => node.props['data-social-action']).map(node => node.props['data-social-action']), ['reply']);
 
-console.log('社交动作模型与组件检查通过：点赞/取消点赞去重与提交复核、查询相位、回复草稿恢复、replyOnly、三层评论树、三级只读与展平、旧数据迁移、计数、未知状态、损坏数据防御与重置。');
+console.log('社交动作模型与组件检查通过：点赞/取消点赞去重与提交复核、查询相位、回复草稿恢复、replyOnly、三层评论树、三级可回复与展平、旧数据迁移、计数、未知状态、损坏数据防御与重置。');

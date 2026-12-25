@@ -271,7 +271,7 @@
 [data-proof-state="valid"] { color:var(--s2-positive-color-900); }
 .identity-signature-proof { display:grid; gap:var(--s2-spacing-100); margin:var(--s2-spacing-100) 0 0; padding:var(--s2-spacing-300) 0 0; border-top:1px solid var(--s2d-border); }
 .identity-signature-proof > p:first-child { margin:0; font-weight:600; color:var(--s2-gray-900); }
-.identity-signature-proof[data-identity-signature="valid"] > p:first-child { color:var(--s2-positive-color-900); }
+.identity-signature-proof[data-identity-signature="valid"] > p:first-child { color:var(--s2-gray-900); }
 .identity-signature-proof[data-identity-signature="invalid"] > p:first-child { color:var(--s2d-negative); }
 .identity-signature-proof[data-identity-signature="unverified"] > p:first-child { color:var(--s2-gray-700); }
 .content-proof .identifier { padding-block:var(--s2-spacing-200); }

@@ -154,8 +154,8 @@
   Object.assign(words.zh, {mediaAll:'全部类型',mediaEmptyTitle:'媒体库还是空的',mediaChooseFiles:'选择文件'});
   Object.assign(words.en, {mediaTypeLabel:'Media type'});
   Object.assign(words.zh, {mediaTypeLabel:'媒体类型'});
-  Object.assign(words.en, {commentTitle:'Comments',commentLoading:'Loading comments…',commentLoadFailed:'Comments could not be loaded. Try again.',commentRetry:'Retry',commentEmpty:'No comments yet.',commentRepliesCount:'{count} replies',commentView:'View {count} comments',commentHide:'Hide comments'});
-  Object.assign(words.zh, {commentTitle:'评论',commentLoading:'正在载入评论…',commentLoadFailed:'暂时无法载入评论，请重试。',commentRetry:'重试',commentEmpty:'还没有评论。',commentRepliesCount:'{count} 条回复',commentView:'查看 {count} 条评论',commentHide:'收起评论'});
+  Object.assign(words.en, {commentTitle:'Comments',commentLoading:'Loading comments…',commentLoadFailed:'Comments could not be loaded. Try again.',commentRetry:'Retry',commentEmpty:'No comments yet.',commentRepliesCount:'{count} replies',commentView:'View {count} comments',commentHide:'Hide comments',commentReplyingTo:'Replying to {name}'});
+  Object.assign(words.zh, {commentTitle:'评论',commentLoading:'正在载入评论…',commentLoadFailed:'暂时无法载入评论，请重试。',commentRetry:'重试',commentEmpty:'还没有评论。',commentRepliesCount:'{count} 条回复',commentView:'查看 {count} 条评论',commentHide:'收起评论',commentReplyingTo:'回复 {name}'});
   Object.assign(words.en, {mediaDeletePending:'Media with a pending publication cannot be deleted.',mediaPublicTitle:'Public title',contentTagFilter:'Filter published content by tag','scenario-tagProof':'Tags signature sample'});
   Object.assign(words.zh, {mediaDeletePending:'发布操作待核实的媒体不能删除。',mediaPublicTitle:'公开标题',contentTagFilter:'按标签筛选已发布内容','scenario-tagProof':'标签签名样例'});
   const api = {en: words.en, zh: words.zh, locales: ['en', 'zh'], keys: Object.keys(words.en)};

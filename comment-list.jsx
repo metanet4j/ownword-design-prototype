@@ -5,7 +5,6 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
   const events=Array.isArray(data.events)?data.events:[];
   const loading=!!data.loading;
   const failed=!!data.readFailure;
-  const maxDepth=M.MAX_COMMENT_DEPTH;
   const tree=loading||failed?[]:(M.commentTree(events,target)||[]);
   const count=loading||failed?'—':(M.counts(events,target)?.replyCount??tree.reduce((sum,node)=>sum+(node.commentCount||0),0));
   const state=loading?'loading':failed?'error':tree.length?'ready':'empty';
@@ -14,6 +13,10 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
     if(!value||Number.isNaN(date.getTime()))return '';
     return new Intl.DateTimeFormat(locale==='zh'?'zh-CN':'en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date);
   };
+
+  const nodeById=new Map();
+  const indexNodes=nodes=>(nodes||[]).forEach(node=>{nodeById.set(node.event?.txid||node.record?.txid,node);indexNodes(node.children);});
+  indexNodes(tree);
 
   function renderComment(node) {
     const comment=node.record||{};
@@ -25,7 +28,10 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
     const id=comment.txid||comment.id||node.event?.txid||node.event?.id;
     const children=Array.isArray(node.children)?node.children:[];
     const replyCount=node.commentCount??children.length;
-    const replyAllowed=node.depth<maxDepth&&M.canReply(comment);
+    const replyAllowed=M.canReply(comment);
+    const replyToId=comment.replyTo&&comment.replyTo!==target?comment.replyTo:null;
+    const replyTarget=replyToId?nodeById.get(replyToId):null;
+    const replyTargetName=replyTarget?(replyTarget.record?.author?.name||replyTarget.record?.authorName||replyTarget.event?.actorName||replyTarget.record?.authorBapId||''):'';
     return <article
       key={id}
       className={'comment-item comment-depth-'+(node.depth||1)}
@@ -45,6 +51,7 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
         </div>
         {replyCount>0&&<span className="comment-reply-count" data-comment-count-label={replyCount}>{h('commentRepliesCount').replace('{count}',replyCount)}</span>}
       </header>
+      {replyTargetName&&<p className="comment-reply-context" data-comment-reply-to={replyToId}>{h('commentReplyingTo').replace('{name}',replyTargetName)}</p>}
       <div className="comment-body" data-comment-markdown={id}>
         <MarkdownBody source={comment.content||''} t={t} media demoteHeadings/>
       </div>
@@ -101,6 +108,7 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       .comment-person strong{min-width:0;overflow-wrap:anywhere;}
       .comment-person time{font-size:12px;line-height:1.4;color:var(--s2d-content-subdued);}
       .comment-reply-count{flex:0 1 auto;max-width:100%;color:var(--s2d-content-subdued);font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+      .comment-reply-context{margin:var(--s2-spacing-50) 0 0;color:var(--s2d-content-subdued);font-size:13px;line-height:1.5;}
       .comment-body{min-width:0;max-width:100%;margin-top:var(--s2-spacing-100);font-size:15px;}
       .comment-body>*{max-width:100%;}
       .comment-body>:last-child{margin-bottom:0;}
