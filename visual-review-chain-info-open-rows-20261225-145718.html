@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R36 链上信息开放行 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+  .s2{--ink:var(--s2d-text);--muted:var(--s2d-text-muted);--line:var(--s2d-border);--surface:var(--s2d-layer);--accent:var(--s2d-accent);--positive:var(--s2d-positive);--negative:var(--s2d-negative)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--ink);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page p{margin:0}
+  .kicker{margin:0;color:var(--muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+  .lead{max-width:88ch;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+  .lead b{color:var(--ink)}
+  .decision{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);line-height:1.75}
+  .decision b{color:var(--accent)}
+  section{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .section-head span{color:var(--muted);font-size:13px}
+  .table-wrap{max-width:100%;overflow-x:auto}
+  table.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  table.spec th,table.spec td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.spec th{color:var(--muted);font-size:12px;font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--muted)}
+  table.spec code,.meta code,.cell code{font-family:var(--s2d-font-mono);font-size:12px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+  .pair figure{margin:0;min-width:0}
+  .pair img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--s2d-background)}
+  .pair figcaption{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+  .pair figcaption b{color:var(--ink)}
+  .pair figcaption a{color:var(--accent)}
+  .single{margin-top:16px}
+  .single img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+  .single figcaption{margin-top:8px;color:var(--muted);font-size:12px}
+  .single figcaption a{color:var(--accent)}
+  .cell{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+  .cell strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+  .cell p{color:var(--muted);font-size:13px;line-height:1.7}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .checklist{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}
+  .checklist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+  .checklist b{font-family:var(--s2d-font-mono);color:var(--accent)}
+  .checklist span em{font-style:normal;color:var(--muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .meta{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.8}
+  @media (max-width:900px){.pair,.grid-2{grid-template-columns:1fr}}
+  @media (max-width:600px){.page{padding:24px 16px 64px}.page h1{font-size:27px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body class="s2">
+<main class="page">
+  <p class="kicker">R36 · 前后对照 · 2026-12-25</p>
+  <h1>链上信息开放行 · 前后对照</h1>
+  <p class="lead">本轮把 ChainRecord 三个变体统一为<b>无框开放行</b>，状态去掉胶囊边框并收敛语义色，主事实值统一显示完整原值。已确认方案见<a href="design-proposal-chain-info-open-rows-20261225-142511.html">方案页</a>与<a href="change-plan-chain-info-open-rows-20261225-143538.html">修改方案页</a>。</p>
+  <div class="decision"><b>状态：已实现并验证，待胡先生验收。</b>改前 <code>v1.0.0-r14</code>（<code>2cab510</code>）→ 改后 <code>v1.0.0-r15</code>（<code>62be38f</code>）。<code>npm run build</code> 与 <code>npm run check</code> 通过。</div>
+
+  <section id="pairs">
+    <div class="section-head"><h2>1. 前后对照</h2><span>同条件：en · light · 原型内置样例</span></div>
+
+    <div class="pair">
+      <figure>
+        <a href="evidence/chain-layout-20261225/public-details-modal-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/public-details-modal-1440.png" alt="改前：公开主页 Identity details 弹窗，证据网格两列过窄，标签逐字换行，状态胶囊溢出" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改前</b> · 公开主页 Identity details 弹窗 · 1440×900 · 卡片内再套证据网格，标签逐字换行、状态胶囊溢出。<a href="evidence/chain-layout-20261225/public-details-modal-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+      <figure>
+        <a href="evidence/chain-info-open-rows-20261225/after-modal-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-modal-1440.png" alt="改后：同一弹窗，开放行、无卡片、状态无边框" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改后</b> · 同一弹窗 · 1440×900 · 开放行、无卡片；状态去胶囊、语义色收敛。<a href="evidence/chain-info-open-rows-20261225/after-modal-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="evidence/chain-layout-20261225/public-details-modal-390.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/public-details-modal-390.png" alt="改前：390 宽度下标题逐字换行成竖排，状态压住标题" width="390" height="844" loading="lazy"></a>
+        <figcaption><b>改前</b> · 同一弹窗 · 390×844 · 标题被逐字挤成竖排。<a href="evidence/chain-layout-20261225/public-details-modal-390.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+      <figure>
+        <a href="evidence/chain-info-open-rows-20261225/after-modal-390.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-modal-390.png" alt="改后：390 宽度下标题、状态、标签、值正常堆叠" width="390" height="844" loading="lazy"></a>
+        <figcaption><b>改后</b> · 同一弹窗 · 390×844 · 标签移到值上方，标题与状态不再互相挤压。<a href="evidence/chain-info-open-rows-20261225/after-modal-390.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" alt="改前：阅读页签名与链上记录，卡片加证据网格，整组被染成亮绿" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改前</b> · 内容阅读页「签名与链上记录」展开态 · 1440×900 · 卡片 + 证据网格，整组被页面规则染成亮绿。<a href="evidence/chain-layout-20261225/content-reader-proof-open-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+      <figure>
+        <a href="evidence/chain-info-open-rows-20261225/after-reader-proof-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-reader-proof-1440.png" alt="改后：同一区域为开放行，只有状态标记带收敛的语义色" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改后</b> · 同一区域 · 1440×900 · 开放行；标题、值与标签恢复中性色，仅状态标记带收敛的语义色。<a href="evidence/chain-info-open-rows-20261225/after-reader-proof-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="evidence/chain-layout-20261225/artifact-proof-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/artifact-proof-1440.png" alt="改前：Artifact Proof 依靠 artifact.css 覆盖去卡片" width="1440" height="1041" loading="lazy"></a>
+        <figcaption><b>改前</b> · Artifact 详情 Proof 标签 · 1440 · 依赖 <code>artifact.css</code> 覆盖去卡片。<a href="evidence/chain-layout-20261225/artifact-proof-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+      <figure>
+        <a href="evidence/chain-info-open-rows-20261225/after-artifact-proof-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-artifact-proof-1440.png" alt="改后：Artifact Proof 使用组件默认开放行，覆盖已删除" width="1440" height="1364" loading="lazy"></a>
+        <figcaption><b>改后</b> · 同一标签页 · 覆盖删除后由组件默认提供开放行，无回归。<a href="evidence/chain-info-open-rows-20261225/after-artifact-proof-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
+      <figure>
+        <a href="evidence/chain-layout-20261225/my-identity-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-layout-20261225/my-identity-1440.png" alt="改前：My Identity 已是开放行" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改前</b> · My Identity · 1440×900 · 已是开放行（R33）。<a href="evidence/chain-layout-20261225/my-identity-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+      <figure>
+        <a href="evidence/chain-info-open-rows-20261225/after-public-identity-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-public-identity-1440.png" alt="改后：公开身份摘要保持单行开放行，状态去胶囊" width="1440" height="900" loading="lazy"></a>
+        <figcaption><b>改后</b> · 公开身份摘要 · 1440×900 · 单行开放行布局保持，状态去胶囊；窄屏不再缩略 BAP ID。<a href="evidence/chain-info-open-rows-20261225/after-public-identity-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+      </figure>
+    </div>
+
+    <figure class="single">
+      <a href="evidence/chain-info-open-rows-20261225/after-modal-1440-dark.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-modal-1440-dark.png" alt="改后深色主题下的身份详情弹窗" width="1440" height="900" loading="lazy"></a>
+      <figcaption><b>改后 · 深色主题</b> · Identity details 弹窗 · 1440×900 · 同一套 Token，无额外配色。<a href="evidence/chain-info-open-rows-20261225/after-modal-1440-dark.png" target="_blank" rel="noopener">原图</a></figcaption>
+    </figure>
+
+    <figure class="single">
+      <a href="evidence/chain-info-open-rows-20261225/after-copy-failed-1440.png" target="_blank" rel="noopener"><img src="evidence/chain-info-open-rows-20261225/after-copy-failed-1440.png" alt="复制失败提示" width="1440" height="900" loading="lazy"></a>
+      <figcaption><b>改后 · 复制失败</b> · My Identity · 1440×900 · 显示可执行提示，值保持完整可选中。<a href="evidence/chain-info-open-rows-20261225/after-copy-failed-1440.png" target="_blank" rel="noopener">原图</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="acceptance">
+    <div class="section-head"><h2>2. 目标核验</h2><span>按方案页 A1–A10</span></div>
+    <ul class="checklist">
+      <li><b>A1</b><span>已确认目标：所有实例无外框、圆角、底色，弹窗内无盒中盒。<em>实际：根节点计算样式 border 0px none、background rgba(0,0,0,0)、radius 0px；弹窗与阅读页、Artifact Proof 截图一致。结论：通过。</em></span></li>
+      <li><b>A2</b><span>已确认目标：390 与 320 无横向溢出，标题与标签不逐字换行。<em>实际：390 与 320 下 scrollWidth = clientWidth；390 弹窗截图标题、状态、标签正常堆叠。结论：通过。320 改前未单独采集截图。</em></span></li>
+      <li><b>A3</b><span>已确认目标：主事实值完整显示并可复制，复制返回完整原值。<em>实际：BAP ID、TxID、Inscription ID 均显示完整原值；窄屏不再缩略；复制成功反馈为 Copied。结论：通过。</em></span></li>
+      <li><b>A4</b><span>已确认目标：六种状态图标 + 文字双编码，语义与文案不变。<em>实际：状态去掉胶囊边框，valid / stable / accepted / failed 使用与 muted 混色的收敛语义色，pending / unknown 使用 muted；文案未改。结论：通过。</em></span></li>
+      <li><b>A5</b><span>已确认目标：证据项为标签/值开放行，≤600px 堆叠。<em>实际：桌面三列 176px / 1fr / auto；390 下 dt 跨整行、值在下一行。结论：通过。</em></span></li>
+      <li><b>A6</b><span>已确认目标：技术 Proof 为原生 details，键盘可操作，展开后同为开放行。<em>实际：仍为原生 details，展开后为同样的行；本次用脚本展开验证布局，键盘逐键操作未实测。结论：部分验证。</em></span></li>
+      <li><b>A7</b><span>已确认目标：复制成功与失败都有反馈，且不引起行高跳动。<em>实际：成功路径行高 93px → 93px，图标换为对勾并显示 Copied；失败路径显示「Copy unavailable. Select the full value to copy it manually.」，提示区展开占用额外空间（有意保留可执行提示）。结论：成功路径通过；失败路径按设计展开。</em></span></li>
+      <li><b>A8</b><span>已确认目标：深浅主题、en / zh 下 Token 表现一致，对比度满足 WCAG AA。<em>实际：深色主题计算色值已核对（正文 rgb(219,219,219)、行线 rgb(50,50,50)、状态 rgb(175,175,175)）；中文未逐页复核，axe 未重跑。结论：部分验证。</em></span></li>
+      <li><b>A9</b><span>已确认目标：删除 <code>artifact.css</code> 去卡片覆盖，Artifact Proof 无回归。<em>实际：20 条覆盖已删除，Proof 标签页两条记录均无边框、5 行 + 2 行结构保持。结论：通过。</em></span></li>
+      <li><b>A10</b><span>已确认目标：产品事实、状态语义、信息架构与协议字段不变；My Identity 与 Identity security 保持现状。<em>实际：文案、状态取值、调用 props 未改；身份摘要保持单行开放行布局，仅 BAP ID 改为完整原值（Q3 确认）。结论：通过。</em></span></li>
+    </ul>
+  </section>
+
+  <section id="operations">
+    <div class="section-head"><h2>3. 操作验证</h2><span>入口与复现步骤</span></div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>场景</th><th>步骤</th><th>实际结果</th></tr></thead>
+      <tbody>
+        <tr><td>公开主页弹窗</td><td>打开 <code>#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code> → 点 Details</td><td>弹窗内为开放行；1440 与 390 均无横向溢出</td></tr>
+        <tr><td>阅读页 Proof</td><td>公开主页 → 打开内容 → 展开「Signature and chain record」</td><td>开放行；标题、值、标签为中性色，仅状态带语义色</td></tr>
+        <tr><td>Artifact Proof</td><td>打开 <code>#/artifact/0000…a5_0</code> → Proof 标签</td><td>两条记录无边框，结构与改前一致</td></tr>
+        <tr><td>复制成功</td><td>点击行尾复制按钮</td><td>图标换为对勾，显示 Copied，行高不变</td></tr>
+        <tr><td>复制失败</td><td>原型演练面板勾选 Simulate copy failure → 点击复制</td><td>显示可执行提示，值保持完整可选中</td></tr>
+        <tr><td>深色主题</td><td>外观设置切到深色</td><td>行线、正文与状态色按 Token 切换，无额外配色</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid-2">
+      <div class="cell"><strong>未验证项</strong><p>媒体库 Proof、内容发布结果、Artifact 操作详情、Artifact 转移结果与历史关联身份本次未实机取证（媒体库样例为空，需走发布流程）；键盘逐键操作、中文逐页复核与 axe 未重跑。</p></div>
+      <div class="cell"><strong>配色说明</strong><p>状态色按胡先生要求收敛：valid / stable / accepted / failed 使用语义色与 muted 混色（55%–78%），pending / unknown 使用 muted；阅读页原本被页面级 <code>[data-proof-state]</code> 规则整组染成亮绿，已在组件内恢复中性色。</p></div>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="section-head"><h2>4. 审阅入口与状态</h2><span>代理验证结果，非人工验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4311/" target="_blank" rel="noopener">当前原型</a>
+      <a href="design-proposal-chain-info-open-rows-20261225-142511.html">方案页</a>
+      <a href="change-plan-chain-info-open-rows-20261225-143538.html">修改方案页</a>
+      <a href="evidence/chain-info-open-rows-20261225/" target="_blank" rel="noopener">改后截图目录</a>
+      <a href="evidence/chain-layout-20261225/" target="_blank" rel="noopener">改前截图目录</a>
+    </div>
+    <p class="meta">版本：<code>v1.0.0-r14</code>（<code>2cab510</code>）→ <code>v1.0.0-r15</code>（<code>62be38f</code>），分支 <code>codex/prototype-v0.1.0</code>，绑定 Spectrum S2 <code>1.6.0</code>。截图条件：1440×900、390×844、320×720，en，light（另附深色），数据为原型内置样例。<code>npm run build</code> 与 <code>npm run check</code> 通过。状态：已实现并验证，待胡先生验收。</p>
+  </section>
+</main>
+</body>
+</html>
