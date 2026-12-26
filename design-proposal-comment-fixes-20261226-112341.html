@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-26 评论调整 · 执行方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font:14px/1.7 var(--s2d-font-family)}.page{max-width:1080px;margin:auto;padding:40px 32px 80px}h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em}h2{margin:0;font-size:19px}p{margin:0}.kicker,.meta{color:var(--s2d-text-muted);font-size:12px}.lead{max-width:86ch;margin-top:10px;color:var(--s2d-text-muted);font-size:15px}.status{margin-top:18px;padding:14px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer)}section{margin-top:36px;padding-top:24px;border-top:1px solid var(--s2d-border)}.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--s2d-border)}.item:last-child{border-bottom:0}.id{font:600 13px/1.7 var(--s2d-font-mono);color:var(--s2d-accent)}.item p{color:var(--s2d-text-muted);margin-top:4px}.item code{font-family:var(--s2d-font-mono);font-size:12px}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none}.links a:hover{background:var(--s2-gray-75)}@media(max-width:600px){.page{padding:24px 16px 56px}h1{font-size:27px}.item{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">2026-12-26 · 今日评论 · 直接执行</p>
+  <h1>三条评论调整方案</h1>
+  <p class="lead">胡先生要求“读取今天的最新评论，开始调整”，并补充“截图验证”。本轮按评论直接执行，范围仅限 Content 工作台头像、Artifact 工作台布局和 My Identity 链上状态位置。</p>
+  <div class="status"><strong>状态：已实现并验证，待人工验收。</strong>改前 <code>v1.0.0-r16</code> → 改后 <code>v1.0.0-r17</code>。完整前后证据见<a href="visual-review-comment-fixes-20261226-112341.html">验收对照页</a>。</div>
+
+  <section>
+    <h2>调整项</h2>
+    <div class="item"><span class="id">A1</span><div><strong>Content 工作台头像可回公开主页</strong><p>评论 <code>c_2e0119893c</code>：“这里的头像点击为啥不能回到主页”。复用 <code>IdentityHomeLink</code>，鼠标点击与键盘激活均进入当前身份的公开主页。</p></div></div>
+    <div class="item"><span class="id">A2</span><div><strong>Artifact 工作台减少边框与卡片感</strong><p>评论 <code>c_f8b3ca433b</code>：“减少这种边框和卡片的布局”。Current 区域和资产项移除外框、圆角、底色与阴影，用间距、内容层级和一条分隔线组织。</p></div></div>
+    <div class="item"><span class="id">A3</span><div><strong>Stable 状态放到 Inscription Number 后</strong><p>评论 <code>c_4b8d17bdc9</code>：“这个能不能放到 Inscription Number后面，不要放到这里”。状态与编号处于同一值行，未知状态仍保留在原语义位置。</p></div></div>
+  </section>
+
+  <section>
+    <h2>设计自评</h2>
+    <p class="lead"><strong>秩序清晰：</strong>三个页面沿用现有内容轴、S2 Token 和开放行规则。<strong>关系可感知：</strong>头像明确表达身份导航；状态紧邻编号，避免误读为独立记录。<strong>密度适当：</strong>Artifact 去掉重复容器，保留必要分隔。<strong>表达准确：</strong>状态仍使用图标与文字双编码，复制和查看操作不变。</p>
+  </section>
+
+  <div class="links">
+    <a href="http://127.0.0.1:4311/#/content" target="_blank" rel="noopener">当前原型</a>
+    <a href="visual-review-comment-fixes-20261226-112341.html">验收对照页</a>
+    <a href="evidence/comment-fixes-20261226/verification.json">验证记录</a>
+  </div>
+</main>
+</body>
+</html>

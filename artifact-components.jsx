@@ -29,8 +29,8 @@ function ArtifactSummary({data,bapId,t,onManage,onOpen,readOnly=false}) {
 }
 function ArtifactCard({asset,data,bapId,t,onOpen,children,compact=false,failCopy=false}) {
   const b=OwnwordArtifactModel.binding(data,asset.id),isCurrent=b?.bapId===bapId;
-  // 单一表面与一条细边界；当前项靠底色和标签区分，不叠加第二层线。
-  const surface={background:isCurrent?'var(--s2d-layer-raised)':'var(--s2d-layer)',border:'1px solid '+(isCurrent?'var(--s2d-border-strong)':'var(--s2d-border)'),borderRadius:'var(--s2d-radius)',overflow:'hidden',padding:0};
+  // 资产项采用开放布局，用间距和内容层级分组，不再绘制卡片外框。
+  const surface={background:'transparent',border:0,borderRadius:0,boxShadow:'none',overflow:'visible',padding:0};
   return <S2.Card styles={fullWidth} variant="quiet" UNSAFE_className="artifact-card" UNSAFE_style={surface} data-artifact-id={asset.id} data-current={isCurrent} data-artifact-layout={compact?'row':'card'} density="compact"><div className="artifact-card-inner">
     <div className="artifact-card-overview">
       <div className="artifact-card-content"><div className="artifact-card-top"><NumberStatus asset={asset} t={t} compact/>{isCurrent&&<span className="artifact-current">{t('artifactCurrent')}</span>}</div><h2>{asset.name}</h2><Identifier compact id={asset.ownerBapId} label={t('artifactOwnerBap')} copyLabel="artifactCopyFull" target="card-owner-bap" t={t} failCopy={failCopy}/><Identifier compact id={asset.outpoint} label={t('artifactCurrentOutpoint')} copyLabel="artifactCopyFull" target="card-outpoint" t={t} failCopy={failCopy}/>{!isCurrent&&b&&<p className="hint">{t('artifactAssociated')}</p>}</div>
