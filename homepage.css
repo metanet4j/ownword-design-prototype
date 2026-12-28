@@ -103,7 +103,6 @@
 .relationship-rows article:hover {background-color:var(--s2d-surface-layer-1);}
 .relationship-person {display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px;min-width:0;flex:1;}
 .relationship-person-link {display:flex;align-items:flex-start;gap:12px;min-height:44px;color:inherit;text-decoration:none;}
-.relationship-person-link>.portrait {width:48px;height:48px;flex:0 0 48px;font-size:20px;}
 .relationship-person-copy {min-width:0;flex:1;}
 .relationship-person h3 {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:var(--ownword-font-heading);line-height:1.4;margin:0;overflow-wrap:anywhere;}
 .relationship-name {color:var(--s2d-content-neutral);text-decoration:none;}
@@ -229,4 +228,19 @@
   .social-action-bar-compact .social-action-buttons {gap:var(--s2-spacing-50) !important;}
   .social-reply-composer {padding:var(--s2-spacing-200);}
   .homepage-stream article[data-stream-type="repost"] {padding:var(--s2-spacing-200);}
+}
+
+/* Public identity summary uses the shared identity header; only the h1 type needs a public-page override. */
+.homepage .identity-summary-title { margin-bottom: var(--s2-spacing-50); }
+.homepage .identity-summary-actions .homepage-social { max-width: 300px; }
+.homepage .identity-summary-actions .homepage-actions { padding-top: 0; }
+.homepage .identity-summary-actions .relationship-connect-hint { text-align: left; }
+.homepage .identity-record .homepage-digital { min-height: 44px; }
+@media (max-width: 900px) {
+  .homepage .identity-summary-actions .homepage-social { max-width: none; }
+  .homepage .identity-summary-public .relationship-connect-hint { text-align: left; }
+}
+@media (max-width: 600px) {
+  .homepage .identity-summary-actions .homepage-social { gap: var(--s2-spacing-50) var(--s2-spacing-200); }
+  .homepage .identity-record { margin-top: var(--s2-spacing-200); }
 }

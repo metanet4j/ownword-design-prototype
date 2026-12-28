@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity 详情与媒体库布局重设计 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family)}
+  .proposal{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .proposal h1{font:600 30px/1.25 var(--s2d-font-family);letter-spacing:-.02em;margin:6px 0 10px}
+  .proposal h2{font:600 18px/1.4 var(--s2d-font-family);margin:0}
+  .proposal h3{font:600 15px/1.4 var(--s2d-font-family);margin:0}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s2d-text-muted);margin:0}
+  .lead{max-width:88ch;color:var(--s2d-text-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .authorization{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--s2d-text-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--s2d-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);font-size:14px;line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  .spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  .spec th,.spec td{border-bottom:1px solid var(--s2d-border);padding:10px 12px;text-align:left;vertical-align:top}
+  .spec th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  .spec td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .accept{display:grid;gap:10px;margin-top:12px}
+  .accept-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 14px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);font-size:14px;line-height:1.7}
+  .accept-row strong{font-size:12px;color:var(--s2d-text-muted);white-space:nowrap;padding-top:2px}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .note{font-size:12px;color:var(--s2d-text-muted);line-height:1.6;margin-top:8px}
+  @media(max-width:860px){.pair,.triple{grid-template-columns:1fr}}
+  @media(max-width:520px){.proposal{padding:24px 16px 64px}.accept-row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-23 · identity-media-layout</p>
+  <h1>Identity 详情与媒体库布局重设计</h1>
+  <p class="lead">把身份页从散落的头像、姓名、关注动作和标识条，收拢为<b>一个身份摘要 + 一条记录区</b>；把媒体页从“内容工作区里的一段工具栏”收拢为<b>独立分区</b>；把三个媒体弹窗从“长表单塞进对话框”改为<b>有明确任务、主操作和返回位置的界面</b>。所有可导航的个人图像共用一个回主页组件。</p>
+  <div class="authorization"><b>执行依据：</b>胡先生 2026-12-22 要求“对于 identity 详情页布局，以及多媒体的整体页面布局，尤其是弹窗的交互我不太满意，另外是个人图像点击回到主页所有地方统一为一个组件，布局上更协调一点。请重新设计，完成原型，截图验证”。本轮按直接执行授权实施；本页记录已实施的范围、判断依据与验收项，不重复索取开工许可。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题</h2><span>基线 v1.0.0-r7 · cafdbfd</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：公开身份页。关注动作在右，事实条在下方，头像回到主页的行为只存在于这一处</p><img src="evidence/identity-media-redesign-20261222/baseline/public-identity-1440.png" alt="改前公开身份页"></div>
+      <div class="shot"><p class="cap"><em>改前</em>：My Identity。标识区是独立的双栏块，右侧按钮与左侧事实脱节</p><img src="evidence/identity-media-redesign-20261222/baseline/my-identity-1440.png" alt="改前 My Identity"></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：媒体库是 My content 的一段内嵌工具栏，Insert media 与 Upload 混在一起</p><img src="evidence/identity-media-redesign-20261222/baseline/media-library-1item-1440.png" alt="改前媒体库"></div>
+      <div class="shot"><p class="cap"><em>改前</em>：媒体详情把预览、资料、表单、发布、删除、关闭堆在同一个纵向弹窗</p><img src="evidence/identity-media-redesign-20261222/baseline/media-detail-1440.png" alt="改前媒体详情顶部"></div>
+    </div>
+    <ul class="notes">
+      <li><b>身份页：</b>头像、姓名、关注动作、BAP ID、铭文编号和 Details 分布在多个横向层；公开页与 My Identity 的内容轴不同（公开页 864，My Identity 960），切换时位置会跳。</li>
+      <li><b>可点击头像：</b>公开页是“回到主页”按钮，My Identity 是“查看公开身份”链接，内容阅读页和评论各行其是；尺寸在 32/36/40/48/76 之间变化。</li>
+      <li><b>媒体详情：</b>对话框为纵向长表单，字段、保存、发布、删除、关闭分散在正文和底部；首屏只能看到预览与部分资料，主操作要滚动才能看到。</li>
+      <li><b>媒体页：</b>页面标题仍是 My content，作者条仍写 Writing as；Insert media 在没有编辑器的媒体页出现；格式说明占据工具栏下方，空态与工具栏重复上传入口。</li>
+      <li><b>上传/发布：</b>上传弹窗只有大拖放区；发布弹窗重复大预览和 “Close”，钱包标题在 600px 下换行。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 已实施方案</h2><span>以实际实现截图为准</span></div>
+    <h3>2.1 身份摘要与记录区</h3>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>拟议 / 已实施</em>：公开身份页，摘要与事实条收在同一个身份块内</p><img src="evidence/identity-media-redesign-20261222/after/public-identity-1440.png" alt="改后公开身份页"></div>
+      <div class="shot"><p class="cap"><em>拟议 / 已实施</em>：My Identity，与公开页共用 864 内容轴和同一个记录区</p><img src="evidence/identity-media-redesign-20261222/after/my-identity-1440.png" alt="改后 My Identity"></div>
+    </div>
+    <ul class="notes">
+      <li><b>IdentitySummary：</b>头像、姓名、类型、Published、bio 与右侧动作构成一个块；事实条（BAP ID、铭文编号、Details / View Artifact）作为块内最后一行，整块以底边结束。公开页与 My Identity 共用同一结构和 864px 内容轴。</li>
+      <li><b>IdentityAvatar：</b>只保留 32（评论）、40（阅读署名、评审、关系、发布）、48（身份摘要、Find）三档；页面不再各自覆盖 portrait 尺寸。</li>
+      <li><b>IdentityHomeLink：</b>所有可导航个人图像统一使用一个链接。目标始终是该身份的公开主页；已在该主页时回到顶部并聚焦姓名；Ctrl/Cmd/Shift 点击保留浏览器默认新标签行为。My Identity 的头像因此也回到公开主页。</li>
+    </ul>
+
+    <h3>2.2 媒体库页面</h3>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>拟议 / 已实施</em>：媒体库空态，独立分区标题与唯一主操作</p><img src="evidence/identity-media-redesign-20261222/after/media-library-empty-1440.png" alt="改后媒体库空态"></div>
+      <div class="shot"><p class="cap"><em>拟议 / 已实施</em>：媒体库有内容，卡片信息收为三行</p><img src="evidence/identity-media-redesign-20261222/after/media-library-item-1440.png" alt="改后媒体库"></div>
+    </div>
+    <ul class="notes">
+      <li>页面 H1 仍是 My content；Media 标签下新增 <b>Media library</b> 分区标题、说明、格式/大小提示和唯一 Upload media 主操作。</li>
+      <li>作者条在媒体标签下改为 <b>Media library for</b>，不再写 Writing as；存储说明不再在作者条与空态重复。</li>
+      <li>移除媒体库中的 Insert media；工具栏只在有内容时出现，只保留搜索和类型筛选。空态提供 Choose files 次操作，不与顶部主操作争夺。</li>
+      <li>卡片信息顺序为预览 → 标题 → 类型/大小/时长 → 状态 · 使用情况；0 使用显示 Not used；操作菜单触控目标 44px。</li>
+    </ul>
+
+    <h3>2.3 弹窗</h3>
+    <div class="triple">
+      <div class="shot"><p class="cap"><em>已实施</em>：媒体详情，L 对话框双栏，主操作在底栏</p><img src="evidence/identity-media-redesign-20261222/after/media-detail-1440.png" alt="改后媒体详情"></div>
+      <div class="shot"><p class="cap"><em>已实施</em>：上传，加入文件后拖放区收为一行</p><img src="evidence/identity-media-redesign-20261222/after/media-upload-filled-1440.png" alt="改后上传弹窗"></div>
+      <div class="shot"><p class="cap"><em>已实施</em>：发布检查，缩略摘要 + 身份 + 单组动作</p><img src="evidence/identity-media-redesign-20261222/after/media-publication-review-1440.png" alt="改后发布检查"></div>
+    </div>
+    <table class="spec">
+      <tr><th>弹窗</th><th>改法</th><th>交互结果</th></tr>
+      <tr><td>媒体详情</td><td>S2 Dialog size L，约 800px；左预览 + 文件事实，右资料表单 + 危险区；底栏只放 Close / Publish media</td><td>首屏可见预览、资料、字段和主操作；关闭/发布不再散落三处</td></tr>
+      <tr><td>上传</td><td>说明 + 格式清单 + 紧凑拖放区；加入文件后拖放区收为 “Drop more files here / Add more files” 一行；每文件缩略图、类型、大小、状态；Done</td><td>文件状态逐项可见；多文件不把弹窗撑成单向长页；忙时按钮显示 Uploading… 并保留进度说明</td></tr>
+      <tr><td>发布检查 / 钱包</td><td>64px 缩略图 + 标题/类型/大小；身份标签、姓名、BAP ID 分三行；去掉重复 Close，钱包标题缩短为 Authorize publication</td><td>600px 下标题不换行；Review → 钱包 → 结果只有一组主次动作</td></tr>
+      <tr><td>媒体选择</td><td>保留列表与筛选；提示只能选择已发布媒体；不可用项使用 disabled</td><td>插入媒体只从编辑器进入，媒体库不再暴露无编辑器上下文的 Insert</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 状态、规格与响应式</h2><span>Spectrum S2 1.6.0</span></div>
+    <table class="spec">
+      <tr><th>项目</th><th>规格</th></tr>
+      <tr><td>头像</td><td>32 / 40 / 48px 三档；44px 最小点击区域；同一 IdentityAvatar；hover 2px accent ring，focus-visible 2px focus ring</td></tr>
+      <tr><td>身份摘要</td><td>48px 头像列 + 自适应主列 + 右侧动作列；公开页 864 内容轴；My Identity 864；&lt;900 动作下移；&lt;650 姓名/ bio / 动作 / 事实纵向排列</td></tr>
+      <tr><td>记录区</td><td>摘要内最后一行；BAP ID 全宽，铭文/Details 或铭文/View Artifact 第二行；&lt;900 事实两行；&lt;650 与页面同轴</td></tr>
+      <tr><td>媒体网格</td><td>3 / 2 / 1 列；预览 4:3；卡片标题最多 2 行；菜单 44px；状态与使用情况同一行</td></tr>
+      <tr><td>媒体详情</td><td>L 对话框；两栏 ≥900；单栏 &lt;900；预览 max-height 420（移动端 240）；底栏动作固定可见</td></tr>
+      <tr><td>上传</td><td>M 对话框；空态拖放区 132px；有文件后 64px 一行；队列最多 320px 滚动；逐文件进度</td></tr>
+      <tr><td>发布</td><td>M 对话框；缩略摘要；身份三行；Review / Wallet / Published / Indexing / Failed / Unknown / Cancelled</td></tr>
+      <tr><td>键盘与焦点</td><td>头像为真实 a；详情 Escape 与浏览器后退关闭并返回卡片；弹窗焦点进入/返回；主按钮可 Tab 到达</td></tr>
+    </table>
+    <p class="note">主题与语言：浅色/深色、中/英均使用现有 S2 theme 与 copy 字典；本轮不引入新颜色、字体或第二套 token。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 验收项</h2><span>A1–A9</span></div>
+    <div class="accept">
+      <div class="accept-row"><strong>A1</strong><span>公开身份页的头像、姓名、bio、关注动作、BAP ID、铭文编号与 Details 形成同一个身份块；1440/900 不溢出；事实条与内容轴一致。</span></div>
+      <div class="accept-row"><strong>A2</strong><span>My Identity 使用同一摘要/记录结构，内容轴与公开身份页一致；铭文 + View Artifact 在桌面同一行，390/320 纵向排列且不溢出。</span></div>
+      <div class="accept-row"><strong>A3</strong><span>所有可导航头像统一使用 IdentityHomeLink：公开页头像回到顶部并聚焦姓名；My Identity 头像进入公开页；阅读署名、评论、关系名单头像进入对应身份主页；Ctrl/Cmd 点击不被拦截。</span></div>
+      <div class="accept-row"><strong>A4</strong><span>媒体页具备独立分区标题、说明、格式/大小提示、唯一 Upload 主操作；作者条在媒体下为 Media library for；Insert media 不再出现在媒体库；工具栏只在有内容时出现；卡片显示 Not used 当 0 使用。</span></div>
+      <div class="accept-row"><strong>A5</strong><span>媒体详情为 L 双栏：左预览 + 文件事实，右字段 + 危险区；底栏 Close / Publish media；所有字段有可见标签；Escape、浏览器后退关闭详情并返回卡片焦点；1440/390 主操作可见。</span></div>
+      <div class="accept-row"><strong>A6</strong><span>上传弹窗说明、格式清单、空态 Choose files、逐文件缩略图/状态/进度、加入后紧凑 “Add more files”、Done 均可用；忙时不能关闭，状态说明可见；390 不溢出。</span></div>
+      <div class="accept-row"><strong>A7</strong><span>发布检查与钱包使用紧凑摘要与身份三行；600px 下钱包标题不换行；只剩一组主次动作，不再出现重复 Close；Review/Wallet/结果状态可走通。</span></div>
+      <div class="accept-row"><strong>A8</strong><span>文案/语义修复：备注字段标签为 Library note；Tags 帮助只出现一次；页面 intro、分区 intro、作者条与空态不再重复存储说明；Acting identity 与姓名之间有正确分隔/换行。</span></div>
+      <div class="accept-row"><strong>A9</strong><span>build/check、copy 契约、模型/组件边界通过；受影响页面 axe 0 violations；1440/900/390/320 无横向溢出；中文深色复核；未验证项单列。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>待用户视觉验收</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4311/">当前原型</a>
+      <a href="visual-review-identity-media-layout-20261223-015000.html">改后对照页</a>
+      <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a>
+      <a href="http://127.0.0.1:4311/#/content">媒体库（Media 标签）</a>
+    </div>
+    <p class="note">版本：v1.0.0-r9 · 内容：v0.1 / v0.4.0 / v1.0.0 · 基线：v1.0.0-r7（cafdbfd）。对照页包含改前/改后截图、逐项验收与操作验证记录。</p>
+  </section>
+</main>
+</body>
+</html>

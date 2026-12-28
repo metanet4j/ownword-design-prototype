@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-26",
+  "task": "R37 今日评论调整",
+  "baseline": {
+    "commit": "6315a8c",
+    "prototypeVersion": "v1.0.0-r16"
+  },
+  "result": {
+    "prototypeVersion": "v1.0.0-r17",
+    "status": "implemented-and-verified-awaiting-user-review"
+  },
+  "comments": [
+    {
+      "id": "c_2e0119893c",
+      "acceptance": "A1",
+      "page": "#/content",
+      "change": "作者头像复用 IdentityHomeLink，可进入当前身份公开主页",
+      "verification": "href 与点击跳转通过"
+    },
+    {
+      "id": "c_f8b3ca433b",
+      "acceptance": "A2",
+      "page": "#/artifacts",
+      "change": "Current 区域与资产项移除外框、圆角、底色和阴影，改为开放布局",
+      "verification": "计算样式与 1552/390 截图通过"
+    },
+    {
+      "id": "c_4b8d17bdc9",
+      "acceptance": "A3",
+      "page": "#/",
+      "change": "Stable 状态移到 Inscription Number 值后",
+      "verification": "DOM 顺序与 1552/390 截图通过"
+    }
+  ],
+  "checks": {
+    "build": "passed",
+    "check": "passed",
+    "modelAssertions": 146,
+    "copyContractKeys": 1043,
+    "viewport1552": {
+      "width": 1552,
+      "height": 719,
+      "screenshots": ["content", "artifacts", "identity"]
+    },
+    "viewport390": {
+      "width": 390,
+      "height": 844,
+      "horizontalOverflow": false,
+      "axe": {
+        "content": {"violations": 0, "incomplete": 1},
+        "artifacts": {"violations": 0, "incomplete": 1},
+        "identity": {"violations": 0, "incomplete": 1}
+      }
+    },
+    "viewport320": {
+      "width": 320,
+      "height": 720,
+      "horizontalOverflow": false
+    }
+  },
+  "incomplete": [
+    "Content 与 Artifacts 的 compact Identifier 保留既有 aria-prohibited-attr 人工复核项",
+    "Identity 链上值与状态因背景重叠无法自动计算对比度，保留人工复核项"
+  ],
+  "notVerified": [
+    "中文与深色逐页组合",
+    "真实读屏播报",
+    "全站回归",
+    "真实钱包与链上交易"
+  ]
+}

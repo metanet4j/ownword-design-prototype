@@ -48,14 +48,13 @@
     return {
       ...record, replyTo,
       contentTxId: txidOr(record.contentTxId, replyTo, record.txid),
-      rootReply, rootChildReply, canReply: rootReply || rootChildReply,
+      rootReply, rootChildReply, canReply: true,
       replyTxId, replyRootTxId, replyRootChildTxId,
       commentCount: validCommentCount(record.commentCount) ? record.commentCount : 0
     };
   }
   function canReply(record) {
-    const normalized = normalizeReplyRecord(record, record?.replyTo);
-    return !!(normalized?.rootReply || normalized?.rootChildReply);
+    return !!normalizeReplyRecord(record, record?.replyTo);
   }
   function validRecord(record, event) {
     return !!(record && event && typeof record.id === 'string' && record.txid === event.txid && record.authorBapId === event.actor && validId(record.authorBapId) && typeof record.content === 'string' && typeof record.publishedAt === 'string' && record.replyTo === event.target
@@ -288,7 +287,7 @@
         authorBapId: op.actor, author: {...(I.resolveIdentity(op.actor)?.profile || I.emptyProfile())}, content: op.content,
         mediaType: 'text/markdown', encoding: 'UTF-8', status: 'published', publishedAt, txid: op.txid,
         contentTxId: op.target, replyTo: op.target,
-        rootReply: depth === 1, rootChildReply: depth === 2, canReply: depth < MAX_COMMENT_DEPTH,
+        rootReply: depth === 1, rootChildReply: depth === 2, canReply: true,
         replyTxId: depth === 1 ? '0' : depth === 2 ? replyRootTxId : replyRootChildTxId || op.target,
         replyRootTxId, replyRootChildTxId, commentCount: 0,
         confirmation: 'confirmed', proof: 'valid'

@@ -66,7 +66,7 @@
 
 .artifact-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100);margin-top:auto;padding-top:var(--s2-spacing-200);}
 .artifact-card-actions>.hint{flex-basis:100%;}
-.artifact-current{flex-shrink:0;white-space:nowrap;align-self:flex-start;padding:var(--s2-spacing-75) var(--s2-spacing-200);border-color:transparent;color:var(--s2d-text);background:var(--s2-gray-100);}
+.artifact-current{flex-shrink:0;white-space:nowrap;align-self:flex-start;padding:0;border:0;color:var(--s2d-text-muted);background:transparent;}
 .artifact-number{gap:var(--s2-spacing-200);}
 .artifact-number-state{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-200);}
 .artifact-number-state .s2d-status{font-size:min(var(--s2-font-size-100),16px);}
@@ -209,9 +209,9 @@
 
 
 /* R05: common return location, grouped details, and compact transaction receipts. */
-.artifact-detail-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s2-spacing-300);padding:var(--s2-spacing-300);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-xl);background:var(--s2d-layer-raised);}
+.artifact-detail-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s2-spacing-500);padding:0 0 var(--s2-spacing-500);border:0;border-bottom:1px solid var(--s2d-border);border-radius:0;background:transparent;}
 .artifact-detail-overview .artifact-detail-main{display:grid;align-content:start;gap:var(--s2-spacing-300);}
-.artifact-detail-overview .artifact-association{border:0;border-left:1px solid var(--s2d-border);border-radius:0;padding:0 0 0 var(--s2-spacing-500);background:none;align-content:start;gap:var(--s2-spacing-300);}
+.artifact-detail-overview .artifact-association{border:0;border-left:0;border-radius:0;padding:0;background:none;align-content:start;gap:var(--s2-spacing-300);}
 .artifact-detail-overview h1{font-family:var(--s2d-font-family);font-weight:550;font-size:var(--ownword-font-heading);}
 .artifact-detail-overview .identifier-value{align-items:center;}
 .artifact-detail-overview .detail-refresh{justify-self:start;padding-inline:0;font-size:min(var(--s2-font-size-100),16px);}
@@ -263,13 +263,13 @@
 .operation-receipt>.artifact-transfer-result{text-align:left;width:100%;}
 body:has(.artifact-operation) .footer p{display:none;}
 body:has(.artifact-operation) .footer{justify-content:flex-end;}
-@media(max-width:700px){.artifact-detail-overview{grid-template-columns:1fr;padding:var(--s2-spacing-300);gap:var(--s2-spacing-300);}.artifact-detail-overview .artifact-association{border-left:0;border-top:1px solid var(--s2d-border);padding:var(--s2-spacing-300) 0 0;}.operation-receipt{padding:var(--s2-spacing-400);}.operation-heading h1{font-size:24px;}.operation-asset-name{font-size:18px;}.operation-identity{flex-direction:column;gap:var(--s2-spacing-100);}.operation-meta-item{padding-inline:var(--s2-spacing-200);}.operation-outcome .artifact-number>strong{font-size:40px;}.operation-outcome .artifact-number.long-number>strong{font-size:24px;}.operation-actions>.operation-action{white-space:normal;}}
+@media(max-width:700px){.artifact-detail-overview{grid-template-columns:1fr;padding:0 0 var(--s2-spacing-400);gap:var(--s2-spacing-400);}.artifact-detail-overview .artifact-association{border-left:0;border-top:0;padding:0;}.operation-receipt{padding:var(--s2-spacing-400);}.operation-heading h1{font-size:24px;}.operation-asset-name{font-size:18px;}.operation-identity{flex-direction:column;gap:var(--s2-spacing-100);}.operation-meta-item{padding-inline:var(--s2-spacing-200);}.operation-outcome .artifact-number>strong{font-size:40px;}.operation-outcome .artifact-number.long-number>strong{font-size:24px;}.operation-actions>.operation-action{white-space:normal;}}
 @media(prefers-reduced-motion:reduce){.operation-seal,.operation-seal .ui-icon{animation:none!important;}}
 
 [data-artifact-screen="list"]>.artifact-empty h2,[data-artifact-screen="select"]>.artifact-empty h2{font:600 var(--ownword-font-title)/1.3 var(--s2d-font-family);}
 /* Task hierarchy: current identifier, wallet choices, then historical records. */
 .artifact-inventory{display:grid;gap:var(--s2-spacing-400);}
-.artifact-current-overview{display:grid;grid-template-columns:minmax(180px,auto) minmax(0,1fr) auto;align-items:center;gap:var(--s2-spacing-500);padding:var(--s2-spacing-400);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-xl);background:var(--s2d-layer-raised);}
+.artifact-current-overview{display:grid;grid-template-columns:minmax(180px,auto) minmax(0,1fr) auto;align-items:center;gap:var(--s2-spacing-500);padding:var(--s2-spacing-400) 0;border:0;border-bottom:1px solid var(--s2d-border);border-radius:0;background:transparent;}
 .artifact-current-overview .artifact-number{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--s2-spacing-200);}
 .artifact-current-overview .artifact-number>.eyebrow,.artifact-current-overview .artifact-number>.hint{grid-column:1;}
 .artifact-current-overview .artifact-number>strong{font-size:40px;line-height:1;letter-spacing:-.03em;}
@@ -330,13 +330,18 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
 .artifact-association .artifact-detail-actions{margin-top:var(--s2-spacing-200);}
 .artifact-detail-actions{display:grid;justify-items:start;gap:var(--s2-spacing-200);}
 .artifact-records{display:grid;gap:var(--s2-spacing-300);}
-.artifact-record-panel{width:100%;min-width:0;padding:var(--s2-spacing-400);gap:var(--s2-spacing-200);}
+.artifact-record-panel{width:100%;min-width:0;padding:var(--s2-spacing-400) 0 0;gap:var(--s2-spacing-300);}
 .artifact-record-panel>h2{font-size:var(--s2-font-size-300);font-weight:600;}
 .artifact-record-panel .artifact-proof-body{padding-top:0;}
 .artifact-records .artifact-facts dl{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:var(--s2-spacing-200);}
 .artifact-records .artifact-facts .identifier{margin-block:var(--s2-spacing-200);}
 .artifact-records .artifact-detail-actions{margin-top:var(--s2-spacing-300);}
 .artifact-records .artifact-proof-body>.identifier:first-child{border-top:0;}
+.artifact-record-panel .identifier{border:0;padding:0;margin:0;}
+.artifact-record-panel .artifact-facts{display:grid;gap:var(--s2-spacing-300);}
+.artifact-record-panel .artifact-facts dl{padding:0;}
+.artifact-proof-body{display:grid;gap:var(--s2-spacing-500);min-width:0;}
+.artifact-proof-body .identity-signature-proof{display:grid;gap:var(--s2-spacing-200);}
 @media(max-width:700px){
  .artifact-heading{flex-wrap:wrap;gap:var(--s2-spacing-200);}
  .artifact-current-overview{grid-template-columns:1fr;gap:var(--s2-spacing-300);padding:var(--s2-spacing-400);}
@@ -364,7 +369,7 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
  .artifact-current-overview{padding:var(--s2-spacing-300);gap:var(--s2-spacing-200);}
  .artifact-heading .page-heading h1{font-size:var(--ownword-font-title);}
  .artifact-heading>.s2d-button{padding-inline:var(--s2-spacing-100);}
- .artifact-detail-overview{padding:var(--s2-spacing-300);}
+  .artifact-detail-overview{padding:0 0 var(--s2-spacing-300);}
  .artifact-records .artifact-facts dl{grid-template-columns:1fr;}
  .artifact-history-list>li{gap:var(--s2-spacing-200);}
  .artifact-history-marker{display:none;}
@@ -386,8 +391,6 @@ body:has(.artifact-operation) .footer{justify-content:flex-end;}
 .artifact-find-person-heading { grid-column:1; grid-row:1; display:flex; align-items:center; gap:var(--s2-spacing-300); }
 .artifact-find-person-heading>div { min-width:0; display:grid; gap:var(--s2-spacing-50); }
 .artifact-find-person h2 { font-size:20px; font-weight:500; line-height:1.3; }
-.artifact-find-person .portrait { width:48px; height:48px; background:var(--s2-gray-100); color:var(--s2-gray-800); box-shadow:none; }
-.artifact-find-person .portrait span { font:500 var(--ownword-font-heading)/1 var(--s2d-font-family); }
 .artifact-find-result .identifier { border:0; padding:0; }
 .artifact-find-person>.identifier { grid-column:1/-1; grid-row:2; }
 .artifact-find-result .identifier-value code { flex:initial; overflow-wrap:anywhere; white-space:normal; overflow:visible; }

@@ -1,0 +1,7 @@
+url: http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0
+axe-core: 4.12.1  violations: 0  incomplete: 1  passes: 27
+
+incomplete (needs manual review):
+[serious] aria-prohibited-attr: Elements must only use permitted ARIA attributes (1 node)
+  https://dequeuniversity.com/rules/axe/4.12/aria-prohibited-attr?application=axeAPI
+  - div[aria-labelledby="_r_v_"] > .identifier-value > code

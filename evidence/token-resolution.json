@@ -1,6 +1,19 @@
 {
   "designSystemCssFiles": 7,
   "definedTokens": 2509,
-  "referencedTokens": 79,
-  "unresolved": {}
+  "referencedTokens": 101,
+  "unresolved": {
+    "--s2-focus-ring-color": [
+      "ownword-tokens.css"
+    ],
+    "--s2-font-family-sans": [
+      "ownword-tokens.css"
+    ],
+    "--s2-font-family-serif": [
+      "ownword-tokens.css"
+    ],
+    "--s2-spacing-150": [
+      "content.css"
+    ]
+  }
 }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity 详情、ChainRecord 与多媒体发布流 · 改后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .review{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .review h1{margin:6px 0 10px;font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+  .review h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .review h3{margin:22px 0 10px;font-size:15px;font-weight:600}
+  .kicker{margin:0;color:var(--s2d-text-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .lead{max-width:90ch;margin:10px 0 0;color:var(--s2d-text-muted);line-height:1.8}
+  .meta{margin-top:16px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);line-height:1.8}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--s2d-text-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{margin:0;padding:10px 14px;border-bottom:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;font-weight:600}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--s2d-border);text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  td:first-child{white-space:nowrap;color:var(--s2d-text-muted)}
+  .ok{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--s2d-positive) 12%,transparent);color:var(--s2d-positive);font-size:12px;font-weight:600;white-space:nowrap}
+  .warn{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--s2d-notice) 12%,transparent);color:var(--s2d-notice);font-size:12px;font-weight:600;white-space:nowrap}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .note{margin-top:8px;color:var(--s2d-text-muted);font-size:12px;line-height:1.7}
+  @media(max-width:900px){.triple{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+  @media(max-width:520px){.review{padding:24px 16px 64px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<main class="review">
+  <p class="kicker">对照 · 2026-12-23 · v1.0.0-r11</p>
+  <h1>Identity 详情、ChainRecord 与多媒体发布流</h1>
+  <p class="lead">Identity 详情采用 Profile Card：72px 头像、明确主操作、BAP ID 先于简介；链上信息统一为 Evidence Passport；多媒体不进入暂存卡片，选择文件后直接进入发布 Review，一次确认完成签名、上链与服务端上传。以下为同条件改前/改后截图与逐项核验。</p>
+  <div class="meta"><b>版本：</b>v1.0.0-r11 · <b>设计系统：</b>Spectrum S2 1.6.0 · <b>方案：</b><a href="design-proposal-identity-profile-layout-20261223-094400.html">Identity Profile Card</a> / <a href="chain-record-design-proposal-20261223-100245.html">Evidence Passport</a><br><b>授权：</b>胡先生 2026-12-23 要求 Identity 详情也重新设计，并明确上链与服务端上传对用户是一步操作。</div>
+
+  <section>
+    <div class="section-head"><h2>1. Identity 详情与个人图像区</h2><span>1440 / 390 · en / light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：My Identity，48px 头像，记录区较薄</p><img src="evidence/identity-profile-redesign-20261223/baseline/my-identity-1440.png" alt="改前 My Identity"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：72px 头像、Edit Profile 主操作、统一记录区</p><img src="evidence/identity-profile-redesign-20261223/after-my-identity-1440.png" alt="改后 My Identity"></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：公开身份页</p><img src="evidence/identity-profile-redesign-20261223/baseline/public-identity-1440.png" alt="改前公开身份页"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：同一 Profile Card 结构，关系操作保持原语义</p><img src="evidence/identity-profile-redesign-20261223/after-public-identity-1440.png" alt="改后公开身份页"></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改后 · 390</em>：My Identity，BAP ID 横向阅读</p><img src="evidence/identity-profile-redesign-20261223/after-my-identity-390.png" alt="改后 My Identity 手机"></div>
+      <div class="shot"><p class="cap"><em>改后 · 390</em>：公开身份页，操作与记录区分层</p><img src="evidence/identity-profile-redesign-20261223/after-public-identity-390.png" alt="改后公开身份页手机"></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改后 · 中文深色</em>：My Identity</p><img src="evidence/identity-profile-redesign-20261223/after-my-identity-zh-dark.png" alt="中文深色 My Identity"></div>
+      <div class="shot"><p class="cap"><em>改后 · 中文深色</em>：公开身份页</p><img src="evidence/identity-profile-redesign-20261223/after-public-identity-zh-dark.png" alt="中文深色公开身份页"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. ChainRecord · Evidence Passport</h2><span>Identity / Content / Artifact</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>Identity Details</em>：记录头、BAP ID、证据与技术 Proof</p><img src="evidence/identity-profile-redesign-20261223/after-identity-details.png" alt="Identity Details ChainRecord"></div>
+      <div class="shot"><p class="cap"><em>Content Proof</em>：签名、确认、来源与 TxID</p><img src="evidence/identity-profile-redesign-20261223/after-content-proof.png" alt="Content Proof ChainRecord"></div>
+    </div>
+    <div class="shot"><p class="cap"><em>Artifact Proof</em>：交易记录使用同一 Disclosure 结构</p><img src="evidence/identity-profile-redesign-20261223/after-artifact-proof.png" alt="Artifact Proof ChainRecord"></div>
+    <ul class="notes">
+      <li><b>统一结构：</b>记录头 → 主事实 → 证据网格 → 技术 Proof；Record、Compact、Disclosure 共享状态和复制逻辑。</li>
+      <li><b>状态修正：</b>Valid 不再由“有交易”推断；Content 发布与媒体确认数读取对应记录；Observed at 不使用 createdAt 代替。</li>
+      <li><b>复制：</b>显示可缩略，复制始终使用完整原值；失败展开完整值；反馈区固定高度。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 多媒体发布流</h2><span>选择文件 → 一次确认 → 上链 → 服务端</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：Local 媒体与本地删除</p><img src="evidence/identity-media-redesign-20261222/baseline/media-library-1item-1440.png" alt="改前 Local 媒体库"></div>
+      <div class="shot"><p class="cap"><em>改后</em>：选择文件后直接进入发布 Review，无暂存卡片</p><img src="evidence/identity-profile-redesign-20261223/media-review-onestep.png" alt="改后一步发布 Review"></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>服务端失败</em>：已上链，只提供 Retry upload</p><img src="evidence/identity-profile-redesign-20261223/media-server-upload-failed.png" alt="服务端上传失败"></div>
+      <div class="shot"><p class="cap"><em>重试成功</em>：TxID 保持不变，状态 Published</p><img src="evidence/identity-profile-redesign-20261223/media-server-upload-retried.png" alt="服务端上传重试成功"></div>
+    </div>
+    <ul class="notes">
+      <li><b>移除 Local：</b>上传不写 localStorage / IndexedDB，也不进入媒体库暂存区；刷新后未发布文件丢弃，已发布文件保留。</li>
+      <li><b>一步发布：</b>选择文件 → Review → 一次确认 → 签名、上链、服务端上传 → Published；多文件按队列依次进入下一 Review。</li>
+      <li><b>失败恢复：</b>上链成功但服务端失败时保留 accepted operation；重试只上传，TxID 不变。未知结果可查询，确认接收后继续上传。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 逐项核验</h2><span>代理检查 · 待用户视觉验收</span></div>
+    <table>
+      <tr><th>验收项</th><th>实际结果</th><th>证据</th><th>结论</th></tr>
+      <tr><td>B1 个人图像区</td><td>72px 桌面 / 56px 手机头像，24px / 20px 姓名，Edit Profile 唯一强调</td><td>My Identity 1440 / 390</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B2 公开页一致性</td><td>公开页与 My Identity 共用 Profile Card；头像回主页行为保留</td><td>公开身份 1440 / 390</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B3 Identity ChainRecord</td><td>BAP ID 与铭文编号使用统一 Compact 记录</td><td>My Identity / Details</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B4 Proof 统一</td><td>Content / Media / Artifact 使用 Record / Disclosure；签名与确认映射修正</td><td>Content Proof / Artifact Proof</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B5 复制与状态</td><td>完整值复制、失败回退、固定反馈、文字＋图标状态</td><td>组件检查 / 页面截图</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B6 响应式</td><td>1440 / 390 无横向溢出；BAP ID 移动端横向阅读</td><td>身份页与 Proof 截图</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B7 构建与主题</td><td>build/check 通过；中文深色身份页已截图；axe 0 violations</td><td>下方验证汇总</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B8 移除 Local</td><td>上传不写 localStorage / IndexedDB，无暂存卡片；刷新后未发布文件丢弃</td><td>浏览器实际验证</td><td><span class="ok">通过</span></td></tr>
+      <tr><td>B9 先上链后上传</td><td>服务端失败后重试成功，TxID 前后一致</td><td>失败 / 重试截图与输出</td><td><span class="ok">通过</span></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 验证记录</h2><span>实际执行</span></div>
+    <ul class="notes">
+      <li><b>构建：</b><code>npm run build</code> 与 <code>npm run check</code> 通过；1042 copy keys、146 模型断言、Content/Media/Artifact/Homepage/社交与组件边界通过。</li>
+      <li><b>Identity：</b>My Identity 与公开身份 1440/390 无横向溢出；头像 72px / 56px；BAP ID 移动端宽度 256px，不再竖排。</li>
+      <li><b>ChainRecord：</b>Content Proof 与 Artifact Proof 展开后 axe 均 0 violations、0 incomplete；My Identity 与公开身份摘要 axe 均 0/0。</li>
+      <li><b>多媒体：</b>发布 Review 出现时 localStorage media keys 为 0；刷新后未发布文件丢弃；服务端失败重试前后 TxID 均为 <code>edafd52f…b97002</code>；未知结果查询后继续上传并 Published；双文件队列自动进入下一 Review。</li>
+      <li><b>待人工复核：</b>媒体详情弹窗 axe 0 violations、1 个背景重叠导致的 color-contrast incomplete；真实读屏、真实服务端上传与真实链上交易未验证。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 入口</h2><span>当前原型与证据</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4311/">原型首页</a>
+      <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">公开身份页</a>
+      <a href="http://127.0.0.1:4311/#/content">My content / Media</a>
+      <a href="chain-record-design-proposal-20261223-100245.html">ChainRecord 方案</a>
+    </div>
+    <p class="note">证据目录：evidence/identity-profile-redesign-20261223/。用户视觉验收前保持 needs-review。</p>
+  </section>
+</main>
+</body>
+</html>

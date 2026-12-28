@@ -563,3 +563,99 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
   .aside-status{display:flex;justify-content:flex-start;}
   .aside-status .s2d-status-light{max-width:none;white-space:normal;text-align:left;}
 }
+
+/* Shared identity avatar, summary and record bar.
+   One avatar scale and one home link replace the previous per-page portrait rules. */
+.identity-avatar { --identity-avatar-size: 40px; display: inline-grid; place-items: center; flex: none; width: var(--identity-avatar-size); height: var(--identity-avatar-size); border-radius: 50%; }
+.identity-avatar[data-size="sm"] { --identity-avatar-size: 32px; }
+.identity-avatar[data-size="md"] { --identity-avatar-size: 40px; }
+.identity-avatar[data-size="lg"] { --identity-avatar-size: 48px; }
+.identity-avatar[data-size="xl"] { --identity-avatar-size: 72px; }
+.identity-avatar .portrait { width: 100%; height: 100%; }
+.identity-avatar .portrait span { font-family: var(--s2d-font-family); font-size: calc(var(--identity-avatar-size) * .33); font-weight: 600; }
+.identity-home-link { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; flex: none; }
+.identity-home-link:hover .portrait { box-shadow: 0 0 0 2px var(--s2d-accent), inset 0 0 0 1px var(--s2d-border); }
+.identity-home-link:focus-visible { outline: 2px solid var(--s2d-focus); outline-offset: 2px; }
+.identity-summary { display: grid; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.identity-profile-head { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--s2-spacing-300) var(--s2-spacing-200); align-items: start; min-width: 0; }
+.identity-summary-avatar { grid-column: 1; grid-row: 1; align-self: start; }
+.identity-summary-main { grid-column: 2; display: grid; gap: var(--s2-spacing-100); min-width: 0; }
+.identity-summary-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s2-spacing-50) var(--s2-spacing-100); min-width: 0; }
+.identity-summary-name { margin: 0; font-family: var(--s2d-font-family); font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--s2d-text); overflow-wrap: anywhere; }
+.identity-summary-title .profile-type { font-size: min(var(--s2-font-size-75), 12px); color: var(--s2d-text-muted); }
+.identity-summary-actions { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: var(--s2-spacing-100); min-width: 0; }
+.identity-summary-actions-inner { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--s2-spacing-100); }
+.identity-profile-primary,.identity-profile-secondary { margin: 0; padding: 0; border: 0; min-width: 0; }
+.identity-profile-primary { margin-top: var(--s2-spacing-500); }
+.identity-profile-bio { max-width: 62ch; margin: var(--s2-spacing-300) 0 0; padding: 0; border: 0; font-size: min(var(--ownword-font-body), 15px); line-height: 1.7; white-space: pre-line; color: var(--s2d-text); overflow-wrap: anywhere; }
+/* 身份摘要：链上信息保持单行开放行（标签 | 值 | 复制 | 状态 | 操作），不引入卡片。 */
+.identity-summary .chain-record-variant-compact { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--s2-spacing-200); min-height: 76px; padding: var(--s2-spacing-400) 0; border-bottom: 1px solid var(--s2d-border); }
+.identity-profile-primary .chain-record-variant-compact { border-top: 1px solid var(--s2d-border); }
+.identity-summary .chain-record-header,
+.identity-summary .chain-record-rows,
+.identity-summary .chain-record-row { display: contents; }
+.identity-summary .chain-record-kind { display: none; }
+.identity-summary .chain-record-row dt { grid-column: 1; grid-row: 1; padding-top: 0; font-size: 13px; font-weight: 400; }
+.identity-summary .chain-record-row dd { grid-column: 2; grid-row: 1; min-width: 0; }
+.identity-summary .chain-record-row-action { grid-column: 3; grid-row: 1; }
+.identity-summary .chain-record-status { grid-column: 4; grid-row: 1; }
+.identity-summary .chain-record-actions { grid-column: 5; grid-row: 1; justify-content: flex-end; padding-bottom: 0; }
+.identity-summary .chain-record-primary-value { font-size: var(--s2-font-size-100); }
+.identity-summary .chain-record-primary-value[data-kind="number"] { font-size: 22px; }
+.identity-summary .identity-record-actions { display: flex; align-items: center; gap: var(--s2-spacing-100); }
+.identity-record { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) auto; align-items: center; gap: var(--s2-spacing-100) var(--s2-spacing-300); margin-top: var(--s2-spacing-300); padding: var(--s2-spacing-200) 0; border-block: 1px solid var(--s2d-border); min-width: 0; }
+.identity-record > .identifier { padding: 0; margin: 0; border: 0; min-width: 0; }
+.identity-record-main { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2-spacing-200); min-width: 0; }
+.identity-record-action { justify-self: end; }
+.identity-record-list { grid-template-columns: minmax(0, 1fr); }
+.identity-record .artifact-summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2-spacing-200); margin: 0; padding: 0; border: 0; }
+.identity-record .artifact-summary .artifact-number { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2-spacing-100); width: auto; }
+.identity-record .artifact-summary .artifact-number > .eyebrow { width: auto; }
+.identity-record .artifact-summary .artifact-number > strong { font-size: var(--ownword-font-heading); line-height: 1.1; }
+.identity-record .artifact-summary .artifact-summary-action { padding-inline: 0; }
+.identity-record .homepage-digital { font-size: min(var(--s2-font-size-100), 14px); }
+.identity-record .homepage-digital-prefix { font-size: min(var(--s2-font-size-75), 12px); color: var(--s2-gray-700); }
+.identity-page .identity-title { margin: 0 0 var(--s2-spacing-300); font-family: var(--s2d-font-family); font-size: var(--ownword-font-title); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.identity-page .identity-record { margin-top: var(--s2-spacing-400); }
+@media (max-width: 900px) {
+  .identity-record { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s2-spacing-100); }
+  .identity-record > .identifier { grid-column: 1 / -1; }
+  .identity-record-main { grid-column: 1; grid-row: 2; }
+  .identity-record-action { grid-column: 2; grid-row: 2; align-self: center; }
+  .identity-record-list { grid-template-columns: minmax(0, 1fr); }
+  .identity-record-list > .identifier { grid-column: 1; }
+}
+@media (max-width: 650px) {
+  .identity-record { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s2-spacing-100); margin-top: var(--s2-spacing-200); }
+  .identity-record > .identifier { grid-column: 1 / -1; }
+  .identity-record-main { grid-column: 1; grid-row: 2; }
+  .identity-record-action { grid-column: 2; grid-row: 2; align-self: center; }
+  .identity-record-list { grid-template-columns: minmax(0, 1fr); }
+  .identity-record-list > .identifier { grid-column: 1; }
+  .identity-record .artifact-summary { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--s2-spacing-100); }
+  .identity-record .artifact-summary .artifact-number { width: 100%; }
+  .identity-record .artifact-summary .artifact-summary-action { justify-self: start; }
+  .identity-page .identity-title { margin-bottom: var(--s2-spacing-200); font-size: var(--ownword-font-heading); }
+}
+
+/* My Identity shares the public profile content axis (960px page, 864px content). */
+.identity-page { max-width: 864px; }
+.identity-page .identity-summary { margin-bottom: var(--s2-spacing-400); }
+@media (max-width: 900px) {
+  .identity-profile-head { grid-template-columns: 72px minmax(0, 1fr); }
+  .identity-summary-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .identity-summary-private .identity-summary-actions { justify-content: flex-end; }
+}
+@media (max-width: 650px) {
+  .identity-avatar[data-size="xl"] { --identity-avatar-size: 56px; }
+  .identity-profile-head { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s2-spacing-200); }
+  .identity-summary-name { font-size: 21px; }
+  .identity-summary-actions { grid-column: 1 / -1; }
+  .identity-summary .chain-record-variant-compact { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2-spacing-100) var(--s2-spacing-200); }
+  .identity-summary .chain-record-row dt { grid-column: 1 / -1; grid-row: 1; }
+  .identity-summary .chain-record-row dd { grid-column: 1; grid-row: 2; }
+  .identity-summary .chain-record-row-action { grid-column: 2; grid-row: 2; }
+  .identity-summary .chain-record-status { grid-column: 1 / -1; grid-row: 3; }
+  .identity-summary .chain-record-actions { grid-column: 1 / -1; grid-row: 4; justify-content: flex-start; }
+  .identity-profile-primary { margin-top: var(--s2-spacing-400); }
+}

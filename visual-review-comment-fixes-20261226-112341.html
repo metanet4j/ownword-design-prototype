@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-26 评论调整 · 前后对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font:14px/1.7 var(--s2d-font-family)}.page{max-width:1180px;margin:auto;padding:40px 32px 88px}h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em}h2{margin:0;font-size:19px}p{margin:0}.kicker,.meta{color:var(--s2d-text-muted);font-size:12px}.lead{max-width:88ch;margin-top:10px;color:var(--s2d-text-muted);font-size:15px}.status{margin-top:18px;padding:14px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer)}section{margin-top:38px;padding-top:24px;border-top:1px solid var(--s2d-border)}.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}.head span{color:var(--s2d-text-muted);font-size:12px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.pair figure{margin:0;min-width:0}.pair img,.single img{display:block;width:100%;height:auto;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-background)}figcaption{margin-top:8px;color:var(--s2d-text-muted);font-size:12px;line-height:1.6}figcaption b{color:var(--s2d-text)}a{color:var(--s2d-accent)}.checks{display:grid;gap:10px;margin-top:14px}.check{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:13px 14px;border:1px solid var(--s2d-border);border-radius:10px}.check b{font-family:var(--s2d-font-mono);color:var(--s2d-accent)}.check p{color:var(--s2d-text-muted);margin-top:3px}.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.phones figure{margin:0}.phones img{display:block;width:100%;height:auto;border:1px solid var(--s2d-border);border-radius:10px}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none}.links a:hover{background:var(--s2-gray-75)}code{font-family:var(--s2d-font-mono);font-size:12px}@media(max-width:900px){.pair,.phones{grid-template-columns:1fr}}@media(max-width:600px){.page{padding:24px 16px 56px}h1{font-size:27px}.check{grid-template-columns:1fr;gap:3px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">2026-12-26 · 今日评论 · 前后对照</p>
+  <h1>头像导航、Artifact 开放布局与状态位置</h1>
+  <p class="lead">本轮处理今天新增的 3 条评论，修改内容页头像导航、Artifact 工作台卡片感和 My Identity 的 Stable 状态位置。方案与自评见<a href="design-proposal-comment-fixes-20261226-112341.html">执行方案页</a>。</p>
+  <div class="status"><strong>状态：已实现并验证，待胡先生验收。</strong>改前 <code>v1.0.0-r16</code> → 改后 <code>v1.0.0-r17</code>。<code>npm run build</code> 与 <code>npm run check</code> 通过。</div>
+
+  <section>
+    <div class="head"><h2>1. 前后对照</h2><span>en · light · 原型内置样例 · 1552×719</span></div>
+    <div class="pair">
+      <figure><a href="evidence/comment-fixes-20261226/before/content-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/before/content-1552.png" alt="改前：Content 工作台头像是不可点击的静态头像" width="1552" height="719"></a><figcaption><b>改前 · A1</b> · Content 工作台头像为静态元素。<a href="evidence/comment-fixes-20261226/before/content-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+      <figure><a href="evidence/comment-fixes-20261226/after/content-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/content-1552.png" alt="改后：Content 工作台头像可点击进入公开主页" width="1552" height="719"></a><figcaption><b>改后 · A1</b> · 头像复用 IdentityHomeLink，点击进入当前身份公开主页。<a href="evidence/comment-fixes-20261226/after/content-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><a href="evidence/comment-fixes-20261226/before/artifacts-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/before/artifacts-1552.png" alt="改前：Artifact 工作台 Current 与资产项都有卡片外框" width="1552" height="719"></a><figcaption><b>改前 · A2</b> · Current 与资产项带外框、圆角和底色。<a href="evidence/comment-fixes-20261226/before/artifacts-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+      <figure><a href="evidence/comment-fixes-20261226/after/artifacts-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/artifacts-1552.png" alt="改后：Artifact 工作台改为无外框开放布局" width="1552" height="719"></a><figcaption><b>改后 · A2</b> · 移除外框、圆角、底色和阴影，用间距与一条分隔线组织。<a href="evidence/comment-fixes-20261226/after/artifacts-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><a href="evidence/comment-fixes-20261226/before/identity-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/before/identity-1552.png" alt="改前：Stable 状态在 Inscription Number 行右侧" width="1552" height="719"></a><figcaption><b>改前 · A3</b> · Stable 独立显示在编号行右端。<a href="evidence/comment-fixes-20261226/before/identity-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+      <figure><a href="evidence/comment-fixes-20261226/after/identity-1552.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/identity-1552.png" alt="改后：Stable 状态紧跟在 Inscription Number 值后" width="1552" height="719"></a><figcaption><b>改后 · A3</b> · Stable 与 #165 同一值行，状态紧邻编号。<a href="evidence/comment-fixes-20261226/after/identity-1552.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>2. 目标核验</h2><span>评论 ID 与真实操作结果</span></div>
+    <div class="checks">
+      <div class="check"><b>A1</b><div><strong>内容页头像回主页</strong><p>评论 <code>c_2e0119893c</code>。实测头像 href 为 <code>#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code>，点击后 URL 进入对应公开身份页。结论：通过。</p></div></div>
+      <div class="check"><b>A2</b><div><strong>Artifact 工作台去卡片感</strong><p>评论 <code>c_f8b3ca433b</code>。Current 与资产项计算样式为透明背景、0 边框、0 圆角、无阴影；Current 仅保留底部分隔线。结论：通过。</p></div></div>
+      <div class="check"><b>A3</b><div><strong>Stable 放到编号后</strong><p>评论 <code>c_4b8d17bdc9</code>。DOM 顺序为 Inscription Number → #165 → Stable，状态位于值后。结论：通过。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>3. 手机截图与边界</h2><span>390×844 · en · light</span></div>
+    <div class="phones">
+      <figure><a href="evidence/comment-fixes-20261226/after/content-390.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/content-390.png" alt="Content 工作台 390px 改后截图" width="390" height="844" loading="lazy"></a><figcaption>Content · 0 violations / 1 incomplete。<a href="evidence/comment-fixes-20261226/after/content-390.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+      <figure><a href="evidence/comment-fixes-20261226/after/artifacts-390.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/artifacts-390.png" alt="Artifact 工作台 390px 改后截图" width="390" height="844" loading="lazy"></a><figcaption>Artifacts · 0 violations / 1 incomplete。<a href="evidence/comment-fixes-20261226/after/artifacts-390.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+      <figure><a href="evidence/comment-fixes-20261226/after/identity-390.png" target="_blank" rel="noopener"><img src="evidence/comment-fixes-20261226/after/identity-390.png" alt="My Identity 390px 改后截图" width="390" height="844" loading="lazy"></a><figcaption>My Identity · 0 violations / 1 incomplete。<a href="evidence/comment-fixes-20261226/after/identity-390.png" target="_blank" rel="noopener">原图</a></figcaption></figure>
+    </div>
+    <p class="meta" style="margin-top:14px">390px 与 320px 下三个页面均无横向溢出。incomplete 项：Content 与 Artifacts 为既有 compact Identifier ARIA 待人工复核；Identity 为链上值重叠导致对比度无法自动判定，保留人工复核。</p>
+  </section>
+
+  <section>
+    <div class="head"><h2>4. 验证范围与入口</h2></div>
+    <p class="lead">已验证：构建与定向检查、三条评论对应操作、1552/390 截图、390/320 横向溢出、三个受影响页面 390px axe。未验证：中文与深色逐页组合、真实读屏播报、全站回归。</p>
+    <div class="links">
+      <a href="http://127.0.0.1:4311/#/content" target="_blank" rel="noopener">Content 工作台</a>
+      <a href="http://127.0.0.1:4311/#/artifacts" target="_blank" rel="noopener">Artifact 工作台</a>
+      <a href="http://127.0.0.1:4311/#/" target="_blank" rel="noopener">My Identity</a>
+      <a href="evidence/comment-fixes-20261226/verification.json">验证记录</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

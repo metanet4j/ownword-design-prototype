@@ -169,5 +169,72 @@ function draft(id, extra = {}) {
   assert.equal(copy.zh.tagLoadFailed.includes('重试'), false);
   assert.equal(C.normalizeTags(['One', 'one', 'Two']).length, 2);
 
-  console.log('媒体模型检查通过：音频 MIME、Tags、发布状态保护、公开签名范围、标题回退、Blob 补偿与 URL 缓存。');
+  const stagedValuesBefore = values.size;
+  const stagedBlobsBefore = blobs.size;
+  const stagedRecordsBefore = M.records(storage).length;
+  const staged = M.stageItem(actor, image, {publicTitle: 'Public field note', publicContent: 'Public field description',
+    tags: ['Press', 'Notes'], width: 640, height: 480, duration: 2, src: 'blob:staged-preview'});
+  assert.equal(staged.status, 'staged');
+  assert.equal(staged.file, image);
+  assert.equal(staged.width, 640);
+  assert.equal(staged.height, 480);
+  assert.equal(staged.duration, 2);
+  assert.equal(await M.getSrc(staged), 'blob:staged-preview');
+  assert.equal(values.size, stagedValuesBefore, 'staging must not write localStorage');
+  assert.equal(blobs.size, stagedBlobsBefore, 'staging must not write IndexedDB');
+  const stagedReview = M.beginStagedOperation(staged, actor);
+  assert.equal(stagedReview.phase, 'review');
+  assert.match(stagedReview.txid, /^[a-f0-9]{64}$/);
+  assert.equal('file' in stagedReview.snapshot, false);
+  assert.equal('src' in stagedReview.snapshot, false);
+  assert.equal('title' in stagedReview.snapshot, false);
+  assert.equal('note' in stagedReview.snapshot, false);
+  assert.equal(JSON.stringify(stagedReview.snapshot).includes('Private library'), false);
+  assert.deepEqual(stagedReview.signaturePayload, {authorBapId: actor, txid: stagedReview.txid, kind: 'image', mime: image.type,
+    size: image.size, title: 'Public field note', content: 'Public field description', tags: ['Press', 'Notes']});
+  const stagedSubmitted = M.submitStagedOperation(stagedReview, actor);
+  assert.equal(stagedSubmitted.phase, 'submitting');
+  assert.equal(stagedSubmitted.signature, 'sample');
+  const stagedAccepted = M.acceptStagedOperation(stagedSubmitted);
+  assert.equal(stagedAccepted.phase, 'accepted');
+  assert.equal(stagedAccepted.record.txid, stagedReview.txid);
+  assert.equal(stagedAccepted.record.title, 'Public field note');
+  assert.deepEqual(stagedAccepted.record.author, I.fixtures[0]);
+  assert.equal(stagedAccepted.record.mime, image.type);
+  assert.deepEqual(stagedAccepted.record.tags, ['Press', 'Notes']);
+  assert.equal(stagedAccepted.record.confirmation, 'pending');
+  assert.equal(stagedAccepted.record.proof, 'valid');
+  assert.equal(values.size, stagedValuesBefore, 'accepted operation must not write localStorage');
+  assert.equal(blobs.size, stagedBlobsBefore, 'accepted operation must not write IndexedDB');
+  assert.equal(M.records(storage).length, stagedRecordsBefore, 'accepted operation must not publish local record');
+
+  let uploadCalls = 0;
+  let failUpload = true;
+  let uploadedFile;
+  let uploadedMetadata;
+  const uploader = async (file, metadata) => {
+    uploadCalls += 1;
+    uploadedFile = file;
+    uploadedMetadata = metadata;
+    if (failUpload) throw new Error('server unavailable');
+    return {url: 'https://media.ownword.example/' + metadata.txid};
+  };
+  await assert.rejects(() => M.uploadAcceptedOperation(storage, actor, stagedAccepted, staged.file, {}, uploader), /mediaServerUpload/);
+  assert.equal(uploadCalls, 1);
+  assert.equal(uploadedFile, staged.file);
+  assert.equal(uploadedMetadata.txid, stagedReview.txid);
+  assert.equal(values.size, stagedValuesBefore, 'failed upload must not publish local record');
+  assert.equal(stagedAccepted.txid, stagedReview.txid);
+  failUpload = false;
+  const stagedPublished = await M.uploadAcceptedOperation(storage, actor, stagedAccepted, staged.file, {}, uploader);
+  assert.equal(stagedPublished.phase, 'published');
+  assert.equal(stagedPublished.txid, stagedReview.txid);
+  assert.equal(uploadCalls, 2);
+  assert.equal(stagedPublished.item.status, 'published');
+  assert.equal(stagedPublished.record.txid, stagedReview.txid);
+  assert.equal(M.records(storage).find(record => record.id === staged.id).txid, stagedReview.txid);
+  assert.equal('file' in M.load(actor, storage).items.find(item => item.id === staged.id), false);
+  assert.equal(blobs.size, stagedBlobsBefore, 'server upload must not write IndexedDB');
+
+  console.log('媒体模型检查通过：音频 MIME、Tags、发布状态保护、公开签名范围、标题回退、Blob 补偿、URL 缓存、staged 不落盘、先 accepted 后 uploaded、上传失败重试且 txid 不变。');
 })().catch(error => {console.error(error); process.exitCode = 1;}).finally(() => {globalThis.URL = OriginalUrl;});

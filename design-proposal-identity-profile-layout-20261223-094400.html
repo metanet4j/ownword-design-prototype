@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity 详情与链上信息组件 · 重设计方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  :root{--proposal-accent:var(--s2-accent-color-900);--proposal-border:var(--s2d-border);--proposal-muted:var(--s2d-text-muted);--proposal-surface:var(--s2d-layer);--proposal-raised:var(--s2d-layer-raised)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .proposal{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .proposal h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px;font-weight:600}
+  .proposal h2{font-size:19px;line-height:1.4;margin:0;font-weight:600}
+  .proposal h3{font-size:15px;line-height:1.5;margin:0;font-weight:600}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--proposal-muted);margin:0}
+  .lead{max-width:90ch;color:var(--proposal-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .status{margin-top:18px;padding:12px 16px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--proposal-surface);font-size:14px;line-height:1.7}
+  .status b{color:var(--s2d-accent)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--proposal-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--proposal-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--proposal-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--proposal-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--proposal-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--proposal-muted);font-size:14px;line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{border-bottom:1px solid var(--proposal-border);padding:10px 12px;text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--proposal-muted);font-weight:600}
+  td:first-child{white-space:nowrap;color:var(--proposal-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--proposal-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .note{font-size:12px;color:var(--proposal-muted);line-height:1.7;margin-top:8px}
+  .mock-stage{margin-top:16px;padding:24px;border:1px solid var(--proposal-border);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .mock-window{width:864px;max-width:100%;margin:auto;background:var(--s2d-background);border:1px solid var(--proposal-border);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgb(0 0 0 / 6%)}
+  .mock-topbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;border-bottom:1px solid var(--proposal-border)}
+  .mock-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+  .mock-brand svg{width:24px;height:24px;color:var(--s2d-accent)}
+  .mock-nav{display:flex;align-items:center;gap:16px;color:var(--proposal-muted);font-size:13px}
+  .mock-theme{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--proposal-border);border-radius:50%}
+  .mock-main{width:864px;max-width:100%;margin:auto;padding:32px 0 56px}
+  .mock-title{margin:0 0 20px;font-size:26px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+  .profile-card{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start;padding:24px;border:1px solid var(--proposal-border);border-radius:12px;background:var(--proposal-surface)}
+  .profile-card-stack{display:block}
+  .profile-card-head{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start}
+  .profile-card-stack .profile-record{margin-top:16px;padding-top:8px;border-top:1px solid var(--proposal-border)}
+  .profile-card-stack .profile-record .chain-row{padding-inline:0;min-height:60px}
+  .profile-card-stack .profile-bio{margin-top:16px;padding-top:16px;border-top:1px solid var(--proposal-border)}
+  .mock-avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--s2-gray-200);color:var(--s2-gray-800);font-size:24px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px var(--proposal-border)}
+  .mock-avatar:focus-visible{outline:2px solid var(--s2d-focus);outline-offset:3px}
+  .profile-copy{display:grid;gap:8px;min-width:0}
+  .profile-name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+  .profile-name{margin:0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+  .profile-type,.profile-status{font-size:13px;color:var(--proposal-muted)}
+  .profile-status{display:inline-flex;align-items:center;gap:6px}
+  .profile-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s2-positive-color-900)}
+  .profile-bio{margin:0;max-width:54ch;color:var(--s2d-text);font-size:15px;line-height:1.6;white-space:pre-line}
+  .profile-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .mock-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--proposal-border);border-radius:8px;background:var(--s2d-background);color:var(--s2d-text);font:500 14px/1 var(--s2d-font-family);text-decoration:none;cursor:pointer}
+  .mock-button.accent{background:var(--proposal-accent);border-color:var(--proposal-accent);color:#fff}
+  .mock-button.quiet{width:44px;padding:0;background:transparent}
+  .mock-button svg{width:18px;height:18px}
+  .chain-card{margin-top:16px;border:1px solid var(--proposal-border);border-radius:12px;background:var(--proposal-raised);overflow:hidden}
+  .chain-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--proposal-border)}
+  .chain-card-head strong{font-size:14px;font-weight:600}
+  .chain-card-head span{font-size:12px;color:var(--proposal-muted)}
+  .chain-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:12px 20px;border-bottom:1px solid var(--proposal-border)}
+  .chain-row:last-child{border-bottom:0}
+  .chain-label{font-size:13px;color:var(--proposal-muted)}
+  .chain-value{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+  .chain-value code{font-family:var(--s2d-font-mono);font-size:13px;color:var(--s2-gray-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chain-number{font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .chain-state{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--s2-positive-color-900)}
+  .chain-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .chain-state.pending{color:var(--s2-gray-700)}
+  .chain-state.failed{color:var(--s2d-negative)}
+  .copy-button{width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--proposal-muted)}
+  .copy-button:hover{background:var(--s2-gray-75);color:var(--s2d-text)}
+  .copy-button svg{width:18px;height:18px}
+  .profile-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;color:var(--proposal-muted);font-size:12px}
+  .mock-mobile{width:390px;max-width:100%;min-height:720px;margin:auto;background:var(--s2d-background);border:1px solid var(--proposal-border);border-radius:24px;overflow:hidden;box-shadow:0 12px 32px rgb(0 0 0 / 8%)}
+  .mock-mobile .mock-topbar{height:56px;padding:0 16px}
+  .mock-mobile .mock-main{padding:24px 16px 40px}
+  .mock-mobile .mock-title{font-size:23px;margin-bottom:16px}
+  .mock-mobile .profile-card{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px;border-radius:10px}
+  .mock-mobile .profile-card-head{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .mock-mobile .profile-card-head .profile-actions{grid-column:1/-1}
+  .mock-mobile .mock-avatar{width:56px;height:56px;font-size:19px}
+  .mock-mobile .profile-name{font-size:20px}
+  .mock-mobile .profile-bio{font-size:14px}
+  .mock-mobile .profile-actions{grid-column:1/-1;justify-content:flex-start;width:100%;padding-top:4px}
+  .mock-mobile .chain-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 16px}
+  .mock-mobile .chain-label{grid-column:1/-1}
+  .mock-mobile .chain-value{grid-column:1}
+  .mock-mobile .chain-row>.copy-button,.mock-mobile .chain-row>.mock-button{grid-column:2;grid-row:2}
+  .option-b .profile-card{background:transparent;border:0;border-bottom:1px solid var(--proposal-border);border-radius:0;padding:0 0 24px;grid-template-columns:88px minmax(0,1fr) auto}
+  .option-b .mock-avatar{width:88px;height:88px;font-size:28px}
+  .option-b .chain-card{margin-top:24px}
+  .option-b .chain-row{min-height:72px}
+  .component-demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px;margin-top:16px}
+  .demo-panel{border:1px solid var(--proposal-border);border-radius:12px;background:var(--proposal-raised);overflow:hidden}
+  .demo-panel h3{padding:14px 18px;margin:0;border-bottom:1px solid var(--proposal-border);font-size:14px}
+  .demo-body{padding:8px 18px 18px}
+  .demo-row{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;border-bottom:1px solid var(--proposal-border);padding:8px 0}
+  .demo-row:last-child{border-bottom:0}
+  .demo-row .chain-label{font-size:12px}
+  .demo-row code{font-family:var(--s2d-font-mono);font-size:12px;overflow-wrap:anywhere}
+  .demo-compact{padding:14px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--proposal-surface)}
+  .demo-compact .demo-row{grid-template-columns:96px minmax(0,1fr) auto;min-height:48px}
+  .demo-disclosure{margin-top:14px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--proposal-surface)}
+  .demo-disclosure summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;cursor:pointer;font-weight:600;list-style:none}
+  .demo-disclosure summary::-webkit-details-marker{display:none}
+  .demo-disclosure summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+  .demo-disclosure[open] summary::after{transform:rotate(45deg)}
+  .demo-disclosure .demo-body{border-top:1px solid var(--proposal-border);padding:8px 14px 14px}
+  .accept{display:grid;gap:10px;margin-top:12px}
+  .accept-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 14px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--proposal-surface);font-size:14px;line-height:1.7}
+  .accept-row strong{font-size:12px;color:var(--proposal-muted);white-space:nowrap;padding-top:2px}
+  @media(max-width:900px){.component-demo{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.mock-stage{padding:16px}}
+  @media(max-width:520px){.proposal{padding:24px 16px 64px}.accept-row{grid-template-columns:1fr;gap:4px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.mock-topbar{padding-inline:16px}.mock-nav{gap:8px}.profile-card{grid-template-columns:56px minmax(0,1fr)}.mock-avatar{width:56px;height:56px;font-size:19px}.profile-actions{grid-column:1/-1;justify-content:flex-start}.chain-row{grid-template-columns:minmax(0,1fr) auto}.chain-label{grid-column:1/-1}.chain-value{grid-column:1}.chain-row>.copy-button,.chain-row>.mock-button{grid-column:2;grid-row:2}}
+</style>
+</head>
+<body>
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-23 · identity-profile-layout</p>
+  <h1>Identity 详情与链上信息组件</h1>
+  <p class="lead">这轮重新设计 <b>My Identity 详情页</b> 和 <b>个人图像信息区域</b>：放大头像与姓名的视觉层级，把编辑、安全和公开主页操作放进同一组；同时用统一的 <b>ChainRecord</b> 组件收拢 BAP ID、TxID、铭文编号、签名、确认数与观测时间，替换目前各页面不同的链上信息样式。</p>
+  <div class="status"><b>待确认：</b>本页只展示方案，不修改业务原型。请选择布局方向 A 或 B，并确认链上信息统一组件的范围。确认后我会实施并交付改后对照页。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题</h2><span>基准 v1.0.0-r9 · 9e50f90</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>当前</em>：My Identity，头像 48px，操作与资料分离，记录区较薄</p><img src="evidence/identity-profile-redesign-20261223/baseline/my-identity-1440.png" alt="当前 My Identity"></div>
+      <div class="shot"><p class="cap"><em>当前</em>：公开主页，头像与关系操作在同一行，但记录区样式与详情页不同</p><img src="evidence/identity-profile-redesign-20261223/baseline/public-identity-1440.png" alt="当前公开身份页"></div>
+    </div>
+    <ul class="notes">
+      <li><b>个人图像区域：</b>头像只有 48px，姓名、类型、状态和简介挤在一条横向带里，视觉上更像列表行，缺少身份页应有的主体感。</li>
+      <li><b>操作层级：</b>Edit Profile 与两个图标按钮同级，主操作不够明确；头像回主页只有图标语义，没有可见的区域边界。</li>
+      <li><b>链上信息：</b>BAP ID、铭文编号、TxID、Proof 在 Identity、Content、Artifact 中分别使用紧凑行、卡片、 disclosures 和不同字级，标签与状态位置也不一致。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 方案 A · Profile Card（推荐）</h2><span>主体明确 / 记录统一 / 移动端稳定</span></div>
+    <div class="mock-stage">
+      <div class="mock-window" aria-label="方案 A 桌面示意">
+        <div class="mock-topbar"><div class="mock-brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17 12 4l8 13H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.8"/></svg>ownword</div><div class="mock-nav"><span>My Identity</span><span class="mock-theme" aria-hidden="true">◐</span></div></div>
+        <div class="mock-main">
+          <h1 class="mock-title">My Identity</h1>
+          <div class="profile-card profile-card-stack">
+            <div class="profile-card-head">
+              <a class="mock-avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a>
+              <div class="profile-copy"><div class="profile-name-row"><h2 class="profile-name">Maya Chen</h2><span class="profile-type">Person</span><span class="profile-status">Published</span></div></div>
+              <div class="profile-actions">
+                <button class="mock-button quiet" aria-label="查看公开主页"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="mock-button quiet" aria-label="身份安全"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="15" r="4" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 8-8m-3 3 3 3m-6 0 2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+                <button class="mock-button accent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Edit Profile</button>
+              </div>
+            </div>
+            <div class="profile-record"><div class="chain-row"><div class="chain-label">BAP ID</div><div class="chain-value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div><button class="copy-button" aria-label="复制完整 BAP ID"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+            <p class="profile-bio">Thinking in systems. Writing with intention.<br>Building a more human internet.</p>
+            <div class="profile-record"><div class="chain-row"><div class="chain-label">Inscription Number</div><div class="chain-value"><span class="chain-number">#165</span><span class="chain-state">Stable</span></div><button class="mock-button">View Artifact</button></div></div>
+          </div>
+          <div class="profile-foot"><span>Your keys stay in your wallet.</span><span>Connected</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="shot">
+      <p class="cap"><em>方案 A · 390</em>：头像与姓名一组，BAP ID 先于简介，操作换行</p>
+        <div class="mock-mobile" aria-label="方案 A 手机示意">
+          <div class="mock-topbar"><div class="mock-brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17 12 4l8 13H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>ownword</div><div class="mock-nav"><span>My Identity</span><span class="mock-theme">◐</span></div></div>
+          <div class="mock-main">
+            <h1 class="mock-title">My Identity</h1>
+            <div class="profile-card profile-card-stack">
+              <div class="profile-card-head">
+                <a class="mock-avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a>
+                <div class="profile-copy"><div class="profile-name-row"><h2 class="profile-name">Maya Chen</h2><span class="profile-type">Person</span><span class="profile-status">Published</span></div></div>
+                <div class="profile-actions"><button class="mock-button quiet" aria-label="查看公开主页">↗</button><button class="mock-button quiet" aria-label="身份安全">⌁</button><button class="mock-button accent">Edit Profile</button></div>
+              </div>
+              <div class="profile-record"><div class="chain-row"><div class="chain-label">BAP ID</div><div class="chain-value"><code>2FfJxP9r…xw8bVpD</code></div><button class="copy-button" aria-label="复制完整 BAP ID">⧉</button></div></div>
+              <p class="profile-bio">Thinking in systems. Writing with intention. Building a more human internet.</p>
+              <div class="profile-record"><div class="chain-row"><div class="chain-label">Inscription Number</div><div class="chain-value"><span class="chain-number">#165</span><span class="chain-state">Stable</span></div><button class="mock-button">View Artifact</button></div></div>
+            </div>
+            <div class="profile-foot"><span>Your keys stay in your wallet.</span></div>
+          </div>
+        </div>
+      </div>
+    <ul class="notes">
+      <li><b>个人图像区域：</b>头像扩大到桌面 72px、手机 56px；姓名 24px / 手机 20px；BAP ID 先于简介，长简介不会把主标识推出首屏。</li>
+      <li><b>操作：</b>Edit Profile 成为唯一强调按钮；公开主页与安全保持 44px 图标按钮。头像仍点击进入公开主页。</li>
+      <li><b>记录区：</b>BAP ID 与铭文编号成为两条统一的 ChainRecord 行；标签、数值、状态、复制和操作位置固定，复制反馈预留高度。</li>
+    </ul>
+  </section>
+
+  <section class="option-b">
+    <div class="section-head"><h2>3. 方案 B · Identity Sheet</h2><span>更开放 / 更编辑感 / 记录分块</span></div>
+    <div class="mock-stage">
+      <div class="mock-window" aria-label="方案 B 桌面示意">
+        <div class="mock-topbar"><div class="mock-brand">ownword</div><div class="mock-nav"><span>My Identity</span><span class="mock-theme">◐</span></div></div>
+        <div class="mock-main">
+          <h1 class="mock-title">My Identity</h1>
+          <div class="profile-card">
+            <a class="mock-avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a>
+            <div class="profile-copy"><div class="profile-name-row"><h2 class="profile-name">Maya Chen</h2><span class="profile-type">Person</span><span class="profile-status">Published</span></div><p class="profile-bio">Thinking in systems. Writing with intention. Building a more human internet.</p></div>
+            <div class="profile-actions"><button class="mock-button quiet" aria-label="查看公开主页">↗</button><button class="mock-button quiet" aria-label="身份安全">⌁</button><button class="mock-button accent">Edit Profile</button></div>
+          </div>
+          <div class="chain-card">
+            <div class="chain-card-head"><strong>Identity record</strong><span>On-chain identity</span></div>
+            <div class="chain-row"><div class="chain-label">BAP ID</div><div class="chain-value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div><button class="copy-button" aria-label="复制完整 BAP ID">⧉</button></div>
+            <div class="chain-row"><div class="chain-label">Inscription Number</div><div class="chain-value"><span class="chain-number">#165</span><span class="chain-state">Stable</span></div><button class="mock-button">View Artifact</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>特点：</b>88px 头像与无卡片背景，页面更轻、更编辑感；记录区仍使用同一 ChainRecord。</li>
+      <li><b>取舍：</b>视觉更开放，但身份块与页面标题的边界较弱；长简介和操作换行时不如方案 A 稳定。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 统一链上信息组件 · ChainRecord</h2><span>一套标签 / 数值 / 状态 / 复制 / 详情规则</span></div>
+    <div class="component-demo">
+      <div class="demo-panel">
+        <h3>Record 变体 · 详情页与身份记录区</h3>
+        <div class="demo-body">
+          <div class="demo-row"><div class="chain-label">BAP ID</div><div class="chain-value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div><button class="copy-button" aria-label="复制完整 BAP ID">⧉</button></div>
+          <div class="demo-row"><div class="chain-label">Transaction ID</div><div class="chain-value"><code>edaa33f3…5ca627f</code></div><button class="copy-button" aria-label="复制完整 Transaction ID">⧉</button></div>
+          <div class="demo-row"><div class="chain-label">Inscription Number</div><div class="chain-value"><span class="chain-number">#165</span><span class="chain-state">Stable</span></div><button class="mock-button">View Artifact</button></div>
+          <div class="demo-row"><div class="chain-label">Signature</div><div class="chain-value"><span class="chain-state">Valid</span></div><span class="profile-type">identityKey</span></div>
+          <div class="demo-row"><div class="chain-label">Confirmations</div><div class="chain-value"><span>6</span><span class="chain-state">Confirmed</span></div><span class="profile-type">Bitcoin</span></div>
+          <div class="demo-row"><div class="chain-label">Last observed</div><div class="chain-value"><span>Dec 22, 2026, 14:30</span></div><span class="profile-type">Public index</span></div>
+        </div>
+      </div>
+      <div class="demo-panel">
+        <h3>Compact 与 Disclosure 变体</h3>
+        <div class="demo-body">
+          <div class="demo-compact">
+            <div class="demo-row"><div class="chain-label">BAP ID</div><div class="chain-value"><code>2FfJxP9r…xw8bVpD</code></div><button class="copy-button" aria-label="复制完整 BAP ID">⧉</button></div>
+            <div class="demo-row"><div class="chain-label">TxID</div><div class="chain-value"><code>edaa33f3…5ca627f</code></div><button class="copy-button" aria-label="复制完整 TxID">⧉</button></div>
+          </div>
+          <details class="demo-disclosure"><summary>Signature &amp; chain record</summary><div class="demo-body">
+            <div class="demo-row"><div class="chain-label">Signature</div><div class="chain-value"><span class="chain-state">Valid</span></div></div>
+            <div class="demo-row"><div class="chain-label">Confirmation</div><div class="chain-value"><span class="chain-state pending">Pending</span></div></div>
+            <div class="demo-row"><div class="chain-label">Transaction ID</div><div class="chain-value"><code>edaa33f3…5ca627f</code></div><button class="copy-button" aria-label="复制完整 TxID">⧉</button></div>
+          </div></details>
+        </div>
+      </div>
+    </div>
+    <table>
+      <tr><th>规则</th><th>统一方式</th></tr>
+      <tr><td>标签</td><td>左侧固定 132–150px 标签列；移动端标签置于数值上方。BAP ID、TxID、Inscription Number 等使用同一字级与颜色。</td></tr>
+      <tr><td>数值</td><td>协议标识使用等宽字体；可缩略，但 Copy 始终返回完整原值；复制失败时展开完整值。</td></tr>
+      <tr><td>状态</td><td>统一使用 S2 StatusLight 或状态点＋文字；Valid / Pending / Failed / Unknown 不只靠颜色区分。</td></tr>
+      <tr><td>状态事实</td><td>Valid 只能来自实际验证结果，不能由“有交易”推断；Submitted / Accepted / Confirmed 分开表达；确认数读取对应记录，Observed at 不使用 createdAt 代替。</td></tr>
+      <tr><td>操作</td><td>复制、查看详情、查看 Artifact 等操作固定在行尾；图标按钮 44px。</td></tr>
+      <tr><td>详情</td><td>Proof、Transaction、Signature 使用同一 Disclosure 容器；技术细节后置，不重新堆到页面首屏。</td></tr>
+      <tr><td>组件边界</td><td>对外统一为 ChainRecord / ChainRecordGroup；现有 Identifier 退为内部复制原语，业务页面不再各自编写链上信息样式。</td></tr>
+    </table>
+    <p class="note">迁移范围：Identity 详情与公开主页 Details → Content / Media Proof → Artifact 详情、归属与操作记录。本地文件大小、库标题、备注不属于链上信息，不纳入该组件。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 方向对比</h2><span>推荐 A</span></div>
+    <table>
+      <tr><th>维度</th><th>方案 A · Profile Card</th><th>方案 B · Identity Sheet</th></tr>
+      <tr><td>个人图像主体</td><td>72px 头像＋24px 姓名，主体明确</td><td>88px 头像，更编辑感</td></tr>
+      <tr><td>操作层级</td><td>Edit Profile 唯一强调，图标操作收拢</td><td>同 A</td></tr>
+      <tr><td>记录区</td><td>独立卡片，两条 ChainRecord，边界清楚</td><td>开放式记录区，更轻</td></tr>
+      <tr><td>长简介 / 长姓名</td><td>卡片内稳定换行，操作不被挤压</td><td>需要更多响应式兜底</td></tr>
+      <tr><td>与公开主页一致性</td><td>同一 ProfileCard，仅动作不同</td><td>同一开放结构，仅动作不同</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 验收项</h2><span>B1–B7</span></div>
+    <div class="accept">
+      <div class="accept-row"><strong>B1</strong><span>My Identity 使用新的个人图像信息区：桌面 72px / 手机 56px 头像，姓名与简介形成一组；Edit Profile 为唯一强调按钮。</span></div>
+      <div class="accept-row"><strong>B2</strong><span>头像继续点击进入公开主页；公开主页与 My Identity 共用同一信息区结构，关系操作与本人操作各自适配。</span></div>
+      <div class="accept-row"><strong>B3</strong><span>BAP ID 与铭文编号使用统一 ChainRecord；标签、数值、状态、复制和行尾操作位置一致。</span></div>
+      <div class="accept-row"><strong>B4</strong><span>Content / Media Proof 与 Artifact 链上记录迁移到同一组件；Record、Compact、Disclosure 三种变体风格一致；修正签名状态硬编码与媒体确认数映射。</span></div>
+      <div class="accept-row"><strong>B5</strong><span>所有协议值使用同一种缩略规则，Copy 返回完整原值；复制失败展开完整值；标签统一走 i18n；状态有文字或图标，不只靠颜色。</span></div>
+      <div class="accept-row"><strong>B6</strong><span>1440 / 390 / 320 无横向溢出；长姓名、长 BAP ID、长简介与无 Artifact 状态可用；键盘焦点可见。</span></div>
+      <div class="accept-row"><strong>B7</strong><span>build/check 通过；受影响页面 axe 0 violations；浅深色与中文复核；交付改前/改后对照页。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>7. 审阅入口</h2><span>等待选择方向</span></div>
+    <div class="entry">
+      <a href="http://127.0.0.1:4311/chain-record-design-proposal-20261223-100245.html">ChainRecord 证据护照方案</a>
+      <a href="http://127.0.0.1:4311/">当前原型</a>
+      <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD">当前公开身份页</a>
+      <a href="http://127.0.0.1:4311/#/content">当前内容工作区</a>
+    </div>
+    <p class="note">回复“方案 A”或“方案 B”即可；如需调整头像尺寸、卡片背景或链上信息默认展开程度，也请一并说明。当前状态：方案待确认，业务原型未修改。</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* 链上信息：开放证据行。无外框、圆角与底色，靠 1px 行线与间距分组；颜色只用绑定 S2 Token 的收敛语义色。 */
+.chain-record,
+.chain-record *,
+.chain-record *::before,
+.chain-record *::after { box-sizing: border-box; }
+
+.chain-record {
+  min-width: 0;
+  color: var(--s2d-text);
+  font-family: var(--s2d-font-family);
+  font-size: var(--s2-font-size-100);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 页面级 [data-proof-state] 颜色规则不应把整组链上信息染色；语义色只出现在状态标记上。 */
+.chain-record[data-proof-state] { color: var(--s2d-text); }
+
+.chain-record :is(h2, h3, p) { margin: 0; }
+.chain-record :is(h2, h3) { font-size: var(--s2-font-size-100); font-weight: 600; line-height: 1.4; }
+.chain-record svg { display: block; width: 16px; height: 16px; flex: none; }
+
+/* 标题行：记录名 + 上下文 + 右侧状态 */
+.chain-record-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2-spacing-300);
+  min-width: 0;
+  padding-bottom: var(--s2-spacing-100);
+}
+.chain-record-kind { display: grid; gap: var(--s2-spacing-50); min-width: 0; }
+.chain-record-kind p { color: var(--s2d-text-muted); font-size: var(--s2-font-size-75); line-height: 1.5; }
+
+/* 状态：图标 + 文字双编码，不画胶囊边框；语义色与 muted 混色，保持低调 */
+.chain-record-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2-spacing-100);
+  color: var(--s2d-text-muted);
+  font-size: var(--s2-font-size-75);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.chain-record-status svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.chain-record-status[data-state="valid"] { color: var(--s2d-text-muted); }
+.chain-record-status[data-state="stable"] { color: color-mix(in srgb, var(--s2d-accent) 55%, var(--s2d-text-muted)); }
+.chain-record-status[data-state="accepted"] { color: color-mix(in srgb, var(--s2d-notice) 60%, var(--s2d-text-muted)); }
+.chain-record-status[data-state="failed"] { color: color-mix(in srgb, var(--s2d-negative) 78%, var(--s2d-text-muted)); }
+.chain-record-status[data-state="pending"],
+.chain-record-status[data-state="unknown"] { color: var(--s2d-text-muted); }
+
+/* 行：标签左列固定，值占满，行尾动作列 */
+.chain-record-rows { margin: 0; border-top: 1px solid var(--s2d-border); }
+.chain-record-row {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr) auto;
+  gap: var(--s2-spacing-300);
+  align-items: start;
+  padding: var(--s2-spacing-200) 0;
+  border-bottom: 1px solid var(--s2d-border);
+}
+.chain-record-row dt { padding-top: 2px; color: var(--s2d-text-muted); font-size: var(--s2-font-size-75); line-height: 1.5; }
+.chain-record-row dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2-spacing-100);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--s2-font-size-100);
+  line-height: 1.5;
+}
+.chain-record-row dd code { font-family: var(--s2d-font-mono); font-size: var(--s2-font-size-75); }
+.chain-record-row-action { display: flex; justify-content: flex-end; min-width: 0; }
+
+.chain-record-primary-value {
+  min-width: 0;
+  font-family: var(--s2d-font-mono);
+  font-size: var(--s2-font-size-200);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.chain-record-primary-value[data-kind="number"] {
+  font-family: var(--s2d-font-family);
+  font-size: var(--s2-font-size-400);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.chain-record-evidence-value { min-width: 0; overflow-wrap: anywhere; }
+.chain-record-evidence-muted { color: var(--s2d-text-muted); font-size: var(--s2-font-size-75); }
+
+/* 复制：44×44 图标按钮 + 固定 20px 反馈区，不引起行高跳动 */
+.chain-record-copy { display: grid; justify-items: end; gap: var(--s2-spacing-75); }
+.chain-record-copy-action {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--s2d-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--s2d-radius);
+  cursor: pointer;
+}
+.chain-record-copy-action:hover { background: var(--s2-gray-75); color: var(--s2d-text); }
+.chain-record-copy-action:focus-visible,
+.chain-record-actions :is(button, a):focus-visible,
+.chain-record :is(summary):focus-visible {
+  outline: 2px solid var(--s2d-focus);
+  outline-offset: 2px;
+}
+.chain-record-copy-action svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; }
+.chain-record-copy-feedback {
+  width: 72px;
+  min-height: 20px;
+  margin: 0;
+  color: var(--s2d-text-muted);
+  font-size: var(--s2-font-size-75);
+  line-height: 20px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.chain-record-copy-feedback[data-state="copyFailed"] { width: auto; max-width: 220px; text-align: left; }
+
+/* 说明、操作与 Proof */
+.chain-record-note { padding: var(--s2-spacing-200) 0; color: var(--s2d-text-muted); font-size: var(--s2-font-size-75); line-height: 1.6; }
+.chain-record-actions { display: flex; align-items: center; gap: var(--s2-spacing-100); flex-wrap: wrap; padding-bottom: var(--s2-spacing-200); }
+.chain-record-actions :is(button, a) { min-height: 44px; }
+
+.chain-record-proof { border-bottom: 1px solid var(--s2d-border); }
+.chain-record-proof > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2-spacing-200);
+  min-height: 48px;
+  color: var(--s2d-text);
+  font-size: var(--s2-font-size-100);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.chain-record :is(summary)::-webkit-details-marker { display: none; }
+.chain-record :is(summary)::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .18s ease;
+}
+.chain-record details[open] > summary::after { transform: rotate(45deg); }
+.chain-record-proof-body { display: grid; gap: var(--s2-spacing-200); padding-bottom: var(--s2-spacing-200); }
+.chain-record-proof-body > * { min-width: 0; }
+.chain-record-proof-body code { font-family: var(--s2d-font-mono); font-size: var(--s2-font-size-75); overflow-wrap: anywhere; }
+
+/* Disclosure：整组可折叠，摘要行就是标题行 */
+.chain-record-variant-disclosure { min-width: 0; }
+.chain-record-disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2-spacing-200);
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+.chain-record-disclosure-summary .chain-record-header { flex: 1 1 auto; min-width: 0; padding-bottom: 0; }
+.chain-record-disclosure-body { padding-top: var(--s2-spacing-100); }
+
+/* Compact：无标题行时直接是行组 */
+.chain-record-variant-compact { min-width: 0; }
+
+.chain-record-group { display: grid; gap: var(--s2-spacing-300); min-width: 0; }
+.chain-record-group-header { display: grid; gap: var(--s2-spacing-50); }
+.chain-record-group-header h2 { margin: 0; font: 600 var(--s2-font-size-300)/1.4 var(--s2d-font-family); }
+.chain-record-group-header p { margin: 0; color: var(--s2d-text-muted); font-size: var(--s2-font-size-75); }
+.chain-record-group-items { display: grid; gap: var(--s2-spacing-500); min-width: 0; }
+
+/* 窄屏：标签移到值上方，标题行纵向堆叠 */
+@media (max-width: 600px) {
+  .chain-record-header { flex-direction: column; align-items: flex-start; gap: var(--s2-spacing-75); }
+  .chain-record-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2-spacing-75) var(--s2-spacing-200); }
+  .chain-record-row dt { grid-column: 1 / -1; padding-top: 0; }
+  .chain-record-primary-value { font-size: var(--s2-font-size-100); }
+  .chain-record-primary-value[data-kind="number"] { font-size: var(--s2-font-size-300); }
+  .chain-record-copy-feedback[data-state="copyFailed"] { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chain-record :is(summary)::after { transition: none; }
+}

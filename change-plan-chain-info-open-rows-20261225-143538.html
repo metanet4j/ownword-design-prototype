@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R36 链上信息开放行 · 修改方案（实施前预览）</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+  .s2{--ink:var(--s2d-text);--muted:var(--s2d-text-muted);--line:var(--s2d-border);--line-strong:var(--s2d-border-strong);--surface:var(--s2d-layer);--accent:var(--s2d-accent);--positive:var(--s2d-positive);--negative:var(--s2d-negative);--notice:var(--s2d-notice)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--ink);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page h3{margin:0;font-size:15px;line-height:1.5;font-weight:600}
+  .page p{margin:0}
+  .kicker{margin:0;color:var(--muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+  .lead{max-width:88ch;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.8}
+  .lead b{color:var(--ink)}
+  .decision{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);line-height:1.75}
+  .decision b{color:var(--accent)}
+  section{margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .section-head span{color:var(--muted);font-size:13px}
+  .prose{max-width:88ch}
+  .prose p{margin:0 0 10px}
+  .prose ul{margin:0 0 10px;padding-left:20px}
+  .prose li{margin:0 0 6px}
+  .prose code,.cell code,.spec code,.step code{font-family:var(--s2d-font-mono);font-size:12px}
+  .table-wrap{max-width:100%;overflow-x:auto}
+  table.spec{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  table.spec th,table.spec td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.spec th{color:var(--muted);font-size:12px;font-weight:600}
+  table.spec td:first-child{white-space:nowrap;color:var(--muted)}
+  table.spec td code{font-family:var(--s2d-font-mono);font-size:12px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+  .cell{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+  .cell strong{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+  .cell p{color:var(--muted);font-size:13px;line-height:1.7}
+  .steps{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none;counter-reset:step}
+  .steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+  .steps li::before{counter-increment:step;content:counter(step);font-family:var(--s2d-font-mono);color:var(--accent);font-weight:600}
+  .steps b{color:var(--ink)}
+  .checklist{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}
+  .checklist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+  .checklist b{font-family:var(--s2d-font-mono);color:var(--accent)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .meta{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.8}
+  .meta code{font-family:var(--s2d-font-mono)}
+  .note{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7}
+  .note b{color:var(--accent)}
+  @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+  @media (max-width:600px){.page{padding:24px 16px 64px}.page h1{font-size:27px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body class="s2">
+<main class="page">
+  <p class="kicker">R36 · 修改方案 · 2026-12-25</p>
+  <h1>链上信息开放行 · 修改方案（实施前预览）</h1>
+  <p class="lead">本页说明<b>将要改哪些文件、每个实例改成什么样、怎么验证与回滚</b>。设计依据见方案页 <a href="design-proposal-chain-info-open-rows-20261225-142511.html">链上信息改成开放行</a>。<b>原型源码尚未改动</b>，本页确认后开工。</p>
+  <div class="decision"><b>已确认（2026-12-25）：</b>Q1 全部实例并清理 Artifact 去卡片覆盖；Q2 状态去掉胶囊边框，只留图标 + 文字；Q3 主事实值统一显示完整原值。<b>待确认：</b>胡先生预览本页后即可实施。</div>
+
+  <section id="files">
+    <div class="section-head"><h2>1. 文件级修改清单</h2><span>5 个文件改动，其余不动</span></div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>文件</th><th>改动</th><th>关键点</th></tr></thead>
+      <tbody>
+        <tr><td>chain-record.jsx</td><td>三个变体统一为开放行结构</td><td>删除 <code>ChainRecordMark</code> 图标块；标题行 = 记录名 + 上下文 + 状态；证据改为 <code>dl</code> 定义行；主值不再支持 <code>displayValue</code> 缩略；复制按钮改 44×44 图标按钮，保留 <code>aria-label</code></td></tr>
+        <tr><td>chain-record.css</td><td>整文件重写为开放行</td><td>删除边框、圆角、底色、页眉页脚与证据网格边框；行线 1px <code>--s2d-border</code>；行三列 <code>176px / 1fr / auto</code>；≤600px 标签堆叠</td></tr>
+        <tr><td>artifact.css</td><td>删除 Artifact Proof 的去卡片覆盖</td><td>移除 <code>.artifact-proof-body &gt; .chain-record*</code> 等 20 条规则（约 343–368 行），Artifact Proof 改用组件默认</td></tr>
+        <tr><td>app.css</td><td>身份摘要覆盖与新结构对齐</td><td>保留 My Identity 的 150px 标签列与操作区布局，删除与新组件冲突的规则</td></tr>
+        <tr><td>components.jsx</td><td>移除窄屏 BAP ID 缩略</td><td>删除 <code>displayValue: narrow ? shortIdentifier(bapId)</code>；保留编号的 <code>#</code> 前缀</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>不改：</b>homepage.jsx、content-reader.jsx、content-publication.jsx、media-library.jsx、artifact-detail.jsx、artifact-operations.jsx、artifact-transfer.jsx、artifact-components.jsx 的调用与 props；copy.js 文案；模型、协议字段与状态语义；<code>build-prototype.mjs</code>（只按文件名引用）。</div>
+  </section>
+
+  <section id="structure">
+    <div class="section-head"><h2>2. 组件结构：改前 → 改后</h2><span>保留现有契约</span></div>
+    <div class="grid-2">
+      <div class="cell"><strong>改前（卡片）</strong><p><code>article.chain-record</code> 带 border / radius / background；<code>header</code>（图标块 + 标题 + 状态胶囊）；<code>body</code>（主值 + 带边框证据网格）；<code>footer</code>（说明 + 操作，另有底色）；<code>details</code> 技术 Proof。</p></div>
+      <div class="cell"><strong>改后（开放行）</strong><p><code>div.chain-record</code> 无框无底色；标题行（<code>h3</code> + 上下文 + 状态）；<code>dl.chain-record-rows</code> 每行 <code>dt</code> 标签 / <code>dd</code> 值 / 行尾动作；说明行；<code>details.chain-record-proof</code>。</p></div>
+    </div>
+    <div class="prose" style="margin-top:14px">
+      <p><b>三个变体只差在是否可折叠：</b><code>record</code> 整组展开；<code>disclosure</code> 整组可折叠，摘要行就是标题行；<code>compact</code> 无标题行，直接是行组（My Identity、Artifact 历史与转移结果）。</p>
+      <p><b>必须保留的契约：</b>类名 <code>.chain-record</code> 与 <code>.chain-record-status[data-state]</code>（<code>check-page-review.mjs</code> 依赖）；<code>data-action</code> / <code>data-copy-target</code> / <code>data-copy-feedback</code> 属性；<code>aria-label</code> 与 <code>role="status"</code> 复制反馈；44px 触控；原生 <code>details</code> 键盘可达；六种状态语义与文案不变。</p>
+    </div>
+  </section>
+
+  <section id="instances">
+    <div class="section-head"><h2>3. 逐实例改后形态与验证点</h2><span>与方案页范围一致</span></div>
+    <div class="table-wrap"><table class="spec">
+      <thead><tr><th>实例</th><th>改后形态</th><th>验证点</th></tr></thead>
+      <tbody>
+        <tr><td>公开主页 · Identity details 弹窗</td><td>弹窗内直接是开放行，无内层卡片</td><td>1440 与 390 下标题、状态、标签、值不逐字换行；证据行完整可见</td></tr>
+        <tr><td>内容阅读页 · 签名与链上记录</td><td>可折叠开放行组，展开后为行</td><td>折叠/展开键盘可达；TxID 完整显示并可复制</td></tr>
+        <tr><td>内容发布结果 · 发布记录</td><td>同上</td><td>状态与说明行不跳动</td></tr>
+        <tr><td>媒体库 · 已发布媒体 Proof</td><td>同上</td><td>需先发布媒体取证；样例为空时标注未验证</td></tr>
+        <tr><td>媒体发布结果 · 发布记录</td><td>同上</td><td>同上</td></tr>
+        <tr><td>Artifact 操作详情</td><td>同上</td><td>操作 ID 与状态行完整</td></tr>
+        <tr><td>Artifact 转移结果（新 owner / outpoint）</td><td>两组开放行，组间距 32px</td><td>两组不合并、不出现卡片</td></tr>
+        <tr><td>Artifact 历史 · 关联身份</td><td>行内开放行</td><td>与历史条目基线对齐</td></tr>
+        <tr><td>Artifact 详情 · Proof 标签</td><td>组件默认开放行，删除覆盖后外观保持</td><td>与 R35 截图一致，无回归</td></tr>
+        <tr><td>My Identity / Identity security</td><td>保持现有开放行；BAP ID 改为完整原值</td><td>窄屏不再缩略；复制仍返回完整原值</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="steps">
+    <div class="section-head"><h2>4. 实施顺序</h2><span>每步可单独验证</span></div>
+    <ol class="steps">
+      <li><span><b>改组件：</b>重写 <code>chain-record.jsx</code> 与 <code>chain-record.css</code>，保留类名、属性与无障碍契约。</span></li>
+      <li><span><b>清理覆盖：</b>删除 <code>artifact.css</code> 的去卡片规则，对齐 <code>app.css</code> 的身份摘要覆盖。</span></li>
+      <li><span><b>收口缩略：</b>移除 <code>components.jsx</code> 的窄屏 BAP ID 缩略。</span></li>
+      <li><span><b>构建与检查：</b><code>npm run build</code> 与 <code>npm run check</code>；必要时同步 <code>check-page-review.mjs</code> 之外的选择器断言。</span></li>
+      <li><span><b>实机验证：</b>按第 5 节逐页取证，保存改后截图。</span></li>
+      <li><span><b>版本与对照页：</b>递增到 <code>v1.0.0-r15</code>，提交原型，交付 <code>visual-review-*.html</code> 对照页。</span></li>
+    </ol>
+  </section>
+
+  <section id="verify">
+    <div class="section-head"><h2>5. 验证与门禁</h2><span>对应方案页 A1–A10</span></div>
+    <ul class="checklist">
+      <li><b>A1</b><span>所有实例无外框、圆角、底色；弹窗内无盒中盒。</span></li>
+      <li><b>A2</b><span>1440 / 900 / 768 / 390 / 320 无横向溢出，标题与标签不逐字换行。</span></li>
+      <li><b>A3</b><span>主事实值完整显示并可复制，复制返回完整原值。</span></li>
+      <li><b>A4</b><span>六种状态图标 + 文字双编码，语义与文案不变。</span></li>
+      <li><b>A5</b><span>证据项为标签/值开放行；≤600px 堆叠。</span></li>
+      <li><b>A6</b><span>技术 Proof 为原生 details，键盘可开合，展开后同为开放行。</span></li>
+      <li><b>A7</b><span>复制成功与失败都有反馈，且不引起行高跳动。</span></li>
+      <li><b>A8</b><span>深浅主题、en / zh 下 Token 表现一致，对比度满足 WCAG AA。</span></li>
+      <li><b>A9</b><span><code>artifact.css</code> 去卡片覆盖已删除，Artifact Proof 无回归。</span></li>
+      <li><b>A10</b><span>产品事实、状态语义、信息架构与协议字段不变。</span></li>
+    </ul>
+    <div class="note"><b>门禁：</b><code>npm run build</code> + <code>npm run check</code>；浏览器实机走通复制、复制失败、折叠展开与键盘焦点；受影响页面 axe 无 violations。改后截图与改前同条件（1440×900 与 390×844，en / zh，light / dark）。</div>
+  </section>
+
+  <section id="release">
+    <div class="section-head"><h2>6. 版本、提交与回滚</h2><span>单提交，可整体回退</span></div>
+    <div class="prose">
+      <ul>
+        <li>版本：<code>v1.0.0-r14</code> → <code>v1.0.0-r15</code>，更新 <code>version.json</code>，构建清单随 <code>npm run build</code> 更新。</li>
+        <li>提交：原型仓库单提交，消息带 <code>(PRD v1.0.0_20261211-101700)</code>；任务状态记录提交到根仓库。</li>
+        <li>回滚：<code>git revert &lt;提交&gt;</code> 即可整体恢复卡片形态；<code>artifact.css</code> 覆盖与 <code>app.css</code> 覆盖同属该提交。</li>
+      </ul>
+    </div>
+    <div class="note"><b>风险：</b>My Identity 与公开身份页依赖 <code>app.css</code> 的身份摘要覆盖，改组件后需同步对齐，否则可能出现标签列错位；媒体库 Proof 需要先发布媒体才能取证，未取证项在对照页标注「未验证」。</div>
+  </section>
+
+  <section id="preview">
+    <div class="section-head"><h2>7. 预览入口（改前现状）</h2><span>先看现状，再看改后</span></div>
+    <div class="entry">
+      <a href="design-proposal-chain-info-open-rows-20261225-142511.html">方案页（改后示意）</a>
+      <a href="http://127.0.0.1:4311/#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" target="_blank" rel="noopener">公开主页（点 Details 看弹窗）</a>
+      <a href="http://127.0.0.1:4311/#/content/c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3" target="_blank" rel="noopener">内容阅读页（展开签名与链上记录）</a>
+      <a href="http://127.0.0.1:4311/#/artifact/00000000000000000000000000000000000000000000000000000000000000a5_0" target="_blank" rel="noopener">Artifact 详情 · Proof 标签</a>
+      <a href="http://127.0.0.1:4311/#/media" target="_blank" rel="noopener">媒体库（样例为空）</a>
+      <a href="http://127.0.0.1:4311/" target="_blank" rel="noopener">原型首页</a>
+    </div>
+    <p class="meta">基线：原型 <code>v1.0.0-r14</code> · HEAD <code>2cab510</code> · 分支 <code>codex/prototype-v0.1.0</code> · 绑定 Spectrum S2 <code>1.6.0</code>。改前截图在 <code>evidence/chain-layout-20261225/</code>。本页为实施前预览，原型源码未改动。</p>
+  </section>
+</main>
+</body>
+</html>

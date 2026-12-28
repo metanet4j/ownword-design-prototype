@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Identity · 无卡片重设计方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<style>
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .page{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .page h1{margin:6px 0 10px;font-size:30px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+  .page h2{margin:0;font-size:19px;line-height:1.4;font-weight:600}
+  .page h3{margin:0;font-size:15px;font-weight:600}
+  .kicker{margin:0;color:var(--s2d-text-muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .lead{max-width:90ch;margin:10px 0 0;color:var(--s2d-text-muted);line-height:1.8}
+  .decision{margin-top:18px;padding:12px 16px;border:1px solid var(--s2d-border);border-radius:10px;background:var(--s2d-layer);line-height:1.75}
+  .decision b{color:var(--s2d-accent)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--s2d-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{color:var(--s2d-text-muted);font-size:13px}
+  .shot{border:1px solid var(--s2d-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{margin:0;padding:10px 14px;border-bottom:1px solid var(--s2d-border);color:var(--s2d-text-muted);font-size:12px;font-weight:600}
+  .shot img{display:block;width:100%;height:auto}
+  .stage{margin-top:16px;padding:28px;border:1px solid var(--s2d-border);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .mock{width:960px;max-width:100%;margin:auto;padding:36px 48px 56px;background:var(--s2d-background);border:1px solid var(--s2d-border);border-radius:12px;box-shadow:0 14px 36px rgb(0 0 0 / 5%)}
+  .mock-title{margin:0 0 30px;font-size:26px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+  .open-intro{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:start}
+  .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--s2-gray-200);color:var(--s2-gray-800);font-size:24px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px var(--s2d-border)}
+  .intro-copy{display:grid;gap:8px;min-width:0}
+  .name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+  .name{margin:0;font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+  .type,.status{font-size:13px;color:var(--s2d-text-muted)}
+  .status{display:inline-flex;align-items:center;gap:6px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s2-positive-color-900)}
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;background:var(--s2d-background);color:var(--s2d-text);font:500 14px/1 var(--s2d-font-family);text-decoration:none;cursor:pointer}
+  .btn.accent{background:var(--s2-accent-color-900);border-color:var(--s2-accent-color-900);color:#fff}
+  .btn.icon{width:44px;padding:0;background:transparent}
+  .record-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:76px;padding:18px 0;border-bottom:1px solid var(--s2d-border)}
+  .record-row.first{margin-top:28px;border-top:1px solid var(--s2d-border)}
+  .record-label{color:var(--s2d-text-muted);font-size:13px}
+  .record-value{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;min-width:0}
+  .record-value code{font-family:var(--s2d-font-mono);font-size:15px;overflow-wrap:anywhere}
+  .number{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid currentColor;border-radius:999px;color:var(--s2-positive-color-900);font-size:12px;font-weight:600}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .copy{width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--s2d-text-muted)}
+  .bio{max-width:62ch;margin:22px 0 0;font-size:15px;line-height:1.7;white-space:pre-line;color:var(--s2d-text)}
+  .foot{display:flex;justify-content:space-between;gap:16px;margin-top:26px;color:var(--s2d-text-muted);font-size:12px}
+  .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px}
+  .split-left{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;align-content:start}
+  .split-left .avatar{width:88px;height:88px;font-size:28px}
+  .split-left .name{font-size:28px}
+  .split-left .bio{grid-column:1/-1;margin-top:4px}
+  .split-left .actions{grid-column:1/-1;justify-content:flex-start;margin-top:8px}
+  .split-right{padding-left:40px;border-left:1px solid var(--s2d-border);min-width:0}
+  .split-right h3{margin-bottom:18px;color:var(--s2d-text-muted);font-size:13px;font-weight:500}
+  .split-record{padding:16px 0;border-top:1px solid var(--s2d-border)}
+  .split-record:last-of-type{border-bottom:1px solid var(--s2d-border)}
+  .split-record .record-label{margin-bottom:7px}
+  .split-record .record-value{justify-content:space-between}
+  .split-record code{font-size:13px}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--s2d-text-muted);line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--s2d-border);text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--s2d-text-muted);font-weight:600}
+  td:first-child{color:var(--s2d-text-muted);white-space:nowrap}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--s2d-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .mobile{width:390px;max-width:100%;min-height:720px;margin:auto;padding:24px 18px 40px;background:var(--s2d-background);border:1px solid var(--s2d-border);border-radius:24px;box-shadow:0 14px 36px rgb(0 0 0 / 8%)}
+  .mobile .mock-title{font-size:23px;margin-bottom:22px}
+  .mobile .open-intro{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .mobile .avatar{width:56px;height:56px;font-size:19px}
+  .mobile .name{font-size:21px}
+  .mobile .actions{grid-column:1/-1;justify-content:flex-start;margin-top:6px}
+  .mobile .record-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0}
+  .mobile .record-label{grid-column:1/-1}
+  .mobile .record-value{grid-column:1}
+  .mobile .record-row>.copy,.mobile .record-row>.btn{grid-column:2;grid-row:2}
+  .mobile .bio{margin-top:18px;font-size:14px}
+  .mobile .split{grid-template-columns:1fr;gap:26px}
+  .mobile .split-left{grid-template-columns:56px minmax(0,1fr);gap:14px}
+  .mobile .split-left .avatar{width:56px;height:56px;font-size:19px}
+  .mobile .split-left .name{font-size:21px}
+  .mobile .split-right{padding-left:0;border-left:0;border-top:1px solid var(--s2d-border);padding-top:22px}
+  @media(max-width:900px){.split{grid-template-columns:1fr}.split-right{padding-left:0;border-left:0;border-top:1px solid var(--s2d-border);padding-top:24px}.stage{padding:16px}}
+  @media(max-width:600px){.page{padding:24px 16px 64px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.mock{padding:24px 20px 40px}.open-intro{grid-template-columns:56px minmax(0,1fr)}.avatar{width:56px;height:56px;font-size:19px}.name{font-size:21px}.actions{grid-column:1/-1;justify-content:flex-start}.record-row{grid-template-columns:minmax(0,1fr) auto}.record-label{grid-column:1/-1}.record-value{grid-column:1}.record-row>.copy,.record-row>.btn{grid-column:2;grid-row:2}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="kicker">My Identity · 2026-12-23 · 无卡片方向</p>
+  <h1>去掉卡片感，保留身份层级</h1>
+  <p class="lead">My Identity 不需要被包进一张圆角卡片。新的方向用<b>留白、头像、字级和细分隔线</b>组织信息：先确认“这是谁”，再看 BAP ID，然后读简介和关联 Artifact。公开身份页同步去掉卡片边界，保留关系操作。</p>
+  <div class="decision"><b>待确认：</b>请选择方向 A「开放档案」或方向 B「编辑式双栏」。两者都不使用卡片背景、圆角容器或阴影。</div>
+
+  <section>
+    <div class="section-head"><h2>当前效果</h2><span>卡片边界过强</span></div>
+    <div class="shot"><p class="cap">当前 My Identity：头像、姓名、BAP ID、简介与 Artifact 被包在同一张卡片里</p><img src="evidence/identity-profile-redesign-20261223/after-my-identity-1440.png" alt="当前卡片式 My Identity"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>方向 A · 开放档案（推荐）</h2><span>克制 / 清晰 / 接近纸质档案</span></div>
+    <div class="stage">
+      <div class="mock" aria-label="开放档案桌面示意">
+        <h1 class="mock-title">My Identity</h1>
+        <div class="open-intro">
+          <a class="avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a>
+          <div class="intro-copy"><div class="name-row"><h2 class="name">Maya Chen</h2><span class="type">Person</span><span class="status">Published</span></div></div>
+          <div class="actions"><button class="btn icon" aria-label="查看公开主页">↗</button><button class="btn icon" aria-label="身份安全">⌁</button><button class="btn accent">Edit Profile</button></div>
+        </div>
+        <div class="record-row first"><div class="record-label">BAP ID</div><div class="record-value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code></div><button class="copy" aria-label="复制完整 BAP ID">⧉</button></div>
+        <p class="bio">Thinking in systems. Writing with intention.<br>Building a more human internet.</p>
+        <div class="record-row"><div class="record-label">Inscription Number</div><div class="record-value"><span class="number">#165</span><span class="pill">Stable</span></div><button class="btn">View Artifact</button></div>
+        <div class="foot"><span>Your keys stay in your wallet.</span><span>Connected</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="mobile" aria-label="开放档案手机示意">
+        <h1 class="mock-title">My Identity</h1>
+        <div class="open-intro"><a class="avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a><div class="intro-copy"><div class="name-row"><h2 class="name">Maya Chen</h2><span class="type">Person</span><span class="status">Published</span></div></div><div class="actions"><button class="btn icon" aria-label="查看公开主页">↗</button><button class="btn icon" aria-label="身份安全">⌁</button><button class="btn accent">Edit Profile</button></div></div>
+        <div class="record-row first"><div class="record-label">BAP ID</div><div class="record-value"><code>2FfJxP9r…xw8bVpD</code></div><button class="copy" aria-label="复制完整 BAP ID">⧉</button></div>
+        <p class="bio">Thinking in systems. Writing with intention. Building a more human internet.</p>
+        <div class="record-row"><div class="record-label">Inscription Number</div><div class="record-value"><span class="number">#165</span><span class="pill">Stable</span></div><button class="btn">View Artifact</button></div>
+        <div class="foot"><span>Your keys stay in your wallet.</span></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>无卡片：</b>页面只保留一条内容轴，头像与姓名直接落在页面上，BAP ID 用上下细分隔线强调。</li>
+      <li><b>优先级：</b>姓名 → BAP ID → 简介 → Artifact；长简介不会把 BAP ID 推到首屏之外。</li>
+      <li><b>操作：</b>Edit Profile 仍是唯一强调按钮，公开主页与安全保持图标按钮。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>方向 B · 编辑式双栏</h2><span>更有个性 / 桌面非对称</span></div>
+    <div class="stage">
+      <div class="mock" aria-label="编辑式双栏桌面示意">
+        <h1 class="mock-title">My Identity</h1>
+        <div class="split">
+          <div class="split-left">
+            <a class="avatar" href="#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD" aria-label="打开 Maya Chen 的公开主页">MC</a>
+            <div class="intro-copy"><div class="name-row"><h2 class="name">Maya Chen</h2><span class="type">Person</span><span class="status">Published</span></div></div>
+            <p class="bio">Thinking in systems. Writing with intention.<br>Building a more human internet.</p>
+            <div class="actions"><button class="btn icon" aria-label="查看公开主页">↗</button><button class="btn icon" aria-label="身份安全">⌁</button><button class="btn accent">Edit Profile</button></div>
+          </div>
+          <div class="split-right">
+            <h3>Identity record</h3>
+            <div class="split-record"><div class="record-label">BAP ID</div><div class="record-value"><code>2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD</code><button class="copy" aria-label="复制完整 BAP ID">⧉</button></div></div>
+            <div class="split-record"><div class="record-label">Inscription Number</div><div class="record-value"><span class="number">#165</span><span class="pill">Stable</span><button class="btn">View Artifact</button></div></div>
+          </div>
+        </div>
+        <div class="foot"><span>Your keys stay in your wallet.</span><span>Connected</span></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>记忆点：</b>左侧是“人”，右侧是“稳定身份记录”，中间只用一条竖向细分隔线。</li>
+      <li><b>优点：</b>桌面更有档案感，BAP ID 与姓名处于同一视线。</li>
+      <li><b>取舍：</b>手机端收敛为单栏：姓名 → BAP ID → 简介 → 操作 → Artifact。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>方向对比</h2><span>推荐 A</span></div>
+    <table>
+      <tr><th>维度</th><th>方向 A · 开放档案</th><th>方向 B · 编辑式双栏</th></tr>
+      <tr><td>卡片感</td><td>无</td><td>无</td></tr>
+      <tr><td>桌面识别</td><td>清晰、克制</td><td>更强、更非对称</td></tr>
+      <tr><td>BAP ID 优先级</td><td>姓名之后立即出现</td><td>与姓名并列</td></tr>
+      <tr><td>长简介</td><td>稳定单栏阅读</td><td>左栏阅读，右侧记录不被推走</td></tr>
+      <tr><td>实施成本</td><td>低</td><td>中，需要处理桌面 grid 与手机顺序</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>审阅入口</h2><span>等待选择</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4311/">当前原型</a><a href="http://127.0.0.1:4311/visual-review-identity-profile-chain-20261223-104803.html">上一轮对照页</a></div>
+    <p class="note">回复“方向 A”或“方向 B”即可。确认后我会替换 My Identity 与公开身份页的个人图像信息区，保留 ChainRecord 与现有业务操作。</p>
+  </section>
+</main>
+</body>
+</html>

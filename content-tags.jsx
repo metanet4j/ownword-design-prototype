@@ -20,7 +20,7 @@ function validateTag(value) {
   return '';
 }
 
-function TagsField({value, onChange, h, t, locale, suggestions = []}) {
+function TagsField({value, onChange, h, t, locale, suggestions = [], isDisabled = false}) {
   const tags = React.useMemo(() => normalizeTags(value), [value]);
   const [input, setInput] = React.useState('');
   const [error, setError] = React.useState('');
@@ -74,7 +74,7 @@ function TagsField({value, onChange, h, t, locale, suggestions = []}) {
       <span className="hint">{h('tagPublic')}</span>
     </div>
     <div className="content-tags-editor">
-      <S2.TagGroup aria-labelledby={labelId} items={tags} onRemove={removeTags} renderEmptyState={() => null} UNSAFE_className="content-tags-group">
+      <S2.TagGroup aria-labelledby={labelId} items={tags} onRemove={isDisabled ? undefined : removeTags} renderEmptyState={() => null} UNSAFE_className="content-tags-group">
         {tag => <S2.Tag id={tag} textValue={tag} data-tag={tag}>#{tag}</S2.Tag>}
       </S2.TagGroup>
       <div className="content-tags-input">
@@ -85,7 +85,7 @@ function TagsField({value, onChange, h, t, locale, suggestions = []}) {
           value={input}
           onChange={next => {setInput(next); setError('');}}
           onKeyDown={onInputKeyDown}
-          isDisabled={atLimit}
+          isDisabled={isDisabled || atLimit}
           isInvalid={!!activeError}
           errorMessage={activeError ? h(activeError) : undefined}
           description={h('tagHint')}
@@ -99,14 +99,13 @@ function TagsField({value, onChange, h, t, locale, suggestions = []}) {
         <S2.ActionButton
           aria-label={h('addTag')}
           data-action="add-tag"
-          isDisabled={atLimit || !input.trim()}
+          isDisabled={isDisabled || atLimit || !input.trim()}
           onPress={() => addTags(input)}
           UNSAFE_style={{minWidth:44,minHeight:44,flexShrink:0}}
         ><UiIcon name="Add"/></S2.ActionButton>
       </div>
     </div>
     <div className="content-tags-footer">
-      <span className="hint">{h('tagHint')}</span>
       <span className="content-tags-count" role="status" aria-live="polite" data-tag-count-label>{tags.length} / {MAX_CONTENT_TAGS}</span>
     </div>
     {!!availableSuggestions.length && <div className="content-tags-suggestions" role="group" aria-label={h('tagSuggestions')}>
@@ -115,7 +114,7 @@ function TagsField({value, onChange, h, t, locale, suggestions = []}) {
         key={suggestion}
         size="S"
         isQuiet
-        isDisabled={atLimit}
+        isDisabled={isDisabled || atLimit}
         data-suggestion={suggestion}
         onPress={() => addTags(suggestion, false)}
       >#{suggestion}</S2.ActionButton>)}
