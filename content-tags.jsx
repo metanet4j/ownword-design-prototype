@@ -20,7 +20,7 @@ function validateTag(value) {
   return '';
 }
 
-function TagsField({value, onChange, h, t, locale, suggestions = [], isDisabled = false}) {
+function TagsField({value, onChange, h, t, locale, suggestions = [], isDisabled = false, showHint = true}) {
   const tags = React.useMemo(() => normalizeTags(value), [value]);
   const [input, setInput] = React.useState('');
   const [error, setError] = React.useState('');
@@ -88,7 +88,7 @@ function TagsField({value, onChange, h, t, locale, suggestions = [], isDisabled 
           isDisabled={isDisabled || atLimit}
           isInvalid={!!activeError}
           errorMessage={activeError ? h(activeError) : undefined}
-          description={h('tagHint')}
+          description={showHint ? h('tagHint') : undefined}
           validationBehavior="aria"
           autoCapitalize="off"
           autoCorrect="off"
@@ -172,11 +172,16 @@ function ContentTagResults({tag, records, h, t, locale, onOpen}) {
         const {record, media, kind, key} = entry;
         const title = record.title || OwnwordContentModel.title(record.content) || h(media ? 'media' : 'article');
         const href = record.txid ? '#/content/' + encodeURIComponent(record.txid) : '#/read/' + encodeURIComponent(record.id || '');
+        const date = new Date(record.publishedAt);
+        const dateValid = !Number.isNaN(date.getTime());
+        const summary = media ? '' : OwnwordContentModel.summary(record.content || '');
         return <li key={key} data-tag-result={record.id || record.txid} data-content-type={media ? kind : 'article'}>
+          <p className="homepage-work-meta content-tag-result-meta"><span>{h(media ? kind : 'article')}</span>{dateValid ? <time dateTime={record.publishedAt}>{date.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {year: 'numeric', month: 'short', day: 'numeric'})}</time> : <span>{h('dateUnknown')}</span>}{record.author?.name && <span>{record.author.name}</span>}</p>
           <S2.Link variant="secondary" isStandalone isQuiet href={href} onPress={() => onOpen?.(record)} UNSAFE_className="content-tag-result-link">
             <span className="content-tag-result-title">{title}</span>
           </S2.Link>
-          <p className="hint content-tag-result-meta">{h(media ? kind : 'article')}{record.author?.name ? ' · ' + record.author.name : ''}</p>
+          {summary && <p className="content-tag-result-summary">{summary}</p>}
+          {!!record.tags?.length && <div className="homepage-work-tags content-tag-result-tags"><TagChips tags={record.tags} h={h} t={t} locale={locale} onSelect={tag => {location.hash = '#/tag/' + encodeURIComponent(tag);}}/></div>}
         </li>;
       })}
     </ul> : <p className="content-tag-results-empty" data-tag-empty>{h('tagEmptyResults')}</p>}

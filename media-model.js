@@ -106,6 +106,7 @@
     const item = items.find(saved => saved.id === id);
     if (!item) return fail('mediaConflict');
     if (item.status === 'publishing') return fail('mediaPending');
+    if (item.status === 'published' && patch.tags && JSON.stringify(content?.normalizeTags?.(patch.tags) || []) !== JSON.stringify(content?.normalizeTags?.(item.tags) || [])) return fail('mediaPublicTagsLocked');
     return saveItem(storage, actor, {...item, ...patch, updatedAt: now()});
   }
 
@@ -431,8 +432,10 @@
     const previewUrl = root.URL?.createObjectURL?.(file);
     if (previewUrl) objectUrls.set(snapshot.id, previewUrl);
     const timestamp = now();
+    const publicTitle = typeof snapshot.publicTitle === 'string' ? snapshot.publicTitle.trim() : '';
     const item = {...snapshot, title: snapshot.originalName, note: '', status: 'published', txid: operation.txid,
       publishedAt: operation.acceptedAt || timestamp, updatedAt: timestamp,
+      publicTitle, publicContent: snapshot.publicContent ?? publicTitle, publicTags: content?.normalizeTags?.(snapshot.tags) || [],
       publicAuthor: {...(identity?.resolveIdentity?.(actor)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''})}};
     saveItem(storage, actor, item);
     return {...operation, phase: 'published', item, record: recordFor(item, 'Server upload · prototype'), publishedAt: item.publishedAt};

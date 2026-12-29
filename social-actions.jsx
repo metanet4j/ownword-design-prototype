@@ -12,6 +12,7 @@ const socialWords = {
     socialWallet: 'Wallet approval · prototype',
     socialActor: 'Acting identity',
     socialTarget: 'Target content',
+    socialTargetTxid: 'Content TxID',
     socialAction: 'Action',
     socialActionLike: 'Like',
     socialActionUnlike: 'Unlike',
@@ -41,6 +42,10 @@ const socialWords = {
     socialWaitingWallet: 'Waiting for wallet approval.',
     socialPending: 'A submitted action still needs to be checked. Check its result before trying again.',
     socialSuccess: 'Action recorded.',
+    socialRecordedLike: 'Like recorded.',
+    socialRecordedUnlike: 'Unlike recorded.',
+    socialRecordedReply: 'Reply recorded.',
+    socialRecordedRepost: 'Repost recorded.',
     socialIndexing: 'Accepted; the public stream is still syncing.',
     socialCancelled: 'Authorization cancelled. Nothing was submitted.',
     socialReviewClosed: 'Review closed. Nothing was submitted.',
@@ -107,6 +112,7 @@ const socialWords = {
     socialWallet: '钱包批准 · 原型演练',
     socialActor: '操作 Identity',
     socialTarget: '目标内容',
+    socialTargetTxid: '内容 TxID',
     socialAction: '操作',
     socialActionLike: '点赞',
     socialActionUnlike: '取消点赞',
@@ -136,6 +142,10 @@ const socialWords = {
     socialWaitingWallet: '等待钱包授权。',
     socialPending: '已有提交结果待核实，请先查询原操作，避免重复提交。',
     socialSuccess: '操作已记录。',
+    socialRecordedLike: '点赞已记录。',
+    socialRecordedUnlike: '取消点赞已记录。',
+    socialRecordedReply: '回复已记录。',
+    socialRecordedRepost: '转发已记录。',
     socialIndexing: '已接收，公开动态仍在同步。',
     socialCancelled: '授权已取消，未提交任何内容。',
     socialReviewClosed: '已关闭检查，未提交任何内容。',
@@ -204,6 +214,13 @@ function socialErrorKey(error) {
   const key = error?.message || '';
   return socialWords.en[key] ? key : 'socialUnknown';
 }
+
+function socialSuccessKey(kind) {
+  const key = 'socialRecorded' + String(kind || '').charAt(0).toUpperCase() + String(kind || '').slice(1);
+  return socialWords.en[key] ? key : 'socialSuccess';
+}
+
+const SOCIAL_SUCCESS_MESSAGES = ['socialSuccess', 'socialRecordedLike', 'socialRecordedUnlike', 'socialRecordedReply', 'socialRecordedRepost'];
 
 function socialTargetId(record) {
   return record?.txid || record?.id || '';
@@ -302,7 +319,8 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
   if (!operation) return null;
   const label = key => socialText(locale, h, t, key);
   const review = operation.phase === 'review';
-  const actionKey = 'socialAction-' + operation.kind;
+  const actionKey = 'socialAction' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
+  const impactKey = 'socialImpact' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
   const signKey = 'socialSign' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
   return <Modal
     returnFocus={returnFocus}
@@ -323,11 +341,11 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
       <div className="relationship-party">
         <h3>{label('socialTarget')}</h3>
         {operation.targetName && operation.targetName !== operation.target && <strong>{operation.targetName}</strong>}
-        <Identifier compact id={operation.target} label={label('socialTarget')} copyLabel="copyTx" t={t} failCopy={failCopy} target="social-target"/>
+        <Identifier compact id={operation.target} label={label('socialTargetTxid')} copyLabel="copyTx" t={t} failCopy={failCopy} target="social-target"/>
       </div>
     </div>
     <p><strong>{label('socialAction')}:</strong> {label(actionKey)}</p>
-    <p><strong>{label('socialPublicImpact')}:</strong> {label('socialImpact-' + operation.kind)}</p>
+    <p><strong>{label('socialPublicImpact')}:</strong> {label(impactKey)}</p>
     <p className="hint">{label('socialSignatureImpact')}</p>
     {operation.kind === 'reply' && operation.content && <div className="social-review-reply"><p className="eyebrow">{label('socialReplyPreview')}</p><MarkdownBody source={operation.content} t={t}/></div>}
     <p className="hint">{label('socialPrototypeNote')}</p>
@@ -401,7 +419,7 @@ function RepostStreamCard({ event, target, h, t, locale }) {
   </article>;
 }
 
-function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false, replyOnly = false }) {
+function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false, replyOnly = false, replyLanding = false, replySignal = null, hideReplyCount = false, onReplyRequest }) {
   const label = key => socialText(locale, h, t, key);
   const M = OwnwordSocialModel;
   const target = socialTargetId(record);
@@ -463,15 +481,29 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
   function openReply() {
     setMessage('');
     if (!identity?.bapId) { requestConnection('reply'); return; }
+    if (replyLanding) { onReplyRequest?.(); return; }
     setComposer(true);
   }
+
+  React.useEffect(() => {
+    if (replyLanding || !replySignal || replySignal.target !== target) return;
+    if (!identity?.bapId) { requestConnection('reply'); return; }
+    setMessage('');
+    setComposer(true);
+    const frame = requestAnimationFrame(() => {
+      const anchor = document.getElementById('comments');
+      if (anchor) anchor.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      document.getElementById('social-reply-' + target)?.focus?.({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [replySignal, identity?.bapId]);
 
   React.useEffect(() => {
     if (!waiting || !identity?.bapId) return;
     const intent = waiting;
     setWaiting(null);
     if (intent.target !== targetRef.current) return;
-    if (intent.action === 'reply') setComposer(true);
+    if (intent.action === 'reply') { if (replyLanding) onReplyRequest?.(); else setComposer(true); }
     else start(intent.action, intent.content);
   }, [identity?.bapId]);
 
@@ -485,7 +517,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       if (intent.target !== target) return;
       resumingRef.current = true;
       setWaiting(null);
-      if (intent.action === 'reply') setComposer(true);
+      if (intent.action === 'reply') { if (replyLanding) onReplyRequest?.(); else setComposer(true); }
       else start(intent.action, intent.content);
     } catch { /* A malformed resume intent is discarded. */ }
   }, [identity?.bapId, target]);
@@ -528,6 +560,12 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     setMessage('');
   }, [target]);
 
+  React.useEffect(() => {
+    if (!message || !SOCIAL_SUCCESS_MESSAGES.includes(message)) return undefined;
+    const timer = setTimeout(() => setMessage(''), 5000);
+    return () => clearTimeout(timer);
+  }, [message]);
+
   function authorize() {
     if (!dialog) return;
     try {
@@ -538,7 +576,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       social.notify();
     } catch (error) {
       setDialog(null);
-      if (dialog.kind === 'reply') setComposer(true);
+      if (dialog.kind === 'reply') { if (replyLanding) onReplyRequest?.(); else setComposer(true); }
       setMessage(socialErrorKey(error));
       social.reload();
     }
@@ -572,7 +610,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
         } else result = M.acceptOperation(social.storage(), submitted, settings?.socialIndex !== 'delayed').operation;
       });
       if (snapshot.kind === 'reply' && ['published', 'indexing'].includes(result?.phase)) setReplyDraft('');
-      setMessage(result?.phase === 'published' ? 'socialSuccess' : result?.phase === 'indexing' ? 'socialIndexing' : result?.phase === 'failed' ? 'socialFailed' : 'socialUnknown');
+      setMessage(result?.phase === 'published' ? socialSuccessKey(snapshot.kind) : result?.phase === 'indexing' ? 'socialIndexing' : result?.phase === 'failed' ? 'socialFailed' : 'socialUnknown');
       social.notify();
     } catch (error) {
       if (submitted) {
@@ -606,7 +644,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       }
     } else setMessage('socialReviewClosed');
     setDialog(null);
-    if (restoreComposer) setComposer(true);
+    if (restoreComposer) { if (replyLanding) onReplyRequest?.(); else setComposer(true); }
     social.reload();
     if (!restoreComposer) requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true }));
   }
@@ -615,7 +653,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     if (!operation) return;
     try {
       const result = M.queryOperation(social.storage(), operation, settings?.socialQuery || 'accepted').operation;
-      setMessage(result.phase === 'published' ? 'socialSuccess' : result.phase === 'indexing' ? 'socialIndexing' : result.phase === 'not-received' ? 'socialNotReceived' : 'socialStillUnknown');
+      setMessage(result.phase === 'published' ? socialSuccessKey(operation.kind) : result.phase === 'indexing' ? 'socialIndexing' : result.phase === 'not-received' ? 'socialNotReceived' : 'socialStillUnknown');
       social.notify();
     } catch (error) {
       setMessage(socialErrorKey(error));
@@ -623,8 +661,8 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     social.reload();
   }
 
-  function actionButton(kind, icon, text, count, pressed) {
-    const accessible = `${text} · ${count}`;
+  function actionButton(kind, icon, text, count, pressed, hideCount = false) {
+    const accessible = hideCount ? text : `${text} · ${count}`;
     return <Button
       iconOnly={compact}
       variant="quiet"
@@ -634,6 +672,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       data-social-state={pressed == null ? undefined : pressed ? 'active' : 'inactive'}
       aria-label={accessible}
       aria-pressed={pressed}
+      aria-controls={kind === 'reply' && replyLanding ? 'comments' : undefined}
       disabled={locked || busy}
       style={compact ? { gap: 'var(--s2-spacing-50)', paddingInline: 'var(--s2-spacing-100)' } : undefined}
       onClick={event => {
@@ -642,16 +681,16 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
         else start(kind === 'unlike' ? 'unlike' : kind);
       }}
     >
-      <SocialIcon name={icon} filled={kind === 'like' && pressed}/>
+      <SocialIcon name={icon} filled={!!pressed}/>
       <span className={compact ? 'sr-only' : 'social-action-text'}>{text}</span>
-      <span className="social-action-count" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span>
+      {!hideCount && <span className="social-action-count" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span>}
     </Button>;
   }
 
   const alertMessages = ['socialFailed', 'socialUnknown', 'socialStillUnknown', 'socialNotReceived', 'socialStorage', 'socialCancelStorage', 'socialReadFailure', 'socialOperationsError', 'socialIdentityChanged', 'socialReviewExpired', 'socialPending', 'socialSignatureMismatch', 'socialReplyEmpty', 'socialTargetMissing'];
   return <div className={'social-action-bar'+(compact?' social-action-bar-compact':'')+(replyOnly?' social-action-bar-reply-only':'')} data-social-target={target} style={{ display: 'grid', gap: 'var(--s2-spacing-100)' }}>
     <div className="social-action-buttons" role="group" aria-label={label(replyOnly?'socialReply':'socialAction')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--s2-spacing-100)' }}>
-      {replyOnly?actionButton('reply','reply',label('socialReply'),replyCount):<>{actionButton(state.liked?'unlike':'like','like',label(state.liked?'socialUnlike':'socialLike'),likeCount,!!state.liked)}{actionButton('reply','reply',label('socialReply'),replyCount)}{actionButton('repost','repost',label(state.reposted?'socialRepostedState':'socialRepost'),repostCount,!!state.reposted)}</>}
+      {replyOnly?actionButton('reply','reply',label('socialReply'),replyCount,null,hideReplyCount):<>{actionButton(state.liked?'unlike':'like','like',label(state.liked?'socialUnlike':'socialLike'),likeCount,!!state.liked)}{actionButton('reply','reply',label('socialReply'),replyCount,null,hideReplyCount)}{actionButton('repost','repost',label(state.reposted?'socialRepostedState':'socialRepost'),repostCount,!!state.reposted)}</>}
     </div>
     {waiting && <p className="hint" role="status" style={{ margin: 0 }}>{label(connected ? 'socialCompleteIdentity' : 'socialConnectWallet')}</p>}
     {social.data.readFailure && <div role="alert" data-social-error="events"><p style={{ margin: 0 }}>{label('socialReadFailure')}</p><Button data-social-action="retry-events" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
@@ -661,7 +700,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       {!message && <p className="hint" role="status" style={{ margin: 0 }}>{label(operation.phase === 'authorize' ? 'socialWaitingWallet' : operation.phase === 'submitting' ? 'socialSubmitting' : operation.phase === 'indexing' ? 'socialIndexing' : 'socialUnknown')}</p>}
       {['unknown', 'indexing'].includes(operation.phase) && <Button data-social-action="query" onClick={query}>{label('socialQuery')}</Button>}
     </div>}
-    {composer && <ReplyComposer record={record} value={replyDraft} onChange={setReplyDraft} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); setReplyDraft(''); requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true })); }}/>}
+    {composer && !replyLanding && <ReplyComposer record={record} value={replyDraft} onChange={setReplyDraft} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); setReplyDraft(''); requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true })); }}/>}
     {dialog && <SocialOperationDialog operation={dialog} h={h} t={t} locale={locale} failCopy={failCopy} onCancel={cancel} onReview={authorize} onApprove={approve} busy={busy} returnFocus={focusReturn.current}/>}
   </div>;
 }

@@ -3,7 +3,7 @@
     "en": 100,
     "zh": 40
   },
-  "longCount": 32,
+  "longCount": 34,
   "longest": [
     {
       "key": "artifactSubmissionMeaning",
@@ -76,6 +76,20 @@
       "zhLength": 52
     },
     {
+      "key": "artifactFind-nextNumber",
+      "en": "Check the full decimal number, or use the sample. A number missing from the current index is not proof the Artifact does not exist.",
+      "zh": "请核对完整十进制编号，或使用示例。当前索引未收录不表示该 Artifact 不存在。",
+      "enLength": 131,
+      "zhLength": 42
+    },
+    {
+      "key": "artifactFind-nextIdentity",
+      "en": "Check that the full BAP ID is complete and exact. A BAP ID missing from the current index is not proof the identity does not exist.",
+      "zh": "请核对完整 BAP ID 是否输入完整且准确。当前索引未收录不表示该身份不存在。",
+      "enLength": 131,
+      "zhLength": 40
+    },
+    {
       "key": "artifactWriterBody-busy",
       "en": "Finish or leave the Artifact workspace in that tab. This page will resume automatically, keeping your drafts and transactions safe.",
       "zh": "请在原页面完成操作或离开 Artifact 工作区。此页面会自动恢复，避免覆盖草稿和交易记录。",
@@ -130,20 +144,6 @@
       "zh": "本次操作暂时无法保存，尚未开始签名，草稿已保留。请恢复存储后重新检查。",
       "enLength": 115,
       "zhLength": 35
-    },
-    {
-      "key": "artifactAwaitNumber",
-      "en": "Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.",
-      "zh": "正在等待铭文编号。现在即可关联，编号会在确认后显示。",
-      "enLength": 115,
-      "zhLength": 26
-    },
-    {
-      "key": "artifactSelectBody",
-      "en": "Choose an Artifact owned by this BAP. Your Current association changes only after the new association succeeds.",
-      "zh": "选择此 BAP 拥有的 Artifact。新关联成功后，才替换 Current。",
-      "enLength": 111,
-      "zhLength": 40
     }
   ],
   "long": [
@@ -216,6 +216,20 @@
       "zh": "编辑需要浏览器支持页面协作。请使用新版浏览器，通过 localhost 或 HTTPS 打开原型后重试。",
       "enLength": 132,
       "zhLength": 52
+    },
+    {
+      "key": "artifactFind-nextNumber",
+      "en": "Check the full decimal number, or use the sample. A number missing from the current index is not proof the Artifact does not exist.",
+      "zh": "请核对完整十进制编号，或使用示例。当前索引未收录不表示该 Artifact 不存在。",
+      "enLength": 131,
+      "zhLength": 42
+    },
+    {
+      "key": "artifactFind-nextIdentity",
+      "en": "Check that the full BAP ID is complete and exact. A BAP ID missing from the current index is not proof the identity does not exist.",
+      "zh": "请核对完整 BAP ID 是否输入完整且准确。当前索引未收录不表示该身份不存在。",
+      "enLength": 131,
+      "zhLength": 40
     },
     {
       "key": "artifactWriterBody-busy",

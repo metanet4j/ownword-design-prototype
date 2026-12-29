@@ -113,7 +113,9 @@ function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, s
   </header>;
 }
 function IdentityBapRecord({bapId,t,failCopy,target='identity-bap'}) {
-  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
+  const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
+  React.useEffect(()=>{const query=matchMedia('(max-width:650px)'),sync=()=>setNarrow(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,displayValue:narrow?OwnwordModel.shortIdentifier(bapId):undefined,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityArtifactRecord({bapId,artifactData,t,failCopy,onManage,onOpen,onDetails,target='identity-artifact'}) {
   const M=OwnwordArtifactModel,binding=M.current(artifactData,bapId),asset=artifactData.assets.find(item=>item.id===binding?.assetId),validity=M.bindingState(artifactData,binding),state=asset?M.numberState(asset):'',known=!artifactData.readFailure&&validity==='valid'&&['assigned','stable'].includes(state);
@@ -210,9 +212,10 @@ function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',re
   React.useEffect(()=>()=>{if(returnFocus)requestAnimationFrame(()=>{if(returnFocus.isConnected&&!document.querySelector('[role="dialog"]'))returnFocus.focus({preventScroll:true});});},[returnFocus]);
   function flatten(nodes){return React.Children.toArray(nodes).flatMap(child=>React.isValidElement(child)&&child.type===React.Fragment?flatten(child.props.children):[child]);}
   const parts=flatten(children),actions=parts.filter(child=>React.isValidElement(child)&&child.props.className==='action-row');
+  // S2 Dialog 的 Header 槽位与标题同行；把授权说明放在标题下方，标题可占满整行。
   return <S2.DialogContainer onDismiss={onCancel}><S2.Dialog size={size} isDismissible={!actions.length} aria-label={title} data-modal-title={titleKey||''}>
-    <S2.Heading slot="title">{title}</S2.Heading><S2.Header>{context}</S2.Header>
-    <S2.Content><div className={'ownword-dialog-content ' + contentClassName}>{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
+    <S2.Heading slot="title">{title}</S2.Heading>
+    <S2.Content><div className={'ownword-dialog-content ' + contentClassName}>{context && <p className="ownword-dialog-context eyebrow">{context}</p>}{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
     <S2.ButtonGroup>{actions.flatMap(child=>React.Children.toArray(child.props.children))}</S2.ButtonGroup>
   </S2.Dialog></S2.DialogContainer>;
 }

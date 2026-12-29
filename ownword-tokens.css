@@ -1,3 +1,27 @@
+/* 语义排版角色：每个角色只绑定一次 S2 type token 与唯一像素上限。 */
+:root {
+  --ownword-font-display: min(var(--s2-font-size-1100), 52px);
+  --ownword-font-title: min(var(--s2-font-size-600), 28px);
+  --ownword-font-name: min(var(--s2-font-size-700), 28px);
+  --ownword-font-heading: min(var(--s2-font-size-400), 20px);
+  --ownword-font-body: min(var(--s2-font-size-200), 16px);
+  --ownword-font-meta: min(var(--s2-font-size-100), 16px);
+  --ownword-font-label: min(var(--s2-font-size-75), 12px);
+  --ownword-font-code: min(var(--s2-font-size-100), 14px);
+  --ownword-tracking-tight: -.02em;
+  --ownword-tracking-display: -.05em;
+  --ownword-tracking-wide: .14em;
+  --ownword-weight-regular: 400;
+  --ownword-weight-medium: 500;
+  --ownword-weight-semibold: 600;
+  --ownword-weight-bold: 700;
+}
+@media (max-width: 650px) {
+  :root { --ownword-font-display: min(var(--s2-font-size-900), 36px); --ownword-font-name: min(var(--s2-font-size-600), 24px); }
+}
+@media (max-height: 640px) {
+  :root { --ownword-font-display: min(var(--s2-font-size-800), 30px); }
+}
 /* OwnWord 页面语义别名；取值沿用绑定的官方 Token。 */
 .s2 {
   --s2d-font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf), adobe-clean-variable, adobe-clean, ui-sans-serif, system-ui, sans-serif; /* @kind font */

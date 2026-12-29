@@ -46,7 +46,7 @@
 .chain-record-status svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .chain-record-status[data-state="valid"] { color: var(--s2d-text-muted); }
 .chain-record-status[data-state="stable"] { color: color-mix(in srgb, var(--s2d-accent) 55%, var(--s2d-text-muted)); }
-.chain-record-status[data-state="accepted"] { color: color-mix(in srgb, var(--s2d-notice) 60%, var(--s2d-text-muted)); }
+.chain-record-status[data-state="accepted"] { color: color-mix(in srgb, var(--s2d-positive) 70%, var(--s2d-text-muted)); }
 .chain-record-status[data-state="failed"] { color: color-mix(in srgb, var(--s2d-negative) 78%, var(--s2d-text-muted)); }
 .chain-record-status[data-state="pending"],
 .chain-record-status[data-state="unknown"] { color: var(--s2d-text-muted); }
