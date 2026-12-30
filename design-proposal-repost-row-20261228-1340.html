@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转发动态非卡片重设计 · 方案</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  :root{--proposal-border:var(--s2d-border);--proposal-muted:var(--s2d-text-muted);--proposal-surface:var(--s2d-layer);--proposal-accent:var(--s2d-accent)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .proposal{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .proposal h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px;font-weight:600}
+  .proposal h2{font-size:19px;line-height:1.4;margin:0;font-weight:600}
+  .proposal h3{font-size:15px;line-height:1.5;margin:0;font-weight:600}
+  .eyebrow{font-size:12px;color:var(--proposal-muted);margin:0}
+  .lead{max-width:92ch;color:var(--proposal-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .status{margin-top:18px;padding:12px 16px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--proposal-surface);font-size:14px;line-height:1.7}
+  .status b{color:var(--s2d-accent)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--proposal-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--proposal-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--proposal-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--proposal-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--proposal-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--proposal-muted);font-size:14px;line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{border-bottom:1px solid var(--proposal-border);padding:10px 12px;text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--proposal-muted);font-weight:600}
+  td:first-child{white-space:nowrap;color:var(--proposal-muted)}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--proposal-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  .token-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  .token{padding:14px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--s2d-background)}
+  .token strong{display:block;font-size:13px;margin-bottom:6px}
+  .token span{font-size:12px;color:var(--proposal-muted)}
+  .swatch{height:28px;border-radius:6px;margin-bottom:10px;border:1px solid var(--proposal-border)}
+  .mock-stage{margin-top:16px;padding:24px;border:1px solid var(--proposal-border);border-radius:14px;background:var(--s2-gray-50);overflow:auto}
+  .mock-window{width:864px;max-width:100%;margin:auto;background:var(--s2d-background);border:1px solid var(--proposal-border);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgb(0 0 0 / 6%)}
+  .mock-topbar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;border-bottom:1px solid var(--proposal-border)}
+  .mock-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px}
+  .mock-brand svg{width:24px;height:24px;color:var(--s2d-accent)}
+  .mock-nav{display:flex;align-items:center;gap:16px;color:var(--proposal-muted);font-size:13px}
+  .mock-main{width:864px;max-width:100%;margin:auto;padding:24px 0 48px}
+  .mock-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--proposal-border)}
+  .mock-section-title{font:600 20px/1.3 var(--s2d-font-family);margin:0}
+  .mock-tabs{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--proposal-muted)}
+  .mock-tab{min-height:44px;display:inline-flex;align-items:center;padding:0 4px;border-bottom:2px solid transparent}
+  .mock-tab.active{border-color:var(--s2d-text);color:var(--s2d-text);font-weight:600}
+  .repost-open{padding:16px 0;border-bottom:1px solid var(--proposal-border)}
+  .repost-context{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:8px;color:var(--proposal-muted);font-size:13px;line-height:1.5}
+  .repost-context svg{width:16px;height:16px;flex:none}
+  .repost-context span{min-width:0;overflow-wrap:anywhere}
+  .repost-content{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  .repost-content.has-preview{grid-template-columns:minmax(0,1fr) 160px}
+  .repost-copy{min-width:0}
+  .repost-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:0;color:var(--proposal-muted);font-size:12px;line-height:18px}
+  .repost-meta time{font-size:14px;line-height:21px}
+  .repost-title{display:flex;align-items:center;min-height:44px;margin:0;color:var(--s2d-text);text-decoration:none}
+  .repost-title span{font:600 var(--ownword-font-heading,20px)/1.4 var(--s2d-font-serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .repost-title:hover{color:var(--s2d-accent);text-decoration:underline}
+  .repost-title:focus-visible,.repost-preview:focus-visible{outline:2px solid var(--s2d-focus);outline-offset:2px;border-radius:4px}
+  .repost-summary{display:-webkit-box;max-width:68ch;margin:4px 0 0;overflow:hidden;color:var(--s2d-text);font-size:15px;line-height:1.55;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .repost-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .repost-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid var(--proposal-border);border-radius:999px;color:var(--proposal-muted);font-size:12px;text-decoration:none}
+  .repost-social{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .repost-action{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--s2d-text);font:500 14px/1 var(--s2d-font-family)}
+  .repost-action svg{width:20px;height:20px}
+  .repost-action:hover{background:var(--s2-gray-75)}
+  .repost-comments{min-height:44px;margin-top:4px;padding:0 8px;border:0;background:transparent;color:var(--s2d-text);font:500 14px/1 var(--s2d-font-family)}
+  .repost-preview{position:relative;display:grid;width:160px;aspect-ratio:4/3;align-self:center;place-items:center;overflow:hidden;border-radius:8px;background:var(--s2-gray-100);color:var(--proposal-muted);text-decoration:none}
+  .repost-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .repost-unavailable{padding:16px 0;color:var(--proposal-muted);font-size:14px}
+  .compact .repost-summary,.compact .repost-comments{display:none}
+  .compact .repost-content{align-items:center}
+  .mock-mobile{width:390px;max-width:100%;margin:24px auto 0;border:1px solid var(--proposal-border);border-radius:18px;overflow:hidden;background:var(--s2d-background);box-shadow:0 12px 32px rgb(0 0 0 / 8%)}
+  .mock-mobile .mock-topbar{height:56px;padding:0 16px}
+  .mock-mobile .mock-main{padding:12px 16px 32px}
+  .mock-mobile .mock-section-head{display:block;padding-top:8px}
+  .mock-mobile .mock-tabs{margin-top:4px;gap:4px;justify-content:space-between}
+  .mock-mobile .mock-tab{padding-inline:4px;font-size:12px}
+  .mock-mobile .repost-content.has-preview{grid-template-columns:minmax(0,1fr) 96px}
+  .mock-mobile .repost-preview{width:96px}
+  .mock-mobile .repost-title span{font-size:18px}
+  .mock-mobile .repost-summary{-webkit-line-clamp:1}
+  .mock-mobile .repost-context{align-items:flex-start}
+  .mock-mobile .repost-context svg{margin-top:2px}
+  .state-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .state{padding:14px;border:1px solid var(--proposal-border);border-radius:10px;background:var(--s2d-background)}
+  .state strong{display:block;font-size:13px;margin-bottom:6px}
+  .state span{font-size:12px;color:var(--proposal-muted)}
+  @media(max-width:900px){.pair,.token-grid,.state-row{grid-template-columns:1fr}.mock-stage{padding:16px}}
+  @media(max-width:520px){.proposal{padding:24px 16px 64px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.mock-topbar{padding-inline:16px}.mock-nav{gap:8px}}
+</style>
+</head>
+<body>
+<main class="proposal">
+  <p class="eyebrow">方案 · 2026-12-28 · repost-row</p>
+  <h1>转发动态：从卡片回到开放作品流</h1>
+  <p class="lead">当前转发动态用了灰底、圆角和边框，和普通作品行形成两个视觉体系，也把被转发原文包得过重。这轮沿用 OwnWord 的 <b>开放行</b>语言：只用一行轻量上下文说明“谁转发了谁”，原文继续使用普通作品行的网格、字级和操作。</p>
+  <div class="status"><b>待确认：</b>本页只展示方案，未修改业务原型或前端。请确认方案 A 或 B；确认后我再实施并交付前后对照页。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 当前问题与基准</h2><span>原型 r18 / 前端 8423db0</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>当前原型</em>：转发卡有灰底、边框与圆角</p><img src="evidence/repost-redesign-20261228-1340/prototype-repost-1440.png" alt="当前原型转发卡"></div>
+      <div class="shot"><p class="cap"><em>当前前端</em>：同一卡片语言，内容更完整</p><img src="evidence/repost-redesign-20261228-1340/frontend-repost-1440.png" alt="当前前端转发卡"></div>
+    </div>
+    <ul class="notes">
+      <li><b>容器过重：</b>转发卡是作品流中唯一带背景和圆角的条目，视觉优先级高于作者本人发布的内容。</li>
+      <li><b>关系表达不足：</b>“reposted”只放在卡片顶部，原文与普通行之间缺少连续的阅读节奏。</li>
+      <li><b>移动端重复：</b>卡片内边距进一步压缩正文宽度，长标题、摘要和评论按钮更容易换行。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 设计计划</h2><span>Spectrum S2 1.6.0 / Adobe Clean</span></div>
+    <div class="token-grid">
+      <div class="token"><div class="swatch" style="background:var(--s2d-background)"></div><strong>Base</strong><span>页面白底，不新增容器色</span></div>
+      <div class="token"><div class="swatch" style="background:var(--s2d-text)"></div><strong>Content</strong><span>原文标题与正文使用 neutral content</span></div>
+      <div class="token"><div class="swatch" style="background:var(--s2d-text-muted)"></div><strong>Context</strong><span>转发上下文使用 subdued text</span></div>
+      <div class="token"><div class="swatch" style="background:var(--s2d-border)"></div><strong>Divider</strong><span>只保留作品流统一的 1px 行线</span></div>
+    </div>
+    <ul class="notes">
+      <li><b>字体：</b>上下文 13px/1.5 Adobe Clean Spectrum VF；原文标题继续 20/600 衬线，移动 18px；摘要 15px/1.55。</li>
+      <li><b>布局：</b>转发上下文占完整一行，原文继续使用普通作品行的 <code>minmax(0,1fr) + 160px</code> 网格；移动端预览 96px。</li>
+      <li><b>原则：</b>去掉卡片容器；用上下文、间距和统一行线表达关系；accent 只用于 hover/focus，不增加装饰色。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 方案 A · 开放上下文行（推荐）</h2><span>保留完整原文 / 与普通行连续</span></div>
+    <div class="mock-stage">
+      <div class="mock-window" aria-label="方案 A 桌面示意">
+        <div class="mock-topbar"><div class="mock-brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17 12 4l8 13H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 17h8" stroke="currentColor" stroke-width="1.8"/></svg>ownword</div><div class="mock-nav"><span>Find identity</span><span>Share</span><span>◐</span></div></div>
+        <div class="mock-main">
+          <div class="mock-section-head"><h2 class="mock-section-title">Published work</h2><div class="mock-tabs"><span class="mock-tab active">All</span><span class="mock-tab">Blog</span><span class="mock-tab">Images</span><span class="mock-tab">Video</span><span class="mock-tab">Audio</span></div></div>
+          <article class="repost-open">
+            <div class="repost-context"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 6.5A6 6 0 0 0 5 5L3 7m0-4v4h4M4.5 13.5A6 6 0 0 0 15 15l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>E2E Wallet reposted</span></div>
+            <div class="repost-content">
+              <div class="repost-copy">
+                <p class="repost-meta"><span>Blog</span><span>Publication date not verified</span></p>
+                <a class="repost-title" href="#"><span>Seeded long form</span></a>
+                <p class="repost-summary">This article is generated by the E2E seed module. It covers headings, a list, a table and a code block so reader layout and Markdown rendering have stable data.</p>
+                <div class="repost-social"><button class="repost-action" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16s-6-3.7-6-8a3.5 3.5 0 0 1 6-2.4A3.5 3.5 0 0 1 16 8c0 4.3-6 8-6 8Z" stroke="currentColor" stroke-width="1.5"/></svg>0</button><button class="repost-action" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4h12v9H9l-4 3v-3H4V4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>100</button><button class="repost-action" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7h10v9H5zM8 4h4v3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>1</button></div>
+                <button class="repost-comments" type="button">View 100 comments</button>
+              </div>
+            </div>
+          </article>
+          <article class="repost-open">
+            <div class="repost-context"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 6.5A6 6 0 0 0 5 5L3 7m0-4v4h4M4.5 13.5A6 6 0 0 0 15 15l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>E2E Wallet reposted</span></div>
+            <div class="repost-content has-preview">
+              <div class="repost-copy"><p class="repost-meta"><span>Images</span><time>Oct 10, 2026</time></p><a class="repost-title" href="#"><span>Colour, held in a hand</span></a></div>
+              <a class="repost-preview" href="#"><img src="fixtures/homepage/painted-hand.jpg" alt="拟议图片预览"></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="mock-mobile" aria-label="方案 A 手机示意">
+      <div class="mock-topbar"><div class="mock-brand">ownword</div><div class="mock-nav"><span>Share</span><span>◐</span></div></div>
+      <div class="mock-main">
+        <div class="mock-section-head"><h2 class="mock-section-title">Published work</h2><div class="mock-tabs"><span class="mock-tab active">All</span><span class="mock-tab">Blog</span><span class="mock-tab">Images</span><span class="mock-tab">Video</span><span class="mock-tab">Audio</span></div></div>
+        <article class="repost-open">
+          <div class="repost-context"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 6.5A6 6 0 0 0 5 5L3 7m0-4v4h4M4.5 13.5A6 6 0 0 0 15 15l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>E2E Wallet reposted</span></div>
+          <div class="repost-content has-preview"><div class="repost-copy"><p class="repost-meta"><span>Images</span><time>Oct 10, 2026</time></p><a class="repost-title" href="#"><span>Colour, held in a hand</span></a></div><a class="repost-preview" href="#"><img src="fixtures/homepage/painted-hand.jpg" alt="拟议手机图片预览"></a></div>
+        </article>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>推荐理由：</b>保留原文信息密度，同时让转发动态与普通作品行共享同一套排版和分隔线；实现成本低，移动端最稳定。</li>
+      <li><b>取舍：</b>转发上下文仍然占一行，但不再有容器重量。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 方案 B · 轻量转发行</h2><span>更高扫描效率 / 信息更少</span></div>
+    <div class="mock-stage">
+      <div class="mock-window compact" aria-label="方案 B 桌面示意">
+        <div class="mock-topbar"><div class="mock-brand">ownword</div><div class="mock-nav"><span>Find identity</span><span>Share</span><span>◐</span></div></div>
+        <div class="mock-main">
+          <div class="mock-section-head"><h2 class="mock-section-title">Published work</h2><div class="mock-tabs"><span class="mock-tab active">All</span><span class="mock-tab">Blog</span><span class="mock-tab">Images</span><span class="mock-tab">Video</span><span class="mock-tab">Audio</span></div></div>
+          <article class="repost-open">
+            <div class="repost-context"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 6.5A6 6 0 0 0 5 5L3 7m0-4v4h4M4.5 13.5A6 6 0 0 0 15 15l2-2m0 4v-4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>E2E Wallet reposted</span></div>
+            <div class="repost-content has-preview"><div class="repost-copy"><p class="repost-meta"><span>Images</span><time>Oct 10, 2026</time></p><a class="repost-title" href="#"><span>Colour, held in a hand</span></a><div class="repost-social"><button class="repost-action" type="button">Like 1</button><button class="repost-action" type="button">Reply 0</button><button class="repost-action" type="button">Repost 0</button></div></div><a class="repost-preview" href="#"><img src="fixtures/homepage/painted-hand.jpg" alt="方案 B 图片预览"></a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>适合：</b>转发很多、希望快速扫读标题和媒体的信息流。</li>
+      <li><b>取舍：</b>隐藏原文摘要和评论入口，用户需要进入原文才能看完整讨论。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 状态与验收</h2><span>R1–R6</span></div>
+    <div class="state-row">
+      <div class="state"><strong>正常转发</strong><span>上下文行 + 完整原文，方案 A 保留摘要与评论。</span></div>
+      <div class="state"><strong>原文不可用</strong><span>保留转发上下文，显示 “Original content unavailable”，不生成空卡片。</span></div>
+      <div class="state"><strong>长姓名 / 320px</strong><span>上下文自然换行，图标固定 16px，原文网格与 96px 预览不溢出。</span></div>
+    </div>
+    <table>
+      <thead><tr><th>编号</th><th>确认目标</th><th>实现口径</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>转发动态不再是卡片</td><td>移除背景、边框、圆角和卡片专属内边距；只保留作品流统一行线。</td></tr>
+        <tr><td>R2</td><td>转发关系清楚但轻量</td><td>16px 图标 + 13px/1.5 上下文，间距 8px，下边距 8px。</td></tr>
+        <tr><td>R3</td><td>原文排版不重新发明</td><td>复用普通作品行的标题、摘要、标签、社交操作和 160/96px 预览网格。</td></tr>
+        <tr><td>R4</td><td>移动端稳定</td><td>390/320px 无横向溢出；长上下文可换行；触控目标保持 44px。</td></tr>
+        <tr><td>R5</td><td>不可用状态诚实</td><td>原文缺失时保留上下文与明确提示，不显示空内容或伪造摘要。</td></tr>
+        <tr><td>R6</td><td>交互与无障碍不退化</td><td>标题/预览保留 focus-visible；转发上下文不新增点击；键盘顺序不变。</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>设计自评：</b>开放行恢复秩序；上下文与原文的间距表达关系；去掉容器降低密度；图标与文字准确表达转发，不增加装饰。</li>
+      <li><b>验证范围：</b>1440/390/320、中英、浅深色、正常/原文不可用、长姓名、键盘 Tab 与焦点。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>6. 审阅入口</h2><span>待确认</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4315/#/identity/3GkA8rRtC4a6oX9PzM2cV7mHxTqB5wEeNs">当前原型</a><a href="http://127.0.0.1:5090/u/2vYSVYfR5xyyrgxDmoCVFM7NJPvA?filter=all">当前前端</a><a href="evidence/repost-redesign-20261228-1340/frontend-repost-390.png">当前手机截图</a></div>
+    <p class="status">状态：方案待确认。确认 A 或 B 后，我会先更新原型，再按同一版本对齐前端并交付对照页。</p>
+  </section>
+</main>
+</body>
+</html>

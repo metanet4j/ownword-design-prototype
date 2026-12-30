@@ -1,0 +1,87 @@
+{
+  "owner": "shell",
+  "findings": [
+    {
+      "id": "R3-IDN-01",
+      "status": "fixed",
+      "summary": "校验失败时先 focus({preventScroll:true}) 再对 aria-invalid 字段执行 instant scrollIntoView({block:'center'})，并仅在 320 固定底栏生效的断点内给 html 增加 scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))；错误字段、描边与说明现在完整落在固定底栏上方，不再出现“点了没反应”的空白表单。",
+      "files": ["app.jsx", "app.css"],
+      "verification": "320×568 en light：activeElement=#profile-name，scrollY=264，input y=270.4–289.4，error 'Enter a name.' y=299.9–330.9，固定底栏 y=499–568、Review 钮 y=512–556，错误完整可见且无重叠，scrollWidth=320。320×568 zh dark：activeElement=#profile-name，scrollY=244，input y=267.8–292.8，底栏 y=499–568，截图可见“请输入名称。”；390×844 en：input 452.7–471.7、error 482.2–513.2、底栏 773.9–842.9 可见；1440×900：字段 wrap 342.9–444.9、scrollY=0 保持原位。截图：.cache/grammy-review-round3/fix-verify/shell/r3-idn01-validation-320-en.png、r3-idn01-validation-320-zh-dark.png、r3-idn01-validation-390-en.png"
+    },
+    {
+      "id": "R3-IDN-02",
+      "status": "fixed",
+      "summary": "把 rotation-review 的固定动作栏从「max-height:640px 且 max-width:650px」拆成独立 @media(max-width:650px) 规则：所有 ≤650px 的 rotation-review（含 390×844）都将 .form-footer 固定到底部，主按钮常驻首屏；同时为主栏保留 padding-bottom:104px、为页脚信任区预留 104px+安全区，滚动到底也不会被动作栏遮住。",
+      "files": ["app.css"],
+      "verification": "390×844 zh dark：footer position=fixed y=775–844，授权密钥轮换按钮 y=788–832（buttonVisible=true，原 y=864.9–908.9 超出 64.9px），main padding-bottom=104px，scrollHeight=1107；滚动到底时页脚信任文案 p 669.9–691.7、Interactive prototype 695.7–739.7 均在固定栏 y=775 之上（无相交）。320×568 zh dark：按钮 y=512–556、footer 499–568。1440×900 zh dark：保持 static，按钮 y=677.4–721.4、footer 664.4–721.4、scrollHeight=900。截图：r3-idn02-rotation-review-390-zh-dark.png、r3-idn02-rotation-review-320-zh-dark.png、r3-idn02-rotation-review-1440-zh-dark.png"
+    },
+    {
+      "id": "R3-IDN-03",
+      "status": "fixed",
+      "summary": "≤360px 用短状态文案（复用 copy.js 现有键：clean=saved/已保存，dirty=draft-error/Not saved/尚未保存）替换完整句，使 Edit 底栏回到单行 69px；删除 app.css 中已失效的 .save-state{flex-basis:100%}。361px 以上继续显示完整句（No unsaved changes / Unsaved changes）。未新增文案键，未改 copy.js。",
+      "files": ["app.jsx", "app.css"],
+      "verification": "320×568 en light：clean 文本 'Saved' 36.5×21.8 单行，dirty 'Not saved' 60.9×21.8 单行；footer 高 69px，back 44×44 x32–76，Save/Review 钮 x164.9/195.8 右缘 288，无换行无重叠；zh dark：clean '已保存' 45×21.8、dirty '尚未保存' 60×21.8，footer 高69，按钮108px 右缘288。390×844 en：完整 'No unsaved changes' / 'Unsaved changes' 125.6/105.8×21.8 单行；1440 en：complete 文案单行 h21.8。截图：r3-idn03-edit-320-en-clean/dirty.png、r3-idn03-edit-320-zh-dark-clean/dirty.png、r3-idn03-edit-390-en-clean/dirty.png"
+    },
+    {
+      "id": "R3-IDN-04",
+      "status": "fixed",
+      "summary": "在 max-height:640px 且 max-width:650px 下压缩 Ready 状态：ready-seal 68→48px、.center-state gap 16→12px、标题段 margin/行高收紧、ready-profile gap 16→12px、ready-profile 内 identifier 的 padding-block 归 0，使 320×568 的 Go to My Identity 主按钮完整回到首屏内并保留约 24–28px 余量。",
+      "files": ["app.css"],
+      "verification": "320×568 en light：seal 48px（185.5–233.5），按钮 y=496.1–540.1（原 560.9–604.9，现 bottom≤560），viewport 568，scrollWidth=320；320×568 zh dark：按钮 y=499.6–543.6（原 569.2–613.2，bottom≤560），scrollWidth=320。390×844 zh dark：保持 seal 68、按钮 539.6–583.6、scrollHeight=844；1440×900：按钮 632.5–676.5、scrollHeight=900。截图：r3-idn04-ready-320-en.png、r3-idn04-ready-320-zh-dark.png、r3-idn04-ready-390-zh-dark.png"
+    },
+    {
+      "id": "R3-IDN-05",
+      "status": "fixed",
+      "summary": "ResolvingIdentity 首帧即显示第一阶段，并按默认 850ms / slow=1 2400ms 两种等待窗口分别推进：默认 250/500ms 推进到第二/第三阶段（均在 850ms 内），slow=1 为 600/1200ms；三句阶段文案在默认路径全部可见，.resolving-stage 不再恒空。",
+      "files": ["app.jsx"],
+      "verification": "1440×900 en light 默认：120ms='Checking wallet…'、250ms='Reading public identity…'、510/710ms='Opening profile…'（此时 .resolving-stage 仍有 25.5px 高与文本），1100ms 已切到 identity 页。slow=1：300ms='Checking wallet…'、800ms='Reading public identity…'、1300ms='Opening profile…'，等待后在 ~2.4s 进入 identity。320/390 默认 500ms 均显示 'Opening profile…'，无横向溢出。截图：r3-idn05-resolving-1440-en.png"
+    },
+    {
+      "id": "R3-SYS-01",
+      "status": "fixed",
+      "summary": "未改 @layer 顺序（避免全局级联回归）。实测发现 build-prototype.mjs 将 ownword 放在 _ 之前，同时官方 S2 运行时输出哈希类名、DOM 中不存在 .s2d-button/.s2d-field，owners 旧的 .s2d-button 44px 规则实际不匹配。修复改为作用于真实包装类：app.jsx 给 brand / public-find / workspace-toggle / Appearance 触发器补内联 minWidth/minHeight:44、flexShrink:0；components.jsx ShareButton 补 flexShrink:0；app.css 将 .header-tools>.public-find/.header-icon-button flex-shrink 改 !important、≤360 brand 规则补 !important（320/360 brand 回到 44×44）、公开顶栏 public-find 强制设计字级 14/12px 与 8px padding、≤413 header-tools gap 4px；s2-adapter.css 增加 .app :is(.ow-control,.header-icon-button){min-width:44px!important}。",
+      "files": ["app.jsx", "app.css", "components.jsx", "s2-adapter.css"],
+      "verification": "公开身份页实测（en light 414/390/375/361/360/320 + zh dark 390/375/361/320 + 768）：顶栏每个按钮 height=44，computed min-width=44px、flex-shrink=0；en：brand 140.88px（≤360 为 44）、Find identity 77.95px、Share 44、Appearance 44（原 375/390 分别为 40/41.19）；zh 390：brand154.6、Find64、Share44、Appearance44；361 en 最右缘 345≤361、zh 345≤361；所有宽度 scrollWidth=innerWidth（375=375、390=390、414=414、361=361、320=320、768=768），无横向溢出；1440 顶栏 brand142.9/Find102.3/Share44/Appearance44 正常。截图：r3-sys01-public-1440-en.png、r3-sys01-public-390-en.png、r3-sys01-public-375-en.png、r3-sys01-public-361-en.png、r3-sys01-public-320-en.png"
+    },
+    {
+      "id": "R3-SYS-02",
+      "status": "fixed",
+      "summary": "欢迎页在 ≤920px（覆盖 320/390/768；1440 保持居中固定 Toast）改为将同一 Toast（含 role=alert / data-error / onRetry / dismiss）内联渲染在 CTA 与 horizon 之间并取消 fixed 定位，同时压缩欢迎页顶部/标题/分隔线留白，使错误态不再永久盖住页脚信任文案与 Interactive prototype；Toast 文案间补空格保证读屏连续。",
+      "files": ["app.jsx", "app.css", "components.jsx"],
+      "verification": "320×568 en light：toast position=static y=307.1–415.5（108.4px），页脚信任 p y=482.3–504，Interactive prototype y=508–552，均完整在 568 视口内且与 toast 无相交（overlapP/Proto=false），scrollHeight=568，scrollWidth=320，关闭钮 44×44、Try again 66.3×44。320 zh dark：toast 326.8–404.8，p 482.3–504，proto 508–552，无相交，scrollHeight=568，重试钮 44×44。390 en：toast 473–562.8，p 758.3–780，proto 784–828，无相交；zh：484.3–562.3 无相交。768×900 en：inline toast 518.2–596.2，p 845.1–866.9、proto 834–878 无相交（同时修复 768 原本也重叠的问题）。1440：保持 fixed Toast x500–940，与 p x208–383 / proto x1040.8–1232 水平无相交。截图：r3-sys02-welcome-error-320-en.png、r3-sys02-welcome-error-320-zh-dark.png、r3-sys02-welcome-error-390-en.png、r3-sys02-welcome-error-768-en.png、r3-sys02-welcome-error-1440-en.png"
+    },
+    {
+      "id": "R3-SYS-03",
+      "status": "fixed",
+      "summary": "Button matrix 英文与中文同构为「开发页」语境：eyebrow 改为 'Button contract · Dev page'（去掉 R14），状态样例按钮改为 'Inline style override 48px' / 'Internal style override 52px'；中文保持「按钮契约 · 开发页 / 内联样式转发 48px / 内部样式转发 52px」。可见文案不再暴露 R14 或 UNSAFE_style 内部 prop。",
+      "files": ["button-matrix.jsx"],
+      "verification": "1440/320 × en/zh 实测：en eyebrow='Button contract · Dev page'，按钮='Inline style override 48px'、'Internal style override 52px'，body 不含 R14/UNSAFE_style；zh 仍为「按钮契约 · 开发页 / 内联样式转发 48px / 内部样式转发 52px」。矩阵几何 1440/768/390/320：15 个按钮 minHeight=44，中心偏移 maxDx/maxDy=0，无溢出、无超视口、页面 scrollWidth=innerWidth。截图：r3-sys03-button-matrix-1440-en.png、r3-sys03-button-matrix-320-zh-dark.png"
+    },
+    {
+      "id": "R3-EXP-02",
+      "status": "fixed",
+      "summary": "与 R3-SYS-01 同根：Appearance & language 触发器补齐内联 minWidth:44/minHeight:44/flexShrink:0（与 ShareButton 对齐），并由 s2-adapter 真实包装类规则与 app.css !important flex-shrink 规则保障；公开顶栏 ≤413px 收窄 gap、public-find 恢复设计 12px/8px padding，使第三枚图标按钮不再被压到 40–42px。",
+      "files": ["app.jsx", "app.css", "components.jsx", "s2-adapter.css"],
+      "verification": "公开身份页实测：375×667 en light Appearance 44×44（原40×44）、390 en 44×44（原41.19×44）、390 zh dark 44×44（原42）、361 en/zh 44×44、414 en 44×44、320/360 44×44；computed min-width=44px、flex-shrink=0；375/390/361/414/320 均 scrollWidth=innerWidth 无横向溢出。截图：r3-exp02-public-390-zh-dark.png、r3-exp02-public-375-zh-dark.png（另见 R3-SYS-01 的 en 375/390/361/320 截图）"
+    },
+    {
+      "id": "R3-EXP-03",
+      "status": "fixed",
+      "summary": "给 Find 路由加 .app.find-route 并设 --ownword-page-width:960px，使 Find 的 topbar-inner、main、footer 与 .artifact-page 全部共用 960px 页面轴（864px 内容轴），与公开主页 288/1152 对齐；仅 #/find 生效，My Artifacts 列表仍走 1120px 页面变量不受影响。",
+      "files": ["app.jsx", "app.css"],
+      "verification": "1440×900 en：Find topbar-inner x=240 w=960，brand x=288、footer p x=288、artifact-page x=288 w=864 right=1152、Interactive prototype right=1152、footer x=240 right=1200，scrollWidth=1440；与 /tag/writing 公开页实测 brand x=288、footer p x=288 同轴（原 Find 为 x=208/内容 240 的 1024/960 错位 32px）。390/320 Find：artifact x=16 w=288/358、scrollWidth=innerWidth 无溢出；1440 header Back to home 44×44 与 brand 同 x=288。截图：r3-exp03-find-1440-en.png、r3-exp03-find-390-en.png、r3-exp03-find-320-en.png"
+    }
+  ],
+  "checks": {
+    "build": "通过：SWC_NATIVE_BINDING_CACHE=/home/haodev/ownword/.cache/swc SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 flock -w 240 /tmp/ownword-prototype-build.lock -c 'npm run build && npm run check'（最终一次 EXIT=0，生成 vendor/runtime.js、vendor/runtime.css、vendor/styles.css、vendor/build-manifest.json、index.html）",
+    "check": "通过（EXIT=0）：build-prototype --check、check-model 146、check-content、check-media、check-copy（6 项 / 1077 keys）、check-markdown、check-artifact、check-homepage、check-social、check-component-boundary（7 自测场景/5 页面 CSS）全部通过；期间曾因并发 owner 的 artifact.css 组件边界失败，待其修复后重跑通过，未改他人文件。",
+    "notes": "未修改 build-prototype.mjs（@layer order 保持 ownword, _ 以规避全局回归），未修改 index.template.html、homepage.css、copy.js、chain-record.*、official-layout.css、welcome/brand.css、内容/阅读/Artifact 文件；未编辑 check-*、package*.json。新增验收断点/实测：公开顶栏 361/375/390/414/360/320/768 每钮≥44×44 且 min-width=44px、flex-shrink=0、无横溢；320 校验焦点/错误完整在固定栏上方；rotation-review 390 按钮首屏可见；320 Ready bottom≤560；Welcome 错误 Toast 与 footer trust/proto 不相交；Button matrix 无 R14/UNSAFE；Find 1440 轴线 288/1152。回归抽查：Welcome 1440/768/390/320 首屏（scrollWidth=viewport，1440 scrollHeight=900，320 zh dark scrollHeight=568）、公开 tag 390/1440、Preferences 320/1440（panel 288/296 无溢出，焦点与 116/120 列宽保持）、场景面板 320（panel 288，select 254×44）、连接/创建弹窗 320（创建 content 224cw/224sw，BAP ID 168×42 两行，Copy44，Cancel91.8×44，Approve101×44，模态在 55.9–512.1 内）、Button matrix 1440/768/390/320 几何全通过。"
+  },
+  "openIssues": [
+    "check-copy.cjs 不在 shell 责任区：R3-SYS-03 方向的禁用词（R14、UNSAFE_style）尚未加入 check-copy 规则，请主代理补充守卫。",
+    "R3-SYS-01/EXP-02 排查发现：官方 S2 运行时 DOM 不含 .s2d-button/.s2d-field 类（哈希类名），仓库内其它 owner 的 CSS（content/artifact/homepage 等）若仍依赖 .s2d-* 选择器同样不会生效；shell 仅在 s2-adapter/app.css 对真实包装类做了 44px 修复，未越界改他人 CSS。",
+    "R3-REL-01 参考配合项未做：未在 official-layout.css/app.css 修改小屏 S2 Dialog 通用滚动/高度策略；如需壳层配合请主代理协调。",
+    "文案请求：无新增/修改键，未创建 copy-requests/shell.json；R3-IDN-03 复用 copy.js 现有键 saved 与 draft-error，若主代理希望改用品类专用键（如 unsavedShort）可再统一。",
+    "homepage.css 未由 shell 改动（当前工作树中 homepage.css 的变更来自 public owner 并发编辑）；shell 的公开顶栏规则全部放在独占的 app.css 并以 .app.public-route 提升特异性，不依赖 homepage.css 改动。"
+  ]
+}

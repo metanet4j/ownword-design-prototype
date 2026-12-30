@@ -1,0 +1,178 @@
+{
+  "section": "system",
+  "name": "横切系统与全局壳层",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "Welcome（1440×900 en light、320×568 en light、320×568 zh dark；键盘 skip link）",
+    "Preferences 弹层（1440 en light、320 en light、320 zh dark；键盘 Tab/Enter/Escape 与焦点归还）",
+    "Workspace switcher 菜单（1440 en light；320 en light；#/find 当前项；#/button-matrix 空当前项）",
+    "Connect Yours Wallet 弹窗（1440×900 / 320×568 en light）",
+    "Resolving identity 与 resolve-error（320×568 en light）",
+    "My Identity 壳层（1440 en light、320 en light、390 zh dark）",
+    "Edit profile 页脚布局（320×568 en light）",
+    "Save profile update 确认弹窗（320×568 en light）",
+    "Find identity #/find（1440 en light 已连接菜单当前项；320 en light 未连接直达）",
+    "Button matrix #/button-matrix（1440/390/320 en light，320 zh dark；已连接与未连接菜单）",
+    "Public identity #/identity/<bap>（1440/390/375/320 en light；顶栏宽度扫描 360–768）",
+    "Public tag #/tag/writing 与 public content #/content/<txid> 壳层（1440/390）",
+    "#/share/<txid> 壳层（隐藏顶栏/页脚）",
+    "Interactive prototype 场景面板（320 en light）",
+    "Toast（320 en light 连接失败持久态、7.5s 复测、Tab 可达、关闭）",
+    "Boot loading 与 8 秒失败兜底页（1440 en light、390 zh dark）",
+    "Reduced-motion（1440 Welcome）与 320/768 header 扫描"
+  ],
+  "unverified": [
+    "forced-colors 模式未实测，仅源码核对 s2-adapter.css:36-39",
+    "NVDA/VoiceOver 实际播报未实测；Preferences role=dialog 的 aria-labelledby 与焦点仅按 activeElement 与键盘行为验证",
+    "320/390 的 create / rotate 确认弹窗本轮只复测 save，create/rotate 依赖源码审查与 R2 证据",
+    "公开阅读真实文章在 390/320 en light 下未专项重截；本轮查看的是 1440 zh-dark 正文、390 en 的缺失态与 1440 tag 页",
+    "320 公开主页在解析完成后的干净截图未重截（390/375 已重截，320 仅测量 layout 无溢出）",
+    "深色 theme 未逐页跑 axe；只做 computed 样式与截图核对（320 zh dark Welcome/Preferences/Button matrix、390 zh dark Identity、1440 zh dark 公开阅读）",
+    "外部 S2 字体 CDN 加载失败时的系统字体回退未实测",
+    "reduced-motion 只在 Welcome 实测媒体查询、scrollBehavior 与 vault-line 动画/过渡时长，未逐页穷举",
+    "失败兜底页的 Reload 链接实际点击重载未执行（只验证 href/尺寸/焦点环）",
+    "Modal 关闭后的焦点归还未逐类弹窗实测（connect/save 用合成 click 触发，activeElement 落回 body；键盘路径未覆盖）"
+  ],
+  "scores": {
+    "authorship": 6.8,
+    "composition": 7.1,
+    "typography": 7.3,
+    "surface": 7.5,
+    "craft": 7.1,
+    "truth": 7.2
+  },
+  "overall": 7.2,
+  "verdict": "Nominee",
+  "headline": "R2 的 s2-adapter 构建、320 弹窗 BAP ID、偏好焦点/列宽、错误 Toast 持久化与标题/兜底语言都已落地；但 @layer ownword 低于官方 _ 层，使公开页顶栏 361–413px 把 44px 外观按钮压回 40–41.2，叠加 320 持久 Toast 盖住页脚、矩阵英文内部标签、Connect Wallet 大小写回归与 #/find 无文字返回入口，仍停在 Nominee 而非 Award。",
+  "award_moments": [
+    {
+      "title": "工作区切换器与菜单当前态做成可复核的闭环",
+      "detail": "#navigation-toggle 固定显示工作区名（Identity / Button matrix，zh 身份 / 按钮矩阵），aria-label 固定 Switch workspace；菜单以 sr-only '· Current' 加右对齐 Checkmark 标出当前项。实测 1440 My Identity 与 #/find 均标当前项，320 菜单 x12–292 完整落在视口内，Escape 关闭后焦点回到 #navigation-toggle；Button matrix 菜单不再沿用上一工作区。",
+      "evidence": "shots/system/workspace-menu-1440-light-en.png"
+    },
+    {
+      "title": "偏好弹层把焦点、键盘与两列宽度同时收进 S2 Popover",
+      "detail": "打开后 document.activeElement=SECTION.ownword-preferences（role=dialog，aria-labelledby 指向 h2），Tab 进入第一个语言按钮；未 Tab 直接 Escape 即关闭并把焦点还给外观触发按钮（1440 en light 与 320 zh dark 均复验）。两行选项 1440 为 120/120、右缘同在 1200，320 为 116/116、右缘同在 284；浅/深色一致，面板 296×378 无溢出。",
+      "evidence": "shots/system/preferences-1440-light-en.png"
+    },
+    {
+      "title": "320 保存确认弹窗把完整 BAP ID 与操作留在同屏可见区",
+      "detail": "320×568 save update 实测：内容区 clientHeight=scrollHeight=298（无内滚），BAP ID code 168×42 两行完整（white-space:normal、text-overflow:clip），Copy 44×44、Cancel 91.8×44、Approve 101×44 全部落在弹窗 bottom 523.7 与可视区内；不再是 R2 时只剩标签的半行。",
+      "evidence": "shots/system/save-dialog-320-light-en.png"
+    },
+    {
+      "title": "场景面板与适配层真正进入构建，320 原生控件不再裁切",
+      "detail": "s2-adapter.css 已写入 vendor/styles.css；320×568 打开 Interactive prototype：面板 clientWidth=scrollWidth=286，内部 50 余个原生 select 全部 254×44、无横向溢出；1440 公开页 Share 44×44。R2-SYS-01 的桥接层修复在 320 与公开页均已成立，只剩 @layer 优先级对 44px 下限的残留覆盖。",
+      "evidence": "shots/system/scenario-panel-320-light-en.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-SYS-01",
+      "priority": "P1",
+      "title": "公开页顶栏在 361–413px 把 44px 触点压到 40–41.2px：@layer ownword 低于官方 _ 层，R2 的 44px 规则被覆盖（回归 R2-SYS-01 / R2-EXP-05）",
+      "location": "公开主页/公开阅读/标签顶栏；build-prototype.mjs:33（@layer ownword, _）、app.css:539（.header-tools>.public-find,.header-tools>.header-icon-button{flex-shrink:0}）、s2-adapter.css:7（.app .s2d-button{min-width:44px}）、app.jsx:274（prefs S2.ActionButton UNSAFE_style {width:44,height:44} 无 minWidth）、homepage.css:117-118（≤650 .public-route .header-tools gap:8px / .public-find 12px）",
+      "observed": "390×844 #/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD 实测：顶栏三个按钮 Find identity 112.16（414 宽时 117.77）、Share 44、Appearance & language 41.19×44（computed minWidth=40px、flexShrink=1，而 app.css:539 写 flex-shrink:0、s2-adapter.css:7 写 min-width:44px）。375×667：Find 103.34、Share 44、Appearance 40×44；361：Find 94、Appearance 40×44；360（wordmark display:none）恢复 117.77/44/44；414 恢复。320 的 .brand 实测 56×44，尽管 app.css:541 声明 width:44px/min-width:44px。vendor/runtime.css 的 .s2d-button 规则在 _ 层给出 min-width:calc(2.5rem*var(--s2-scale)) 与 flex-shrink:1；build-prototype.mjs:33 的 '@layer ownword, _;' 把 ownword 排在 _ 之前（优先级更低），层叠胜过选择器与顺序。",
+      "why": "44px 触点是全站无障碍/工艺基线，R2-SYS-01 刚把 s2-adapter 纳入构建、R2-EXP-05 刚把公开页 Share 从 40 提到 44×44；现在同一顶栏在 361–413px（375、390 等主流手机宽）把第三枚 44px 控件压到 40–41.2，Find identity 从 117.8 缩到 94，且在 361px 处从 360 的美观断点突然跌落。这不是单个像素，而是 OwnWord 壳层规则在层级中无声失效，会影响所有依赖 .app .s2d-button min-width 44 的直接 S2.ActionButton（craft 与秩序清晰/表达准确）。",
+      "direction": "让 OwnWord 壳层/触点规则真正胜过官方层：把 build-prototype.mjs:33 的层顺序改为 '@layer _, ownword;'（或保持组件内部官方层但单独放开壳层层），并给 s2-adapter.css:7 与 app.css:539 的 44px/flex-shrink 规则加 !important 或更高层；给 app.jsx:274 的 prefs 触发器补 minWidth:44（与 ShareButton 一致）。若 361–413px 顶栏确实放不下，减少 Find identity 的 12px 文案/隐藏 wordmark，而不是压缩 44px 控件。增加 320/360/361/375/390/414/768 的断言：顶栏每个按钮 width、height ≥44 且 computed min-width=44px、flex-shrink=0。",
+      "evidence": [
+        "shots/system/public-identity-390-light-en.png",
+        "shots/system/public-identity-375-light-en.png",
+        "shots/system/welcome-320-light-en.png"
+      ],
+      "comment": "390 的公开主页顶栏里，外观按钮只有 41.19×44，375 就掉到 40×44，Find identity 也从 117.8 缩到 103.3——app.css 和 s2-adapter 里写好的 44px / flex-shrink:0 根本没生效，因为 @layer ownword 的优先级排在官方 _ 层之前。R2 刚修好的 44px 基线在 361–413px 又破了。"
+    },
+    {
+      "id": "R3-SYS-02",
+      "priority": "P2",
+      "title": "320 错误 Toast 持久化后永久盖住页脚信任文案与 Interactive prototype（R2-SYS-03 新暴露）",
+      "location": "Welcome / 错误 Toast；app.css:157-163（.toast fixed bottom:16px；只有 :has(.form-footer) 才抬到 88px）、components.jsx:236-241（persistent=error||onRetry）、app.jsx:331（footer 内容）",
+      "observed": "320×568 连接失败实测：toast role=alert 288×171.56，x16 y380.44 bottom 552；footer 实测 y466.25–568、高 101.75，两者重叠 85.75px，把 'Your keys stay in your wallet.' 与 44px 的 Interactive prototype 按钮（[data-action=prototype-settings]）完全盖住；等待 7.5s 后 toast 仍在且期间无任何避让（toast-connect-failed-after7s-320.png 与无 toast 的 welcome-320-light-en.png 对照）。7 次 Tab 后焦点才到 toast 内 Try again。",
+      "why": "R2-SYS-03 为保护失败原因把错误 toast 改为持久，但 320 的固定底部定位没有避让全宽页脚；在 568px 高的手机屏上，错误态从此永久遮挡页脚信任文案与唯一的 Interactive prototype 入口（同时也是复核错误态的控制台），用户只能靠关闭按钮解除，否则看不到信任信息。这是修复持久化后新暴露的密度/层级与可操作性缺口（craft、密度适当）。",
+      "direction": "在 ≤650 且页面存在 footer 时让 toast 避让页脚实际高度：把 footer 高度暴露为 CSS 变量或用 :has(.footer) 设定 bottom:calc(footer-height + 16px)，或把窄屏错误消息改为 main 内联在 CTA 下方的 error block（同时保留 role=alert）。补断言：320×568 与 390×844 错误态下 toast.getBoundingClientRect() 不与 footer 文本及 Interactive prototype 按钮相交，关闭按钮 44px 可达。",
+      "evidence": [
+        "shots/system/toast-connect-failed-after7s-320.png",
+        "shots/system/toast-connect-failed-320.png",
+        "shots/system/welcome-320-light-en.png"
+      ],
+      "comment": "连接失败的错误 Toast 现在不会再 6 秒消失，但 320×568 下它从 y380 一直到 552，把从 466 开始的页脚信任文案和 Interactive prototype 按钮整块盖住——持久化的代价是永久看不见页脚。"
+    },
+    {
+      "id": "R3-SYS-03",
+      "priority": "P2",
+      "title": "Button matrix 英文版仍把内部实现标签 'R14 / UNSAFE_style forward 52px' 当可见文案，中文版已改成开发页（R2-SYS-06 只修了 zh）",
+      "location": "button-matrix.jsx:27（眉题 zh?'按钮契约 · 开发页':'R14 · Button contract'）、33（zh?'内联样式转发 48px':'style forward 48px'）、34（zh?'内部样式转发 52px':'UNSAFE_style forward 52px'）",
+      "observed": "1440 en light 实测 body 文本含 'R14 · Button contract'、'style forward 48px'、'UNSAFE_style forward 52px'；320 zh dark 实测 eyebrow '按钮契约 · 开发页'、按钮 '内联样式转发 48px'、'内部样式转发 52px'，body 不含 R14/UNSAFE。同一组件、同一路由，两种语言的标签层级完全不同。",
+      "why": "同一系统页对英文用户裸露 React/S2 内部 prop 名与内部轮次号 R14，对中文用户却给出经过编辑的开发页标识；这是表达准确与跨语言一致性问题（typography/truth），也让英文矩阵页看起来像未整理的开发草稿，而 R2-SYS-06 已承诺把内部标签本地化。",
+      "direction": "让 en 与 zh 同构：eyebrow 改为 'Button contract · Dev page'（去掉 R14），按钮文案改为 'Inline style override 48px' / 'Internal style override 52px'；若 prop 名必须作为测试样本保留，则两语都明确标注 'Dev page' 并在页首统一说明。把 R14 / UNSAFE_style 加入可见文案的 check-copy 禁区规则。",
+      "evidence": [
+        "shots/system/button-matrix-1440-light-en.png",
+        "shots/system/button-matrix-320-zh-dark.png"
+      ],
+      "comment": "同一张按钮契约矩阵，中文版写着“按钮契约 · 开发页 / 内联样式转发 48px / 内部样式转发 52px”，英文版却写着“R14 · Button contract / UNSAFE_style forward 52px”——内部 prop 名只给英文用户看。"
+    },
+    {
+      "id": "R3-SYS-04",
+      "priority": "P2",
+      "title": "第 2 轮新增连接提示写 'Connect Wallet' / '连接 Wallet'，破坏全站句首大写与中文钱包用词（回归 SYS-08）",
+      "location": "copy.js:871（connectRelationshipHint: 'Connect Wallet to follow or add a friend.'）、copy.js:892（'连接 Wallet 后可关注或添加好友。'）、copy.js:143（mediaGateBody: 'Connect Wallet and prepare your identity to open the media library.'）；对照 copy.js:8 connect:'Connect wallet'、copy.js:47 connect:'连接钱包'、copy.js:773 disconnectWallet:'断开钱包'",
+      "observed": "390×844 公开主页未连接态原文显示 'Connect Wallet to follow or add a friend.'（375/320 同）；全站同一动作在 Welcome 主按钮为 'Connect wallet'，中文 Welcome 为 '连接钱包'、工作区菜单为 '断开钱包'，而新提示写 '连接 Wallet 后可关注或添加好友。'；英文 mediaGateBody 也写 'Connect Wallet and prepare your identity…'。这些键在 6b42985 第二轮作为新增文案写入。",
+      "why": "第一轮 SYS-08 已把按钮与操作文案统一为 sentence case（Connect wallet / Find identity），并让 copy check 维护契约；第二轮新增字符串重新带出大写 Connect Wallet 与中文夹入英文 Wallet，同一操作在相邻页面出现两种写法，用户和读屏无法判断是品牌术语还是普通名词（typography/truth，回归 SYS-08）。",
+      "direction": "改为 'Connect wallet to follow or add a friend.' / '连接钱包后可关注或添加好友。'，mediaGateBody 同步改为 'Connect wallet…' / '连接钱包…'；把 'Connect Wallet' 与 '连接 Wallet' 加入 check-copy 的禁用正则，若中文必须使用 Wallet 品牌词，则统一写进 copy contract 并与连接钱包/断开钱包的现有用词二选一。",
+      "evidence": [
+        "shots/system/public-identity-390-light-en.png",
+        "shots/system/public-identity-375-light-en.png"
+      ],
+      "comment": "公开主页 Follow 按钮下面写着 'Connect Wallet to follow or add a friend.'，但 Welcome 的主按钮是 'Connect wallet'，中文按钮写“连接钱包”——第二轮新加的这组提示又把刚统一的句首大写和中文用词打破了。"
+    },
+    {
+      "id": "R3-SYS-05",
+      "priority": "P2",
+      "title": "未连接直达 #/find 在 320 只剩无文字品牌图标，没有可见返回入口（R2-EXP-08 遗留未补）",
+      "location": "app.jsx:271-272（!findRoute 才渲染 welcome-find，且 (publicRoute||state.wallet||!findRoute) 才渲染 header-divider）、app.css:541（≤360 .brand-wordmark display:none）、artifact-find.jsx:27,34（ArtifactBack 只在 hasOrigin 时渲染；hasOrigin 需 history.state.ownwordBack==='backPublicIdentity' 或 origin 为 identity hash）",
+      "observed": "320×568 未连接直接打开 http://127.0.0.1:4321/#/find：title='Find identity · OwnWord'，h1='Find identity'，顶栏仅 2 个按钮：brand 56×44（wordmark computed display:none，aria-label='ownword'）与 Appearance & language 44×44；header-divider 0 个，[data-action=back]/[data-action=artifact-back] 0 个，history.state.ownwordBack=null，页面内只有 Find 表单与页脚。R2-EXP-08 fix-report 的 openIssues 写明“Find 页面可见返回入口由 artifact owner 在 artifact-find.jsx 补”。",
+      "why": "用户从 Welcome 的 Find identity 次要主操作进入或直接打开 #/find 链接时，在手机上看到一个完整表单页，却没有任何带文字的回首页/返回动作；唯一可点的 logo 只有 56×44 的无文字蓝色拱形图标。下一步不明确，也削弱壳层可恢复性（truth 表达准确、composition 秩序清晰）。",
+      "direction": "在 Find 且 history.state.ownwordBack/origin 都为空的两种状态下渲染可见返回入口：如 BackButton aria-label='Back to home'/'返回首页' → navigate('welcome')，或 quiet 文字链接 'Welcome/返回首页'；同时在 findRoute 的 ≤360 保留 brand wordmark 或给 logo 提供可见标签。增加断言：直接打开 #/find（320/390）存在 ≥44px 且带可访问名称的返回控件。",
+      "evidence": [
+        "shots/system/find-320-light-en.png"
+      ],
+      "comment": "手机 320 直接打开 #/find，顶栏只剩一个没有文字的蓝色拱形图标和外观按钮，页内也没有任何“返回首页”；从 Welcome 的 Find identity 进来后就找不到带文字的回头路。"
+    }
+  ],
+  "summary": "第三轮横切系统验证显示第二轮主要修复都真正落地：s2-adapter 进入构建、场景面板 320 无裁切且原生 select 44px、320 保存确认弹窗完整露出 BAP ID 与按钮、偏好弹层焦点/列宽/首次 Escape 达成闭环、错误 Toast 不再 6 秒自毁、identity 标题与 boot 文案按语言与拼写更新，Button matrix 也带上了壳层与当前工作区状态。剩余缺口集中在跨层与边界：build-prototype.mjs 的 @layer ownword 排在官方 _ 层之前，使 44px 下限与 flex-shrink:0 在公开页 361–413px 顶栏失效，第三枚控件落到 40–41.2px；持久化错误 Toast 在 320 永久盖住页脚；Button matrix 英文仍显示 R14/UNSAFE_style 内部标签；第二轮新增连接提示把 Connect Wallet/连接 Wallet 写回退出了一轮 SYS-08 的 copy 约定；未连接 #/find 在 320 仍没有带文字的返回入口。整体维持 Nominee（7.2），这些可见裂缝使它仍不到 Award。",
+  "evidence_files": [
+    "shots/system/welcome-1440-light-en.png",
+    "shots/system/welcome-320-light-en.png",
+    "shots/system/welcome-320-zh-dark.png",
+    "shots/system/preferences-1440-light-en.png",
+    "shots/system/preferences-320-light-en.png",
+    "shots/system/preferences-320-zh-dark.png",
+    "shots/system/workspace-menu-1440-light-en.png",
+    "shots/system/find-menu-1440-light-en.png",
+    "shots/system/identity-1440-light-en.png",
+    "shots/system/identity-320-light-en.png",
+    "shots/system/identity-390-zh-dark.png",
+    "shots/system/edit-footer-320-light-en.png",
+    "shots/system/save-dialog-320-light-en.png",
+    "shots/system/find-320-light-en.png",
+    "shots/system/button-matrix-1440-light-en.png",
+    "shots/system/button-matrix-390-light-en.png",
+    "shots/system/button-matrix-320-light-en.png",
+    "shots/system/button-matrix-320-zh-dark.png",
+    "shots/system/button-matrix-menu-320-light-en.png",
+    "shots/system/public-identity-390-light-en.png",
+    "shots/system/public-identity-375-light-en.png",
+    "shots/system/public-tag-1440-light-en.png",
+    "shots/system/share-320-light-en.png",
+    "shots/system/resolve-error-320-light-en.png",
+    "shots/system/toast-connect-failed-320.png",
+    "shots/system/toast-connect-failed-after7s-320.png",
+    "shots/system/scenario-panel-320-light-en.png",
+    "shots/system/skip-link-focus-1440.png",
+    "shots/system/boot-loading-1440-en-light.png",
+    "shots/system/boot-failed-1440-en-light.png",
+    "shots/system/boot-loading-390-zh-dark.png",
+    "shots/system/boot-failed-390-zh-dark.png"
+  ]
+}

@@ -2,7 +2,18 @@
 (function(root) {
   const KEY='ownword-artifact-v040-bap';
   const identities=['2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD','3GkA8rRtC4a6oX9PzM2cV7mHxTqB5wEeNs'];
+  // EXP-07: share the sample identity index with homepage-model without owning it.
+  function sharedIdentityIds(){
+    const extra=root.OwnwordHomepageModel?.additionalIds;
+    if(Array.isArray(extra)&&extra.length)return [...identities,...extra];
+    if(typeof module!=='undefined'){try{return [...identities,...(require('./homepage-model.js').additionalIds||[])];}catch{}}
+    return identities;
+  }
   const addresses=['1CounterpartyXXXXXXXXXXXXXXXUWLpVr','1dice8EMZmqKvrGE4Qc9bUFf9PX3xaYDp'];
+  // ART-06: Permanent Artifact links use a readable, configurable public origin
+  // (window.OWNWORD_PUBLIC_ORIGIN) instead of the local prototype URL.
+  const publicOrigin=String(root.OWNWORD_PUBLIC_ORIGIN||'https://ownword.example').replace(/\/+$/,'');
+  const publicUrl=id=>publicOrigin+'/artifact/'+encodeURIComponent(id);
   const tx=n=>n.toString(16).padStart(64,'0');
   const artifactAddressFor=bapId=>addresses[identities.indexOf(bapId)]||'';
   function seed() {
@@ -150,6 +161,7 @@
   }
   function parseLookup(raw){
     const text=raw.trim(),numeric=text.startsWith('#')?text.slice(1):text;
+    if(!text.startsWith('#')&&sharedIdentityIds().includes(text))return {kind:'bap',value:text};
     if(/^(0|[1-9][0-9]*)$/.test(numeric))return {kind:'number',value:numeric};
     if(/^[+-]?[0-9]+(?:\.[0-9]+)?[eE][+-]?[0-9]+$/.test(numeric))return {kind:'invalid',issue:'artifactFindInvalid'};
     if(!text.startsWith('#')&&/^[1-9A-HJ-NP-Za-km-z]{25,64}$/.test(text)&&/[A-Za-z]/.test(text))return {kind:'bap',value:text};
@@ -158,16 +170,16 @@
   function lookup(data,parsed,scenario='normal'){
     if(data.readFailure||scenario==='error')return {status:'error'};
     if(parsed.kind==='invalid')return {status:'invalid',issue:parsed.issue};
-    if(parsed.kind==='bap')return identities.includes(parsed.value)?{status:'identity',bapId:parsed.value}:{status:'not-found'};
+    if(parsed.kind==='bap')return sharedIdentityIds().includes(parsed.value)?{status:'identity',bapId:parsed.value}:{status:'not-found'};
     const matches=data.assets.filter(a=>a.number===parsed.value);
     if(matches.length>1)return {status:'unverified'};
     const asset=matches[0];
-    if(!asset)return data.assets.some(a=>a.previousNumber===parsed.value&&['reorg','unverified'].includes(numberState(a)))?{status:'unverified'}:{status:'not-found'};
+    if(!asset){const shape=/^[1-9A-HJ-NP-Za-km-z]{25,64}$/.test(parsed.value);return data.assets.some(a=>a.previousNumber===parsed.value&&['reorg','unverified'].includes(numberState(a)))?{status:'unverified'}:{status:'not-found',...(shape?{identityHint:true}:{})};}
     if(['reorg','unverified'].includes(numberState(asset))||scenario==='reorg')return {status:'unverified',assetId:asset.id};
     const b=binding(data,asset.id),candidate=data.bindings.find(x=>x.assetId===asset.id&&x.state==='current');
     return {status:'found',assetId:asset.id,bapId:b?.bapId||null,associationState:bindingState(data,candidate)};
   }
   const historicalSignerFor=bapId=>['1HB5XMLmzFVj8ALj6mfBsbifRoD4miY36v','1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'][identities.indexOf(bapId)];
-  const api={historicalSignerFor,parseLookup,lookup,recipientIssue,reconcileOwnership,bindingState,factScenario,numberState,numberObservation,previewFixture,previewSafe,signerFor,artifactAddressFor,pending,cleanDraft,bindingVersion,recover,conflict,reviewIssue,begin,replaceOperation,signatureResult,accept,validateDraft,validImageHeader,KEY,identities,addresses,tx,seed,load,save,ownerFor,current,binding,eligible,bindingEligibility,currentBindingForOrigin,selectionAssets,parseRoute};
+  const api={historicalSignerFor,parseLookup,lookup,recipientIssue,reconcileOwnership,bindingState,factScenario,numberState,numberObservation,previewFixture,previewSafe,signerFor,artifactAddressFor,pending,cleanDraft,bindingVersion,recover,conflict,reviewIssue,begin,replaceOperation,signatureResult,accept,validateDraft,validImageHeader,KEY,identities,addresses,publicOrigin,publicUrl,tx,seed,load,save,ownerFor,current,binding,eligible,bindingEligibility,currentBindingForOrigin,selectionAssets,parseRoute};
   if(typeof module!=='undefined')module.exports=api;else root.OwnwordArtifactModel=api;
 })(typeof window!=='undefined'?window:globalThis);

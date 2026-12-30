@@ -42,8 +42,8 @@ function ChainRecordPrimary({primary, t, failCopy, target}) {
   const shown = feedback === 'copyFailed' ? primary.value : value;
   return <div className="chain-record-row">
     <dt>{primary.label}</dt>
-    <dd>{shown !== undefined && shown !== null && <code className="chain-record-primary-value" data-kind={primary.kind || 'identifier'}>{shown}</code>}{primary.status && <ChainRecordStatus status={primary.status}/>}</dd>
-    <dd className="chain-record-row-action">{copyable && <ChainRecordCopy primary={primary} feedback={feedback} copy={copy} t={t} target={target}/>}</dd>
+    <dd>{shown !== undefined && shown !== null && <code className="chain-record-primary-value" data-kind={primary.kind || 'identifier'} title={shown !== primary.value && primary.value !== undefined && primary.value !== null ? String(primary.value) : undefined}>{shown}</code>}{primary.status && <ChainRecordStatus status={primary.status}/>}</dd>
+    {copyable && <dd className="chain-record-row-action">{<ChainRecordCopy primary={primary} feedback={feedback} copy={copy} t={t} target={target}/>}</dd>}
   </div>;
 }
 

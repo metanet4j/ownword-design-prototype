@@ -12,6 +12,7 @@ const socialWords = {
     socialWallet: 'Wallet approval · prototype',
     socialActor: 'Acting identity',
     socialTarget: 'Target content',
+    socialTargetTxid: 'Content TxID',
     socialAction: 'Action',
     socialActionLike: 'Like',
     socialActionUnlike: 'Unlike',
@@ -41,6 +42,10 @@ const socialWords = {
     socialWaitingWallet: 'Waiting for wallet approval.',
     socialPending: 'A submitted action still needs to be checked. Check its result before trying again.',
     socialSuccess: 'Action recorded.',
+    socialRecordedLike: 'Like recorded.',
+    socialRecordedUnlike: 'Unlike recorded.',
+    socialRecordedReply: 'Reply recorded.',
+    socialRecordedRepost: 'Repost recorded.',
     socialIndexing: 'Accepted; the public stream is still syncing.',
     socialCancelled: 'Authorization cancelled. Nothing was submitted.',
     socialReviewClosed: 'Review closed. Nothing was submitted.',
@@ -69,7 +74,7 @@ const socialWords = {
     socialUnknownIdentity: 'Unnamed identity',
     socialUnknownAuthor: 'Author not recorded',
     socialNoReplies: 'No replies yet.',
-    socialConnectWallet: 'Connect Wallet to like, reply or repost.',
+    socialConnectWallet: 'Connect wallet to like, reply or repost.',
     socialCompleteIdentity: 'Complete identity setup to continue.',
     socialTargetMissing: 'The target content is unavailable.',
     socialInvalid: 'The social action is invalid. Review the latest state before trying again.',
@@ -107,6 +112,7 @@ const socialWords = {
     socialWallet: '钱包批准 · 原型演练',
     socialActor: '操作 Identity',
     socialTarget: '目标内容',
+    socialTargetTxid: '内容 TxID',
     socialAction: '操作',
     socialActionLike: '点赞',
     socialActionUnlike: '取消点赞',
@@ -136,6 +142,10 @@ const socialWords = {
     socialWaitingWallet: '等待钱包授权。',
     socialPending: '已有提交结果待核实，请先查询原操作，避免重复提交。',
     socialSuccess: '操作已记录。',
+    socialRecordedLike: '点赞已记录。',
+    socialRecordedUnlike: '取消点赞已记录。',
+    socialRecordedReply: '回复已记录。',
+    socialRecordedRepost: '转发已记录。',
     socialIndexing: '已接收，公开动态仍在同步。',
     socialCancelled: '授权已取消，未提交任何内容。',
     socialReviewClosed: '已关闭检查，未提交任何内容。',
@@ -164,7 +174,7 @@ const socialWords = {
     socialUnknownIdentity: '未命名 Identity',
     socialUnknownAuthor: '作者未记录',
     socialNoReplies: '暂无回复。',
-    socialConnectWallet: '连接 Wallet 后可点赞、回复或转发。',
+    socialConnectWallet: '连接钱包后可点赞、回复或转发。',
     socialCompleteIdentity: '请先完成 Identity 设置。',
     socialTargetMissing: '目标内容暂不可用。',
     socialInvalid: '社交操作无效，请查看最新状态后重试。',
@@ -205,13 +215,22 @@ function socialErrorKey(error) {
   return socialWords.en[key] ? key : 'socialUnknown';
 }
 
+function socialSuccessKey(kind) {
+  const key = 'socialRecorded' + String(kind || '').charAt(0).toUpperCase() + String(kind || '').slice(1);
+  return socialWords.en[key] ? key : 'socialSuccess';
+}
+
+const SOCIAL_SUCCESS_MESSAGES = ['socialSuccess', 'socialRecordedLike', 'socialRecordedUnlike', 'socialRecordedReply', 'socialRecordedRepost'];
+
 function socialTargetId(record) {
   return record?.txid || record?.id || '';
 }
 
 function socialTargetTitle(record, label) {
-  if (record?.replyTo) return label('socialReply');
-  return record?.title || OwnwordContentModel.title(record?.content || '') || label('socialUntitled');
+  const title = record?.title || OwnwordContentModel.title(record?.content || '');
+  if (title) return title;
+  if (record?.replyTo) return record.author?.name || record.authorName || record.authorBapId || label('socialReply');
+  return label('socialUntitled');
 }
 
 function socialActorName(event, label) {
@@ -235,13 +254,15 @@ const SOCIAL_ICON_PATHS = {
   like: ['m10,18c-.48877,0-.97754-.16016-1.38574-.48047h0c-1.58594-1.24414-5.20264-4.51172-6.37451-6.42871-.93262-1.52539-1.25293-3.41309-.85693-5.04883.33984-1.4043,1.16211-2.53711,2.37842-3.27832,1.37402-.83887,3.02295-.99707,4.30176-.41309.66016.30176,1.36328.82715,1.92871,1.4209.57812-.62988,1.27295-1.13965,1.96729-1.42969,1.31152-.55176,2.95264-.3877,4.28027.42188,1.21582.74121,2.03809,1.87402,2.37793,3.27832.396,1.63574.07568,3.52344-.85693,5.04883-1.16943,1.91309-4.78711,5.18262-6.37451,6.42871-.40771.32031-.89697.48047-1.38574.48047ZM6.38721,3.49902c-.60645,0-1.25537.18555-1.84521.5459-.86914.5293-1.45703,1.3418-1.70117,2.34961-.30469,1.25781-.05078,2.7207.67822,3.91309.95312,1.55859,4.14941,4.56348,6.021,6.03223h.00049c.27051.21289.64844.21289.91895,0,1.87354-1.4707,5.07031-4.47656,6.021-6.03223.72949-1.19238.9834-2.65527.67871-3.91309-.24414-1.00781-.83203-1.82031-1.70068-2.34961-.92578-.56445-2.04492-.68652-2.91992-.32031-.68213.28613-1.43311.9375-1.91406,1.66016-.27832.41797-.9707.41797-1.24902,0-.43506-.65332-1.24902-1.35547-1.93555-1.66895-.31836-.14551-.67725-.2168-1.05273-.2168Z'],
   likeFilled: ['M10,18c-.48877,0-.97754-.16016-1.38574-.48047h0c-1.58594-1.24414-5.20264-4.51172-6.37451-6.42871-.93262-1.52539-1.25293-3.41309-.85693-5.04883.33984-1.4043,1.16211-2.53711,2.37842-3.27832,1.37402-.83887,3.02295-.99707,4.30176-.41309.66016.30176,1.36328.82715,1.92871,1.4209.57812-.62988,1.27295-1.13965,1.96729-1.42969,1.31152-.55176,2.95264-.3877,4.28027.42188,1.21582.74121,2.03809,1.87402,2.37793,3.27832.396,1.63574.07568,3.52344-.85693,5.04883-1.16943,1.91309-4.78711,5.18262-6.37451,6.42871-.40771.32031-.89697.48047-1.38574.48047Z'],
   reply: ['m6.25,19c-.09912,0-.19873-.01953-.29346-.05957-.27686-.11816-.45654-.38965-.45654-.69043v-3.25h-.75c-2.06787,0-3.75-1.68262-3.75-3.75v-5.5c0-2.06738,1.68213-3.75,3.75-3.75h10.5c2.06787,0,3.75,1.68262,3.75,3.75v5.5c0,2.06738-1.68213,3.75-3.75,3.75h-4.54297l-3.93701,3.79004c-.14258.1377-.32959.20996-.52002.20996Zm-1.5-15.5c-1.24072,0-2.25,1.00977-2.25,2.25v5.5c0,1.24023,1.00928,2.25,2.25,2.25h1.5c.41406,0,.75.33594.75.75v2.2373l2.88477-2.77734c.13965-.13477.32617-.20996.52002-.20996h4.84521c1.24072,0,2.25-1.00977,2.25-2.25v-5.5c0-1.24023-1.00928-2.25-2.25-2.25H4.75Z'],
-  repost: ['M18.20654,3.89746c-.40527-.09473-.80811.15039-.90527.55371l-.38043,1.57471c-1.39771-2.43188-4.00189-4.00439-6.92084-4.00439-3.68457,0-6.87549,2.5-7.75928,6.08008-.09961.40234.146.80859.54834.9082.40137.09961.80859-.14648.90771-.54883.71826-2.9082,3.31006-4.93945,6.30322-4.93945,2.51685,0,4.73499,1.44629,5.80896,3.63232l-2.10242-.5083c-.40332-.09375-.80762.15039-.90527.55371-.09717.40234.15039.80762.55273.90527l3.24524.78418c.12476.08862.27362.14258.43152.14258.05957,0,.12012-.00684.18018-.02148.04822-.01196.08582-.04102.12921-.06104.06952-.01855.14331-.01953.20575-.05811.16943-.10352.29102-.27051.33789-.46387l.87549-3.62402c.09717-.40234-.15039-.80762-.55273-.90527Z', 'M17.21094,11.03223c-.39697-.09668-.80811.14648-.90771.54883-.71826,2.90918-3.31006,4.94043-6.30322,4.94043-2.51703,0-4.73523-1.44653-5.80914-3.63354l2.1026.50854c.40283.0918.80811-.15039.90527-.55371.09717-.40234-.15039-.80762-.55273-.90527l-3.25494-.78662c-.17102-.11816-.38531-.17139-.60199-.11865-.0152.00391-.026.01465-.04071.01929-.10321.01318-.20392.04419-.29425.09985-.16943.10352-.29102.27051-.33789.46387l-.87549,3.62402c-.09717.40234.15039.80762.55273.90527.05957.01367.11865.02051.17676.02051.33838,0,.64551-.23047.72852-.57422l.38043-1.57471c1.39764,2.43213,4.00189,4.00537,6.92084,4.00537,3.68457,0,6.87549-2.50098,7.75928-6.08105.09961-.40234-.146-.80859-.54834-.9082Z']
+  repost: ['M18.20654,3.89746c-.40527-.09473-.80811.15039-.90527.55371l-.38043,1.57471c-1.39771-2.43188-4.00189-4.00439-6.92084-4.00439-3.68457,0-6.87549,2.5-7.75928,6.08008-.09961.40234.146.80859.54834.9082.40137.09961.80859-.14648.90771-.54883.71826-2.9082,3.31006-4.93945,6.30322-4.93945,2.51685,0,4.73499,1.44629,5.80896,3.63232l-2.10242-.5083c-.40332-.09375-.80762.15039-.90527.55371-.09717.40234.15039.80762.55273.90527l3.24524.78418c.12476.08862.27362.14258.43152.14258.05957,0,.12012-.00684.18018-.02148.04822-.01196.08582-.04102.12921-.06104.06952-.01855.14331-.01953.20575-.05811.16943-.10352.29102-.27051.33789-.46387l.87549-3.62402c.09717-.40234-.15039-.80762-.55273-.90527Z', 'M17.21094,11.03223c-.39697-.09668-.80811.14648-.90771.54883-.71826,2.90918-3.31006,4.94043-6.30322,4.94043-2.51703,0-4.73523-1.44653-5.80914-3.63354l2.1026.50854c.40283.0918.80811-.15039.90527-.55371.09717-.40234-.15039-.80762-.55273-.90527l-3.25494-.78662c-.17102-.11816-.38531-.17139-.60199-.11865-.0152.00391-.026.01465-.04071.01929-.10321.01318-.20392.04419-.29425.09985-.16943.10352-.29102.27051-.33789.46387l-.87549,3.62402c-.09717.40234.15039.80762.55273.90527.05957.01367.11865.02051.17676.02051.33838,0,.64551-.23047.72852-.57422l.38043-1.57471c1.39764,2.43213,4.00189,4.00537,6.92084,4.00537,3.68457,0,6.87549-2.50098,7.75928-6.08105.09961-.40234-.146-.80859-.54834-.9082Z'],
+  repostFilled: ['M 2.13,8.33 A 8.05 8.05 0 0 1 16.67,5.50 L 15.26,6.45 A 6.35 6.35 0 0 0 3.79,8.68 Z M 2.11 8.50 a 0.85 0.85 0 1 1 1.70 0 a 0.85 0.85 0 1 1 -1.70 0 Z M 17.46,4.97 L 17.95,8.92 L 14.48,6.98 Z', 'M 17.87,11.67 A 8.05 8.05 0 0 1 3.33,14.50 L 4.74,13.55 A 6.35 6.35 0 0 0 16.21,11.32 Z M 16.19 11.50 a 0.85 0.85 0 1 1 1.70 0 a 0.85 0.85 0 1 1 -1.70 0 Z M 2.54,15.03 L 2.05,11.08 L 5.52,13.02 Z']
 };
 
 function SocialIcon({ name, filled = false }) {
-  const key = name === 'like' && filled ? 'likeFilled' : name;
+  const key = name === 'like' && filled ? 'likeFilled' : name === 'repost' && filled ? 'repostFilled' : name;
   const paths = SOCIAL_ICON_PATHS[key] || SOCIAL_ICON_PATHS.like;
-  return <svg className="social-action-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">{paths.map((d, index) => <path key={index} fill="currentColor" d={d}/>)}</svg>;
+  const roundedStroke = key === 'repostFilled' ? {stroke: 'currentColor', strokeWidth: 0.9, strokeLinejoin: 'round', strokeLinecap: 'round'} : {};
+  return <svg className="social-action-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">{paths.map((d, index) => <path key={index} fill="currentColor" d={d} {...roundedStroke}/>)}</svg>;
 }
 
 function useSocialActions(actor, settings) {
@@ -302,7 +323,8 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
   if (!operation) return null;
   const label = key => socialText(locale, h, t, key);
   const review = operation.phase === 'review';
-  const actionKey = 'socialAction-' + operation.kind;
+  const actionKey = 'socialAction' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
+  const impactKey = 'socialImpact' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
   const signKey = 'socialSign' + operation.kind[0].toUpperCase() + operation.kind.slice(1);
   return <Modal
     returnFocus={returnFocus}
@@ -311,8 +333,9 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
     closeLabel={label('socialCancel')}
     onCancel={busy ? () => {} : onCancel}
     context={review ? 'OWNWORD' : 'WALLET · PROTOTYPE'}
+    contentClassName="social-dialog"
   >
-    <p>{label(review ? 'socialReviewBody' : 'socialWalletBody')}</p>
+    <p className="social-dialog-body">{label(review ? 'socialReviewBody' : 'socialWalletBody')}</p>
     {!review && <p className="social-prototype-badge" data-social-prototype>{label('socialPrototype')}</p>}
     <div className="relationship-parties">
       <div className="relationship-party">
@@ -323,14 +346,14 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
       <div className="relationship-party">
         <h3>{label('socialTarget')}</h3>
         {operation.targetName && operation.targetName !== operation.target && <strong>{operation.targetName}</strong>}
-        <Identifier compact id={operation.target} label={label('socialTarget')} copyLabel="copyTx" t={t} failCopy={failCopy} target="social-target"/>
+        <Identifier compact id={operation.target} label={label('socialTargetTxid')} copyLabel="copyTx" t={t} failCopy={failCopy} target="social-target"/>
       </div>
     </div>
-    <p><strong>{label('socialAction')}:</strong> {label(actionKey)}</p>
-    <p><strong>{label('socialPublicImpact')}:</strong> {label('socialImpact-' + operation.kind)}</p>
-    <p className="hint">{label('socialSignatureImpact')}</p>
-    {operation.kind === 'reply' && operation.content && <div className="social-review-reply"><p className="eyebrow">{label('socialReplyPreview')}</p><MarkdownBody source={operation.content} t={t}/></div>}
-    <p className="hint">{label('socialPrototypeNote')}</p>
+    <p className="social-dialog-action"><strong>{label('socialAction')}:</strong> {label(actionKey)}</p>
+    <p className="social-dialog-impact"><strong>{label('socialPublicImpact')}:</strong> {label(impactKey)}</p>
+    <p className="hint dialog-fact social-dialog-signature">{label('socialSignatureImpact')}</p>
+    {operation.kind === 'reply' && operation.content && <div className="social-review-reply social-dialog-reply"><p className="eyebrow">{label('socialReplyPreview')}</p><MarkdownBody source={operation.content} t={t}/></div>}
+    <p className="hint dialog-fact social-dialog-prototype">{label('socialPrototypeNote')}</p>
     <div className="action-row">
       <Button data-social-dialog="cancel" disabled={busy} onClick={onCancel}>{label('socialCancel')}</Button>
       <Button variant="accent" data-social-dialog={review ? 'review' : 'approve'} disabled={busy} onClick={review ? onReview : onApprove}>{label(review ? signKey : 'socialApprove')}</Button>
@@ -401,7 +424,7 @@ function RepostStreamCard({ event, target, h, t, locale }) {
   </article>;
 }
 
-function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false, replyOnly = false }) {
+function SocialActionBar({ record, h, t, locale, identity, connected, onConnect, onIdentity, failCopy, social, settings, setSettings, onAccountEvent, compact = false, replyOnly = false, replyLanding = false, replySignal = null, hideReplyCount = false, onReplyRequest, hideReadFailure = false, focusFallbackSelector = null }) {
   const label = key => socialText(locale, h, t, key);
   const M = OwnwordSocialModel;
   const target = socialTargetId(record);
@@ -460,18 +483,48 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     }
   }
 
+  function restoreFocus() {
+    requestAnimationFrame(() => {
+      const reveal = target => {
+        if (!target || !target.isConnected || target.disabled) return false;
+        const rect = target.getBoundingClientRect();
+        const inView = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+        if (!inView) target.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
+        target.focus({preventScroll: true});
+        return true;
+      };
+      if (reveal(focusReturn.current)) return;
+      reveal(focusFallbackSelector ? document.querySelector(focusFallbackSelector) : null);
+    });
+  }
+
   function openReply() {
     setMessage('');
     if (!identity?.bapId) { requestConnection('reply'); return; }
+    if (replyLanding) { onReplyRequest?.(focusReturn.current); return; }
     setComposer(true);
   }
+
+  React.useEffect(() => {
+    if (replyLanding || !replySignal || replySignal.target !== target) return;
+    if (!identity?.bapId) { requestConnection('reply'); return; }
+    if (replySignal.returnFocus) focusReturn.current = replySignal.returnFocus;
+    setMessage('');
+    setComposer(true);
+    const frame = requestAnimationFrame(() => {
+      const anchor = document.getElementById('comments');
+      if (anchor) anchor.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      document.getElementById('social-reply-' + target)?.focus?.({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [replySignal, identity?.bapId]);
 
   React.useEffect(() => {
     if (!waiting || !identity?.bapId) return;
     const intent = waiting;
     setWaiting(null);
     if (intent.target !== targetRef.current) return;
-    if (intent.action === 'reply') setComposer(true);
+    if (intent.action === 'reply') { if (replyLanding) onReplyRequest?.(focusReturn.current); else setComposer(true); }
     else start(intent.action, intent.content);
   }, [identity?.bapId]);
 
@@ -485,7 +538,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       if (intent.target !== target) return;
       resumingRef.current = true;
       setWaiting(null);
-      if (intent.action === 'reply') setComposer(true);
+      if (intent.action === 'reply') { if (replyLanding) onReplyRequest?.(focusReturn.current); else setComposer(true); }
       else start(intent.action, intent.content);
     } catch { /* A malformed resume intent is discarded. */ }
   }, [identity?.bapId, target]);
@@ -528,6 +581,12 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     setMessage('');
   }, [target]);
 
+  React.useEffect(() => {
+    if (!message || !SOCIAL_SUCCESS_MESSAGES.includes(message)) return undefined;
+    const timer = setTimeout(() => setMessage(''), 5000);
+    return () => clearTimeout(timer);
+  }, [message]);
+
   function authorize() {
     if (!dialog) return;
     try {
@@ -538,7 +597,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       social.notify();
     } catch (error) {
       setDialog(null);
-      if (dialog.kind === 'reply') setComposer(true);
+      if (dialog.kind === 'reply') { if (replyLanding) onReplyRequest?.(focusReturn.current); else setComposer(true); }
       setMessage(socialErrorKey(error));
       social.reload();
     }
@@ -572,7 +631,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
         } else result = M.acceptOperation(social.storage(), submitted, settings?.socialIndex !== 'delayed').operation;
       });
       if (snapshot.kind === 'reply' && ['published', 'indexing'].includes(result?.phase)) setReplyDraft('');
-      setMessage(result?.phase === 'published' ? 'socialSuccess' : result?.phase === 'indexing' ? 'socialIndexing' : result?.phase === 'failed' ? 'socialFailed' : 'socialUnknown');
+      setMessage(result?.phase === 'published' ? socialSuccessKey(snapshot.kind) : result?.phase === 'indexing' ? 'socialIndexing' : result?.phase === 'failed' ? 'socialFailed' : 'socialUnknown');
       social.notify();
     } catch (error) {
       if (submitted) {
@@ -589,7 +648,7 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     } finally {
       setBusy(false);
       social.reload();
-      requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true }));
+      restoreFocus();
     }
   }
 
@@ -606,16 +665,16 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       }
     } else setMessage('socialReviewClosed');
     setDialog(null);
-    if (restoreComposer) setComposer(true);
+    if (restoreComposer) { if (replyLanding) onReplyRequest?.(focusReturn.current); else setComposer(true); }
     social.reload();
-    if (!restoreComposer) requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true }));
+    if (!restoreComposer) restoreFocus();
   }
 
   function query() {
     if (!operation) return;
     try {
       const result = M.queryOperation(social.storage(), operation, settings?.socialQuery || 'accepted').operation;
-      setMessage(result.phase === 'published' ? 'socialSuccess' : result.phase === 'indexing' ? 'socialIndexing' : result.phase === 'not-received' ? 'socialNotReceived' : 'socialStillUnknown');
+      setMessage(result.phase === 'published' ? socialSuccessKey(operation.kind) : result.phase === 'indexing' ? 'socialIndexing' : result.phase === 'not-received' ? 'socialNotReceived' : 'socialStillUnknown');
       social.notify();
     } catch (error) {
       setMessage(socialErrorKey(error));
@@ -623,8 +682,9 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
     social.reload();
   }
 
-  function actionButton(kind, icon, text, count, pressed) {
-    const accessible = `${text} · ${count}`;
+  function actionButton(kind, icon, text, count, pressed, hideCount = false) {
+    const accessible = hideCount ? text : `${text} · ${count}`;
+    const showCompactState = compact && kind === 'repost' && !!pressed;
     return <Button
       iconOnly={compact}
       variant="quiet"
@@ -634,34 +694,36 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
       data-social-state={pressed == null ? undefined : pressed ? 'active' : 'inactive'}
       aria-label={accessible}
       aria-pressed={pressed}
-      disabled={locked || busy}
+      aria-controls={kind === 'reply' && replyLanding ? 'comments' : undefined}
+      disabled={locked || busy || !!social.data.readFailure}
       style={compact ? { gap: 'var(--s2-spacing-50)', paddingInline: 'var(--s2-spacing-100)' } : undefined}
       onClick={event => {
-        focusReturn.current = document.activeElement;
+        const trigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : event.currentTarget;
+        focusReturn.current = trigger;
         if (kind === 'reply') openReply();
         else start(kind === 'unlike' ? 'unlike' : kind);
       }}
     >
-      <SocialIcon name={icon} filled={kind === 'like' && pressed}/>
-      <span className={compact ? 'sr-only' : 'social-action-text'}>{text}</span>
-      <span className="social-action-count" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span>
+      <SocialIcon name={icon} filled={!!pressed}/>
+      <span className={(compact && !showCompactState) ? 'sr-only' : 'social-action-text'}>{text}</span>
+      {!hideCount && <span className="social-action-count" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span>}
     </Button>;
   }
 
   const alertMessages = ['socialFailed', 'socialUnknown', 'socialStillUnknown', 'socialNotReceived', 'socialStorage', 'socialCancelStorage', 'socialReadFailure', 'socialOperationsError', 'socialIdentityChanged', 'socialReviewExpired', 'socialPending', 'socialSignatureMismatch', 'socialReplyEmpty', 'socialTargetMissing'];
   return <div className={'social-action-bar'+(compact?' social-action-bar-compact':'')+(replyOnly?' social-action-bar-reply-only':'')} data-social-target={target} style={{ display: 'grid', gap: 'var(--s2-spacing-100)' }}>
     <div className="social-action-buttons" role="group" aria-label={label(replyOnly?'socialReply':'socialAction')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--s2-spacing-100)' }}>
-      {replyOnly?actionButton('reply','reply',label('socialReply'),replyCount):<>{actionButton(state.liked?'unlike':'like','like',label(state.liked?'socialUnlike':'socialLike'),likeCount,!!state.liked)}{actionButton('reply','reply',label('socialReply'),replyCount)}{actionButton('repost','repost',label(state.reposted?'socialRepostedState':'socialRepost'),repostCount,!!state.reposted)}</>}
+      {replyOnly?actionButton('reply','reply',label('socialReply'),replyCount,null,hideReplyCount):<>{actionButton(state.liked?'unlike':'like','like',label(state.liked?'socialUnlike':'socialLike'),likeCount,!!state.liked)}{actionButton('reply','reply',label('socialReply'),replyCount,null,hideReplyCount)}{actionButton('repost','repost',label(state.reposted?'socialRepostedState':'socialRepost'),repostCount,!!state.reposted)}</>}
     </div>
     {waiting && <p className="hint" role="status" style={{ margin: 0 }}>{label(connected ? 'socialCompleteIdentity' : 'socialConnectWallet')}</p>}
-    {social.data.readFailure && <div role="alert" data-social-error="events"><p style={{ margin: 0 }}>{label('socialReadFailure')}</p><Button data-social-action="retry-events" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
-    {social.journal.readFailure && <div role="alert" data-social-error="operations"><p style={{ margin: 0 }}>{label('socialOperationsError')}</p><Button data-social-action="retry-operations" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
+    {!hideReadFailure && social.data.readFailure && <div role="alert" data-social-error="events"><p style={{ margin: 0 }}>{label('socialReadFailure')}</p><Button data-social-action="retry-events" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
+    {!(hideReadFailure && social.data.readFailure) && social.journal.readFailure && <div role="alert" data-social-error="operations"><p style={{ margin: 0 }}>{label('socialOperationsError')}</p><Button data-social-action="retry-operations" onClick={() => social.reload()}>{label('socialRetry')}</Button></div>}
     {message && <p className="hint" role={alertMessages.includes(message) ? 'alert' : 'status'} data-social-message={message} style={{ margin: 0 }}>{label(message)}</p>}
     {operation && M.pending(operation) && <div className="social-action-pending" data-social-operation={operation.id} data-social-phase={operation.phase}>
       {!message && <p className="hint" role="status" style={{ margin: 0 }}>{label(operation.phase === 'authorize' ? 'socialWaitingWallet' : operation.phase === 'submitting' ? 'socialSubmitting' : operation.phase === 'indexing' ? 'socialIndexing' : 'socialUnknown')}</p>}
       {['unknown', 'indexing'].includes(operation.phase) && <Button data-social-action="query" onClick={query}>{label('socialQuery')}</Button>}
     </div>}
-    {composer && <ReplyComposer record={record} value={replyDraft} onChange={setReplyDraft} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); setReplyDraft(''); requestAnimationFrame(() => focusReturn.current?.focus?.({ preventScroll: true })); }}/>}
+    {composer && !replyLanding && <ReplyComposer record={record} value={replyDraft} onChange={setReplyDraft} h={h} t={t} locale={locale} onReview={content => start('reply', content)} onCancel={() => { setComposer(false); setReplyDraft(''); restoreFocus(); }}/>}
     {dialog && <SocialOperationDialog operation={dialog} h={h} t={t} locale={locale} failCopy={failCopy} onCancel={cancel} onReview={authorize} onApprove={approve} busy={busy} returnFocus={focusReturn.current}/>}
   </div>;
 }

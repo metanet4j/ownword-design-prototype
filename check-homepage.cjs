@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
 const H=require('./homepage-model.js'),I=require('./model.js');
 assert.equal(H.parseRoute('#/identity/'+I.ids[0]+'/followers').kind,'followers');
 assert.equal(H.parseRoute('#/identity/%E0%A4%A').kind,'invalid');
@@ -36,3 +37,12 @@ const outgoing=H.submitOperation(db,H.beginOperation(db,a,b,'unfollow'),a);H.acc
 assert.ok(H.loadOperations(a,db).operations.every(op=>op.actor===a));assert.ok(H.loadOperations(b,db).operations.every(op=>op.actor===b));
 const broken={getItem:()=>{throw Error('storage');},setItem:()=>{throw Error('storage');}};assert.equal(H.loadRelationships(broken).readFailure,true);assert.throws(()=>H.beginOperation(broken,a,b,'follow'),/relationshipStorage/);
 console.log('Homepage：关系方向、双方 Friend、签名守卫、未知恢复、索引延迟、去重与操作身份隔离通过。');
+
+const homepageSource=fs.readFileSync(require.resolve('./homepage.jsx'),'utf8');
+const homepageCss=fs.readFileSync(require.resolve('./homepage.css'),'utf8');
+assert.match(homepageSource,/record\.__streamType!=='repost'&&<p>/,'转发动态收起原文摘要');
+assert.match(homepageSource,/record\.__streamType!=='repost'&&commentCount>0/,'转发动态收起评论入口');
+assert.match(homepageSource,/__repostUnavailable:true/,'原文不可用的转发动态保留上下文');
+assert.doesNotMatch(homepageCss,/article\[data-stream-type="repost"\]\s*\{[^}]*border/,'转发动态不使用卡片边框');
+assert.match(homepageCss,/homepage-repost-label \.ui-icon\s*\{[^}]*width:16px/,'转发上下文图标使用 16px');
+console.log('Homepage：转发动态非卡片、轻量内容与不可用状态契约通过。');

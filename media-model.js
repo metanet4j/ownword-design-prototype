@@ -18,6 +18,24 @@
   const fail = code => { throw new Error(code); };
   const now = () => new Date().toISOString();
   const newId = prefix => prefix + '-' + (root.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
+  // 媒体发布的 TxID 由身份与媒体元数据确定性派生，Review 与签名后的记录显示同一个值。
+  function stableTxid(seed) {
+    const words = [];
+    for (let round = 0; round < 8; round++) {
+      const text = `${seed}|${round}`;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+      }
+      words.push(hash.toString(16).padStart(8, '0'));
+    }
+    return words.join('');
+  }
+  function previewTxid(actor, item) {
+    const tags = content?.normalizeTags?.(item?.tags) || [];
+    return stableTxid([actor || '', item?.id || '', item?.originalName || '', item?.mime || '', item?.size ?? '', item?.kind || '', tags.join(',')].join('|'));
+  }
   const mediaKey = actor => mediaPrefix + actor;
   const operationKey = actor => operationPrefix + actor;
   const kindOf = mime => {
@@ -106,6 +124,7 @@
     const item = items.find(saved => saved.id === id);
     if (!item) return fail('mediaConflict');
     if (item.status === 'publishing') return fail('mediaPending');
+    if (item.status === 'published' && patch.tags && JSON.stringify(content?.normalizeTags?.(patch.tags) || []) !== JSON.stringify(content?.normalizeTags?.(item.tags) || [])) return fail('mediaPublicTagsLocked');
     return saveItem(storage, actor, {...item, ...patch, updatedAt: now()});
   }
 
@@ -214,11 +233,18 @@
     return item;
   }
 
+  const publicTitleKinds = {image: 'Image', video: 'Video', audio: 'Audio'};
+  // 公开标题是协议记录值，不随 UI locale 变化；Review 预显示与 recordFor 共用本函数。
+  function publicTitleFor(item, txid) {
+    const explicit = typeof item?.publicTitle === 'string' ? item.publicTitle.trim() : '';
+    if (explicit) return explicit;
+    return (publicTitleKinds[item?.kind] || 'Media') + ' · ' + (identity?.shortIdentifier?.(txid || '') || '');
+  }
+
   function recordFor(item, source = 'Local upload · prototype') {
     const profile = item.publicAuthor || identity?.resolveIdentity?.(item.authorBapId)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''};
     const publicTitle = typeof item.publicTitle === 'string' && item.publicTitle.trim() ? item.publicTitle : '';
-    const kindLabel = {image:'Image',video:'Video',audio:'Audio'}[item.kind] || 'Media';
-    const title = publicTitle || kindLabel + ' · ' + identity?.shortIdentifier?.(item.txid || '');
+    const title = publicTitleFor(item, item.txid);
     return {
       id: item.id, rootContentId: item.id, revisionNo: 1, blobId: item.blobId,
       txid: item.txid, publicUrl: 'https://media.ownword.example/' + item.txid,
@@ -334,7 +360,7 @@
     if (item.status === 'published') return fail('mediaConflict');
     if (item.status === 'publishing' || operations.some(op => op.itemId === itemId && pendingPhases.includes(op.phase))) return fail('mediaPending');
     const id = newId('media-op');
-    const operation = {id, actor, itemId, phase: 'review', txid: id.replace(/[^a-f0-9]/gi, '').padEnd(32, '0').slice(0, 32).repeat(2),
+    const operation = {id, actor, itemId, phase: 'review', txid: previewTxid(actor, item),
       snapshot: {...item}, createdAt: now()};
     return saveOperation(storage, operation);
   }
@@ -396,7 +422,7 @@
   function beginStagedOperation(stagedItem, actor) {
     const snapshot = stagedSnapshot(stagedItem, actor);
     const id = newId('media-op');
-    const txid = id.replace(/[^a-f0-9]/gi, '').padEnd(32, '0').slice(0, 32).repeat(2);
+    const txid = previewTxid(actor, snapshot);
     return {id, actor, itemId: snapshot.id, phase: 'review', txid, snapshot, createdAt: now(),
       signaturePayload: signaturePayload(snapshot, txid)};
   }
@@ -431,8 +457,10 @@
     const previewUrl = root.URL?.createObjectURL?.(file);
     if (previewUrl) objectUrls.set(snapshot.id, previewUrl);
     const timestamp = now();
+    const publicTitle = typeof snapshot.publicTitle === 'string' ? snapshot.publicTitle.trim() : '';
     const item = {...snapshot, title: snapshot.originalName, note: '', status: 'published', txid: operation.txid,
       publishedAt: operation.acceptedAt || timestamp, updatedAt: timestamp,
+      publicTitle, publicContent: snapshot.publicContent ?? publicTitle, publicTags: content?.normalizeTags?.(snapshot.tags) || [],
       publicAuthor: {...(identity?.resolveIdentity?.(actor)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''})}};
     saveItem(storage, actor, item);
     return {...operation, phase: 'published', item, record: recordFor(item, 'Server upload · prototype'), publishedAt: item.publishedAt};
@@ -529,10 +557,10 @@
     await clearBlobs();
   }
 
-  const api = {MAX_BYTES, allowedTypes, kindOf, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
+  const api = {MAX_BYTES, allowedTypes, kindOf, publicTitleFor, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
     addItem, getSrc, releaseSrc, resolveRecords, records, reference, isReferenced, beginOperation, submitOperation, acceptOperation,
     cancelOperation, failOperation, queryOperation, loadOperations, stageItem, beginStagedOperation, submitStagedOperation,
-    acceptStagedOperation, uploadAcceptedOperation, reset};
+    acceptStagedOperation, uploadAcceptedOperation, reset, previewTxid};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordMediaModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

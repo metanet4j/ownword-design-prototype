@@ -1,0 +1,196 @@
+{
+  "section": "reading",
+  "name": "阅读、公开内容与分享",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "Content reader 游客/已登录 #/read/first-words：1440/390/320，en/zh，light/dark；H1 位置、720 版心、目录、版本栏、Create revision、Proof、导出按钮",
+    "Public content #/content/c3…（v2）：1440/390/320/768，en/zh，light/dark；页首 H1、byline/tags/TOC/社交条/版本栏/正文/Proof/评论、两个 Share 的 clipboard 值、Copy 成功态、TOC 展开",
+    "Public content #/content/a1…（v1）与版本历史 #/content/a1…/history：1440/390/320，en/zh，light/dark；Historical version / View latest、Record 展开、8 位 TxID、日期格式",
+    "Media reader #/content/d4…（image）/ e5…（video）/ f6…（audio）：1440/390/320；missingAsset 与 unsupportedFormat、单一错误块、来源/Proof、标题与版心",
+    "Share #/share/c3…：1440/390/320，light/dark；#/share/d4…（不存在的分享壳层检查）：1440/390；#/share/unknown-xyz：390",
+    "Tag #/tag/writing：1440/390/320，en/zh，light/dark；content failure → Try again → 恢复；empty #/tag/nothing-here（320）",
+    "Proof 展开 TxID：1440/390/320；键盘从公开主页激活文章/图片链接、从文章激活 Version history、从 Tag failure 键盘激活 Try again 的 H1 焦点与 outline",
+    "Media 页不可用状态：image missingAsset（1440/390/320）、video unsupportedFormat（390）；audio 默认态（390）"
+  ],
+  "unverified": [
+    "真实键盘逐项 Tab 顺序与完整焦点环（本轮只做键盘激活链接/按钮、站内路由焦点与程序化 focus 对照）",
+    "prefers-reduced-motion 下的目录 jump 与 details 展开动画（只核对源码中的 matchMedia 分支与 CSS 规则，未模拟媒体查询）",
+    "Create revision / Continue revision 点击后的草稿生成与保存结果（只确认按钮在登录态出现）",
+    "导出 .md 的真实下载内容/文件名与 failClipboard 复制失败态在本轮 1440/390/320 的复测",
+    "Loading 状态截图（Homepage 180ms 与 Content 350ms 加载态、Tag loading）",
+    "video/audio 的 missingAsset、image zoom 后的横向滚动、#/share/media 的深色主题",
+    "@media print 打印样式与读屏器语义验证",
+    "纯中文（CJK）正文的版本统计与单位（本轮只测英文 fixture 在 zh/en 界面的表现）",
+    "真实移动浏览器 navigator.share 菜单路径与移动软键盘"
+  ],
+  "scores": {
+    "authorship": 7.4,
+    "composition": 6.7,
+    "typography": 7.0,
+    "surface": 7.8,
+    "craft": 6.6,
+    "truth": 7.3
+  },
+  "overall": 7.1,
+  "verdict": "Nominee",
+  "headline": "第二轮 reading 的 720 版心、页首标题、canonical 分享、8 位 TxID、按正文脚本统计、媒体单一错误与 Tag 重试都在 1440/390/320 成立，但文章分享壳层没有落到媒体，zh 界面抹掉英文内容的衬线标题，键盘路由的标题蓝框与移动端标题到正文的四层元数据仍是提名级缺口。",
+  "award_moments": [
+    {
+      "title": "一条 720px 版心与页边细线目录，在文章、应用内阅读与分享三入口成立",
+      "detail": "1440 en：#/content/c3… 的 H1、byline、tags、社交条、版本栏、正文、Proof、评论均 x360–1080（720），右侧目录 x1104–1304（200）且当前项 2px 左竖线 + 600 字重；390/320 目录收进署名之后的可展开行，320 展开 ol 为 358/288 宽且无横向溢出；#/read/first-words 与 #/share/c3… 共用同一 --reader-measure；en/zh、light/dark 的列宽与色阶稳定。",
+      "evidence": "shots/reading/r3-public-v2-1440.png"
+    },
+    {
+      "title": "Version history 收成一列可读记录，TxID 与 Proof 共用 8 位分组",
+      "detail": "#/content/a1…/history 1440：版本行与分隔线同为 820（x310–1129），Read 与标题行右侧对齐；Record 展开与 Proof 展开的 TxID 都是 8 组 8 位（c3c3c3c3 …），不再是 64 位裸串折行；日期与阅读页一致为 'October 11, 2026 at 5:00 PM'；zh 为 '版本 2 / 2 最新'，390/320 无横向溢出。",
+      "evidence": "shots/reading/r3-history-1440.png"
+    },
+    {
+      "title": "公开页头与文章工具栏的两枚 Share 复制同一条 canonical 分享链接",
+      "detail": "在 #/content/c3… 带查询串 ?x=sharecmp 下捕获 navigator.clipboard.writeText：页头 public-share 与正文 reader-share 都写入 'http://127.0.0.1:4321/#/share/c3…'，两个 role=status 都显示 'Link copied'；复制失败态仍保留等宽、user-select:all 的完整链接。",
+      "evidence": "shots/reading/r3-share-canonical-1440.png"
+    },
+    {
+      "title": "媒体不可用只留一条失败陈述，不再破图与说明重叠",
+      "detail": "390、image、missingAsset：#content/d4… 的 stage 为 358×94，img=0、video=0、audio=0，只有一个 role=alert 的 'The media resource could not be loaded. The author and source are still available.'；来源与作者、Proof 保持；1440 stage 864×71、320 stage 288×117.6，均无横向溢出；unsupportedFormat 同样只有一条说明。",
+      "evidence": "shots/reading/r3-media-missingasset-390.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-RD-01",
+      "priority": "P1",
+      "title": "#/share/<media txid> 丢掉分享壳层：没有 ownword 品牌、没有 Share，只剩 y=0 的返回箭头",
+      "location": "Share 页 / 路由 #/share/<media txid>；app.jsx:198、250、331（shareRoute 隐藏 topbar/footer）；homepage.jsx:231（record.mime 直接返回 MediaReader，未传 shareMode）；homepage.jsx:234-243（MediaReader 没有 reader-toolbar / ShareButton）；app.jsx:203-208（公开 Share 统一生成 #/share/<txid>）",
+      "observed": "在 #/content/d4…（image）页头 Share 实测复制 'http://127.0.0.1:4321/#/share/d4…'；打开该链接（1440/390，en，浅色）：.topbar=false、.footer=false、.reader-home=false、[data-action=share]=0；唯一导航是 44×44 返回按钮，盒 x=240 y=0（1440）/ x=16 y=0（390）；H1 在 y=66、x=240 w=960；而 #/share/c3… 有 ownword + Share 工具栏、H1 x=360 w=720。#/share/unknown-xyz 的缺失页反而有 [data-homepage-share-bar] 品牌栏。",
+      "why": "真实与叙事 + 工艺（表达准确、可执行的分享）：分享链接是外部访客的第一屏，分享页应能被再次分享并回到 ownword；媒体分享把品牌、Share 与首页归路全部剥掉，同一规则只在文章分享与坏链接上成立，图片/视频/音频三种 MediaReader 分支都会中招。",
+      "direction": "把 shareMode 传入 MediaReader（homepage.jsx:231/234）；shareMode 时渲染与 ContentReader share 相同的 .reader-toolbar（BrandMark + ownword 回首页 + ShareButton 复制 canonical #/share/<txid>，隐藏导出与返回箭头），并把媒体内容收进 --reader-measure（720），不要保留 960 宽容器；在 image/video/audio 的 #/share 于 1440/390/320、en/zh 复核品牌、Share、无横向溢出。",
+      "evidence": [
+        "shots/reading/r3-share-media-1440.png",
+        "shots/reading/r3-share-media-390.png",
+        "shots/reading/r3-share-1440.png"
+      ],
+      "comment": "从图片页复制出来的分享链接是 #/share/d4…，打开后没有 ownword 标志、没有 Share 按钮、也没有回首页入口，只有一枚贴在 y=0 的返回箭头；文章分享页却有完整的 ownword + Share 工具栏。媒体分享也应该落在同一个分享壳层里。"
+    },
+    {
+      "id": "R3-RD-02",
+      "priority": "P2",
+      "title": "zh 界面把 --s2d-font-serif 直接换成无衬线，英文文章的衬线标题、引用与版本标题整体失去字体主张",
+      "location": "ownword-tokens.css:55-57（.s2:lang(zh-CN) 将 --s2d-font-serif 设为 --s2d-font-family）；content.css:204-205（.reader-title 用 --s2d-font-serif，:lang(zh) 将 letter-spacing 归零）；content.css:251（版本标题 h2 用 --s2d-font-serif）；content.css:127（blockquote 用衬线）；路由 #/content/<txid>、#/content/<txid>/history、#/share/<txid>、#/read/<id>",
+      "observed": "同一篇英文文章 'Your words deserve a home'，1440 en：.reader-title 为 24px/500，font-family 'adobe-clean-spectrum-srf-vf, adobe-clean-serif, \"Source Serif\", Georgia, serif'，letter-spacing -0.6px；切 zh（html lang=zh-CN）后同一标题为 24px/500，font-family 'adobe-clean-han-simplified-c, source-han-simplified-c, SimSun, \"Heiti SC Light\", sans-serif'，letter-spacing normal；版本历史标题同样从衬线变成无衬线（r3-history-zh-dark-1440.png）。正文内容仍是英文。",
+      "why": "字体与语言（表达准确、作者性）：阅读页的衬线标题与引用是 OwnWord 的编辑性签名；界面语言一换，英文正文的字体与字距就整体更换，等于让内容语言服从 UI 语言，zh 读者看到的是另一套字体系统，与 en/zh 共享同一篇内容的事实矛盾。",
+      "direction": "把 .s2:lang(zh-CN) 的 --s2d-font-serif 改为同时覆盖拉丁与中文的衬线栈（拉丁衬线优先，如 adobe-clean-spectrum-srf-vf, Georgia, \"Songti SC\", SimSun, serif），至少在 .reader-title、.markdown-body、history h2 上保留；.reader-title:lang(zh) 的 letter-spacing 只在内容含 CJK 或 content lang 为 zh 时归零；在 en 内容 + zh 界面、zh 内容 + en 界面各测 computed font-family/letter-spacing 与 1440/390/320 截图。",
+      "evidence": [
+        "shots/reading/r3-public-v2-1440.png",
+        "shots/reading/r3-public-v2-zh-1440.png",
+        "shots/reading/r3-public-v2-zh-dark-1440.png",
+        "shots/reading/r3-history-zh-dark-1440.png"
+      ],
+      "comment": "同一篇英文文章，界面语言是 en 时标题是衬线（adobe-clean-spectrum-srf-vf、-0.6px），切到 zh 后标题、引用和版本标题全部变成 adobe-clean-han-simplified-c 的无衬线栈，字距也被关掉。内容是英文，字体不应当跟着 UI 语言丢掉衬线。"
+    },
+    {
+      "id": "R3-RD-03",
+      "priority": "P2",
+      "title": "MediaReader 没有采用文章阅读器的 720 版心与 24px/500 标题尺度：图片页 H1 28px/600、864 宽，eyebrow 还写成复数 'Images'",
+      "location": "homepage.jsx:243（独立 eyebrow + <h1> 未使用 .reader-title）；homepage.css:6、42、44（.homepage-media h1 28px/600，.homepage-media max-width:960，margin-bottom 24px）；content.css:203-205、339-340（.reader-title 24px/500，--reader-measure:720）；homepage.jsx:11（筛选页签的 image:'Images' 被复用为单篇 eyebrow）",
+      "observed": "1440 en：#/content/d4…（image）H1 为 28px/600、x288 w864，byline/meta/comments/Proof 以 x288 起、864 宽；#/content/c3…（article）H1 为 24px/500、x360 w720，byline/tags/Proof/comments 均 720。#/content/d4… 首行 eyebrow 是复数 'Images'（#/content/e5… 是 'Video'，#/content/f6… 是 'Audio'）；390 下图片 H1 仍 28px/600、文章 H1 24px/500；图片 byline 日期 'October 10, 2026'，文章 byline 'October 11, 2026 at 5:00 PM'。",
+      "why": "构图与字体（同一规则在不同组件不一致、秩序清晰）：同为公开内容阅读，文章与媒体给出两套标题字号、两套左轴（360 与 288）与两套版心（720 与 864）；读者从公开主页点进不同类型内容时页面轴线跳变，首行 'Images' 用筛选页签复数也不准确。",
+      "direction": "给 MediaReader 复用 .reader-title 与 --reader-measure（1200 以上与 article 共用 360/720 列；媒体 stage 可在 720 内保持最大宽度或用全宽容器但标题/正文/Proof/评论同轴）；eyebrow 改用单数媒体类型键（Image / Video / Audio）或统一 Category；byline 日期与 contentPublishedTime 一致（含时间）；复核 1440/390/320 与 zh-dark。",
+      "evidence": [
+        "shots/reading/r3-media-image-1440.png",
+        "shots/reading/r3-public-v2-1440.png",
+        "shots/reading/r3-media-audio-390.png"
+      ],
+      "comment": "同一篇公开内容，文章页 H1 是 24px/500、轴线 x360–1080（720）；图片页 H1 是 28px/600、x288–1152（864），评论和 Proof 也跟着变宽，第一行 eyebrow 还写着复数 'Images'。两种内容类型应该共用同一套阅读标题与版心。"
+    },
+    {
+      "id": "R3-RD-04",
+      "priority": "P2",
+      "title": "R2-RD-02 未覆盖 MediaReader、Version history 与 Tag 的 H1：键盘或站内路由切换后标题外仍出现 2px 蓝框",
+      "location": "homepage.css:7-8（.homepage h1:focus-visible 2px outline）；homepage.jsx:243（MediaReader h1 无 .reader-title）；content-reader.jsx:80（ContentHistory h1.task-title）；content-tags.jsx:173（Tag h1.task-title）；content.css:206（只有 .content-reader > .reader-title:focus 抑制 outline）；content.jsx:87 与 homepage.jsx:37（路由切换主动 focus h1）",
+      "observed": "1440 en light，键盘从 Maya 公开主页激活 'Colour, held in a hand' 进入 #/content/d4…：activeElement=H1，:focus-visible=true，outline='rgb(75, 117, 255) solid 2px'、outlineOffset=4px；从 #/content/c3… 键盘激活 Version history 进入历史页：activeElement=H1 'Version history'，outline 同上；Tag #/tag/writing 在 content=failure 下键盘激活 Try again：state=ready、activeElement=H1 '#writing'，outline 同上。对照文章 #/content/c3… 同样键盘进入：activeElement=H1.reader-title，outline:none。",
+      "why": "工艺（焦点与跨页一致性、R2-RD-02 回归）：第二轮只给文章 .reader-title 加了 outline:none；媒体、历史、Tag 三个路由的 H1 不是 .reader-title，仍继承 .homepage h1:focus-visible，键盘用户在每次站内跳转时看到整块标题被蓝框包住，像可操作控件；同一焦点规则在四个相邻页面不一致。",
+      "direction": "统一 programmatic title focus 的抑制：对 .homepage h1[tabindex=\"-1\"]:focus-visible 或单独给 MediaReader / ContentHistory / ContentTagResults 的 h1 加 :focus:not(:focus-visible) { outline:none }，保留读屏 focus 语义；或把路由焦点放到 main/section；补测直接打开、键盘站内跳转、浏览器后退三条路径。",
+      "evidence": [
+        "shots/reading/r3-media-keyboard-focus-1440.png",
+        "shots/reading/r3-history-keyboard-focus-1440.png",
+        "shots/reading/r3-tag-keyboard-focus-1440.png"
+      ],
+      "comment": "同样是键盘从公开主页进入内容：文章页 H1 无轮廓，图片页 H1 出现一圈 2px 蓝框；Version history 和 Tag 的 H1 也一样。R2-RD-02 的抑制规则只写在 .reader-title 上，媒体、历史、Tag 没有同步。"
+    },
+    {
+      "id": "R3-RD-05",
+      "priority": "P2",
+      "title": "R2-RD-01 只把 H1 提到最前，390/320 标题与正文之间仍压着四层元数据，320×568 首段只露出 44px",
+      "location": "content-reader.jsx:17-24（byline → tags → mobile TOC → afterByline → version-bar → reader-layout）；content.css:209-217、228、351-353；homepage.jsx:228（afterByline={socialBar}）；路由 #/content/<txid>、#/share/<txid>、#/read/<id>",
+      "observed": "320 en #/content/c3…：H1 137–168；byline 184–302（118px，含换行的 Version history 按钮）；tags 314–352；TOC 364–408；互动条 420–516（96px 两行）；.reader-paper 起 y516，首段 y524–580——在 320×568 视口只露出 44px，H1 底到首段 356px。390：H1 底 168 → byline 184–280 → tags 292–330 → TOC 342–386 → 互动条 398–442 → paper 442 → 首段 450（gap 282px）。",
+      "why": "构图（节奏、密度适当、首屏进入理由）：标题已正确第一，但读者仍需跨过四层元数据与互动控件才进入正文；移动端首屏被 byline、标签、目录、点赞/回复占满，文章本体被推到折叠线，阅读节奏被切碎。",
+      "direction": "在 ≤600 重排标题后的顺序：保留标题 + 压缩的 byline（两行内，Version history 作为行内文字链接）；把 tags、mobile TOC 折叠/移到正文开始之后，把社交互动条移到正文/Proof 之后（与评论同段）；目标 320×568 首段 y<380；以 1440/390/320 bounding rect 复核。",
+      "evidence": [
+        "shots/reading/r3-public-v2-390.png",
+        "shots/reading/r3-public-v2-320.png"
+      ],
+      "comment": "标题已经到第一行了，但 320 下标题和正文之间还有 356px：byline 118、标签 38、目录 44、互动条 96；320×568 首屏首段只露出 44px。第二轮只搬了 H1，元数据与互动条没有一起收。"
+    },
+    {
+      "id": "R3-RD-06",
+      "priority": "P2",
+      "title": "R2-RD-07 仍未收口：zh 界面英文正文的改动统计显示 '+27 words · +1 图片'，单位 words 未本地化",
+      "location": "copy.js:884-885（zh versionWordLatin:'word' / versionWordsLatin:'words'，与 en:863-864 相同）；content-reader.jsx:119-121（locale 为 zh 时取 versionWordLatin）；路由 #/content/a1…/history",
+      "observed": "同一篇英文记录 'Your words deserve a home'：en 界面历史行为 '+27 words · +1 image'；zh 界面（lang=zh-CN）同一行为 '+27 words · +1 图片'（数字口径已按正文脚本为 27，但单位键仍是英文 words，图片单位已本地化为 图片）；r3-history-zh-1440.png 与 r3-history-zh-dark-1440.png。",
+      "why": "字体与语言（表达准确、一致性）：R2-RD-07 把统计口径改成按正文脚本是对的，但单位键留成英文，zh 界面出现中英混排；同一行里 '+27 words' 与 '+1 图片' 语言不一致，读者会质疑语言切换是否完整。",
+      "direction": "把 zh 的 versionWordLatin / versionWordsLatin 改为中文单位（如 '词' / '个词' 或 '单词'），让 versionUnitLabel 在 zh 下对拉丁内容用中文单位而不再取英文键；保留按正文脚本选择 words/chars 的逻辑；在 en 内容 + zh 界面断言同一行 '+27 词 · +1 图片'。",
+      "evidence": [
+        "shots/reading/r3-history-zh-1440.png",
+        "shots/reading/r3-history-zh-dark-1440.png"
+      ],
+      "comment": "zh 界面的版本历史现在写成 '+27 words · +1 图片'：数字口径按正文脚本改了，但单位键仍是英文 word(s)。同一句里中英混排，把 zh 的 versionWordLatin 改成 '词' 就统一了。"
+    }
+  ],
+  "summary": "第三轮确认 R2-RD-01..08 的主要修复在 1440/390/320、en/zh、浅/深色下基本成立：公开文章 H1 成为首屏第一层级且首次直开无焦点框，720 版心与页边目录三入口统一，两枚 Share 复制同一条 canonical 链接，Proof 与 Version history 的 TxID 按 8 位分组，版本统计按正文脚本，媒体不可用只剩一条错误陈述，Tag 失败可重试并恢复焦点。新问题集中在收口：媒体分享链接 #/share/<media> 不经过分享壳层（无 ownword、无 Share），MediaReader 的标题尺度、版心与 eyebrow 与文章阅读器分裂，键盘站内跳转在媒体/历史/Tag 的 H1 上重新出现 2px 蓝框（R2-RD-02 回归）。zh 界面把 --s2d-font-serif 换成无衬线栈并关掉字距，zh 历史仍把单位写成英文 words（R2-RD-07 未收口）；移动端标题与正文之间仍压着四层元数据（320×568 首段仅露出 44px）。整体 7.1，Nominee：阅读系统的主张已成立，跨入口、跨语言与跨组件的收口仍差一轮。",
+  "evidence_files": [
+    "shots/reading/r3-public-v2-1440.png",
+    "shots/reading/r3-public-v2-390.png",
+    "shots/reading/r3-public-v2-320.png",
+    "shots/reading/r3-public-v2-390-toc-open.png",
+    "shots/reading/r3-public-v2-zh-1440.png",
+    "shots/reading/r3-public-v2-zh-dark-1440.png",
+    "shots/reading/r3-public-v1-1440.png",
+    "shots/reading/r3-public-v1-390.png",
+    "shots/reading/r3-history-1440.png",
+    "shots/reading/r3-history-390.png",
+    "shots/reading/r3-history-zh-1440.png",
+    "shots/reading/r3-history-zh-dark-1440.png",
+    "shots/reading/r3-history-keyboard-focus-1440.png",
+    "shots/reading/r3-media-image-1440.png",
+    "shots/reading/r3-media-missingasset-1440.png",
+    "shots/reading/r3-media-missingasset-390.png",
+    "shots/reading/r3-media-missingasset-320.png",
+    "shots/reading/r3-media-unsupported-390.png",
+    "shots/reading/r3-media-audio-390.png",
+    "shots/reading/r3-media-keyboard-focus-1440.png",
+    "shots/reading/r3-share-1440.png",
+    "shots/reading/r3-share-390.png",
+    "shots/reading/r3-share-320.png",
+    "shots/reading/r3-share-dark-1440.png",
+    "shots/reading/r3-share-canonical-1440.png",
+    "shots/reading/r3-share-media-1440.png",
+    "shots/reading/r3-share-media-390.png",
+    "shots/reading/r3-read-guest-1440.png",
+    "shots/reading/r3-read-guest-390.png",
+    "shots/reading/r3-read-guest-320.png",
+    "shots/reading/r3-read-loggedin-1440.png",
+    "shots/reading/r3-read-loggedin-390.png",
+    "shots/reading/r3-proof-open-1440.png",
+    "shots/reading/r3-proof-open-390.png",
+    "shots/reading/r3-proof-open-320.png",
+    "shots/reading/r3-tag-writing-1440.png",
+    "shots/reading/r3-tag-error-1440.png",
+    "shots/reading/r3-tag-error-390.png",
+    "shots/reading/r3-tag-error-320.png",
+    "shots/reading/r3-tag-dark-1440.png",
+    "shots/reading/r3-tag-keyboard-focus-1440.png",
+    "shots/reading/r3-missing-share-390.png"
+  ]
+}

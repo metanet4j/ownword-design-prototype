@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转发动态非卡片重设计 · 验收对照</title>
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="stylesheet" href="vendor/styles.css">
+<link rel="stylesheet" href="ownword-tokens.css">
+<style>
+  :root{--review-border:var(--s2d-border);--review-muted:var(--s2d-text-muted);--review-surface:var(--s2d-layer)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--s2d-background);color:var(--s2d-text);font-family:var(--s2d-font-family);font-size:14px;line-height:1.6}
+  .review{max-width:1180px;margin:auto;padding:40px 32px 96px}
+  .review h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px;font-weight:600}
+  .review h2{font-size:19px;line-height:1.4;margin:0;font-weight:600}
+  .eyebrow{font-size:12px;color:var(--review-muted);margin:0}
+  .lead{max-width:92ch;color:var(--review-muted);line-height:1.75;margin:10px 0 0}
+  .lead b{color:var(--s2d-text)}
+  .status{margin-top:18px;padding:12px 16px;border:1px solid var(--review-border);border-radius:10px;background:var(--review-surface);font-size:14px;line-height:1.7}
+  .status b{color:var(--s2d-accent)}
+  section{margin-top:40px;padding-top:24px;border-top:1px solid var(--review-border)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .section-head span{font-size:13px;color:var(--review-muted)}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .shot{border:1px solid var(--review-border);border-radius:12px;overflow:hidden;background:var(--s2d-background)}
+  .shot .cap{font-size:12px;font-weight:600;color:var(--review-muted);padding:10px 14px;margin:0;border-bottom:1px solid var(--review-border)}
+  .shot .cap em{font-style:normal;color:var(--s2d-text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot a{display:block;padding:10px 14px;border-top:1px solid var(--review-border);color:var(--s2d-text);font-size:12px;text-decoration:none}
+  .shot a:hover{background:var(--s2-gray-75)}
+  .notes{margin:14px 0 0;padding-left:18px;color:var(--review-muted);font-size:14px;line-height:1.85}
+  .notes b{color:var(--s2d-text)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{border-bottom:1px solid var(--review-border);padding:10px 12px;text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--review-muted);font-weight:600}
+  td:first-child{white-space:nowrap;color:var(--review-muted)}
+  .pass{color:var(--s2-positive-color-900);font-weight:600}
+  .entry{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .entry a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--review-border);border-radius:8px;color:var(--s2d-text);text-decoration:none;font-size:14px}
+  .entry a:hover{background:var(--s2-gray-75)}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+  @media(max-width:520px){.review{padding:24px 16px 64px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<main class="review">
+  <p class="eyebrow">验收对照 · 2026-12-28 · R38 / feat-041</p>
+  <h1>转发动态：轻量开放行</h1>
+  <p class="lead">胡先生已选择<b>方案 B</b>：转发动态不再使用卡片，保留标题、媒体、Tags 与社交操作，收起原文摘要和评论入口。原型已提交 <b>9c03f90 / v1.0.0-r19</b>，前端已提交 <b>3dcfedf</b>。</p>
+  <div class="status"><b>状态：已实现并验证，待用户验收。</b>本页展示同条件改前/改后证据；代理验证不替代胡先生的人工视觉验收。</div>
+
+  <section>
+    <div class="section-head"><h2>1. 桌面改前 / 改后</h2><span>1440×1000 · en · light</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前</em>：转发动态使用灰底卡片</p><img src="evidence/repost-redesign-20261228-1340/frontend-repost-1440.png" alt="改前转发卡片"><a href="evidence/repost-redesign-20261228-1340/frontend-repost-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后</em>：开放上下文行，原文更轻</p><img src="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-1440.png" alt="改后前端转发行"><a href="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-1440.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px"><p class="cap"><em>原型 r19</em>：同一方案 B 的实际页面</p><img src="evidence/repost-redesign-20261228-1340/after/prototype-repost-b-viewport-1440.png" alt="原型 r19 转发行"><a href="evidence/repost-redesign-20261228-1340/after/prototype-repost-b-viewport-1440.png">查看原图</a></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>2. 手机改前 / 改后</h2><span>390×844 与 320×720</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>改前 390</em>：卡片内边距压缩正文</p><img src="evidence/repost-redesign-20261228-1340/frontend-repost-390.png" alt="改前手机转发卡片"><a href="evidence/repost-redesign-20261228-1340/frontend-repost-390.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>改后 390</em>：开放行，无横向溢出</p><img src="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-viewport-390.png" alt="改后手机转发行"><a href="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-viewport-390.png">查看原图</a></div>
+    </div>
+    <div class="shot" style="margin-top:16px"><p class="cap"><em>改后 320</em>：标题与社交操作保持可读</p><img src="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-viewport-320.png" alt="改后 320 转发行"><a href="evidence/repost-redesign-20261228-1340/after/frontend-repost-b-viewport-320.png">查看原图</a></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>3. 原文不可用状态</h2><span>保留上下文，不生成空卡片</span></div>
+    <div class="pair">
+      <div class="shot"><p class="cap"><em>原型</em>：North Studio reposted + 不可用提示</p><img src="evidence/repost-redesign-20261228-1340/after/prototype-repost-unavailable-1440.png" alt="原型原文不可用"><a href="evidence/repost-redesign-20261228-1340/after/prototype-repost-unavailable-1440.png">查看原图</a></div>
+      <div class="shot"><p class="cap"><em>前端</em>：E2E Wallet reposted + 不可用提示</p><img src="evidence/repost-redesign-20261228-1340/after/frontend-repost-unavailable-1440.png" alt="前端原文不可用"><a href="evidence/repost-redesign-20261228-1340/after/frontend-repost-unavailable-1440.png">查看原图</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>4. 验收项</h2><span>R1–R6</span></div>
+    <table>
+      <thead><tr><th>编号</th><th>确认目标</th><th>实际结果</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>转发动态不再是卡片</td><td>双端 computed background 透明、border 0、radius 0、padding 16px 0</td><td class="pass">通过</td></tr>
+        <tr><td>R2</td><td>转发关系轻量清楚</td><td>16px 图标、13px/1.5 上下文、8px 间距与下边距</td><td class="pass">通过</td></tr>
+        <tr><td>R3</td><td>方案 B 保留标题/媒体/社交，收起摘要与评论</td><td>标题、Tags、社交操作存在；摘要与评论入口不存在</td><td class="pass">通过</td></tr>
+        <tr><td>R4</td><td>移动端稳定</td><td>390/320 无横向溢出，触控目标沿用 44px</td><td class="pass">通过</td></tr>
+        <tr><td>R5</td><td>原文不可用状态诚实</td><td>保留转发上下文与 Original content is unavailable，无空卡片</td><td class="pass">通过</td></tr>
+        <tr><td>R6</td><td>交互与无障碍不退化</td><td>标题/预览沿用既有 focus-visible；未新增点击；键盘顺序未改变</td><td class="pass">通过（源码与 DOM）</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li><b>设计自评：</b>移除容器后，转发动态重新回到作品流的统一秩序；上下文与原文的间距表达关系；标题、媒体和操作保持原有密度。</li>
+      <li><b>验证：</b>原型 <code>npm run build/check</code> 通过；前端干净隔离目录 typecheck/lint/build/test/verify:tailwind 通过，549 pass / 0 fail / 18 skip；当前 HEAD 构建 <code>BDBtuQxMyMdu3QOLI2Z5P</code> 已由 5090 提供。</li>
+      <li><b>未验证：</b>读屏实际播报、hover/active 状态截图；本轮未修改社交操作状态机。</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>5. 审阅入口</h2><span>待人工验收</span></div>
+    <div class="entry"><a href="http://127.0.0.1:4316/#/identity/3GkA8rRtC4a6oX9PzM2cV7mHxTqB5wEeNs">当前原型 r19</a><a href="http://127.0.0.1:5090/u/2vYSVYfR5xyyrgxDmoCVFM7NJPvA?filter=all">当前前端</a><a href="design-proposal-repost-row-20261228-1340.html">已确认方案页</a></div>
+    <p class="status">请胡先生复核桌面与手机转发行，并确认原文不可用状态。验收通过后再更新 <code>prototypeRef</code> 与功能状态。</p>
+  </section>
+</main>
+</body>
+</html>

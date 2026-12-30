@@ -2,23 +2,30 @@
 <html lang="en" data-color-scheme="light">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ownword — 官方组件改造版</title>
+  <title>OwnWord</title>
   <link rel="icon" type="image/svg+xml" href="brand/ownword-small.svg">
-  <link rel="stylesheet" href="vendor/styles.css?v=37d401b420">
-  <link rel="stylesheet" href="vendor/runtime.css?v=37d401b420">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="vendor/styles.css?v=83051562dc">
+  <link rel="stylesheet" href="vendor/runtime.css?v=83051562dc">
 </head>
 <body class="s2">
   <div id="root" aria-busy="true"></div>
-  <div id="boot-status" role="status" class="boot-screen"><img src="brand/ownword-mark.svg" alt="" width="40" height="40"><p>Loading Ownword…</p></div>
-  <noscript>请启用 JavaScript 以使用原型。</noscript>
-  <script>try{const theme=localStorage.getItem('ownword-astra-theme')||'light';document.documentElement.dataset.colorScheme=theme;document.documentElement.style.colorScheme=theme;document.documentElement.style.setProperty('--s2-color-scheme',theme);if(localStorage.getItem('ownword-astra-locale')==='zh')document.documentElement.lang='zh-CN';}catch{}</script>
-  <script defer src="vendor/runtime.js?v=37d401b420" integrity="sha384-2NHz68BJ2b2D6YLzReeEatcOoDsFfWYJuK572llmdyUPUFG+KJvAbxSrm7KsEs1O" crossorigin="anonymous"></script>
+  <div id="boot-status" role="status" class="boot-screen"><img src="brand/ownword-mark.svg" alt="" width="40" height="40"><p id="boot-loading-label">Loading OwnWord…</p></div>
+  <noscript><p lang="en">Enable JavaScript to use this prototype.</p><p lang="zh-CN">请启用 JavaScript 以使用原型。</p></noscript>
+  <script>try{const theme=localStorage.getItem('ownword-astra-theme')||'light';document.documentElement.dataset.colorScheme=theme;document.documentElement.style.colorScheme=theme;document.documentElement.style.setProperty('--s2-color-scheme',theme);if(localStorage.getItem('ownword-astra-locale')==='zh'){document.documentElement.lang='zh-CN';const loading=document.getElementById('boot-loading-label');if(loading)loading.textContent='正在加载 OwnWord…';}}catch{}</script>
+  <script defer src="vendor/runtime.js?v=83051562dc" integrity="sha384-StGT7nbA2uiDXFT40D3WGB/U9Tg4IMY5QShAOPtK5Jbj4uRzHYeG58wtKNgLc8hc" crossorigin="anonymous"></script>
   <script>
     // 资源被拦截、脚本异常或版本更新时给出可操作提示，不把页面永远停在 Loading。
     setTimeout(function () {
       var root = document.getElementById('root'), boot = document.getElementById('boot-status');
       if (!root || root.children.length || !boot) return;
-      boot.innerHTML = '<p style="margin:0 0 12px">页面资源加载失败或版本已更新。</p><a href="" style="font-weight:600">重新加载页面</a>';
+      var zh = false;
+      try { zh = localStorage.getItem('ownword-astra-locale') === 'zh'; } catch (error) {}
+      boot.innerHTML = zh
+        ? '<p class="boot-failed-message" role="alert">页面资源加载失败或版本已更新。</p><a class="boot-reload" href="">重新加载页面</a>'
+        : '<p class="boot-failed-message" role="alert">This page could not load its resources or is out of date.</p><a class="boot-reload" href="">Reload page</a>';
     }, 8000);
   </script>
 </body>

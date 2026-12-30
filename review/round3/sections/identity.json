@@ -1,0 +1,197 @@
+{
+  "section": "identity",
+  "name": "欢迎与身份",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "Welcome（1440 en 浅色、1440/390/320 zh 深色）",
+    "Connect Yours Wallet（1440/390/320 en 浅色；connectFailed Toast 1440/320；missing wallet 弹窗 1440/320；dialog 焦点循环 1440）",
+    "Resolving（1440 en 默认 850ms）",
+    "resolve-error（1440/390/320 en）",
+    "Identity setup（new 1440/390/320 zh 深色、incomplete 1440/320 en 浅色、空提交校验 320 en/zh）",
+    "Edit profile（1440/390/320 zh 深色、320 en 浅色 clean/dirty、copyFailed 1440/320）",
+    "Review identity（create 1440/320 zh 深色）",
+    "Wallet confirmation（connect 1440/390/320；create 320 en/zh；save 320 zh；rotate 1440 zh）",
+    "Ready（1440/390/320 zh 深色、320 en 浅色）",
+    "My Identity（1440 en/zh 深色、390/320 zh 深色、Copied 与 copyFailed 1440/390/320）",
+    "Identity security（1440/390/320 zh 深色）",
+    "rotation-review / processing / rotation-complete（1440/390/320 zh 深色）"
+  ],
+  "unverified": [
+    "768 宽度下 identity 流程各页（本轮未测）",
+    "1440 浅色下的 Setup / Review / Ready / Security / rotation（本轮 1440 主体为 zh 深色，浅色 1440 抽查在 Welcome、My Identity、Confirm 弹窗、Resolving/resolve-error）",
+    "390/320 的 en 浅色组合除 Edit、Ready、Connect/Create/Missing 弹窗与校验外的部分（My Identity、Security、rotation 仅测 zh 深色）",
+    "Resolving 390/320 画面与 slow=1 的三阶段逐秒切换",
+    "rotation 失败 Toast、rotation 取消、processing 中切换账户/断开的异常态",
+    "reduced-motion 实际运行画面与完整读屏文本（仅核对 CSS 分支；键盘抽查了 Connect 弹窗初始焦点、Tab Cancel/Approve 循环与 Esc 关闭）",
+    "390 保存/轮换确认弹窗本轮未逐像素复拍（实测 1440 rotate、320 create/save 与 390 connect）"
+  ],
+  "scores": {
+    "authorship": 7.3,
+    "composition": 7.5,
+    "typography": 7.6,
+    "surface": 7.6,
+    "craft": 6.9,
+    "truth": 8.1
+  },
+  "overall": 7.5,
+  "verdict": "Nominee",
+  "headline": "第二轮六条 identity 修复在 1440/320 已复测成立：复制失败跨列、320 确认弹窗、rotation processing 双列、320 固定底栏、Edit 返回键与 Ready 状态点都已收口；仍留在 Nominee 的是 320 固定底栏遮住校验焦点、390 轮换核对把主操作推出首屏、320 页脚状态换行与 Ready 首屏缺 CTA。",
+  "award_moments": [
+    {
+      "title": "Welcome 的 52px 衬线封面与七线穹顶继续守住 900px 首屏",
+      "detail": "1440 en 实测 h1 52px/57.2px 衬线 363.3×122.4、正文 448.2×28、document.scrollHeight=900 与视口一致；1440 zh 深色 h1 356.7×138、scrollHeight=900；390 zh 36px h1 宽 247、320 zh 30px h1 宽 205.8，scrollWidth 均等于视口（390/320），horizon 与页脚都收在 844/568 内。七线穹顶与静态高光分支在深色下仍成立，是带不走的签名动作。",
+      "evidence": "shots/identity/welcome-1440-zh-dark.png"
+    },
+    {
+      "title": "864px 身份中轴与 118px 开放证据行在三种宽度上都对齐",
+      "detail": "My Identity@1440：内容 288–1152、页面标题 20px 小于 28px 姓名，链上行 118/117px，两个复制按钮均 1108–1152；390/320 normal 行高 144/144px，短标识 2FfJxP9r…xw8bVpD 与复制按钮 330/260 不重叠。copyFailed 时行高只到 124.5/157.5/180px，反馈盒 490×22.5 / 358×22.5 / 288×45，跨列整行可读，R2-IDN-01 修复成立。",
+      "evidence": "shots/identity/copy-failed-1440.png"
+    },
+    {
+      "title": "钱包确认弹窗与 320 紧凑布局完整收口",
+      "detail": "1440 zh 授权轮换弹窗 600×573，标题单行，BAP ID code 285.6×23.8 单行完整；320 en 创建弹窗 content clientHeight=scrollHeight=275，BAP ID code 168×47.6 两行完整、复制 44×44，Approve 在弹窗 55.9–512.1 内；320 zh save 弹窗 content 265/265，R2-IDN-02/R2-SYS-02 在窄屏成立。",
+      "evidence": "shots/identity/create-dialog-320-en.png"
+    },
+    {
+      "title": "rotation 处理态保持双列公钥与 900px 首屏预算",
+      "detail": "1440 zh 点下授权后 security-keys 仍为 420px 420px（当前 288–708、新 732–1152），processing 块 y=665.4、高 40px，document.scrollHeight=900、scrollWidth=1440，正在轮换… 完整可见；随后 rotation-complete@320 底栏 已完成 32–103 与 前往我的身份 146–288 都在 320 内，R2-IDN-03/04 与 320 收口成立。",
+      "evidence": "shots/identity/rotation-processing-1440-zh-dark.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-IDN-01",
+      "priority": "P1",
+      "title": "320×568 空表单提交后焦点落到固定底栏下的 Name 字段，错误提示完全不可见",
+      "location": "Identity setup / Edit（320×568） / app.jsx:175-179,307；app.css:12,377-385",
+      "observed": "320×568 en 浅色：空表单点 Review 后 document.activeElement=#profile-name、scrollY=0；#profile-name 输入盒 y=534.4–553.4，Name 标签 y=493.9–512.9，固定底栏 .form-footer y=499–568 盖住输入框与下方错误文案（.field-wrap 底到 594.9），截图只能看到被截断的「Name *」半行，看不到 Enter a name.。320 zh 深色同样：字段容器 y=471.6–577.1、底栏 499–568，错误文案在底栏之下。",
+      "why": "共有核心认知 10.5.2 要求异常说明发生了什么、影响什么、下一步做什么；这里用户点了主按钮却看不到焦点、aria-invalid 描边和错误文案，表单看起来毫无反应，craft 与 truth 同时失守。",
+      "direction": "校验失败时先 focus({preventScroll:true})，再对 aria-invalid 字段执行 scrollIntoView({block:'center'})，并给 html 增加 scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))；或在该断点把错误摘要移到表单顶部/临时把底栏改为 sticky 让出空间，复核 320 en/zh 的错误文案与输入框完整露在底栏上方。",
+      "evidence": [
+        "shots/identity/setup-validation-320-en-repro.png",
+        "shots/identity/setup-validation-320-zh-dark.png"
+      ],
+      "comment": "在 320×568 点 Review 后，焦点被设到藏在固定底栏后面的 Name 输入框（y=534–553 对底栏 499–568），scrollY 仍为 0，错误文案落在底栏下面完全看不到；这一步现在看起来像没有反应。"
+    },
+    {
+      "id": "R3-IDN-02",
+      "priority": "P2",
+      "title": "390×844 rotation-review 主操作在首屏外 64.9px，而 320×568 反而把底栏钉住（回归自 IDN-07）",
+      "location": "Identity security → rotation-review（390） / app.jsx:363-375；app.css:377-385,442-447",
+      "observed": "390×844 zh 深色：security-keys 单列 358px，form-footer y=851.9–908.9、授权密钥轮换按钮 y=864.9–908.9，底边超出 844 视口 64.9px，document.scrollHeight=1043；1440 同页 footer y=665.4–722.4 在 900 内；320×568 因为 @media (max-height:640px) 把底栏 fixed 在 499–568、按钮 132–304 可见。320 与 390 对同一页主操作的处理相反。",
+      "why": "第二轮只把 1440 与 320 收进首屏，390 标准手机仍需先滚 65px 才知道可以授权；同一规则在相邻断点表现相反，是第一轮 IDN-07 在 390 的回归，影响复核签名密钥这一主操作的完整呈现（composition/craft）。",
+      "direction": "把 ≤650px 的固定动作栏从「max-height:640px 且 max-width:650px」拆成独立规则，对所有 ≤650px 的 rotation-review 生效（至少覆盖 390×844），并保留 main padding-bottom:104px；若不想固定，则把 hint 与 impact 在 ≤700 压缩到使 footer 在 390×844 内结束。",
+      "evidence": [
+        "shots/identity/rotation-review-390-zh-dark.png",
+        "shots/identity/rotation-review-320-zh-dark.png",
+        "shots/identity/rotation-review-1440-zh-dark.png"
+      ],
+      "comment": "390×844 的 Review signing key rotation 主按钮在 y=864.9–908.9，距离 844 底部还差 64.9px；而 320×568 因为固定底栏反而能看到按钮。第二轮 IDN-07 只在 1440 和矮屏 320 修好了，390 又漏了。"
+    },
+    {
+      "id": "R3-IDN-03",
+      "priority": "P2",
+      "title": "320×568 Edit 页脚的状态文案被挤成两行，返回键与主按钮之间只剩 73–104px",
+      "location": "Edit profile（320） / app.jsx:307；app.css:107-110,562,578,382",
+      "observed": "320×568：footer 高 69px，grid 列宽在 en clean 为 44px/72.9px/123.1px、en dirty 为 44/103.8/92.2、zh clean 为 44/88/108；.save-state 盒高全部 43.5px（两行，21.75px/行）：en「No unsaved / changes」72.9×43.5、「Unsaved / changes」103.8×43.5，zh「没有未保存的 / 修改」88×43.5；app.css:578 的 .save-state{flex-basis:100%} 在 grid 容器中不起作用。",
+      "why": "R2-IDN-05 把返回键固定到左缘后，中间列在 320 只剩约 73–104px，状态句被折成两行并夹在 44px 返回箭头和主按钮之间；这是同一页脚在窄屏四态下的排版工艺缺口（craft/composition）。",
+      "direction": "在 ≤360 使用短文案（Saved/Unsaved 或「未保存」），或给 footer 定义两行 grid-template-areas：返回键与主按钮同排，save-state 独占下一行左对齐/右对齐；删除 app.css:578 已失效的 flex-basis 规则，并复核 320 en/zh 的 clean 与 dirty 四态。",
+      "evidence": [
+        "shots/identity/edit-320-en-clean.png",
+        "shots/identity/edit-320-en.png",
+        "shots/identity/edit-320-zh-dark.png"
+      ],
+      "comment": "320px 宽时 Edit 页脚把「No unsaved changes / 没有未保存的修改」折成 43.5px 高的两行，夹在 44px 返回箭头和 92–123px 主按钮之间；R2-IDN-05 修好了返回键位置，但中间列没有被盘点。"
+    },
+    {
+      "id": "R3-IDN-04",
+      "priority": "P2",
+      "title": "320×568 Ready 的 Go to My Identity 被视口裁掉：英文只露 7px 顶部，中文完全在折叠下",
+      "location": "Ready（320×568） / app.jsx:316；app.css:326,566-570",
+      "observed": "320×568 en：document.scrollHeight=789，[data-action=go-identity] y=560.9–604.9，568 视口只露出 7px；zh 深色：scrollHeight=771，按钮 y=569.2–613.2，完全在视口外。390×844 同页按钮与 footer 742.3–844 正常。R2-IDN-06 的状态点修复成立（320 文案单行居中 45.3–274.7），但主按钮仍落在首屏外。",
+      "why": "完成页是用户离场前的最后一屏，320 下主操作被视口裁切、390 下完整，属于窄屏收口不一致（composition/craft）；没有可滚动提示时蓝条只有 7px 容易读成渲染截断。",
+      "direction": "在 max-height:640px 或 ≤360 下压缩 ready-state：seal 68→48px、收紧 .ready-seal/.page-heading/.ready-confirmation/.ready-profile 的间距（各减一档），或让 .ready-state 用 height:calc(100dvh - chrome) 居中并把按钮放进首屏；复核 en/zh 的按钮 bottom ≤ 560。",
+      "evidence": [
+        "shots/identity/ready-320-en.png",
+        "shots/identity/ready-320-zh-dark.png",
+        "shots/identity/ready-390-zh-dark.png"
+      ],
+      "comment": "320×568 进入 Ready 时，「Go to My Identity」按钮 y=560.9 只剩 7px 露在屏底，中文下整颗按钮从 569.2 才开始；最后一步仍要猜着往下滑。"
+    },
+    {
+      "id": "R3-IDN-05",
+      "priority": "P2",
+      "title": "Resolving 默认 850ms 内阶段行永远为空，三句阶段文案只在 slow=1 出现",
+      "location": "Resolving / app.jsx:79,354-355；app.css:561",
+      "observed": "默认无 slow=1 点 Approve 后 600ms：page=resolving、.resolving-stage innerText 为空串、元素仍占 min-height 25.5px；约 850ms 后 page 已切到 identity。app.jsx:79 默认超时 850ms，app.jsx:354 三阶段 setTimeout 为 1000/1500/1900ms，只有 slow=1 的 2400ms 才能触发；Checking wallet / Reading identity / Opening profile 在默认流程永远不可见。",
+      "why": "等待页在默认路径只留下一条 25.5px 的空白保留行，三句进度说明成为死文案；与 truth（说明当前状态）和 craft（不留无内容占位）不符，也让 Resolving 的层级像未排完。",
+      "direction": "把三阶段阈值降到默认 850ms 内（如 150/350/550ms），或首帧立即显示第一句并逐段更新；若默认路径不需要阶段文案，删除 .resolving-stage 与 min-height 占位，避免加载标志下出现空白带。",
+      "evidence": [
+        "shots/identity/resolving-1440-en.png"
+      ],
+      "comment": "默认 Resolving 在 850ms 就结束，而阶段文案 1000ms 才出现：等待页中央永远留一条空白的 25.5px stage 行，三句进度文案只在 slow=1 演练里存在。"
+    }
+  ],
+  "summary": "第二轮 identity 的六条修复在 1440/390/320 上复测成立：复制失败反馈已跨列整行（行高 124.5/157.5/180），320 确认弹窗 BAP ID 两行完整且无内部滚动，rotation-review 处理态保持 420/420 双列与 900px 首屏，320 固定底栏不再裁切，Edit 返回键回到左缘，Ready 状态圆点与文案单行居中。当前残留集中在新旧断点的衔接：320×568 的固定底栏遮住校验焦点与错误文案（Setup/Edit），390×844 的 rotation-review 主按钮仍在首屏外 64.9px（IDN-07 在 390 的回归），320 Edit 页脚状态折成两行，320 Ready 的 CTA 被视口裁切；Resolving 默认 850ms 与 1000ms 阶段阈值错位，使阶段行恒为空。整体保持 Nominee 水平，补齐这几处窄屏与状态时序即可继续冲 Award。",
+  "evidence_files": [
+    "shots/identity/welcome-1440-en.png",
+    "shots/identity/welcome-1440-zh-dark.png",
+    "shots/identity/welcome-390-zh-dark.png",
+    "shots/identity/welcome-320-zh-dark.png",
+    "shots/identity/connect-dialog-1440.png",
+    "shots/identity/connect-dialog-390.png",
+    "shots/identity/connect-dialog-320.png",
+    "shots/identity/connect-failed-1440-en.png",
+    "shots/identity/connect-failed-320-en.png",
+    "shots/identity/missing-wallet-1440-en.png",
+    "shots/identity/missing-wallet-320-en.png",
+    "shots/identity/resolving-1440-en.png",
+    "shots/identity/resolve-error-1440-en.png",
+    "shots/identity/resolve-error-390-en.png",
+    "shots/identity/resolve-error-320-en.png",
+    "shots/identity/my-identity-1440.png",
+    "shots/identity/my-identity-1440-zh-dark.png",
+    "shots/identity/my-identity-390-zh-dark.png",
+    "shots/identity/my-identity-320-zh-dark.png",
+    "shots/identity/copy-failed-1440.png",
+    "shots/identity/copy-failed-390.png",
+    "shots/identity/copy-failed-320.png",
+    "shots/identity/copied-1440.png",
+    "shots/identity/copied-320.png",
+    "shots/identity/setup-1440-zh-dark.png",
+    "shots/identity/setup-390-zh-dark.png",
+    "shots/identity/setup-320-zh-dark.png",
+    "shots/identity/setup-validation-320-en-repro.png",
+    "shots/identity/setup-validation-320-zh-dark.png",
+    "shots/identity/setup-incomplete-1440-en.png",
+    "shots/identity/setup-incomplete-320-en.png",
+    "shots/identity/edit-1440-zh-dark.png",
+    "shots/identity/edit-390-zh-dark.png",
+    "shots/identity/edit-320-zh-dark.png",
+    "shots/identity/edit-320-en.png",
+    "shots/identity/edit-320-en-clean.png",
+    "shots/identity/edit-copy-failed-1440-en.png",
+    "shots/identity/edit-copy-failed-320-en.png",
+    "shots/identity/review-1440-zh-dark.png",
+    "shots/identity/review-320-zh-dark.png",
+    "shots/identity/create-dialog-320-en.png",
+    "shots/identity/create-wallet-320-zh-dark.png",
+    "shots/identity/save-dialog-320-modal-footer-check.png",
+    "shots/identity/rotate-dialog-1440-zh-dark.png",
+    "shots/identity/ready-1440-zh-dark.png",
+    "shots/identity/ready-390-zh-dark.png",
+    "shots/identity/ready-320-zh-dark.png",
+    "shots/identity/ready-320-en.png",
+    "shots/identity/security-1440-zh-dark.png",
+    "shots/identity/security-390-zh-dark.png",
+    "shots/identity/security-320-zh-dark.png",
+    "shots/identity/rotation-review-1440-zh-dark.png",
+    "shots/identity/rotation-review-390-zh-dark.png",
+    "shots/identity/rotation-review-320-zh-dark.png",
+    "shots/identity/rotation-processing-1440-zh-dark.png",
+    "shots/identity/rotation-complete-1440-zh-dark.png",
+    "shots/identity/rotation-complete-390-zh-dark.png",
+    "shots/identity/rotation-complete-320-zh-dark.png"
+  ]
+}

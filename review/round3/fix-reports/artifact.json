@@ -1,0 +1,101 @@
+{
+  "owner": "artifact",
+  "findings": [
+    {
+      "id": "R3-ART-01",
+      "status": "fixed",
+      "summary": "Current overview turns single-column at <=800px (was <=700), heading stays one 44px row through 800px, associated identity and ownership identifiers stack single-column so full 44-char IDs are readable at 768; 651-900px card view uses artifactRowBapDisplay middle shortening (8+…+4) with full value in title/copy, and <=380px current Owner BAP uses the same middle shortening to avoid 320px clipping.",
+      "files": ["artifact.css", "artifact-components.jsx", "artifact.jsx"],
+      "verification": "768 en light: heading 44px row; overview grid 672px single column h467.69; BAP ID cw=sw=286, Owner BAP cw=sw=286, Outpoint cw=sw=76, title lengths 34/34/66; card codes 109/109 (title 34) and 76/76 (title 66); no overflow. 768 zh dark: same 44px heading, codes 286/286/76 and card 109/76; 390 card 109/76; 390/320 current overview BAP ID 134/134, Owner BAP 134/134 at 390 and 109/109 at 320 (<=380), outpoint 76/76. Screenshots: fix-verify/artifact/r3-art01-768-en-light.png, r3-art01-768-en-light-list.png, r3-art01-768-zh-dark.png, r3-art01-390-en-light.png, r3-art01-1440-en-light.png."
+    },
+    {
+      "id": "R3-ART-02",
+      "status": "fixed",
+      "summary": "When listError is active (settings.list='error' or data.readFailure), only the error banner with Retry is rendered under the heading/observation line; association notice, pending-operation recovery, loading skeleton, current overview and artifact cards/actions are all gated off. Retry restores settings.list='all' and reloads the inventory.",
+      "files": ["artifact.jsx", "artifact.css"],
+      "verification": "1440 en light: error block 1024×94.19, Retry button 109.5×44, cards=0, overview=false, skeleton=false, scrollHeight=900; no Review & set current. 390 zh dark: error block 358×177.38, Retry 78×44, cards 0, scrollHeight=844, overflow=false. 320 zh dark: error block 288×177.38, Retry 78×44, cards 0, no overflow. Retry click restores cards=2 and overview=true. Screenshots: fix-verify/artifact/r3-art02-error-1440-en-light.png, r3-art02-error-1440-zh-dark.png, r3-art02-error-390-zh-dark.png, r3-art02-error-320-zh-dark.png."
+    },
+    {
+      "id": "R3-ART-03",
+      "status": "fixed",
+      "summary": "Current filter no longer dead-ends: when Filter by status='current' and a valid Current binding exists, the Current Artifact is shown in a Current group card with the Current badge and View artifact action (dataset current=true); pending/stable/all keep the Owned-by-this-BAP list. Four picker options (All / Number pending / Stable / Current) remain.",
+      "files": ["artifact-components.jsx", "artifact.css"],
+      "verification": "1440 en light: picker lists All, Number pending, Stable, Current; selecting Current sets ?artifactFilter=current and renders 1 card data-current=true with text '165 Stable Current A place to stand ... View artifact', no empty state. Selecting Number pending renders .artifact-inventory-empty 'No Artifacts match this filter.' + 44px Clear filter; Stable renders 1 card (An earlier chapter); All renders 2 cards. 390 Current screenshot and 320 pending-empty screenshot captured. Screenshots: fix-verify/artifact/r3-art03-current-1440-en-light.png, r3-art03-current-390-en-light.png, r3-art03-pending-empty-320-en-light.png."
+    },
+    {
+      "id": "R3-ART-04",
+      "status": "fixed",
+      "summary": "Heading Create Artifact now carries a semantic class artifact-heading-create and <=800px rules target it instead of unmatched .s2d-button/.ui-icon: 14px label, padding-inline 8px, Add icon hidden via [slot=icon]/svg, no wrap, 44px row.",
+      "files": ["artifact.jsx", "artifact.css"],
+      "verification": "320 zh dark: heading height 44px single row; h1 118.1px wide, button 101.19px wide, font-size 14px, icon display none, padding-left 8px, right edge 304 (=container right); no overflow. 390 zh dark: heading 44px, button font 14 icon none right 374. 320 en light: heading 44px, button font 14 icon none right 304. 768: heading 44px row. Screenshots: fix-verify/artifact/r3-art04-320-zh-dark.png, r3-art04-390-zh-dark.png, r3-art01-768-en-light.png."
+    },
+    {
+      "id": "R3-ART-05",
+      "status": "fixed",
+      "summary": "Proof evidence rows reserve the same 72px right action column as the primary row and let the value span into it, so every copy button ends on the same right edge; ArtifactCopyInline/ArtifactProofLink now always keep the 20px feedback line and matching gap like ChainRecordCopy.",
+      "files": ["artifact.css"],
+      "verification": "1440 en/zh: primary copy x1156 right1200; Origin/Outpoint/Permanent link copy x1156 right1200 (was 1140/1184); heights 93 / 50.5 / 93 / 93 / 100 (link URL wraps to 2 lines; was 93/50.5/69/69/76). 390: all copy buttons x330 right374 (was primary 330 vs evidence 318); row heights primary/Origin/Outpoint 119.5, link 152. 320: all copy x260 right304 (was 260 vs 248); Origin/Outpoint 129.5, link 177.5; copy-feedback reserved 20px both; no overflow. Screenshots: fix-verify/artifact/r3-art05-proof-1440-zh-dark.png, -390-zh-dark.png, -320-zh-dark.png, r3-art05-proof-1440-en-light.png, -390-en-light.png, -320-en-light.png."
+    },
+    {
+      "id": "R3-ART-06",
+      "status": "fixed",
+      "summary": "Operation outcome now branches on op.kind: create accepted with unresolved number keeps artifactAwaitNumber invitation; bind accepted with unresolved number renders new artifactAwaitNumberBound copy (number still pending, already set as Current) followed by Association completed, removing the contradictory 'You can associate this Artifact now'.",
+      "files": ["artifact-operations.jsx"],
+      "verification": "Create accepted (1440 en light): outcome contains 'Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.'; no 'already set as Current'. After Continue to association -> bind accepted: outcome contains the new pending/Current sentence and 'Association completed'; no 'associate this Artifact now'. Screenshots (verified with runtime-injected equivalent of copy-requests key): fix-verify/artifact/r3-art06-create-receipt-1440-en-light.png, r3-art06-bind-receipt-1440-en-light.png, -390-en-light.png, -320-en-light.png. New key artifactAwaitNumberBound requested in copy-requests/artifact.json; copy.js untouched."
+    },
+    {
+      "id": "R3-ART-07",
+      "status": "fixed",
+      "summary": "Transfer entry now renders ArtifactBack before the page heading, matching Create/Review/Action review; bottom Back + Review transfer remain as secondary actions.",
+      "files": ["artifact-transfer.jsx"],
+      "verification": "1440 en/zh: ArtifactBack 44×44 at x240 y81 (aria 'Back to My Artifacts'); heading y149, gap 24; page width 960. 390: back 44×44 x16 y81, heading y141, gap16 (matches create at 320: back y81 heading y141 gap16). 320: back 44×44 x16 y81, heading y141, gap16; bottom Back/Review transfer present; no overflow. Screenshots: fix-verify/artifact/r3-art07-transfer-1440-en-light.png, -320-en-light.png, r3-art07-transfer-1440-zh-dark.png, -390-zh-dark.png, -320-zh-dark.png."
+    },
+    {
+      "id": "R3-ART-08",
+      "status": "fixed",
+      "summary": "Loading skeleton now mirrors the final open inventory: borderless Current overview row (number/meta/action), tabs toolbar placeholder, group-title placeholder, then borderless card grid or list rows in the active view; removed border/radius from skeleton items; aria-busy=true and reduced-motion disables shimmer. Skeleton card/list heights match final structure at 1440 (646 vs 646.33).",
+      "files": ["artifact.jsx", "artifact-components.jsx", "artifact.css"],
+      "verification": "1440 en light card: skeleton h646 (overview206, tabbar61, group331, card301; border 0px, radius 0px) vs final inventory 646.33 (overview205.94, tabs61, card301.39); list skeleton h561 vs final list 558.33 (rows 100 vs 105.39/92). 768 zh: skeleton908 vs final915.58 (overview468 vs467.69, card301 vs306.89 zh). 390 zh: skeleton1293 vs final1306.47 (overview468 vs467.69, tab129 vs129, 2 cards301 vs306.89). 320 zh: skeleton1269 vs final1282.47 (overview444 vs443.69, tab129, card301 vs306.89). No overflow; aria-busy present; prefers-reduced-motion rule present. Screenshots: fix-verify/artifact/r3-art08-loading-1440-zh-dark.png, -390-zh-dark.png, -320-zh-dark.png, r3-art08-loading-1440-en-light.png."
+    },
+    {
+      "id": "R3-EXP-01",
+      "status": "fixed",
+      "summary": ".artifact-find-number copyFailed feedback now flattens the action/copy grid with :has([data-state=copyFailed]) and spans the row (width:auto, max-width 60ch/100%, left aligned) instead of being confined to the 44px action column; normal empty feedback is hidden so the button centers with the number.",
+      "files": ["artifact.css"],
+      "verification": "Unverified #165 copyFailed: 1440 row h70.5 (was 248), feedback 474.3×22.5 single line; 390 row h92.5 (was 278), feedback 358×22.5; 320 row h115 (was 278), feedback 288×45 two lines; button right edges 848/374/304 unchanged; no horizontal overflow. Found unassociated 2048 also uses the shared .artifact-find-number rule (normal row h68 at 390, right 374, center diff 0). Screenshots: fix-verify/artifact/r3-exp01-find-copyfail-1440-en-light.png, -390-en-light.png, -320-en-light.png, r3-exp01-find-copyfail-1440-zh-dark.png, -390-zh-dark.png, -320-zh-dark.png."
+    },
+    {
+      "id": "R3-EXP-04",
+      "status": "fixed",
+      "summary": ".artifact-find-number .chain-record-row now follows the <=600 two-column rule (minmax(0,1fr) 44px; dt 1/-1 row1; value col1 row2; action col2 row2), with min-height 68px so 390/320 rows match the desktop 68px single line; copy button shares the row right edge and vertical center with #165.",
+      "files": ["artifact.css"],
+      "verification": "390/320 normal unverified #165: row h68 (was 98); gridTemplateColumns 302px 44px / 232px 44px; copy right 374/304 = container right 374/304 (was 362/292); copy center minus #165 center = 0px (was 12px); copy top no longer offset above value; no overflow. 1440: row 68, cols 94.06/397.94/44, right 848, center diff 0. Screenshots: fix-verify/artifact/r3-exp04-find-unverified-1440-en-light.png, -390-en-light.png, -320-en-light.png, r3-exp04-find-unverified-1440-zh-dark.png, -390-zh-dark.png, -320-zh-dark.png."
+    },
+    {
+      "id": "R3-EXP-05",
+      "status": "fixed",
+      "summary": "Find route query now resets to {input:'',submitted:null} when entering a new #/find history entry without history.state.ownwordFind, while returning to a same history entry restores history.state.ownwordFind.",
+      "files": ["artifact.jsx"],
+      "verification": "Flow 1440 en: Find 165 -> found (input 165, history.state.ownwordFind saved) -> View public profile (#/identity/2Ff…, ownwordBack backFind) -> history.back() returns to same #/find entry with input 165 and state found. View public profile again -> click public topbar Find identity: hash #/find, history.state {ownwordBack backPublicIdentity, ownwordFindOrigin #/identity/2Ff…}, input blank, data-lookup-state idle, back label Back to profile; no stale 165 result. Screenshots: fix-verify/artifact/r3-exp05-find-from-profile-1440-en-light.png, r3-exp05-find-from-profile-390-en-light.png."
+    },
+    {
+      "id": "R3-SYS-05",
+      "status": "fixed",
+      "summary": "ArtifactFind now renders a visible 44px ArtifactBack for every state: Back to profile when ownwordFindOrigin/backPublicIdentity exists, otherwise Back to home (backHome copy; zh 返回首页) that navigates to #/ (welcome when disconnected, workspace home when connected).",
+      "files": ["artifact-find.jsx"],
+      "verification": "Direct unconnected #/find: 390 en light back 44×44 at x16 y81, aria 'Back to home', h1 x72 y90; 320 en light same 44×44 aria 'Back to home'; 320 zh dark aria '返回首页', 44×44; click returns to welcome screen (#/). hasOrigin path still shows Back to profile (verified in R3-EXP-05). No overflow. Screenshots: fix-verify/artifact/r3-sys05-find-direct-390-en-light.png, -320-en-light.png, -320-zh-dark.png."
+    }
+  ],
+  "checks": {
+    "build": "passed: SWC_NATIVE_BINDING_CACHE=/home/haodev/ownword/.cache/swc SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 flock -w 240 /tmp/ownword-prototype-build.lock -c 'npm run build && npm run check' -> 官方组件改造版构建完成；官方 S2 运行时与 CSS 已打包。",
+    "check": "passed: build manifest consistent; 146 model assertions; 6 copy contract checks (1077 keys as of this build, copy.js untouched); check-artifact 13 model groups + A09; homepage/social/component boundary passed (components boundary 7 self-tests / 5 page CSS).",
+    "notes": "Owner only edited artifact.jsx, artifact-components.jsx, artifact-find.jsx, artifact-operations.jsx, artifact-transfer.jsx, artifact.css; artifact-compose.jsx, artifact-detail.jsx, artifact-model.js, copy.js, components.jsx, chain-record.css, app.jsx/app.css/app.css/homepage-model.js untouched. Other owners were concurrently editing shared files in the worktree during build/check; our final locked run passed all checks. New copy key artifactAwaitNumberBound is in copy-requests/artifact.json and referenced via conditional expression in artifact-operations.jsx; it renders raw until main agent merges copy.js. Preview verified via isolated agent-browser session r3fix-artifact on http://127.0.0.1:4321/."
+  },
+  "openIssues": [
+    "copy-requests/artifact.json adds artifactAwaitNumberBound (EN 'The inscription number is still pending confirmation. This Artifact is already set as Current; the number will appear after confirmation.' / ZH '铭文编号仍在等待确认。此 Artifact 已设为 Current，编号确认后会显示。'). Main agent must append this key to copy.js; until merged the bind accepted pending-number receipt shows the raw key (verified visually with runtime-injected equivalent copy in r3-art06-bind-receipt-1440-en-light.png). Re-run copy check/verify after merge.",
+    "R3-ART-05 residual: Permanent Artifact link row remains two lines at 1440 (row height 100 vs 93 for other copy rows), 390 (152 vs 119.5) and 320 (177.5 vs 129.5) because the long URL wraps; copy axis right edges and 20px feedback reservation are unified, no further change.",
+    "R3-SYS-05 shell-side note: at <=360px app.jsx/app.css still hide the topbar brand wordmark (logo remains 44×44 with aria-label ownword); page-level 44px Back to home control is now visible. If a visible logo label is also required, shell owner can adjust app.css/app.jsx.",
+    "R3-ART-08: zh text wrapping makes final cards ~306.9px tall at 768/390/320 vs skeleton 301px (+5.9px/card; total inventory delta 7.6/13.5/13.5px); en baseline final cards are 297-301px vs skeleton 301px. Accepted as approximate mirror; border/radius removed and overview/tabbar heights match within 0.4px.",
+    "R3-ART-03 implemented the 'include Current asset' branch (keeps four filter options; Current shows one highlighted Current card; pending/stable empty state still only for real zero matches)."
+  ]
+}

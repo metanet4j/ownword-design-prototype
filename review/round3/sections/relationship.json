@@ -1,0 +1,194 @@
+{
+  "section": "relationship",
+  "name": "关系与社交互动",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "Public content reader #/content/c3c3…（1440/390/320，en light；注入 depth2/depth3 回复；评论读取失败 1440/390/320）",
+    "评论回复交互：顶部 Reply→根级 composer→Cancel 焦点归还、评论 Reply→Review→Wallet→Approve 新回复、Social Review 目标与 Reply preview（390/320）",
+    "Public profile stream #/identity/2FfJ…（Maya，self 状态与 active repost 1440/390/320）与 #/identity/3GkA…（North Studio，公开流、回复行展开、转发原作者链接 1440）",
+    "Following / Followers 名单 #/identity/3GkA…/following（1440/768/390/320，已连接 self 行与未连接提示）",
+    "Relationship Review 弹窗：Follow 390/320、Add friend 320（en light）；Social Review：Unlike 320、Reply 390/320",
+    "zh + dark：内容页评论区 390、公开名单 390"
+  ],
+  "unverified": [
+    "Friend 接受（REQUEST_RECEIVED→FRIENDS）、friend-details、已是好友/请求已发送弹窗未在第三轮现场触发（只核对源码）",
+    "Follow/Unfollow/Add friend 的 rejected/unknown/indexing/not-received/identity-switch/pagination failure/storage failure 演练场景未逐一现场触发",
+    "未连接点 Follow 后的 waiting 文案与 Connect 解析为 self 的回执未在第三轮重新走通（R2-REL-05/06 只核对源码与第二轮证据）",
+    "纯文本回复（无 Markdown 标题）在 1440/390/320 的上下文渲染本轮未重新构造，只核对 replyTargetLabel 回退源码",
+    "MediaReader（image/video/audio）的顶部 Reply 落点、评论空态与评论区布局未本轮实测",
+    "CommentList 的 loading 状态在当前链路未取得真实画面（social.data.loading 未见置 true）",
+    "prefers-reduced-motion 未模拟；模态内完整 Tab 顺序与 Escape 未全量走查；320/390 zh+dark 的 Review/Wallet 弹窗未逐一截图（只验证 CSS 规则）",
+    "390/320 转发原作者 44px 链接未重新量测（本轮只复测 1440：67×44）",
+    "Follow/Followers 空态、分页失败/重复页与分享 URL 未重新触发"
+  ],
+  "scores": {
+    "authorship": 6.9,
+    "composition": 6.6,
+    "typography": 6.7,
+    "surface": 7.1,
+    "craft": 6.4,
+    "truth": 6.7
+  },
+  "overall": 6.7,
+  "verdict": "Studio",
+  "headline": "第二轮修好的确认流程在 390/320 首屏失守：Review 的 Action、公开影响与回复预览滚出可视区，≤360 的 .hint{display:none} 又删掉模拟与签名声明；768/1440 名单页签塌成 40px 箭头，把关系版块从提名线拉回 Studio 6.7。",
+  "award_moments": [
+    {
+      "title": "Review 以双方完整可复制 BAP ID 为轴，动作与影响逐项可核对",
+      "detail": "390/1440 的 Follow、Add friend、Reply Review 依次给出 Acting identity / Target identity 的姓名与完整 BAP ID（可复制），再以独立一行 'Action: Follow / Add friend / Reply' 和动作专属影响说明将要公开的记录；Add friend 另有 friendImpact 说明双方须分别授权各自方向、Follow 是独立操作。这符合核心认知 10.7，是关系版块最像可核对公开记录的结构，后续修复不应拆散它。",
+      "evidence": "shots/relationship/24-follow-review-390.png"
+    },
+    {
+      "title": "顶部 Reply 交接回 Comments 根级 composer，保留评论上下文",
+      "detail": "在长内容页点顶部 Reply 后，composer 不再开在题目下方，而是滚到 #comments（实测 scrollY 1209、composer top 306、Comments top 183），根级 textarea#social-reply-c3… 直接获得焦点并保留 'Replying to Maya Chen'；提交后 aria-live 报 'Reply published.'、新回复高亮并与树计数同源。这把回复目标、输入与结果放在同一屏，是最高奖项级的交互收口。",
+      "evidence": "shots/relationship/04-top-reply-composer-1440.png"
+    },
+    {
+      "title": "三层评论展平与计数同源，320/390 评论 byline 保持单行",
+      "detail": "对二级回复再回复时，新回复作为第三层挂在 depth2 父节点下并显示 'Replying to Maya Chen'，没有伪造第四层；CommentList 标题计数与 data-comment-total 由同一棵树求和（390/320 注入 depth2+depth3 后均为 total=3、items=3），320 下三层评论 byline 实测 44px 高、作者与时间仍单行、无横向溢出。公开流回复行展开也修复为 Comments 1 / 1 条。",
+      "evidence": "shots/relationship/11-comments-depth3-390.png"
+    },
+    {
+      "title": "self 行与未连接名单不再吞掉关系意图",
+      "detail": "Following 名单与自己的公开主页不再对 actor===target 静默返回 null，而是显示 'This is you' 状态标记；未连接名单在 Public connections 标题下给出 'Connect Wallet to follow or add a friend.' 并在每行保留 Follow / Add friend，Connect 后关系操作有可见回执。关系语义诚实，没有把浏览身份当作操作身份。",
+      "evidence": "shots/relationship/07-following-connected-self-row-1440.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-REL-01",
+      "priority": "P1",
+      "title": "Review 弹窗在 390/320 首屏藏起 Action、公开影响与 Reply preview，签名按钮却固定可见",
+      "location": "components.jsx:217-221（Modal 把正文放进 S2.Dialog Content）；official-layout.css:4-5（.ownword-dialog-content 无高度/滚动策略）；homepage.jsx:134（关系 Review/Wallet 正文）；social-actions.jsx:327-358（social-actions.jsx:352 Reply preview、353 模拟声明）",
+      "observed": "en light 390 回复 Review：S2 Content 容器 clientHeight 572 / scrollHeight 799，Action 在 476–509、Public impact 525–621、签名影响 637–714、Reply preview 742–842、模拟声明 870–921，均滚出首屏；截图底部在 'your wallet.' 处截断并出现 '..' 后直接是 Cancel / Sign & reply（shot 29，26 同）。320 回复 Review：dialog 高 511（28–540），content 585（101–686），Action / Public impact / Reply preview 均不在首屏（shot 27）；320 Add friend Review：content 537（101–639），friendImpact 位于 523–639 首屏外（shot 28）；320 Follow Review 截图同样只见两个身份块与 Cancel / Sign & follow（shot 23）。对比 390 Follow Review 738 高可完整显示（shot 24）。",
+      "why": "truth 与 composition：Review 的存在是让用户在签名前核对动作与公开后果，但两段身份 + BAP ID 占 221px 反而排在 Action 之前；390 看不到自己将要发布的回复正文，320 连 Action、Public impact、friendImpact 都不在首屏，而固定 footer 的 Sign 按钮始终可点，确认变成盲签。",
+      "direction": "调整小屏 Review 的阅读顺序为 Action → 公开影响/friendImpact → Reply preview → 身份块（身份可折叠为一行紧凑 BAP ID）；或给内容超出时明确的滚动提示/渐隐并把焦点滚到首段；≤360 让 Dialog 占满可用高度、footer 随内容滚动而非覆盖；补 390/320 断言：首次打开时 Action、Public impact、Reply preview（回复时）必须位于滚动容器可见区内或存在可见滚动提示，且 footer 不覆盖正文。",
+      "evidence": [
+        "shots/relationship/29-reply-review-390-clipped.png",
+        "shots/relationship/27-reply-review-320-clipped.png",
+        "shots/relationship/28-add-friend-review-320-clipped.png",
+        "shots/relationship/23-follow-review-320.png",
+        "shots/relationship/24-follow-review-390.png"
+      ],
+      "comment": "在 390 的回复 Review 里，Reply preview 和模拟声明都被滚到弹窗内部可视区之外，底部按钮却直接可见；320 连 Action、Public impact 与 Add friend 的 friendImpact 都不在首屏，用户不看滚动就能签名。"
+    },
+    {
+      "id": "R3-REL-02",
+      "priority": "P1",
+      "title": "（R2-EXP-06 回归）Following / Followers 页签在 768/1440 塌缩为 40px 箭头选择器",
+      "location": "homepage.css:16（.homepage .section-tab-options width:auto，R2-EXP-06 由 360px 改来）；components.jsx:379-388（SectionTabs）；homepage.jsx:202（RelationshipList SectionTabs）",
+      "observed": "1440 与 768 实测 .section-tab-options 为 40×40，内部 1 个 button（aria-label='Public connections'、无可见文字、仅 chevron），[role=tab] 数量 0，两个页签均在 data-hidden-tab/inert 中；390/320 因 ≤600 的 width:100% 恢复为 358/288 宽并显示 'Following 4' 'Followers 2' 两个 tab（shot 08/09/14）；在 remount 前注入 width:360px 或 flex:1 1 auto 可恢复 tab。R2-EXP-06 的 width:auto 与 S2 Tabs 的塌缩测量叠加，在桌面端反而把整组页签藏起来。",
+      "why": "秩序清晰与 craft：Following/Followers 是名单页唯一的模式切换与人数入口，在 1440/768 只剩一个 40×40 无法读值的 chevron（还低于 44px 触控），当前关注/粉丝人数同时消失；同页 390/320 却正常，属于 R2-EXP-06 修复产生的跨断点回归。",
+      "direction": "保留右缘对齐同时给 S2 TabList 稳定宽度：.section-tab-options 改 flex:1 1 auto 或 min-width:max-content（必要时回退固定 360px），并让 [role=tablist] 右对齐；在 check-homepage/check-social 增加断言 1440 与 768 下 [role=tab].length===2 且最后一个 tab 右缘 == 内容右缘（1152/744），同时校验未塌缩为 Picker。",
+      "evidence": [
+        "shots/relationship/01-following-tabs-collapsed-1440.png",
+        "shots/relationship/10-following-tabs-768.png",
+        "shots/relationship/07-following-connected-self-row-1440.png",
+        "shots/relationship/08-following-list-self-390.png",
+        "shots/relationship/09-following-list-self-320.png"
+      ],
+      "comment": "在 1440 和 768 打开 North Studio 的名单页，标题下只剩一颗 40px 的小箭头（aria-label=Public connections），Following 4 与 Followers 2 都看不到；390/320 反而正常显示两个页签，这是 R2-EXP-06 的 width:auto 修复造成的桌面塌缩。"
+    },
+    {
+      "id": "R3-REL-03",
+      "priority": "P1",
+      "title": "≤360 的 .ownword-dialog-content > .hint{display:none} 把 Review 的签名与模拟声明一起删掉",
+      "location": "app.css:518-526（6b42985 新增的 @media(max-width:360px) 规则，526 行 .ownword-dialog-content > .hint{display:none}）；social-actions.jsx:351、353（socialSignatureImpact / socialPrototypeNote 均为 .hint）；homepage.jsx:134（relationshipMock 为 .hint）",
+      "observed": "320 en light 点击 Unlike 打开 Social Review：两条 .hint 均 display:none（文本 'This action also creates a public identity signature record…' 与 'This wallet and transaction are simulated. No real transaction will be sent.'），dialog.innerText 全文无 simulated/prototype/signature 字样（shot 25）；320 Follow Review 的 relationshipMock 同样 display:none（dialog 高 511），而 390 同一弹窗该 hint display:block、dialog 高 738 且文本包含两条声明（shot 24）。该隐藏规则只存在于 6b42985。",
+      "why": "truth：Review 是签名前唯一的确认屏；在 320 它看起来像真实链上动作，既不说会生成公开身份签名记录，也不说钱包与交易是模拟，直到下一步 Wallet 才出现 'PROTOTYPE' 徽标。为了塞进 320 弹窗而删掉事实声明，违反“不为了好看而牺牲产品事实”。",
+      "direction": "移除对事实型 .hint 的无差别隐藏：用专门 class（如 .dialog-footnote）保留 socialSignatureImpact / socialPrototypeNote / relationshipMock，仅折叠纯帮助性文字；或将这两句并入可见正文；在 check-social/check-homepage 加 320 文案断言（Review 必须包含 simulated 与 signature 声明，或至少保留其可见文本）。",
+      "evidence": [
+        "shots/relationship/25-social-review-320-hints-hidden.png",
+        "shots/relationship/24-follow-review-390.png",
+        "shots/relationship/23-follow-review-320.png"
+      ],
+      "comment": "在 320 的社交 Review 弹窗里，“本操作会创建公开身份签名记录”和“当前钱包与交易均为演练”两句被 @media ≤360 的 .hint{display:none} 直接删掉，弹窗里没有任何模拟声明；390 还能看到。"
+    },
+    {
+      "id": "R3-REL-04",
+      "priority": "P2",
+      "title": "评论正文与 Reply 动作条之间固定多出 24px 空隙，.comment-body>:last-child 没有命中 MarkdownBody 内层",
+      "location": "comment-list.jsx:77（MarkdownBody 输出 .markdown-body）；comment-list.jsx:137-138（.comment-body>:last-child{margin-bottom:0}）；comment-list.jsx:141、153（动作条 margin-top）",
+      "observed": "1440 内容页 Comments：.comment-body 的最后一个 P 仍是 margin-bottom:24px；最后一行文字 bottom=1618，.comment-actions/button top=1642（相隔 24px），按钮内图标中心 y=1661，文字到图标中心 43px；390 depth3 评论 body bottom=397、actions top=422；compact 流（shot 06）comment body bottom=685 → actions top=703、图标中心约 723（文字到图标约 40px）。",
+      "why": "composition 与 craft：.comment-body>:last-child 原本想清掉 Markdown 段落尾部 margin，但 MarkdownBody 包了一层 .markdown-body，规则只命中外层 div；结果每条评论、包括 compact 展开的回复，Reply 图标都远离正文，形成稳定空带，放大三层评论的松散感。",
+      "direction": "把规则写成 .comment-body > :last-child, .comment-body .markdown-body > :last-child{margin-bottom:0}（或直接 .comment-body .markdown-body > :last-child）；实测 text-bottom 到 Reply 图标中心应 ≤24px；在 check-social 加评论正文与 actions 间距/最后子元素 margin 断言。",
+      "evidence": [
+        "shots/relationship/05-depth2-reply-result-1440.png",
+        "shots/relationship/06-stream-reply-expanded-1440.png",
+        "shots/relationship/11-comments-depth3-390.png"
+      ],
+      "comment": "每条评论正文和下面那枚 Reply 图标之间都空出约 40–45px：原因是 .comment-body>:last-child{margin-bottom:0} 没命中 MarkdownBody 里真正的最后一个 P，24px 的尾部 margin 一直留着。"
+    },
+    {
+      "id": "R3-REL-05",
+      "priority": "P2",
+      "title": "回复评论时的 Social Review 目标名称只显示泛词 Reply，丢掉评论标题 A small reply",
+      "location": "social-actions.jsx:229-232（socialTargetTitle：record.replyTo 直接 return label('socialReply')）；social-actions.jsx:343-347（Target content 渲染 targetName）",
+      "observed": "390 en light 对 North Studio 根评论 c4c4 点 Reply 提交，Social Review 弹窗 Target content 段落为 'Target content / Reply / Content TxID / c4c4c4c4…4c4c4c4'（shot 26）；同一记录在内容页标题是 'A small reply'、在流里也是 'A small reply'（shot 05）；对照 Unlike 弹窗 Target content 显示 'Your words deserve a home'。",
+      "why": "表达准确：Review 的作用是签名前核对目标；回复评论时目标名称退化成动作名 Reply，任何被回复的评论都叫 Reply，用户只能靠缩写 TxID 辨认目标，而记录本身已有可读标题。这是 R2-REL-02 修复流上下文后残留的同类目标命名缺口。",
+      "direction": "socialTargetTitle 改为 record.title || OwnwordContentModel.title(record.content) || (record.replyTo ? 作者名 : label('socialUntitled'))，仅当全空才用 label('socialReply')；在 check-social 断言有标题的 reply 目标名称不得等于 'Reply'。",
+      "evidence": [
+        "shots/relationship/26-reply-review-target-390.png",
+        "shots/relationship/05-depth2-reply-result-1440.png"
+      ],
+      "comment": "回复 North Studio 那条 'A small reply' 时，Review 弹窗的 Target content 只写 'Reply'；同一记录在内容页有标题 A small reply，确认时却丢了标题，只能靠 TxID 猜目标。"
+    },
+    {
+      "id": "R3-REL-06",
+      "priority": "P2",
+      "title": "（R2-REL-04 残余）顶部 Reply 打开根级 composer 后 Cancel，焦点回到视口外 668px 的顶部 Reply",
+      "location": "social-actions.jsx:483-490（restoreFocus 用 focus({preventScroll:true})）；social-actions.jsx:717（ReplyComposer onCancel 调 restoreFocus）；homepage.jsx:228（top SocialActionBar onReplyRequest 传 returnFocus）",
+      "observed": "1440 en light 已连接：点顶部 Reply（document 位置 y≈302）后根级 composer 打开并聚焦（scrollY 1209、composer y306、textarea 获焦），点 Cancel 后 activeElement 是顶栏 Reply button，但其 rect top=-668、bottom=-624（scrollY 970、viewport 900），visible=false；触发源被 returnFocus 正确保存，但 preventScroll 把焦点留在屏幕外（shot 04 为取消前的 composer 状态）。",
+      "why": "craft 的焦点回退：R2-REL-04 修掉了掉到 BODY，但键盘/读屏用户取消后焦点落在一个不可见按钮上，下一步 Tab 会从页面顶部继续，视觉与焦点脱节；这仍不是可用的取消结果。",
+      "direction": "restoreFocus 时若 preferred 不在视口内，滚动使其可见（block 'nearest'），或把焦点交给 Comments 标题/根级 Reply 这个仍在视口内的元素；同组件的评论 Reply 取消已能回到可见按钮；加断言：取消后 activeElement 的 rect 必须与视口相交。",
+      "evidence": [
+        "shots/relationship/04-top-reply-composer-1440.png"
+      ],
+      "comment": "从顶部 Reply 打开的 composer 点 Cancel，焦点确实回到顶部 Reply 按钮，但该按钮在 scrollY=970 时位于 y=-668，完全在视口外；R2-REL-04 的修复还差一步可见性。"
+    },
+    {
+      "id": "R3-REL-07",
+      "priority": "P2",
+      "title": "已转发态改用 24×24 单路径 Material 实心 repeat，和同排 20×20 开放线条图标不是同一套",
+      "location": "social-actions.jsx:251-257（256 repostFilled 为 24px 网格单路径）；social-actions.jsx:259-263（SocialIcon 对 repostFilled 切 viewBox 0 0 24 24）；social-actions.jsx:698（filled={!!pressed}）",
+      "observed": "已转发 compact 按钮（1440/390/320，shot 19）实测 svg viewBox='0 0 24 24'、path 数 1、d 以 'M7 7h10v3l4-4-4-4v3H5v6h2V7z…' 开头，是直角实心 repeat；同屏未激活 repost 为 viewBox='0 0 20 20'、path 数 2 的圆角开放线条双箭头（shot 15）；同排已赞 like 仍是 20×20 的同轮廓 likeFilled（shot 15）。shot 19 中蓝色活跃图标呈方块化实心双箭头，与旁边线形图标权重明显不同。",
+      "why": "surface 与 craft 的 Spectrum S2 开放线条方向：R2-REL-07 为可读状态新增的填充图标换了一个图标族（24 网格、几何直角、单路径实心），与 20 网格、圆角轮廓的 like/reply/repost 不共用笔形，状态切换时图标形态突变；这属于同规则跨组件不一致。",
+      "direction": "按 repost 的 20×20 轮廓重绘 repostFilled（保持圆角双箭头、单填充形状，不换 24 网格）；或在 compact active 保留原 20×20 轮廓，用 2px 加粗 + 可见 Reposted 文本作为非颜色状态；加断言：active/inactive repost 的 viewBox 相同且外部包络对齐。",
+      "evidence": [
+        "shots/relationship/19-stream-repost-active-320.png",
+        "shots/relationship/15-stream-repost-active-1440.png"
+      ],
+      "comment": "已转发态的填充图标换成了 24 网格、直角的实心 repeat，同排 Like/Reply/Repost 还是 20 网格的圆角开放线条；状态切换时图标形态像换了一套图标库。"
+    }
+  ],
+  "summary": "第三轮复核确认第二轮的关系与社交修复在 1440/390/320 中大部分仍成立：公开流回复行的 View comments 与树计数同源（Comments 1 / 1 条）、三层评论展平与 byline 单行（320 无横向溢出）、评论失败态只剩一套错误与 83×44 Retry、顶部 Reply 能滚到 Comments 并把焦点交给根级 composer、self 行显示 This is you、已转发态有可见 Reposted 与 44px 原作者链接（1440 实测 67×44）。但修复后新暴露了跨断点回归：768/1440 的 Following/Followers 页签因 R2-EXP-06 的 width:auto 塌缩成 40px 箭头选择器；390 回复 Review 的 Reply preview 与模拟声明、320 所有 Review 的 Action/公开影响与 friendImpact 都落在弹窗内部滚动区之外而 footer 固定可见；6b42985 新增的 ≤360 .ownword-dialog-content > .hint{display:none} 又把签名记录与模拟声明从 320 弹窗删掉。另有评论正文到 Reply 的 24px 残留空隙、回复 Review 目标名称显示泛词 Reply、顶部 Reply 取消后焦点回到视口外、以及 R2-REL-07 填充 repost 图标的 24 网格 Material 形态不一致，综合从提名线 7.0 回落至 Studio 6.7。",
+  "evidence_files": [
+    "shots/relationship/01-following-tabs-collapsed-1440.png",
+    "shots/relationship/03-content-1440-default.png",
+    "shots/relationship/04-top-reply-composer-1440.png",
+    "shots/relationship/05-depth2-reply-result-1440.png",
+    "shots/relationship/06-stream-reply-expanded-1440.png",
+    "shots/relationship/07-following-connected-self-row-1440.png",
+    "shots/relationship/08-following-list-self-390.png",
+    "shots/relationship/09-following-list-self-320.png",
+    "shots/relationship/10-following-tabs-768.png",
+    "shots/relationship/11-comments-depth3-390.png",
+    "shots/relationship/12-comments-depth3-320.png",
+    "shots/relationship/13-comments-zh-dark-390.png",
+    "shots/relationship/14-following-list-zh-dark-390.png",
+    "shots/relationship/15-stream-repost-active-1440.png",
+    "shots/relationship/18-stream-repost-active-390.png",
+    "shots/relationship/19-stream-repost-active-320.png",
+    "shots/relationship/20-comments-error-320.png",
+    "shots/relationship/21-comments-error-390.png",
+    "shots/relationship/22-comments-error-1440.png",
+    "shots/relationship/23-follow-review-320.png",
+    "shots/relationship/24-follow-review-390.png",
+    "shots/relationship/25-social-review-320-hints-hidden.png",
+    "shots/relationship/26-reply-review-target-390.png",
+    "shots/relationship/27-reply-review-320-clipped.png",
+    "shots/relationship/28-add-friend-review-320-clipped.png",
+    "shots/relationship/29-reply-review-390-clipped.png"
+  ]
+}

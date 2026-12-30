@@ -1,6 +1,6 @@
 const mediaKinds = ['all', 'image', 'video', 'audio'];
 const mediaLibraryCss = `
-.media-library{display:grid;gap:var(--s2-spacing-400);min-width:0}
+.media-library{display:grid;gap:var(--s2-spacing-300);min-width:0}
 .media-library[data-standalone="true"]{max-width:1120px;margin-inline:auto;padding-top:var(--s2-spacing-300)}
 .media-page-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--s2-spacing-300)}
 .media-page-heading h1,.media-page-heading h2{margin:0;font-family:var(--s2d-font-family);font-size:var(--ownword-font-heading);font-weight:600;line-height:1.3;letter-spacing:0}
@@ -50,18 +50,35 @@ const mediaLibraryCss = `
 .media-detail-preview{display:grid;gap:var(--s2-spacing-300);min-width:0}
 .media-detail-preview .media-preview.detail{border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-medium);background:var(--s2-gray-75)}
 .media-detail-preview .media-facts{padding-top:var(--s2-spacing-200);border-top:1px solid var(--s2d-border)}
-.media-detail-panel{display:grid;gap:var(--s2-spacing-300);min-width:0}
+.media-detail-panel{display:grid;gap:var(--s2-spacing-100);min-width:0}
 .media-detail-status{display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200);flex-wrap:wrap}
 .media-detail-status .hint{margin:0}
-.media-detail-form{display:grid;gap:var(--s2-spacing-300);margin:0}
-.media-detail-form .content-tags-field{margin:0}
+.media-detail-form{display:grid;gap:var(--s2-spacing-75);margin:0}
+.media-detail-form .content-tags-field{margin:0;padding:var(--s2-spacing-100);gap:var(--s2-spacing-75)}
+.media-detail-form .content-tags-footer{display:none}
+.media-detail-form .hint{font-size:min(var(--s2-font-size-75),12px);line-height:1.6}
+.media-detail-form textarea{min-height:76px}
+.media-detail-panel .media-detail-proof{padding-top:var(--s2-spacing-100);border-top:1px solid var(--s2d-border)}
+.media-detail-panel .media-detail-proof .chain-record-disclosure-summary{min-height:44px}
 .media-detail-save{display:flex;align-items:center;gap:var(--s2-spacing-200);flex-wrap:wrap}
 .media-detail-save .draft-message{margin:0}
 .media-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100)}
+.media-publication-fields-heading{margin:0;font-weight:600;color:var(--s2-gray-900)}
+.media-publication-fields{display:grid;margin:0;border:1px solid var(--s2d-border);border-radius:var(--s2d-radius);overflow:hidden;background:var(--s2-background-layer-2-color)}
+.media-publication-fields>div{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);align-items:center;gap:var(--s2-spacing-200);padding:var(--s2-spacing-100) var(--s2-spacing-200);font-size:min(var(--s2-font-size-100),14px);line-height:1.5}
+.media-publication-fields>div+div{border-top:1px solid var(--s2d-border)}
+.media-publication-fields dt{color:var(--s2-gray-700);font-size:var(--s2-font-size-75)}
+.media-publication-fields dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.media-publication-author{display:flex;align-items:center;gap:var(--s2-spacing-100);margin-bottom:2px;font-weight:600}
+.media-publication-bap{display:block;font-family:var(--s2d-font-mono);font-size:var(--s2-font-size-75);overflow-wrap:anywhere}
+.media-publication-title-value{font-family:var(--s2d-font-mono);font-size:var(--s2-font-size-75)}
 .media-publication-tags{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100)}
 .media-publication-tags .hint{margin:0}
 .media-publication-tags .content-tag-chips{flex-wrap:wrap}
-.media-detail-danger{display:grid;gap:var(--s2-spacing-100);padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border)}
+.media-detail-danger{display:grid;gap:var(--s2-spacing-50);padding-top:var(--s2-spacing-100);border-top:1px solid var(--s2d-border)}
+.media-detail-preview .chain-record{padding-top:var(--s2-spacing-200);border-top:1px solid var(--s2d-border)}
+.media-detail-preview .media-preview.detail{max-height:300px}
+.media-detail-preview .media-preview.detail img{max-height:300px}
 .media-delete-confirm{padding:var(--s2-spacing-300);border:1px solid var(--s2d-negative);border-radius:var(--s2d-radius);display:grid;gap:var(--s2-spacing-200)}
 .media-upload-intro{margin:0;color:var(--s2-gray-700);line-height:1.6}
 .media-upload-drop{min-height:132px;padding:var(--s2-spacing-300);border:1.5px dashed var(--s2-gray-500);border-radius:var(--s2d-radius);background:var(--s2-gray-50);display:grid;place-content:center;justify-items:center;gap:var(--s2-spacing-100);text-align:center}
@@ -86,11 +103,15 @@ const mediaLibraryCss = `
 .media-picker-thumb{width:56px;height:44px;object-fit:cover;border-radius:var(--s2-radius,4px);background:var(--s2-gray-100)}
 .media-picker-copy{display:grid;gap:var(--s2-spacing-50);min-width:0}
 .media-picker-copy strong{overflow-wrap:anywhere}
-.media-publication-summary{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s2-spacing-200);align-items:center;padding:var(--s2-spacing-200);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius);background:var(--s2d-layer)}
-.media-publication-thumb{display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border-radius:var(--s2d-radius-medium);background:var(--s2-gray-100);color:var(--s2-gray-700)}
+.media-publication-summary{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s2-spacing-200);align-items:center;padding:var(--s2-spacing-100) var(--s2-spacing-200);border:1px solid var(--s2d-border);border-radius:var(--s2d-radius);background:var(--s2d-layer)}
+.media-publication-thumb{display:grid;place-items:center;width:44px;height:44px;overflow:hidden;border-radius:var(--s2d-radius-medium);background:var(--s2-gray-100);color:var(--s2-gray-700)}
 .media-publication-thumb img{width:100%;height:100%;object-fit:cover}
-.media-publication-summary strong{display:block;font-size:var(--ownword-font-body);font-weight:600;overflow-wrap:anywhere}
+.media-publication-summary-copy{display:grid;gap:2px;min-width:0}
+.media-publication-summary strong{display:block;font-size:var(--ownword-font-body);font-weight:600;overflow-wrap:anywhere;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-publication-summary p{margin:2px 0 0;color:var(--s2-gray-700);font-size:var(--s2-font-size-75);line-height:1.5}
+.media-publication-copy{font-size:min(var(--s2-font-size-100),14px);line-height:1.5}
+.media-publication-footnote{margin:0}
+.media-publication-fields>div{padding:6px var(--s2-spacing-200)}
 .media-publication-identity{display:flex;align-items:center;gap:var(--s2-spacing-200);margin-top:var(--s2-spacing-100)}
 .media-publication-identity>div{display:grid;gap:2px;min-width:0}
 .media-publication-identity strong{font-size:var(--ownword-font-body);font-weight:600;overflow-wrap:anywhere}
@@ -101,8 +122,32 @@ const mediaLibraryCss = `
 .media-proof{margin-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);padding-top:var(--s2-spacing-300)}
 .media-proof summary{cursor:pointer;min-height:44px;font-weight:600}
 .media-proof-body{display:grid;gap:var(--s2-spacing-200);padding-top:var(--s2-spacing-200)}
-@media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-detail-layout{grid-template-columns:minmax(0,1fr)}.media-detail-preview .media-preview.detail{max-height:360px}}
-@media(max-width:650px){.media-grid{grid-template-columns:minmax(0,1fr)}.media-page-heading{grid-template-columns:minmax(0,1fr)}.media-page-heading-action{justify-self:start}.media-toolbar{align-items:stretch}.media-toolbar .media-search,.media-toolbar .media-type-picker{flex-basis:100%}.media-facts{grid-template-columns:minmax(0,1fr)}.media-picker-row{grid-template-columns:48px minmax(0,1fr)}.media-picker-thumb{width:48px;height:48px}.media-picker-row>.media-state{grid-column:2}.media-detail-preview .media-preview.detail{max-height:220px}.media-upload-item{grid-template-columns:40px minmax(0,1fr)}.media-upload-status{grid-column:2;justify-items:start;text-align:start}.media-publication-summary{grid-template-columns:56px minmax(0,1fr)}.media-publication-thumb{width:56px;height:56px}}
+[role="dialog"][data-modal-title="media-detail"]{max-height:calc(100dvh - 32px)}
+[role="dialog"][data-modal-title="media-detail"] > div:has(> .ownword-dialog-content){padding-bottom:var(--s2-spacing-200);scrollbar-width:thin;scrollbar-color:var(--s2-gray-500) transparent}
+[role="dialog"][data-modal-title="media-detail"] > div:last-child{padding-block:10px}
+[role="dialog"][data-modal-title^="media-publication-"]{max-height:calc(100dvh - 32px)}
+[role="dialog"][data-modal-title^="media-publication-"] > div:has(> .ownword-dialog-content){padding-bottom:var(--s2-spacing-200);scrollbar-width:thin;scrollbar-color:var(--s2-gray-500) transparent}
+[role="dialog"][data-modal-title^="media-publication-"] > div:last-child{padding-block:10px}
+@media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-detail-layout{grid-template-columns:minmax(0,1fr)}.media-detail-preview .media-preview.detail{max-height:300px}}
+@media(max-width:650px){.media-grid{grid-template-columns:minmax(0,1fr)}.media-page-heading{grid-template-columns:minmax(0,1fr)}.media-page-heading-action{justify-self:start}.media-toolbar{align-items:stretch}.media-toolbar .media-search,.media-toolbar .media-type-picker{flex-basis:100%}.media-facts{grid-template-columns:minmax(86px,auto) minmax(0,1fr);gap:var(--s2-spacing-50) var(--s2-spacing-200)}.media-picker-row{grid-template-columns:48px minmax(0,1fr)}.media-picker-thumb{width:48px;height:48px}.media-picker-row>.media-state{grid-column:2}.media-detail-preview .media-preview.detail{max-height:220px}.media-detail-preview .media-preview.detail img{max-height:220px}.media-upload-item{grid-template-columns:40px minmax(0,1fr)}.media-upload-status{grid-column:2;justify-items:start;text-align:start}.media-publication-summary{grid-template-columns:44px minmax(0,1fr)}.media-publication-thumb{width:44px;height:44px}
+.media-publication-fields>div{grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:8px;padding:6px var(--s2-spacing-100)}
+.media-publication-fields>div:first-child{grid-template-columns:minmax(0,1fr);gap:2px}
+.media-publication-fields dt{line-height:1.3}
+.media-publication-title-value{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.media-publication-bap{font-size:12px}}
+@media(max-width:380px){.media-detail-preview .media-preview.detail{min-height:160px;max-height:180px}.media-detail-preview .media-preview.detail img{max-height:160px}
+[role="dialog"][data-modal-title^="media-publication-"] > div:last-child{padding-inline:var(--s2-spacing-100)!important}
+[role="dialog"][data-modal-title^="media-publication-"] > div:last-child > div{flex-wrap:nowrap!important;gap:var(--s2-spacing-100)!important}
+[role="dialog"][data-modal-title^="media-publication-"] > div:last-child button{min-width:0!important;padding-inline:6px!important;white-space:nowrap;flex:1 1 auto}
+.media-publication-fields>div{grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:6px;padding:6px var(--s2-spacing-100)}
+.media-publication-fields>div:first-child{grid-template-columns:minmax(0,1fr);gap:2px}
+.media-publication-title-value,.media-publication-bap{font-size:11px}
+.media-publication-copy,.media-publication-footnote,.media-publication-title-note,.media-publication-fields-heading{font-size:13px}
+}
+@media(max-width:360px){
+[role="dialog"][data-modal-title^="media-publication-"] .ownword-dialog-content > .media-publication-footnote,
+[role="dialog"][data-modal-title^="media-publication-"] .ownword-dialog-content > .media-publication-title-note{display:block!important}
+}
 `;
 
 function useMediaLibrary(actor, settings = {}) {
@@ -165,6 +210,12 @@ function useMediaPreviews(items) {
 
 function mediaText(h, t, key) {return h(key) || t(key) || key;}
 function mediaKindLabel(h, t, kind) {return mediaText(h, t, kind === 'image' ? 'mediaImages' : kind === 'video' ? 'mediaVideo' : kind === 'audio' ? 'mediaAudio' : 'mediaAll');}
+function mediaPublicKind(kind) {return {image: 'Image', video: 'Video', audio: 'Audio'}[kind] || 'Media';}
+function mediaPublicKindLabel(h, t, kind) {
+  const key = kind === 'image' ? 'mediaPublicTypeImage' : kind === 'video' ? 'mediaPublicTypeVideo' : kind === 'audio' ? 'mediaPublicTypeAudio' : 'mediaPublicTypeMedia';
+  const value = (h && h(key)) || (t && t(key)) || '';
+  return value && value !== key ? value : mediaPublicKind(kind);
+}
 function mediaTitle(item, h, t) {return item.title || item.originalName || mediaText(h, t, 'contentUntitled');}
 function mediaBytes(bytes, locale) {
   const value = Number(bytes) || 0;
@@ -212,7 +263,7 @@ function MediaPreview({item, src, h, t, detail = false}) {
   else if (kind === 'image') content = <img src={src} alt={title} loading="lazy" onError={() => setFailed(true)}/>;
   else if (kind === 'video') content = detail ? <video src={src} controls playsInline preload="metadata" aria-label={title} onError={() => setFailed(true)}/> : <span className="media-play-mark" aria-hidden="true"><UiIcon name="Play"/></span>;
   else content = detail ? <audio src={src} controls preload="metadata" aria-label={title} onError={() => setFailed(true)}/> : <span className="media-preview-fallback"><UiIcon name="Play"/><span>{mediaText(h, t, 'mediaAudio')}</span>{mediaDuration(item.duration) && <span>{mediaDuration(item.duration)}</span>}</span>;
-  return <div className={'media-preview' + (detail ? ' detail' : '')} data-media-preview={item.id}>{!detail && <span className="media-type-badge">{mediaKindLabel(h, t, kind)}</span>}{content}</div>;
+  return <div className={'media-preview' + (detail ? ' detail' : '')} data-media-preview={item.id}>{!detail && <span className="media-type-badge">{mediaPublicKindLabel(h, t, kind)}</span>}{content}</div>;
 }
 function MediaCard({item, src, h, t, locale, onOpen, actions, usage = 0}) {
   const M = window.OwnwordMediaModel;
@@ -288,7 +339,7 @@ function MediaLibrary({actor, h, t, locale, identity, connected, onConnect, onId
       <S2.Picker UNSAFE_className="media-type-picker" aria-label={label('mediaTypeLabel')} selectedKey={kind} onSelectionChange={setKind} data-action="media-type">{mediaKinds.map(value => <S2.PickerItem key={value} id={value}>{mediaKindLabel(h, t, value)}</S2.PickerItem>)}</S2.Picker>
     </div>}
     {library.notice && <p className="draft-message" role="status" data-media-notice={library.notice}>{label(library.notice)}</p>}
-    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><UiIcon name="Upload"/><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p><Button data-action="media-empty-upload" onClick={() => setUploadOpen(true)}>{label('mediaChooseFiles')}</Button></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={openDetail} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu size="L" aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => openDetail(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}<S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status) || mediaPublicationPending(item, library.journal.operations)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem></S2.ActionMenu>}/>)}</ul>}
+    {failed ? <div className="media-empty" role="alert" data-media-error="load"><h2>{label('mediaLoadFailed')}</h2><p>{label('mediaLoadFailedBody')}</p><Button data-action="media-retry" onClick={retry}>{label('retry')}</Button></div> : !items.length ? <div className="media-empty" data-media-empty="library"><UiIcon name="Upload"/><h2>{label('mediaEmptyTitle')}</h2><p>{label('mediaEmptyBody')}</p></div> : !visible.length ? <div className="media-empty" data-media-empty="search"><h2>{label('mediaNoResults')}</h2><p>{label('mediaNoResultsBody')}</p><Button data-action="media-clear-filters" onClick={() => {setSearch(''); setKind('all');}}>{label('mediaClearFilters')}</Button></div> : <ul className="media-grid" aria-label={label('mediaLibrary')}>{visible.map(item => <MediaCard key={item.id} item={item} src={sources[item.id]} h={h} t={t} locale={locale} onOpen={openDetail} usage={mediaUsage(item, mediaStore(library)).count} actions={<S2.ActionMenu size="L" aria-label={label('mediaManage') + ' · ' + mediaTitle(item, h, t)} data-media-menu={item.id}><S2.MenuItem id="edit" data-action="media-edit" onAction={() => openDetail(item.id)}>{label('mediaEditDetails')}</S2.MenuItem>{item.status === 'published' && <S2.MenuItem id="public" data-action="media-view-public" onAction={() => window.open(mediaPageUrl(item, mediaRecordFor(item, mediaStore(library))), '_blank', 'noopener,noreferrer')}>{label('mediaViewPublic')}</S2.MenuItem>}<S2.MenuItem id="delete" isDestructive isDisabled={!['draft', 'failed'].includes(item.status) || mediaPublicationPending(item, library.journal.operations)} data-action="media-delete" onAction={() => setDeleteId(item.id)}>{label('mediaDelete')}</S2.MenuItem></S2.ActionMenu>}/>)}</ul>}
   </section>
   {uploadOpen && <MediaUploadDialog actor={actor} h={h} t={t} locale={locale} initialFiles={uploadFiles} onPublish={entries => {setPublicationQueue(entries); setUploadOpen(false); setUploadFiles(null);}} onClose={() => {setUploadOpen(false); setUploadFiles(null);}}/>}
   {publicationItem && <MediaPublicationDialog key={publicationItem.id} actor={actor} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} failCopy={failCopy} settings={settings} onAccountEvent={onAccountEvent} library={library} itemId={publicationItem.id} stagedItem={publicationItem} onUpdateStaged={(id,patch) => setPublicationQueue(previous => previous.map(item => item.id === id ? {...item, ...patch, updatedAt: new Date().toISOString()} : item))} onStagedPublished={id => setPublicationQueue(previous => previous.filter(item => item.id !== id))} onClose={() => setPublicationQueue([])}/>}
@@ -424,7 +475,7 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
   async function save() {
     setSaving(true); setMessage('');
     try {if (lockedStaged) return; if (item.status === 'staged') onUpdateStaged(item.id, {title: title.trim(), note: note.trim(), tags: window.OwnwordContentModel.normalizeTags(tags)}); else {M.updateItem(library.storage(), actor, item.id, {title: title.trim(), note: note.trim(), tags: window.OwnwordContentModel.normalizeTags(tags)}); library.reload();} setMessage('mediaDetailsSaved');}
-    catch (error) {console.warn('[Ownword media] details save failed', {item: item.id, issue: error.message}); setMessage(error.message === 'mediaStorage' ? 'mediaStorage' : 'mediaSaveFailed');}
+    catch (error) {console.warn('[Ownword media] details save failed', {item: item.id, issue: error.message}); setMessage(error.message === 'mediaStorage' ? 'mediaStorage' : error.message === 'mediaPublicTagsLocked' ? 'mediaPublicTagsLocked' : 'mediaSaveFailed');}
     finally {setSaving(false);}
   }
   async function remove() {
@@ -449,11 +500,12 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
       </section>
       <section className="media-detail-panel">
         <div className="media-detail-status"><MediaState item={item} h={h} t={t}/><span className="hint" data-media-usage={usage.count}>{label(usage.count ? 'mediaUsageCount' : 'mediaNotUsed').replace('{count}', usage.count)}</span></div>
+        {item.status === 'published' && <div className="media-detail-proof"><ChainRecord variant="disclosure" title={label('mediaProof')} status={{state:proof==='valid'?'valid':proof==='failed'?'failed':'unknown',label:label('proof-' + proof)}} primary={record?.txid?{label:label('publishSampleTx'),value:record.txid,kind:'txid',copyLabel:t('copyTx')}:undefined} evidence={[{label:label('proofSignature'),status:{state:proof==='valid'?'valid':proof==='failed'?'failed':'unknown',label:label('proof-' + proof)}},{label:label('proofConfirmation'),status:confirmation==='confirmed'?{state:'valid',label:label('confirmed')}:{state:'pending',label:label('pendingConfirmation')}}]} note={label('proofSimulation')} t={t} failCopy={failCopy} target="media-proof"/></div>}
         <form className="media-detail-form" onSubmit={event => {event.preventDefault(); if (dirty && !saving) save();}}>
           <Field id="media-detail-title" label={label('mediaLocalTitle')} value={title} onChange={setTitle} maxLength={120} isDisabled={lockedStaged}/>
           <Field id="media-detail-note" label={label('mediaNote')} value={note} onChange={setNote} multiline maxLength={1000} isDisabled={lockedStaged}/>
-          <p className="hint">{label('mediaLocalNote')}</p>
-          <TagsField value={tags} onChange={setTags} h={label} t={t} locale={locale} isDisabled={lockedStaged}/>
+          {item.status === 'published' ? <p className="hint" data-media-tags-locked>{label('mediaLocalAndTagsLockedNote')}</p> : <p className="hint">{label('mediaLocalNote')}</p>}
+          <TagsField value={tags} onChange={setTags} h={label} t={t} locale={locale} isDisabled={lockedStaged || item.status === 'published'} showHint={false}/>
           <div className="media-detail-save"><Button type="submit" data-action="media-save-details" disabled={lockedStaged || !dirty || saving}>{label(saving ? 'mediaSaving' : 'mediaSaveDetails')}</Button>{message && <p className={message === 'mediaDetailsSaved' ? 'draft-message' : 'field-error'} role={message === 'mediaDetailsSaved' ? 'status' : 'alert'} data-media-detail-message={message}>{label(message)}</p>}</div>
         </form>
         <div className="media-detail-danger">
@@ -463,7 +515,6 @@ function MediaDetailDialog({actor, h, t, locale, identity, connected, onConnect,
           {copyFeedback === 'copyFailed' && <p className="field-error" role="alert">{label('copyManually')}</p>}
           {confirmDelete && <div className="media-delete-confirm" role="alert"><strong>{label(item.status === 'staged' ? 'mediaRemoveStaged' : 'mediaDeleteTitle')}</strong><p>{label(item.status === 'staged' ? 'mediaRemoveStagedBody' : 'mediaDeleteBody')}</p><div className="action-row"><Button data-action="media-delete-cancel" onClick={() => setConfirmDelete(false)}>{label('cancel')}</Button><Button variant="negative" data-action="media-delete-confirm" disabled={deleting} onClick={remove}>{label(deleting ? 'mediaDeleting' : item.status === 'staged' ? 'mediaRemoveStaged' : 'mediaDelete')}</Button></div></div>}
         </div>
-          {item.status === 'published' && <ChainRecord variant="disclosure" title={label('mediaProof')} status={{state:proof==='valid'?'valid':proof==='failed'?'failed':'unknown',label:label('proof-' + proof)}} primary={record?.txid?{label:label('publishSampleTx'),value:record.txid,kind:'txid',copyLabel:t('copyTx')}:undefined} evidence={[{label:label('proofSignature'),status:{state:proof==='valid'?'valid':proof==='failed'?'failed':'unknown',label:label('proof-' + proof)}},{label:label('proofConfirmation'),status:confirmation==='confirmed'?{state:'valid',label:label('confirmed')}:{state:'pending',label:label('pendingConfirmation')}}]} note={label('proofSimulation')} t={t} failCopy={failCopy} target="media-proof"/>}
       </section>
     </div>
     <div className="action-row">
@@ -634,11 +685,15 @@ function MediaPublicationDialog({actor, h, t, locale, identity, connected, onCon
   }
   const titleKey = {review: 'mediaPublicationReview', wallet: 'mediaPublicationWalletTitle', submitting: 'mediaPublishing', uploading: 'mediaUploadingServer', published: 'mediaPublished', indexing: 'mediaIndexing', failed: 'mediaPublishFailed', unknown: 'mediaPublishUnknown', cancelled: 'mediaPublishCancelled', 'upload-failed': 'mediaUploadFailedTitle'}[view];
   const statusKey = {review: 'mediaPublicationReviewBody', wallet: 'mediaWalletBody', submitting: 'mediaSubmittingBody', uploading: 'mediaUploadingServerBody', published: 'mediaPublishedBody', indexing: 'mediaIndexingBody', failed: 'mediaPublishFailedBody', unknown: 'mediaPublishUnknownBody', cancelled: 'mediaPublishCancelledBody', 'upload-failed': 'mediaUploadFailedBody'}[view];
-  return <Modal returnFocus={returnFocus.current} title={label(titleKey)} titleKey={'media-publication-' + view} context={view === 'wallet' ? 'WALLET · PROTOTYPE' : label('mediaTab')} closeLabel={label('close')} onCancel={onClose}>
+  const operationTxid = operation?.txid || item.txid || '';
+  const previewTxid = operationTxid || (M.previewTxid ? M.previewTxid(actor, item) : '');
+  const publicKindLabel = mediaPublicKindLabel(h, t, item.kind);
+  const publicTitlePreview = M.publicTitleFor(item, previewTxid);
+  return <Modal returnFocus={returnFocus.current} title={label(titleKey)} titleKey={'media-publication-' + view} context={view === 'wallet' ? label('mediaWallet') : label('mediaTab')} closeLabel={label('close')} onCancel={onClose}>
     <MediaStyleSheet/>
-    {['review', 'wallet'].includes(view) && <div className="media-publication-summary"><span className="media-publication-thumb" aria-hidden="true">{sources[item.id] && item.kind === 'image' ? <img src={sources[item.id]} alt=""/> : <UiIcon name={item.kind === 'image' ? 'FileText' : 'Play'}/>}</span><div><strong>{mediaTitle(item, h, t)}</strong><p>{mediaKindLabel(h, t, item.kind)} · {item.mime} · {mediaBytes(item.size, locale)}</p></div></div>}
-    <p>{label(statusKey)}</p>
-    {['review', 'wallet'].includes(view) && <><div className="media-publication-identity"><IdentityAvatar profile={identity?.profile || {name: ''}} size="md"/><div><span className="hint">{label('mediaPublicationActor')}</span>{identity?.profile?.name && <strong>{identity.profile.name}</strong>}<Identifier compact id={actor} t={t} failCopy={failCopy} target="media-publication-actor"/></div></div>{!!item.tags?.length && <div className="media-publication-tags"><span className="hint">{label('tags')}</span><TagChips tags={item.tags} h={label} t={t} locale={locale}/></div>}<p className="hint">{label('mediaPublicationImpact')}</p><p className="hint">{label('publishSimulation')}</p></>}
+    {['review', 'wallet'].includes(view) && <div className="media-publication-summary"><span className="media-publication-thumb" aria-hidden="true">{sources[item.id] && item.kind === 'image' ? <img src={sources[item.id]} alt=""/> : <UiIcon name={item.kind === 'image' ? 'FileText' : 'Play'}/>}</span><div className="media-publication-summary-copy"><span className="hint">{label('mediaLocalTitle')} · {label('mediaLocalOnlyBadge')}</span><strong title={mediaTitle(item, h, t)}>{mediaTitle(item, h, t)}</strong></div></div>}
+    <p className="media-publication-copy">{label(statusKey).replace('{name}', identity?.profile?.name || '')}</p>
+    {['review', 'wallet'].includes(view) && <><p className="hint media-publication-footnote">{label('mediaPublicationImpact')} {label('publishSimulation')}</p><p className="media-publication-fields-heading">{label('mediaReviewPublicFields')}</p><dl className="media-publication-fields" data-media-public-fields><div><dt>{label('mediaPublicTitle')}</dt><dd><code className="media-publication-title-value">{publicTitlePreview}</code></dd></div><div><dt>{label('mediaPublicAuthor')}</dt><dd><span className="media-publication-author"><IdentityAvatar profile={identity?.profile || {name: ''}} size="md"/><strong>{identity?.profile?.name || ''}</strong></span><code className="media-publication-bap">{actor}</code></dd></div><div><dt>{label('mediaKind')}</dt><dd>{publicKindLabel}</dd></div><div><dt>{label('mediaMime')}</dt><dd>{item.mime}</dd></div><div><dt>{label('mediaSize')}</dt><dd>{mediaBytes(item.size, locale)}</dd></div><div><dt>{label('tags')}</dt><dd>{!!item.tags?.length ? <TagChips tags={item.tags} h={label} t={t} locale={locale}/> : '—'}</dd></div></dl><p className="hint media-publication-title-note">{label('mediaPublicTitleNote')}</p></>}
     {view === 'submitting' && <div className="media-publication-status"><LoadingMark small/><p role="status">{label('mediaSubmittingBody')}</p></div>}
     {view === 'uploading' && <div className="media-publication-status"><LoadingMark small/><p role="status">{label('mediaUploadingServerBody')}</p></div>}
     {view === 'published' && <div className="media-publication-links"><S2.Link variant="secondary" isStandalone href={url} target="_blank" rel="noopener noreferrer" data-action="media-publication-public">{label('mediaViewPublic')}<UiIcon name="OpenIn"/></S2.Link><Button data-action="media-publication-copy" onClick={copy}><UiIcon name={copyFeedback === 'copied' ? 'Checkmark' : 'Copy'}/>{label(copyFeedback === 'copied' ? 'mediaLinkCopied' : 'mediaCopyLink')}</Button></div>}

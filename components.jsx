@@ -113,13 +113,16 @@ function IdentitySummary({variant = 'public', profile, bapId, name, typeLabel, s
   </header>;
 }
 function IdentityBapRecord({bapId,t,failCopy,target='identity-bap'}) {
-  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
+  const [narrow,setNarrow]=React.useState(()=>matchMedia('(max-width:650px)').matches);
+  React.useEffect(()=>{const query=matchMedia('(max-width:650px)'),sync=()=>setNarrow(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
+  return <ChainRecord variant="compact" primary={{label:'BAP ID',value:bapId,displayValue:narrow?OwnwordModel.shortIdentifier(bapId):undefined,kind:'bap',copyLabel:t('copyField').replace('{field}','BAP ID'),copyAction:target==='homepage-bap'?'copy-bap':undefined}} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityArtifactRecord({bapId,artifactData,t,failCopy,onManage,onOpen,onDetails,target='identity-artifact'}) {
   const M=OwnwordArtifactModel,binding=M.current(artifactData,bapId),asset=artifactData.assets.find(item=>item.id===binding?.assetId),validity=M.bindingState(artifactData,binding),state=asset?M.numberState(asset):'',known=!artifactData.readFailure&&validity==='valid'&&['assigned','stable'].includes(state);
   const status=artifactData.readFailure?{state:'unknown',label:t('artifactAssociationUnavailable')}:known?{state:state==='stable'?'stable':'accepted',label:t('artifactNumber-'+state)}:{state:'unknown',label:t(binding?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')};
   const action=asset&&validity==='valid'?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>onOpen(asset.id)}><UiIcon name="FileText"/>{t('artifactView')}</Button>:!artifactData.readFailure&&(asset||onManage)?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(onDetails?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>:null;
-  return <ChainRecord variant="compact" data-homepage-digital={known?state:undefined} status={known?undefined:status} primary={known?{label:t('inscriptionNumber'),value:String(asset.number),displayValue:'#'+asset.number,kind:'number',status,copyLabel:t('artifactCopyNumber')}:undefined} actions={<div className="identity-record-actions">{action}{onDetails&&<Button variant="quiet" data-homepage-action="details" onClick={onDetails}>{t('detailsShort')}</Button>}</div>} t={t} failCopy={failCopy} target={target}/>;
+  const primary=known?{label:t('inscriptionNumber'),value:String(asset.number),displayValue:'#'+asset.number,kind:'number',status,copyLabel:t('artifactCopyNumber')}:{label:t('inscriptionNumber'),kind:'number',status};
+  return <ChainRecord variant="compact" data-homepage-digital={known?state:undefined} primary={primary} actions={<div className="identity-record-actions">{action}{onDetails&&<Button variant="quiet" data-homepage-action="details" onClick={onDetails}>{t('detailsShort')}</Button>}</div>} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityRecord({bapId, t, failCopy, children, action, className = '', displayValue, copyStyles}) {
   return <section className={'identity-record ' + className} aria-label={t('identityIdentifiers')}>
@@ -210,9 +213,10 @@ function Modal({title,titleKey,children,onCancel,closeLabel,context='OWNWORD',re
   React.useEffect(()=>()=>{if(returnFocus)requestAnimationFrame(()=>{if(returnFocus.isConnected&&!document.querySelector('[role="dialog"]'))returnFocus.focus({preventScroll:true});});},[returnFocus]);
   function flatten(nodes){return React.Children.toArray(nodes).flatMap(child=>React.isValidElement(child)&&child.type===React.Fragment?flatten(child.props.children):[child]);}
   const parts=flatten(children),actions=parts.filter(child=>React.isValidElement(child)&&child.props.className==='action-row');
+  // S2 Dialog 的 Header 槽位与标题同行；把授权说明放在标题下方，标题可占满整行。
   return <S2.DialogContainer onDismiss={onCancel}><S2.Dialog size={size} isDismissible={!actions.length} aria-label={title} data-modal-title={titleKey||''}>
-    <S2.Heading slot="title">{title}</S2.Heading><S2.Header>{context}</S2.Header>
-    <S2.Content><div className={'ownword-dialog-content ' + contentClassName}>{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
+    <S2.Heading slot="title">{title}</S2.Heading>
+    <S2.Content><div className={'ownword-dialog-content ' + contentClassName}>{context && <p className="ownword-dialog-context eyebrow">{context}</p>}{parts.filter(child=>!actions.includes(child))}</div></S2.Content>
     <S2.ButtonGroup>{actions.flatMap(child=>React.Children.toArray(child.props.children))}</S2.ButtonGroup>
   </S2.Dialog></S2.DialogContainer>;
 }
@@ -220,7 +224,7 @@ function ContextHelp({label,children}) {
   return <span className="context-help-control"><S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp></span>;
 }
 window.ContextHelp=ContextHelp;
-function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss}) {
+function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss, inline=false}) {
   const [visible, setVisible] = React.useState(true);
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
@@ -228,19 +232,21 @@ function Toast({message, body, error, notice, storageError, t, onRetry, onDismis
   dismissRef.current = onDismiss;
   const dismiss = () => {setVisible(false); dismissRef.current?.();};
   const paused = hovered || focused;
+  // 错误与带操作的状态必须留在屏幕上，直到重试成功或用户显式关闭；非错误通知仍自动消失。
+  const persistent = error || !!onRetry;
   React.useEffect(() => {
-    if (paused || !visible) return;
+    if (paused || !visible || persistent) return;
     const timer = setTimeout(dismiss, 6000);
     return () => clearTimeout(timer);
-  }, [paused, visible]);
+  }, [paused, visible, persistent]);
   if (!visible) return null;
-  return <div className={`toast ${error ? 'error-block' : 'notice'} ${!error && !onRetry ? 'toast-compact' : ''}`} role={error ? 'alert' : 'status'}
+  return <div className={`toast ${error ? 'error-block' : 'notice'} ${!error && !onRetry ? 'toast-compact' : ''}${inline ? ' toast-inline' : ''}`} role={error ? 'alert' : 'status'}
     data-error={error && !storageError ? message : undefined} data-notice={notice}
     data-storage-error={storageError || undefined} data-paused={paused ? 'true' : 'false'}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={e => {if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);}}>
-    <div className="toast-copy"><strong>{t(message)}</strong>{body && <p>{t(body)}</p>}</div>
-    <div className="toast-actions">{onRetry && <Button onClick={onRetry}>{t('retry')}</Button>}<Button iconOnly variant="quiet" data-action="dismiss-toast" aria-label={t('close')} onClick={dismiss}><UiIcon name="Close"/></Button></div>
+    <div className="toast-copy"><strong>{t(message)}</strong>{' '}{body && <p>{t(body)}</p>}</div>
+    <div className="toast-actions">{onRetry && <Button onClick={onRetry} UNSAFE_style={inline ? {paddingInline:'8px',fontSize:'var(--ownword-font-label)'} : undefined}>{t('retry')}</Button>}<Button iconOnly variant="quiet" data-action="dismiss-toast" aria-label={t('close')} onClick={dismiss}><UiIcon name="Close"/></Button></div>
   </div>;
 }
 // 复制入口共享同一种 ActionButton 和反馈周期，布局不改变操作类型。
@@ -279,7 +285,7 @@ function useShareUrl(value,failCopy) {
 }
 function ShareButton({onCopy,onShare,label,t,shared=false,feedback='',...props}) {
   const canShare=typeof navigator.share==='function';
-  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
+  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44,minWidth:44,minHeight:44,flexShrink:0}} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
   if(!canShare)return <S2.TooltipTrigger>{React.cloneElement(trigger,{onPress:onCopy})}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
   return <S2.MenuTrigger><S2.TooltipTrigger>{trigger}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={label} onAction={key=>key==='copy'?onCopy():onShare()}><S2.MenuItem id="copy" data-action="share-copy"><S2.Text>{t('readerCopyLink')}</S2.Text></S2.MenuItem><S2.MenuItem id="system" data-action="share-system"><S2.Text>{t('shareVia')}</S2.Text></S2.MenuItem></S2.Menu></S2.MenuTrigger>;
 }

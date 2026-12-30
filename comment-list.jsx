@@ -1,4 +1,4 @@
-function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,onAccountEvent,connectionCancelled,resumeIntent,onResumeConsumed,failCopy,social,settings,setSettings,compact=false}) {
+function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,onAccountEvent,connectionCancelled,resumeIntent,onResumeConsumed,failCopy,social,settings,setSettings,compact=false,replySignal=null}) {
   const M=OwnwordSocialModel;
   const target=record?.txid||'';
   const data=social?.data||{};
@@ -6,13 +6,34 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
   const loading=!!data.loading;
   const failed=!!data.readFailure;
   const tree=loading||failed?[]:(M.commentTree(events,target)||[]);
-  const count=loading||failed?'—':(M.counts(events,target)?.replyCount??tree.reduce((sum,node)=>sum+(node.commentCount||0),0));
+  const treeCount=tree.reduce((sum,node)=>sum+1+(node.commentCount||0),0);
+  const count=loading||failed?'—':treeCount;
   const state=loading?'loading':failed?'error':tree.length?'ready':'empty';
   const formatDate=value=>{
     const date=new Date(value);
     if(!value||Number.isNaN(date.getTime()))return '';
     return new Intl.DateTimeFormat(locale==='zh'?'zh-CN':'en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date);
   };
+
+  const commentIds=[];
+  const collectIds=nodes=>(nodes||[]).forEach(node=>{const commentId=node.event?.txid||node.record?.txid;if(commentId)commentIds.push(commentId);collectIds(node.children);});
+  collectIds(tree);
+  const treeSignature=commentIds.join('|');
+  const initialized=React.useRef(false),previousIds=React.useRef(new Set());
+  const [highlightId,setHighlightId]=React.useState('');
+  const [liveNotice,setLiveNotice]=React.useState('');
+  React.useEffect(()=>{
+    if(loading||failed)return undefined;
+    if(!initialized.current){initialized.current=true;previousIds.current=new Set(commentIds);return undefined;}
+    const added=commentIds.filter(id=>!previousIds.current.has(id));
+    previousIds.current=new Set(commentIds);
+    if(!added.length)return undefined;
+    const newest=added[added.length-1];
+    setHighlightId(newest);setLiveNotice(h('commentPublished'));
+    const frame=requestAnimationFrame(()=>{document.querySelector('[data-comment-id="'+newest+'"]')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+    const timer=setTimeout(()=>{setHighlightId('');setLiveNotice('');},4000);
+    return ()=>{cancelAnimationFrame(frame);clearTimeout(timer);};
+  },[treeSignature,loading,failed]);
 
   const nodeById=new Map();
   const indexNodes=nodes=>(nodes||[]).forEach(node=>{nodeById.set(node.event?.txid||node.record?.txid,node);indexNodes(node.children);});
@@ -42,6 +63,7 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       data-comment-parent={comment.replyTo||target}
       data-comment-replies={children.length}
       data-comment-readonly={replyAllowed?'false':'true'}
+      data-comment-highlight={id===highlightId?'true':undefined}
     >
       <header className="comment-byline">
         {authorId ? <IdentityHomeLink bapId={authorId} profile={profile} size="sm" className="comment-avatar-link" label={t('readerViewAuthor')+' · '+name}><IdentityAvatar profile={profile} size="sm"/></IdentityHomeLink> : <IdentityAvatar profile={profile} size="sm"/>}
@@ -49,7 +71,6 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
           <strong data-comment-author-name>{name}</strong>
           {when&&<time dateTime={publishedAt}>{when}</time>}
         </div>
-        {replyCount>0&&<span className="comment-reply-count" data-comment-count-label={replyCount}>{h('commentRepliesCount').replace('{count}',replyCount)}</span>}
       </header>
       {replyTargetName&&<p className="comment-reply-context" data-comment-reply-to={replyToId}>{h('commentReplyingTo').replace('{name}',replyTargetName)}</p>}
       <div className="comment-body" data-comment-markdown={id}>
@@ -85,14 +106,15 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
 
   return <section
     className={'comment-list'+(compact?' comment-list-compact':'')}
+    id={compact?undefined:'comments'}
     data-comment-list={target}
     data-comment-state={state}
     data-comment-total={loading||failed?'':count}
     aria-busy={loading?'true':undefined}
   >
     <style>{`
-      .comment-list{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:var(--s2-spacing-400);padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);color:var(--s2d-content-neutral);}
-      .comment-list:not(.comment-list-compact){max-width:min(760px,100%);margin-inline:auto;}
+      .comment-list{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:var(--s2-spacing-400);padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);color:var(--s2d-content-neutral);scroll-margin-top:88px;}
+      .comment-list:not(.comment-list-compact){max-width:var(--reader-measure,min(760px,100%));margin-inline:auto;}
       .comment-list *,.comment-list *::before,.comment-list *::after{box-sizing:border-box;}
       .comment-list-heading{display:flex;align-items:baseline;gap:var(--s2-spacing-100);min-width:0;margin:0 0 var(--s2-spacing-300);}
       .comment-list-heading h2{margin:0;overflow-wrap:anywhere;}
@@ -102,19 +124,21 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       .comment-tree,.comment-children{display:grid;min-width:0;max-width:100%;}
       .comment-tree{gap:var(--s2-spacing-300);}
       .comment-item{min-width:0;max-width:100%;padding-top:var(--s2-spacing-300);border-top:1px solid var(--s2d-border);overflow-wrap:anywhere;}
+      .comment-item[data-comment-highlight="true"]{background:var(--s2d-surface-layer-1);border-radius:var(--s2d-radius-medium);}
       .comment-tree>.comment-item:first-child{padding-top:0;border-top:0;}
-      .comment-byline{display:flex;align-items:center;gap:var(--s2-spacing-100);min-width:0;max-width:100%;}
-      .comment-person{display:grid;flex:1 1 120px;min-width:0;gap:2px;}
+      .comment-byline{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100);min-width:0;max-width:100%;}
+      .comment-person{display:grid;flex:1 1 160px;min-width:min(160px,100%);gap:2px;}
       .comment-person strong{min-width:0;overflow-wrap:anywhere;}
-      .comment-person time{font-size:12px;line-height:1.4;color:var(--s2d-content-subdued);}
-      .comment-reply-count{flex:0 1 auto;max-width:100%;color:var(--s2d-content-subdued);font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+      .comment-person time{font-size:12px;line-height:1.4;color:var(--s2d-content-subdued);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+      .comment-root-reply{min-width:0;max-width:100%;margin:0 0 var(--s2-spacing-200);}
+      .comment-root-reply .social-action-bar{margin-top:0;}
       .comment-reply-context{margin:var(--s2-spacing-50) 0 0;color:var(--s2d-content-subdued);font-size:13px;line-height:1.5;}
       .comment-body{min-width:0;max-width:100%;margin-top:var(--s2-spacing-100);font-size:15px;}
       .comment-body>*{max-width:100%;}
-      .comment-body>:last-child{margin-bottom:0;}
+      .comment-body>:last-child,.comment-body .markdown-body>:last-child{margin-bottom:0;margin-block-end:0;}
       .comment-body h1,.comment-body h2,.comment-body h3,.comment-body h4{margin:var(--s2-spacing-100) 0;font-size:16px;line-height:1.4;font-weight:600;}
       .comment-body pre,.comment-body table{max-width:100%;}
-      .comment-actions{min-width:0;max-width:100%;margin-top:var(--s2-spacing-100);}
+      .comment-actions{min-width:0;max-width:100%;margin-top:var(--s2-spacing-50);}
       .comment-actions .social-action-bar{margin-top:0;}
       .comment-children{gap:var(--s2-spacing-200);margin-top:var(--s2-spacing-200);margin-inline-start:clamp(8px,2.5vw,20px);padding-inline-start:clamp(8px,2.5vw,16px);border-inline-start:1px solid var(--s2d-border);}
       .comment-children>.comment-item{padding-top:var(--s2-spacing-200);}
@@ -133,8 +157,6 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
         .comment-tree{gap:var(--s2-spacing-200);}
         .comment-item{padding-top:var(--s2-spacing-200);}
         .comment-children{margin-inline-start:8px;padding-inline-start:8px;}
-        .comment-reply-count{flex-basis:100%;margin-inline-start:44px;}
-        .comment-list-compact .comment-reply-count{margin-inline-start:40px;}
         .comment-body{font-size:14px;}
       }
     `}</style>
@@ -142,6 +164,10 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       <h2>{h('commentTitle')}</h2>
       <span className="comment-total" data-comment-count={count}>{count}</span>
     </header>
+    {!compact&&(state==='ready'||state==='empty')&&<div className="comment-root-reply" data-comment-root-reply>
+      <SocialActionBar record={record} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} onAccountEvent={onAccountEvent} connectionCancelled={connectionCancelled} resumeIntent={resumeIntent} onResumeConsumed={onResumeConsumed} failCopy={failCopy} social={social} settings={settings} setSettings={setSettings} replyOnly hideReplyCount hideReadFailure focusFallbackSelector="[data-comment-root-reply] [data-social-action='reply']" replySignal={replySignal}/>
+    </div>}
+    <p className="sr-only" role="status" aria-live="polite" data-comment-live>{liveNotice}</p>
     {loading?<p className="comment-list-state" role="status" data-comment-state="loading">{h('commentLoading')}</p>
       :failed?<div className="comment-list-state" role="alert" data-comment-state="error">
         <p>{h('commentLoadFailed')}</p>

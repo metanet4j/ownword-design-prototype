@@ -1,0 +1,99 @@
+{
+  "owner": "public",
+  "findings": [
+    {
+      "id": "R3-RD-01",
+      "status": "fixed",
+      "summary": "HomepageContentDetail passes shareMode/onHome into MediaReader; MediaReader now renders the same .reader-toolbar shell as ContentReader share (BrandMark + ownword home + ShareButton copying canonical #/share/<txid>, no back arrow/export) and wraps media content in the 720px --reader-measure axis; copy feedback/copy-failed full link parity included.",
+      "files": ["homepage.jsx", "homepage.css"],
+      "verification": "1440 #/share/d4…: topbar=false footer=false toolbar x=360 y=0 w=720 h=69, home text 'ownword', [data-action=reader-share] present, media-back absent, H1 x=360 w=720 24px/500; clipboard write captured 'http://127.0.0.1:4321/#/share/d4…'. 390: section/toolbar x=16 w=358 scrollW=390. 320: section/toolbar x=16 w=288 scrollW=320. 768: media share H1 x=24 w=720 matches article share H1 x=24 w=720. zh+dark 390: toolbar present, eyebrow 图片, byline 2026年10月10日 19:00, scrollW=390. Video share 390 and audio share 320: toolbar present, no back, scrollW matches viewport. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rd01-share-media-1440.png, r3-rd01-share-media-390.png, r3-rd01-share-media-320.png, r3-rd01-share-media-768.png, r3-rd01-share-media-390-zh-dark.png, r3-rd01-share-video-390.png, r3-rd01-share-audio-320.png"
+    },
+    {
+      "id": "R3-RD-03",
+      "status": "fixed",
+      "summary": "MediaReader now reuses .reader-title (24px/500) and a 720px --reader-measure reading axis for title, byline, tags, stage, proof and comments; eyebrow/title fallback uses singular media type copy keys (Image/Video/Audio, zh 图片/视频/音频) and byline uses contentPublishedTime (date + time).",
+      "files": ["homepage.jsx", "homepage.css"],
+      "verification": "1440 media #/content/d4…: H1 24px/500 x=360 w=720 (article c3 H1 x=360 w=720 24px/500), byline 'October 10, 2026 at 7:00 PM', stage x=360 w=720, meta and comments x=360 w=720, eyebrow 'Image'. 390: H1 x=16 w=358 24px/500, stage w=358; 320: H1 x=16 w=288 24px/500, stage w=288; scrollW equals viewport. Video/Audio share eyebrows 'Video'/'Audio'; zh share eyebrow 图片. MissingAsset 390: single role=alert, stage 358×94.4, source/byline remain; 320: stage 288×117.6, source present, scrollW=320. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rd03-media-1440.png, r3-rd03-media-390.png, r3-rd03-media-320.png, r3-rd03-media-missing-390.png, r3-rd03-media-missing-320.png"
+    },
+    {
+      "id": "R3-RD-04",
+      "status": "fixed",
+      "summary": "Public MediaReader H1 uses .reader-title and homepage.css suppresses programmatic title focus outline for .homepage h1[tabindex=\"-1\"]:focus/:focus-visible; read-screen focus semantics preserved. Shared ContentHistory/Tag H1 portion belongs to content owner.",
+      "files": ["homepage.jsx", "homepage.css"],
+      "verification": "1440 #/content/d4…: h1.reader-title tabindex=-1 focused -> active=true, matches(:focus-visible)=true, computed outlineStyle=none/outline 'rgb(19, 19, 19) none 3px' (no 2px blue ring); direct route and keyboard/programmatic title focus both covered. Screenshot: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rd04-media-h1-focus-1440.png"
+    },
+    {
+      "id": "R3-EXP-06",
+      "status": "fixed",
+      "summary": "Public profile failure branch drops the duplicated bare <p>{route.id}</p> and legacy ArtifactSummary/Identifier and migrates to shared IdentityBapRecord + IdentityArtifactRecord inside shared identity-summary record rows: single field source, short ID on ≤650px, #165 + ChainRecordStatus stable (no green StatusLight).",
+      "files": ["homepage.jsx", "homepage.css"],
+      "verification": "1440 profile=failure: innerText contains full BAP ID 1 time (was 2), '#165' true, chain-record-status data-state=stable text 'Stable', S2 status lights 0, no .artifact-summary, code clientWidth=scrollWidth=341. 390/320: full ID count 0 with short value '2FfJxP9r…xw8bVpD' clientWidth=scrollWidth=160 (no ellipsis clipping), '#165' still shown, scrollW equals viewport. 390 zh+dark: 铭文编号 #165 稳定, sameIdCount=0. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-exp06-profile-failure-1440.png, r3-exp06-profile-failure-390.png, r3-exp06-profile-failure-320.png, r3-exp06-profile-failure-390-zh-dark.png"
+    },
+    {
+      "id": "R3-SYS-04",
+      "status": "fixed",
+      "summary": "Connection hints now follow sentence case and zh wallet wording in homepageWords (connectRelationshipHint, connectSocialHint) and social-actions socialWords (socialConnectWallet) as 'Connect wallet…' / '连接钱包…'; existing copy.js keys mediaGateBody and connectRelationshipHint final values were written to copy-requests/public.json for main-agent merge.",
+      "files": ["homepage.jsx", "social-actions.jsx", "copy-requests/public.json"],
+      "verification": "390 en public identity + following list hint: 'Connect wallet to follow or add a friend.'; zh: '连接钱包后可关注或添加好友。'; grep of owned files for 'Connect Wallet' / '连接 Wallet' = 0 matches. 320/1440 share the same homepageWords/socialWords keys. copy-requests: /home/haodev/ownword/.cache/grammy-review-round3/copy-requests/public.json contains final en/zh mediaGateBody and connectRelationshipHint. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-sys04-connect-hint-390-en.png, r3-sys04-connect-hint-390-zh.png"
+    },
+    {
+      "id": "R3-REL-01",
+      "status": "fixed",
+      "summary": "Relationship and social Review/Wallet modals get contentClassName (relationship-dialog/social-dialog) and classed children; ≤600px CSS reorders dialog content to body → Action → public impact/friendImpact → fact statements → Reply preview → identities, keeping desktop identity-first order. ≤360px the dialog and its S2 wrapper fill calc(100dvh - 16px), the content wrapper becomes non-scrolling flow, and the footer joins the dialog scroll with a compact single-row button bar instead of pinning Sign over scrolled content.",
+      "files": ["homepage.jsx", "homepage.css", "social-actions.jsx"],
+      "verification": "390 reply review: wrapper y=122–694; Action 231–263, Public impact 275–372, signature fact 384–461, Reply preview 485–641 fully visible first screen, prototype fact 665–716 visible; desktop 1440 preserves identity parties top=210 before Action top=447. 320 follow review: dialog y=8–560 h=552 (max-height 552px), Action 113–137, impact 149–241, mock hint 253–323 all fully visible; 320 add-friend review: impact/friendImpact 169–389, hint 401–471 fully visible; 320 reply review: Action 172–195, Public impact 207–277, signature 289–358, Reply preview 382–538 fully visible within dialog y=8–560, dialog scrollHeight=924, footer top=864 in scroll flow (not overlay), scrollW=320; 320 unlike review Action/impact/signature/prototype all fully visible before identities. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel01-follow-review-390.png, r3-rel01-follow-review-320.png, r3-rel01-addfriend-review-320.png, r3-rel01-reply-review-390.png, r3-rel01-reply-review-320.png"
+    },
+    {
+      "id": "R3-REL-02",
+      "status": "fixed",
+      "summary": "Desktop Following/Followers SectionTabs keeps stable width and right alignment via .homepage .section-tab-options {flex:1 1 auto;width:auto;max-width:none;min-width:max-content;margin-left:auto;} (mobile resets min-width:0/width:100%), restoring both readable tabs at 1440/768 and eliminating the 40px Picker collapse.",
+      "files": ["homepage.css"],
+      "verification": "1440: [role=tab].length=2 ('Following 4','Followers 2'), picker=false, last tab right=1152 == content right 1152. 768: tabs=2, last right=744 == content right 744. 390/320: tabs=2 rendered ('Following 4','Followers 2'), scrollW equals viewport. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel02-tabs-1440.png, r3-rel02-tabs-768.png, r3-rel02-tabs-390.png, r3-rel02-tabs-320.png"
+    },
+    {
+      "id": "R3-REL-03",
+      "status": "fixed",
+      "summary": "Fact declarations in Review use a dedicated .dialog-fact class (socialSignatureImpact, socialPrototypeNote, relationshipMock) with a higher-specificity homepage.css override at ≤360px so app.css's .ownword-dialog-content > .hint{display:none} no longer removes them; combined with dialog scroll/height rules the 320 dialog does not overflow.",
+      "files": ["homepage.jsx", "homepage.css", "social-actions.jsx"],
+      "verification": "320 en social Like/Unlike review: both hints display=block and dialog text includes 'public identity signature record' and 'simulated. No real transaction will be sent'; 320 relationship review relationshipMock display=block; 320 zh+dark social review both hints display=block with Chinese signature/simulation text; dialog rect 16..304 within 320, scrollW=320, no horizontal overflow. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel03-social-review-320.png, r3-rel03-social-review-320-zh-dark.png, r3-rel01-follow-review-320.png, r3-rel01-addfriend-review-320.png"
+    },
+    {
+      "id": "R3-REL-04",
+      "status": "fixed",
+      "summary": "CommentList inline CSS now zeroes the last markdown paragraph margin inside MarkdownBody (.comment-body .markdown-body > :last-child) and tightens .comment-actions margin-top to spacing-50, removing the fixed 24px empty band between comment body and Reply actions.",
+      "files": ["comment-list.jsx"],
+      "verification": "1440/390/320 first comment: last <p> margin-bottom=0px, actions margin-top=2px, last text box bottom to Reply icon center = 21.5px (≤24px target; was 43px), scrollW equals viewport. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel04-comments-1440.png, r3-rel04-comments-390.png, r3-rel04-comments-320.png"
+    },
+    {
+      "id": "R3-REL-05",
+      "status": "fixed",
+      "summary": "socialTargetTitle now prefers record.title or OwnwordContentModel.title(record.content) before falling back to reply author name and only uses label('socialReply') when all are empty, preserving readable targets for reply comments and repost cards.",
+      "files": ["social-actions.jsx"],
+      "verification": "390/1440/320 reply to root comment c4…: Social Review Target content shows 'A small reply' (not 'Reply'), Content TxID c4c4c4c4…4c4c4c4; text check notJustReply=true at all three widths, scrollW equals viewport. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel05-reply-target-390.png, r3-rel05-reply-target-1440.png, r3-rel05-reply-target-320.png"
+    },
+    {
+      "id": "R3-REL-06",
+      "status": "fixed",
+      "summary": "SocialActionBar restoreFocus checks whether the preferred trigger intersects the viewport; when off-screen it calls scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'}) before focus({preventScroll:true}), keeping the fallback selector path.",
+      "files": ["social-actions.jsx"],
+      "verification": "Top Reply -> root composer -> Cancel: 1440 activeElement = top Reply button, rect top=80 bottom=124 intersects viewport true (scrollY restored to 222); 390 active rect top=286 bottom=330 intersects true; 320 active rect top=56 bottom=100 intersects true; no composer remains. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel06-focus-restore-1440.png, r3-rel06-focus-restore-390.png, r3-rel06-focus-restore-320.png"
+    },
+    {
+      "id": "R3-REL-07",
+      "status": "fixed",
+      "summary": "repostFilled redrawn on the 20×20 grid as two rounded circular double-arrow filled paths matching the open repost outline (same 20px envelope, rounded stroke joins), and SocialIcon keeps viewBox 0 0 20 20 for both active and inactive repost states.",
+      "files": ["social-actions.jsx"],
+      "verification": "Active repost at 1440/390/320: svg viewBox='0 0 20 20', 2 paths, svg rect 20×20 aligned vertically/height with Like/Reply (1440 active rect x=605.78 y=311.69 w=20 h=20, reply x=500.48 y=311.69 w=20 h=20); inactive repost also viewBox 20 20 / 2 paths; visible text 'Reposted' retained. Screenshots: /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/r3-rel07-repost-active-1440.png, r3-rel07-repost-active-390.png, r3-rel07-repost-active-320.png"
+    }
+  ],
+  "checks": {
+    "build": "PASS: SWC_NATIVE_BINDING_CACHE=/home/haodev/ownword/.cache/swc SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 flock -w 240 /tmp/ownword-prototype-build.lock -c 'npm run build && npm run check' -> 官方组件改造版构建完成；官方 S2 运行时与 CSS 已打包。",
+    "check": "PASS: npm run check -> 官方 S2 包来源及预编译产物与当前源码一致; 146 model assertions; check-content/media/copy/markdown/artifact/homepage/social/component-boundary all passed (copy contract 6 checks, 1077 keys).",
+    "notes": "copy.js still contains old Connect Wallet/连接 Wallet values; final values are in copy-requests/public.json and UI already reads fixed homepageWords/socialWords. No app.jsx/app.css/official-layout.css/components.jsx/content*/artifact* edits were made by public owner. Browser verification used 1440/768/390/320, en/zh, light/dark, missingAsset/failure states and focus checks; screenshots in /home/haodev/ownword/.cache/grammy-review-round3/fix-verify/public/."
+  },
+  "openIssues": [
+    "copy.js 待主代理合并 /home/haodev/ownword/.cache/grammy-review-round3/copy-requests/public.json 中的 mediaGateBody 与 connectRelationshipHint 最终值，并重跑 npm run build && npm run check。",
+    "按简报规则 3 未编辑 check-*.cjs：请主代理补综合断言（check-copy 禁用 Connect Wallet/连接 Wallet；check-homepage/check-social 增加 1440/768 页签 2 个且右缘对齐、Review 390/320 首屏 Action/Public impact/Reply preview、320 dialog-fact display block、comment last-child margin 0 与 actions 间距、reply target title、focus restore rect 与视口相交、repost active/inactive viewBox 0 0 20 20）。",
+    "R3-RD-04 为共享发现：public 的 MediaReader H1 已修；ContentHistory/Tag H1 部分由 content 负责，请主代理联合验收。"
+  ]
+}

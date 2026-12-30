@@ -1,0 +1,179 @@
+{
+  "section": "content",
+  "name": "内容工作台与创作",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "My content — Drafts（1440 en 默认；320 en；1440 中文空态）",
+    "My content — Published（1440 en 默认/All tags；320 en；1440 中文空态；1440 中文深色 Content list failure）",
+    "My content — Media（1440 en 空态与已发布列表；390 en；1440 中文深色；1440 中文深色 Content list failure 与 Media failure）",
+    "Editor — Write（1440 中文深色；320 en/中文；390 en 命中区测量）",
+    "Review publication（1440 中文深色；320 en）",
+    "Publish — 内容钱包授权弹窗（1440 中文浅色）",
+    "Media upload / publication（1440 en Review、Wallet、Published；390 en Review；320 en Review；1440 中文深色 Review/Wallet DOM/发布后模型；中文公开媒体页 1440）",
+    "Media detail（1440 en 浅色；1440 中文浅色与深色；390 en；320 en；768 en 尺寸测量）",
+    "Content reader — Content Proof 展开（1440 中文浅色）",
+    "Version history（1440 中文浅色）",
+    "状态：空（Drafts/Published/Media）、失败（Content list / Media list）、禁用（Save/Delete/Tags/Staged）、成功（媒体发布）"
+  ],
+  "unverified": [
+    "Review publication 的 390 与 1440 en 版本轮未重新截图（本轮复测为 1440 中文深色与 320 en）",
+    "深色主题仅复测 1440 中文的 My content/Media/Review/Media Review/Media detail/Editor；390/320 深色与 en 深色未逐页复测",
+    "768 仅实测内容列表与媒体详情尺寸，未截图编辑器、Review、媒体发布 Review 与媒体上传弹窗",
+    "完整 Tab 顺序、逐控件 focus-visible、axe 与 prefers-reduced-motion 媒体模拟未实跑（仅核对 app.css:387 的全局 reduce 规则）",
+    "媒体上传失败（0 B/超限/服务端上传失败重试）、删除确认与引用保护、草稿存储失败、发布 sign-failed/broadcast-failed/unknown、账户切换未复测",
+    "视频、音频文件与 MediaPicker 未实测，本轮只用 PNG 图片走完 staged → Review → Wallet → Published",
+    "标签上限 5、重复/过长错误与键盘移除标签未实测",
+    "版本历史 390/320 与并行版本、历史不完整状态未复测",
+    "zh 媒体 Wallet 视图仅读取 DOM 核对公开标题与 context，未单独截图；媒体公开页只测了中文"
+  ],
+  "scores": {
+    "authorship": 6.6,
+    "composition": 6.9,
+    "typography": 6.8,
+    "surface": 7.2,
+    "craft": 6.4,
+    "truth": 6.6
+  },
+  "overall": 6.8,
+  "verdict": "Studio",
+  "headline": "第二轮整改把媒体 Review 裁切、Proof 位置、页签计数、Local 分层与 Review 底栏真正做稳，但中文公开标题与签名后记录不一致、320 审核页声明被通用规则整条隐藏、1440 媒体详情首屏切掉禁用删除与保护说明，仍让版块停在 Studio 上沿。",
+  "award_moments": [
+    {
+      "title": "媒体发布 Review 的本地/公开分层与 1440 完整呈现",
+      "detail": "1440×900 en 实测：弹窗 y=86.2–813.8（高 727.7），滚动区 clientHeight=scrollHeight=584，无裁切；顶部摘要压成 44px 缩略图加单行标题，公开影响与原型演示合并为表格上方脚注，What will be public 六行全部可见；确定性 TxID 预显示使 en Review/Wallet/record 同为 Image · e2713d6d…b713268。Local label · Local only 与 Public title/Tags 的分层保持克制，是后续迭代不应退回的结构。",
+      "evidence": "shots/content/r3-media-review-1440-en.png"
+    },
+    {
+      "title": "媒体详情把 Proof 摘要放进首屏，并恢复多行 Local note 与中文分层",
+      "detail": "1440×900 实测 Proof summary y=198.9–251.9，完整位于滚动视口 125–791 内；390×844 y=597.5–655.3 位于滚动视口 122–738 内；320×740 y=530.9–588.7；768×1024 y=684.5–737.5。Local note 保持 88px 多行（maxLength 1000），中文为“本地标题/本地备注”与“标签/公开”，与公开固定状态明确分开。",
+      "evidence": "shots/content/r3-media-detail-390-en.png"
+    },
+    {
+      "title": "Review 固定底栏只保留 Sign & publish，并为全站页脚让出安全区",
+      "detail": "1440 中文深色实测 .review-footer 仅 1 个 content-publish 按钮（x=955–1080, y=844–888），无 review-edit；页面文本检索 Identity signature / 身份签名均为 false。全局 footer 获得 80px 底部 padding，滚到底时 Connected 与 Interactive prototype 位于固定栏 top=831 之上；320×740 底栏只有 Sign & publish（x=161–304, y=684–728），滚底后 prototype y=616–660 仍在底栏 top=671 之上。",
+      "evidence": "shots/content/r3-review-zh-dark-1440.png"
+    },
+    {
+      "title": "内容侧 Proof 的等宽 TxID 分组与版本历史的事实统计",
+      "detail": "展开 1440 中文 Content Proof：TxID 按 8 组 8 位空格显示（c3c3c3c3 ×8），不再 64 位裸串折行；版本历史 zh 中同一份英文正文的改动行显示“+27 words · +1 图片”，按正文脚本而非 UI locale 统计，首次发布与最新版标签清楚。",
+      "evidence": "shots/content/r3-history-zh-1440.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-CNT-01",
+      "priority": "P1",
+      "title": "中文媒体发布把公开标题写成“图片 · TxID”，签名后的记录与公开页却仍是“Image · TxID”（R2-CNT-03 回归）",
+      "location": "Media publication Review / Wallet / 公开媒体页 / media-library.jsx:677-680；media-model.js:236-240；homepage.jsx:243",
+      "observed": "zh 1440×900 深色 Review 与 Wallet 的公开标题均为“图片 · 94fd1f33…9fd2712”；完成签名与发布后 OwnwordMediaModel.records() 返回 title=“Image · 94fd1f33…9fd2712”（txid 94fd1f3393fd1da0…），公开页 #/content/94fd… 的 H1 同为“Image · 94fd1f33…9fd2712”，只有页眉写“图片”。en 流程 Review/Wallet/record 均为“Image · e2713d6d…b713268”，一致。media-library.jsx:678-680 用本地化 mediaPublicKindLabel 生成预览；media-model.js:239-240 的 recordFor 仍固定 {image:'Image',video:'Video',audio:'Audio'} 拼接公开标题。",
+      "why": "Review 是用户确认将公开内容的唯一位置；预览与最终记录/公开页不是同一个值，且只本地化了预览而没有本地化记录，直接违背表达准确与 truth，也违背共有核心认知 §10.5.2 Locale 只影响 UI、不改变链上事实的约束。这是 R2-CNT-03 在中文下的回归。",
+      "direction": "让 Review 预显示与 recordFor 共用同一个无 locale 的公开标题函数：若 Public title 属于公开记录值，则统一使用规范前缀 Image/Video/Audio（“类型”行仍可本地化为“图片”），或把生成的公开标题作为同一函数输出并写入 record；增加 en/zh 自动断言 `Review Public title === record.title === 公开页 h1`，禁止只在预览位置本地化。",
+      "evidence": [
+        "shots/content/r3-media-review-zh-dark-1440.png",
+        "shots/content/r3-media-public-zh-1440.png"
+      ],
+      "comment": "中文 Review 的“公开标题”是“图片 · 94fd1f33…9fd2712”，签名发布后记录和公开页却变成“Image · 94fd1f33…9fd2712”；用户确认的公开值与最终记录不是同一个值。"
+    },
+    {
+      "id": "R3-CNT-02",
+      "priority": "P1",
+      "title": "320 宽媒体发布 Review 把公开影响与原型声明整条隐藏（R2-CNT-01 回归）",
+      "location": "Media publication Review（≤360px） / app.css:526；media-library.jsx:686",
+      "observed": "app.css:526 在 @media(max-width:360px) 下写 `.ownword-dialog-content > .hint{display:none;}`。320×740 en 实测：.media-publication-footnote computed display=none、高度 0，DOM 文本仍为“Review the public media details before authorizing publication. The file cannot be overwritten. Prototype simulation: no real signature, transaction or fee is created.”；同一片段中直接子元素 `<p class=\"hint\">Generated from the media type and TxID.</p>` 同样被隐藏。滚动区 clientHeight=504、scrollHeight=510，弹窗横向 overflow=0；390×844 截图中两段说明仍可见。",
+      "why": "320 是必测宽度，媒体 Review 在此宽度下只剩 What will be public 表，用户看不到“发布后不能覆盖文件”和“原型演示不产生真实签名/交易”的声明；R2-CNT-01 声称 320 脚注与字段表可滚动到达，实测脚注被通用规则 display:none，属于 truth 与 craft 的回归。",
+      "direction": "在 ≤360px 对媒体发布弹窗豁免该隐藏规则：为脚注和标题说明增加专用类并在 `[role=\"dialog\"][data-modal-title^=\"media-publication-\"] .ownword-dialog-content > .media-publication-footnote` 等选择器上覆盖 `display:block`，或改用非 `.hint` 直接子元素；320 可压缩成一行短声明，但“不能覆盖文件”与“原型演示”必须可见；增加 320 断言检查两段文本的 computed display 与滚动可达。",
+      "evidence": [
+        "shots/content/r3-media-review-320-en.png",
+        "shots/content/r3-media-review-390-en.png"
+      ],
+      "comment": "320 宽的媒体发布 Review 里，“发布后不能覆盖文件”和“原型演示不产生真实交易”整段被全局规则 display:none 隐藏，只剩公开字段表；R2 说 320 可滚动读到的脚注并没有出现。"
+    },
+    {
+      "id": "R3-CNT-03",
+      "priority": "P1",
+      "title": "媒体详情 1440×900 首屏切掉禁用的 Delete local media 并完全隐藏保护说明（R2-CNT-08 回归）",
+      "location": "Media detail（#/media → 已发布媒体） / media-library.jsx:60,78,501-509；实测",
+      "observed": "1440×900 实测滚动区高 666px（en）/658px（zh）、内容高 716/722px，视口底 y=791.03。zh 浅色与深色：.media-detail-danger 起于 y=701.5，Delete local media / 删除本地媒体按钮 y=766.5–810.5（44px，下半 19.5px 被裁掉，截图字形被切半），保护句 Published media cannot be deleted. / 已发布媒体不能删除。位于 y=818.5–844.0，完全不可见。en 浅色：danger 起于 y=686.3，按钮 751.3–795.3，保护句 y=803.3–828.8 完全不可见。滚动区无可见滚动条，只能滚 50–64px。R2-CNT-08 把 danger 区块移到表单与 Save details 之后后出现。",
+      "why": "1440×900 是媒体详情默认首屏；禁用删除按钮的半行字和不可见的禁用原因同时出现，破坏像素级工艺、状态说明与主次；R2-CNT-02 刚把 Proof 从裁切中移出，移动 danger 又把同类裁切带到删除区，属于 craft 与 truth 的回归。",
+      "direction": "在 1440×900 把右列总高再压缩 ≥60px（例如 Local note 88→72px、form gap 100→50、TagsField 内 padding 200→100），或把 View public page/Copy link 提到状态与 Proof 行、仅保留禁用删除及说明并保证其完整位于滚动区 y≤775；至少要保证 danger.bottom≤滚动区 bottom（791），让 44px 按钮与保护句默认完整可见，并在滚动容器显示滚动条或底部渐隐。",
+      "evidence": [
+        "shots/content/r3-media-detail-zh-light-1440.png",
+        "shots/content/r3-media-detail-zh-dark-1440.png",
+        "shots/content/r3-media-detail-1440-en.png"
+      ],
+      "comment": "媒体详情 1440×900 首屏里“删除本地媒体”在中文下被弹窗底边切掉半行字，禁用原因“已发布媒体不能删除”完全看不到；R2-CNT-08 把删除区移到表单后，换了个位置继续被裁。"
+    },
+    {
+      "id": "R3-CNT-04",
+      "priority": "P2",
+      "title": "编辑器 320/390 的标签删除、建议标签与格式工具栏触点低于 44px",
+      "location": "Editor Write（#/write/<id>） / content-tags.jsx:77-79,113-120；content-editor.jsx:175,199；实测",
+      "observed": "390×844 en 实测可交互元素：标签 Remove 40×40（#notes、#process）；建议标签 #writing 80×30、#ownership 102×30（S2.ActionButton size=\"S\"）；Heading 1 picker 126×40（data-action=editor-heading）；More 67×40（editor-more）；编辑器视图帮助 25×25。320×740 zh 同样测得 Remove 40×40、建议 88×30/113×30、标题 103×40、更多 64×40、帮助 25×25；只有 add-tag 为 44×44（content-tags.jsx:95）。",
+      "why": "rubric craft 明确要求 44px 触控；移动编辑的核心动作（删除标签、点选建议标签、改标题级别、打开更多格式、打开视图帮助）都低于 44px 高，建议标签仅 30px，触屏命中面积与可达性不达标。",
+      "direction": "在 ≤700px 为 .content-tags-group 的 remove 按钮和 .content-tags-suggestions 的 ActionButton 设 min-height/min-width 44px（或改用 size L）；为 editor-heading、editor-more 与格式图标按钮设 44px min-height；ContextHelp 触发器用伪元素或 padding 扩大 44×44 命中区（保持 20px 图标）；统一一个移动端命中区变量后复测 390/320。",
+      "evidence": [
+        "shots/content/r3-editor-320-en.png",
+        "shots/content/r3-editor-zh-dark-1440.png"
+      ],
+      "comment": "390 和 320 的编辑器里，删标签按钮只有 40×40、建议标签 30px 高、标题/更多工具栏 40px、帮助 25×25，只有 add-tag 是 44px；移动端核心编辑动作没有达到 44px 触点。"
+    },
+    {
+      "id": "R3-CNT-05",
+      "priority": "P2",
+      "title": "390 宽媒体发布 Review 的公开标题在 132px 值列里折成三行，公开字段表首屏只露出三行",
+      "location": "Media publication Review（390×844） / media-library.jsx:68,137,686；实测",
+      "observed": "390×844 en：弹窗宽 351px，.media-publication-fields 从 y=500.4 到 846.4（高 346px），滚动区 clientHeight=584、scrollHeight=746、视口底 y=737.8。Public title 值 Image · d301bbe0…a01c6e5 在约 132px 的值列（290 表宽 − 110px dt − 16px gap − 32px padding）内被折成 3 行：Image · / d301bbe0… / a01c6e5，该行高约 90px（其余字段约 44px）；首屏只看到 Public title、Author BAP 与 Type 上半行，MIME/Size/Tags/说明都在折叠区之下。320 宽因 media-publication-title-value 降到 11px 才变成 2 行。",
+      "why": "协议标识符在省略号处被拆成三行，视觉上像三个独立值，用户在 Review 难以核对公开标题；标题行异常高度把六行公开字段表挤出 390 首屏，属于 typography 与 craft，也是 R2-CNT-01 修复后新暴露的窄屏排版问题。",
+      "direction": "≤650px 把公开字段行改为标签在上、值在下，或把 dt 最小宽度从 110px 降到 84px、gap 8px，并给 .media-publication-title-value 设 white-space:nowrap 与 12px/11px 字号使整串单行显示；保证 390 下 Public title 为一行且字段表在 584px 滚动区内多露出至少两行。",
+      "evidence": [
+        "shots/content/r3-media-review-390-en.png"
+      ],
+      "comment": "390 宽媒体 Review 的 Public title 在窄值列里折成“Image · / d301bbe0… / a01c6e5”三行，一个短 ID 被拆成三段；公开字段表首屏只露出三行。"
+    },
+    {
+      "id": "R3-CNT-06",
+      "priority": "P2",
+      "title": "同一张图片在 Media 卡片写“Images”（复数），媒体发布 Review 的 Type 却写“Image”（R2-CNT-03 残留）",
+      "location": "Media library 卡片 / Media publication Review / media-library.jsx:202,256,686；media-model.js:239",
+      "observed": "en 1440/390 媒体库卡片左上 .media-type-badge 为“Images”（r3-media-390-en 截图，左卡 r3-drafts-1440.png 同样显示 Images）；打开该图片的发布 Review 后“Type”行为“Image”、公开标题前缀也为单数 Image。R2-CNT-03 已把 Review 的 Type 改为单数 mediaPublicTypeImage，但卡片仍经 mediaKindLabel 调用 mediaImages（复数，media-library.jsx:202），MediaPreview 第 256 行直接输出。",
+      "why": "同一对象、同一属性在相邻两页出现复数/单数两套写法，用户会怀疑库卡片与发布对象不是同一类型；属于 typography 与表达准确，也是 R2-CNT-03 的收尾缺口。",
+      "direction": "为单个媒体项提供单数 badge 标签（复用 mediaPublicTypeImage/Video/Audio 或新增 mediaItemType*），只在类型筛选器和分组统计中保留复数 Images/Videos/Audio；卡片、详情标题与原 Review 的 Type 共用同一标签函数。",
+      "evidence": [
+        "shots/content/r3-media-390-en.png",
+        "shots/content/r3-media-review-1440-en.png"
+      ],
+      "comment": "同一个 PNG 在媒体库卡片上标“Images”，点进发布 Review 的 Type 却写“Image”；R2-CNT-03 只改了 Review 那一处，卡片的复数写法没跟上。"
+    }
+  ],
+  "summary": "第二轮 8 条整改在 1440/390/320、中英与浅深色下大体真实落地：媒体发布 Review 在 1440 不再裁切，确定性 TxID 预览与 en Wallet/记录一致；媒体详情把 Proof 放进 1440/390/320/768 首屏，恢复了 88px 多行 Local note 与“本地标题/本地备注”；Review 底栏只剩 Sign & publish 且不挡全站页脚；Content list/Media 失败时页签计数与内容同源；“本地标签”撞名已清除。剩余问题集中在三处：中文 Review 的公开标题“图片 · TxID”与签名后记录/公开页的“Image · TxID”不一致；320 Review 的公开影响与原型演示声明被 app.css 的通用 `.ownword-dialog-content > .hint{display:none}` 整条隐藏；以及 R2-CNT-08 把 danger 移到表单后，1440 媒体详情首屏切掉禁用删除按钮并隐藏保护句。再加上移动编辑器 40/30/25px 触控、390 Review 公开标题三行折行与卡片 Images/Image 不一致，版块仍停在 Studio 上沿，尚不足以进入 Nominee。",
+  "evidence_files": [
+    "shots/content/r3-drafts-1440.png",
+    "shots/content/r3-published-1440.png",
+    "shots/content/r3-media-empty-1440.png",
+    "shots/content/r3-media-390-en.png",
+    "shots/content/r3-media-zh-dark-1440.png",
+    "shots/content/r3-drafts-320-en.png",
+    "shots/content/r3-published-320-en.png",
+    "shots/content/r3-drafts-empty-zh-1440.png",
+    "shots/content/r3-published-empty-zh-1440.png",
+    "shots/content/r3-content-failure-zh-dark-1440.png",
+    "shots/content/r3-media-failure-zh-dark-1440.png",
+    "shots/content/r3-editor-zh-dark-1440.png",
+    "shots/content/r3-editor-320-en.png",
+    "shots/content/r3-review-zh-dark-1440.png",
+    "shots/content/r3-review-320-en.png",
+    "shots/content/r3-media-review-1440-en.png",
+    "shots/content/r3-media-review-390-en.png",
+    "shots/content/r3-media-review-320-en.png",
+    "shots/content/r3-media-review-zh-dark-1440.png",
+    "shots/content/r3-media-wallet-1440-en.png",
+    "shots/content/r3-media-detail-1440-en.png",
+    "shots/content/r3-media-detail-390-en.png",
+    "shots/content/r3-media-detail-320-en.png",
+    "shots/content/r3-media-detail-zh-dark-1440.png",
+    "shots/content/r3-media-detail-zh-light-1440.png",
+    "shots/content/r3-media-public-zh-1440.png",
+    "shots/content/r3-history-zh-1440.png"
+  ]
+}

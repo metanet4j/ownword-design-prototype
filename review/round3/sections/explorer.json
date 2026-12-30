@@ -1,0 +1,198 @@
+{
+  "section": "explorer",
+  "name": "公开主页与查找",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "公开主页 — Maya Chen (#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD)，1440 / 768 / 390 / 375 / 320，en light、zh dark；默认、复制失败、内容读取失败、分页失败、资料读取失败",
+    "公开主页 — North Studio (#/identity/3GkA8rRtC4a6oX9PzM2cV7mHxTqB5wEeNs)，1440 / 390 / 320 en light，390 / 1440 zh dark；R38 转发开放行与原作者链接、Published work 页签",
+    "样例身份公开主页 4444 (#/identity/4444…)，1440 / 390 / 320，含未关联 Inscription Number 与空作品态",
+    "Details 弹层 1440 / 390 / 320，默认态、键盘打开、Escape 关闭与焦点返回",
+    "Find identity #/find — 空态、165 结果、样例 BAP 4444 结果、无效输入、前导零、未找到 BAP、错误、未核实（reorg）正常态与复制失败态，1440 / 390 / 320；zh dark 空态 390",
+    "从公开主页进入 Find（1440 / 390）与 Find 结果进入公开主页的返回链路",
+    "公开顶栏 Find identity / Share / Appearance & language 在 1440 / 768 / 390 / 375 / 320 与 en / zh、light / dark",
+    "Find 未核实结果 #165 复制按钮、窄屏网格与锚点对齐"
+  ],
+  "unverified": [
+    "Find 未核实结果复制失败态的深色与 zh 主题（仅 en light 实拍 1440/390/320，CSS 同源推断）",
+    "375 宽度仅实拍 en light 公开顶栏；zh 375 未单独测量",
+    "公开主页 profile 读取失败态的深色与 zh 未实拍（390/320/1440 en light 已测）",
+    "Load more 成功展开 3→5 与类型页签过滤后的分页未在本轮重测（第二轮已测；本轮仅测 pagination failure 与样例身份空态）",
+    "Details 弹层 Technical proof 展开态、深色与 zh 文案未复测；共享 Modal 关闭按钮 40×40 与对话框内容 2px scrollWidth 属壳层问题未计入本版块 findings",
+    "系统分享菜单与取消路径（headless navigator.share 为 undefined）仅实测复制链接",
+    "全站键盘 Tab 走查、axe 扫描与 reduced-motion 切换未复测；焦点仅实测 Details Escape 返回与 Appearance 焦点环，reduced-motion 仅核对 IdentityHomeLink 分支与 chain-record summary transition 源码",
+    "Following / Followers 名单页与关系分页异常归 relationship 版块，未在本轮复测"
+  ],
+  "scores": {
+    "authorship": 7.5,
+    "composition": 7.2,
+    "typography": 7.1,
+    "surface": 7.8,
+    "craft": 6.6,
+    "truth": 7.3
+  },
+  "overall": 7.3,
+  "verdict": "Nominee",
+  "headline": "第二轮公开主页的复制失败、作者链接与未关联字段修复在 1440/390/320 成立，但同一 copyFailed 规则漏到 Find 未核实结果把行高撑到 248/278px，公开顶栏 Appearance 在 375–390 缩到 40–42px，Find 1440 轴线与顶栏错位 32px，仍停在提名级。",
+  "award_moments": [
+    {
+      "title": "公开主页复制失败反馈在 1440/390/320 全部整行显示且不再跳动",
+      "detail": ":has([data-state=copyFailed]) 把 44px 动作列展开为整行后，公开主页 BAP ID 行在 1440 为 490×23px、390 为 358×23px、320 为 288×45px 的单块提示，行高仅从 118/144/144 变为 125/158/180px，1440 页面不再被推走 180px；两行复制按钮仍收在同一条右缘 1152/374/304。",
+      "evidence": "shots/explorer/maya-1440-copyfail.png"
+    },
+    {
+      "title": "R38 转发开放行补回了 44px 原作者链接",
+      "detail": "North Studio 转发行读作“North Studio reposted Maya Chen”，作者链接在 1440 为 x437–504 67×44px、390/320 为 67×44px（上一轮仅 59×14px），仍保持开放行而非嵌套卡片，原内容标题、标签与社交计数不变。",
+      "evidence": "shots/explorer/north-1440-light.png"
+    },
+    {
+      "title": "Find 165 结果与公开主页共用 IdentitySummary 的同一张身份脸",
+      "detail": "Find #165 found 结果在 1440 为 72px 头像、28px Maya Chen、BAP ID 与 #165 行 118/117px，复制按钮收在 1156–1200（390 为 330–374）；未核实 Last verified 结果复用 #165 + ChainRecordStatus 14px 勾选图标与 44px 复制，560px 容器贴 1440 内容左缘，样例 4444 也以 identity 状态返回并显示有字段名的 Inscription Number / Not linked。",
+      "evidence": "shots/explorer/find-result-165-1440-light.png"
+    },
+    {
+      "title": "Details 与 Find 的边界语言仍保持诚实证据语气与收敛版式",
+      "detail": "Details 弹层在 390 为 351×621px、320 为 288×638px 全屏内可读，Escape 关闭后焦点回到 Details 按钮；Find 无效输入只在 S2 Field 输出一次错误，前导零在 320 把 Use 165 收进 hint 行（83×44px），未找到给出完整 BAP ID 可复制与 Explore a sample profile / Clear and search again。",
+      "evidence": "shots/explorer/details-390-light.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-EXP-01",
+      "priority": "P1",
+      "title": "Find 未核实结果复制失败仍被 44px 列折成 10 行，行高从 68/98px 撑到 248/278px（R2-EXP-01 同类问题回归，R2-EXP-04 新容器暴露）",
+      "location": "Find identity 未核实态 Last verified result / #/find：artifact-find.jsx:5、artifact-find.jsx:51；artifact.css:638（.artifact-find-number .chain-record-copy-feedback width:44px）、chain-record.css:128（copyFailed auto/max-width）；对照 app.css:650-653 的 .identity-summary :has 修复",
+      "observed": "lookup=reorg 查询 165 后启用 Simulate copy failure 并点击复制：1440 实测 .chain-record-copy-feedback 为 44×200px（10 行，Copy unavail able… 逐词折行），行高由正常 68px 增至 248px；390 反馈 44×200px、行高 98→278px；320 同 44×200px、行高 98→278px；三宽度无横向溢出。正常态同行为 1440 68px、390/320 98px。",
+      "why": "这是 R2-EXP-01 把 .identity-summary 的 copyFailed 改为整行后遗漏的同组件兄弟：R2-EXP-04 新引入的 .artifact-find-number 容器让 #165 重新拥有复制按钮，却把失败提示压在 44px 列里。复制失败是产品明确演练的最常见边界，当前把未核实结果撑高 180px、提示断成 10 行窄柱，直接违反 craft 与秩序清晰，超出细节打磨。",
+      "direction": "让 .artifact-find-number 的 copyFailed 复用 .identity-summary 的 :has([data-state=copyFailed]) 跨列规则（或把 artifact.css:638 的 44px 限制为 :not([data-state=copyFailed])，给 copyFailed 恢复 width:auto、max-width:60ch 并允许 grid 1/-1 换行），同时服务未核实与 found 的 asset 结果；为 Find 结果在 1440/390/320 增加 failCopy 行高不变量断言。",
+      "evidence": [
+        "shots/explorer/find-unverified-1440-copyfail.png",
+        "shots/explorer/find-unverified-390-copyfail.png",
+        "shots/explorer/find-unverified-320-copyfail.png"
+      ],
+      "comment": "R2-EXP-01 修好了公开主页的复制失败，但 Find 未核实结果的 #165 行仍在复制失败时退化成 44×200px 的窄柱，1440 行高从 68px 涨到 248px，390/320 从 98px 涨到 278px。"
+    },
+    {
+      "id": "R3-EXP-02",
+      "priority": "P2",
+      "title": "公开顶栏 Appearance & language 在 375–390px 被压到 40–42px，低于 44px 触点基线（R2-EXP-05 回归）",
+      "location": "公开顶栏 / #/identity/<bap>：app.jsx:274（Appearance S2.ActionButton 仅 width:44,height:44 无 minWidth）；app.css:538-539（header-tools 规则位于 @layer ownword，被 S2 未分层按钮样式覆盖）；homepage.css:116-120（≤650 .public-route .header-tools gap:8px）",
+      "observed": "1440 Appearance 44×44；390 为 x333–374 宽 41px、375 为 x319–359 宽 40px、390 zh 宽 42px；360（≤360 隐藏 wordmark 后）与 320 为 44px。375 同时 brand 137→132、Find identity 112→103（均仍大于 44px），仅纯图标 Appearance 跌破 44。三宽度 scrollWidth=viewport，无横向溢出。",
+      "why": "R2-EXP-05 把 Share 提到 44×44、把 ≤650 header-tools gap 提到 8px 后，361–390px 顶栏只剩 0–3px 余量；S2 未分层按钮样式压过分层规则里的 flex-shrink:0，Appearance 只有 40–42px 宽，违反全站 44px 触点基线与 craft。375–390 是常见手机宽度，这一回归只在 en/zh 窄屏出现。",
+      "direction": "给 app.jsx:274 的 Appearance 按钮补 UNSAFE_style 的 minWidth:44/minHeight:44（与 components.jsx:288 ShareButton 同做法，把尺寸放进未分层 inline 约束），并让 .public-route .header-tools 在 361–390 把 gap 降为 4–6px 或收紧 brand / Find 的 padding（≤380 隐藏 wordmark 亦可在 360 之上生效）；补 320/360/375/390 顶栏控件 ≥44×44 的断言。",
+      "evidence": [
+        "shots/explorer/maya-390-light.png",
+        "shots/explorer/maya-375-light.png",
+        "shots/explorer/maya-390-zh-dark.png"
+      ],
+      "comment": "公开顶栏的 Share 已经是 44×44，但旁边的 Appearance 在 390/375 被挤成 41/40px 宽，44px 基线在刚修好的 8px 间距里又漏了一枚图标按钮。"
+    },
+    {
+      "id": "R3-EXP-03",
+      "priority": "P2",
+      "title": "Find 页 1440 顶栏/页脚 1024px 轴与页面 960px 内容轴错位 32px，与公开主页 288 轴线也不相接",
+      "location": "Find identity / #/find 1440：artifact.css:1（.artifact-page max-width:960px）、app.css:3/24/48/67（默认 --ownword-page-width:1120、topbar/footer/main 共用）、homepage.css:1（.app.public-route --ownword-page-width:960px 只作用于公开路由）",
+      "observed": "1440 实测 Find：topbar brand 按钮 x=208–351，Find h1 x=240–387，页脚文案 x=208；topbar 右缘 1232、页面内容右缘 1200、页脚 Interactive prototype 右缘 1232，左右各错 32px。相邻公开主页 #/identity/Maya 的 brand 与内容同为 x=288、右缘 1152 对齐。Find 内容轴 240–1200（960px）、顶栏/页脚轴 208–1232（1024px）；从公开主页切到 Find 时品牌横移 80px。",
+      "why": "Find 是查找任务的第一眼区域，顶栏、页脚与 960px 内容轴不在同一轴线，且与公开主页的 288 对齐轴既不等宽也不对齐；相邻路由未共享同一页面宽度变量，削弱 composition 的轴线纪律与秩序清晰。",
+      "direction": "给 Find 路由应用与公开路由相同的 --ownword-page-width:960px（在 .app.page-artifacts 且 hash 为 #/find 时加 class，或把 topbar/footer 的 max-width 绑定到 artifact-find 的 960px 容器）；若保留 1024 轴则把 Find 页面改回 1024 并同步核对核心认知的 960px 约束。补 1440 下 brand/ h1 左缘与页脚/内容右缘逐一对齐的断言。",
+      "evidence": [
+        "shots/explorer/find-idle-1440-light.png",
+        "shots/explorer/maya-1440-light.png"
+      ],
+      "comment": "Find 在 1440 把正文放在 960px 轴（x=240），顶栏和页脚却沿用 1024px 轴（x=208），左右各错 32px；公开主页则在 288 对齐，两个页面的品牌位置一次横移 80px。"
+    },
+    {
+      "id": "R3-EXP-04",
+      "priority": "P2",
+      "title": "Find 未核实 #165 行在 ≤600 仍套桌面三列网格：复制按钮离右缘 12px、比数值高 22px，行高 98px vs 68px（R2-EXP-04 回归）",
+      "location": "Find identity 未核实结果 #/find：artifact-find.jsx:51、artifact-find.jsx:5（ArtifactFindNumberRecord）；artifact.css:634-638（.artifact-find-number .chain-record-row 仍为 auto minmax(0,1fr) auto）；chain-record.css:188-194（≤600 .chain-record-row 改两列且 dt grid-column 1/-1）",
+      "observed": "390/320 实测 #165 行：row 16–374/304、高 98px（1440 为 560×68px）；gridTemplateColumns='101.031px 162.969px 0px'，dt 走 1/-1 第一行，dd 落 col1，dd.chain-record-row-action 占 col2 宽 163px；复制按钮 x318–362（390）/248–292（320），距容器右缘 374/304 各 12px；复制按钮 y646–690 而 #165 y668–692，中心高 12px、顶边高 22px。1440 复制按钮右缘正好 800=容器右缘且同一行 68px。",
+      "why": "R2-EXP-04 把 unverified 结果移入 560px 开放 ChainRecord 后，未处理 chain-record 窄屏两列与 .artifact-find-number 三列选择器的优先级冲突；同一事实在 1440 精确单行，在 390/320 变成 dt 独占一行、值与操作错列错位，破坏 960 轴、44px 触点右对齐与秩序清晰。",
+      "direction": "让 .artifact-find-number .chain-record-row 的模板跟随 ≤600 两列规则（加 media 覆盖 grid-template-columns:minmax(0,1fr) 44px，dt 1/-1、dd 1、action 2），或让 unverified 行复用 IdentityArtifactRecord 同款列；补 390/320 下 copy 右缘=容器右缘、copy 与 #165 垂直同中心的断言。",
+      "evidence": [
+        "shots/explorer/find-unverified-390-light.png",
+        "shots/explorer/find-unverified-320-light.png",
+        "shots/explorer/find-unverified-1440-light.png"
+      ],
+      "comment": "同一个 #165 在 1440 是精确的单行 68px，到 390/320 仍套着桌面三列网格：复制按钮右缩 12px 并悬在数值上方 22px，行高变成 98px。"
+    },
+    {
+      "id": "R3-EXP-05",
+      "priority": "P2",
+      "title": "从公开主页进入 Find 仍保留上一次查询与结果，新入口直接落在 165 / Maya Chen 的 found 态",
+      "location": "Find 路由状态：artifact.jsx:20-21（findQuery 存在 workspace state 并写入 history.state）、artifact.jsx:29（go('find') 只 replaceState ownwordBack / ownwordFindOrigin，不清 query）、artifact.jsx:35（仅在 history.state.ownwordFind 存在时同步）；artifact-find.jsx:14（request 以 query.submitted 初始化）、artifact-find.jsx:27-28",
+      "observed": "390 自然流程：Find 查 165 命中 → 点 View public profile 进入 Maya 主页（history.state {ownwordBack:'backFind'}）→ 点公开顶栏 Find identity → hash #/find、history.state {ownwordBack:'backPublicIdentity',ownwordFindOrigin:'#/identity/2Ff…'}，页面回到 found，输入框仍为 165，observation 仍为“Result for: 165 · …”，并同时显示 Back to profile 返回按钮。1440 同样：新入口显示 165 + Maya Chen 结果。刷新该 #/find 后才回到 idle 空输入。",
+      "why": "Find 是独立任务入口，ownwordFindOrigin / Back to profile 已声明这是从公开主页新进入，页面却把上一轮（可能来自别的上下文）的 165 结果当成当前状态，访客会误以为结果与刚看的身份相关；这违反表达准确，也与 history.state 按条目保存查询的设计不一致（新条目应无 ownwordFind）。",
+      "direction": "在 artifact.jsx go('find') 或 hashchange 检测到新入口（history.state.ownwordFind 不存在、存在 ownwordFindOrigin）时把 findQuery 重置为 {input:'',submitted:null}（并确保 ArtifactFind 卸载重挂或按 query 键重置）；若产品决定保留上次查询，则显式标注 Last search 并提供 Clear。补“从公开主页进入 Find 为 idle”“同一 history 条目返回保留查询”两条断言。",
+      "evidence": [
+        "shots/explorer/find-from-profile-1440-light.png",
+        "shots/explorer/find-from-profile-390-stale.png"
+      ],
+      "comment": "从 Maya 主页点顶栏 Find identity 进入查找，页面却原样停在上一次的 165 结果上，同时给出 Back to profile——新入口与旧结果没有区分。"
+    },
+    {
+      "id": "R3-EXP-06",
+      "priority": "P2",
+      "title": "公开主页资料读取失败态仍用旧 ArtifactSummary 并把完整 BAP ID 展示两遍：165 无 #、绿色圆点 Stable、390/320 值被截断",
+      "location": "公开主页 profile 读取失败分支：homepage.jsx:46（先输出 <p>{route.id}</p> 再 <Identifier id={route.id} …/> + <ArtifactSummary …/>）；artifact-components.jsx:26-31（ArtifactSummary 复用 legacy NumberStatus）；artifact-components.jsx:15、17-21（StatusLight + 无 # 的 strong number）；对照 components.jsx:120-125 IdentityArtifactRecord 与 chain-record.jsx:5",
+      "observed": "390 实测 profile=failure：页面 innerText 中完整 BAP ID '2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD' 出现 2 次（h1 下裸文本 p y172 与 Identifier code）；Identifier 未用短形式，code clientWidth 302 / scrollWidth 326，textOverflow ellipsis，显示为 2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8…；320 cw232/sw326 截掉更多。Inscription Number 行显示 165（无 #）+ 绿色圆点 S2 StatusLight Stable + View artifact；1440 同样出现两次完整 ID 与 165 无 #（code 326/326）。",
+      "why": "ready 状态已把身份与 #165 统一到共享 ChainRecord（# 前缀、14px 勾选图标、44px 复制），失败态却保留旧语法：同一事实重复两遍、编号丢 #、状态换回绿色圆点，且窄屏把 BAP ID 截成无意义尾部省略；这违反 truth（副本与编号语义）和跨状态一致的 craft，属于第二轮统一记录时漏掉的相邻状态。",
+      "direction": "把 homepage.jsx:46 的错误分支迁移到共享 IdentitySummary / IdentityBapRecord / IdentityArtifactRecord 的只读错误变体（去掉裸 <p>{route.id}</p>，窄屏使用短形式），至少也要去掉重复 p 并让 artifact 摘要使用 IdentityArtifactRecord 的 #165 + ChainRecordStatus；补 failure 态 1440/390/320 的字段唯一性与 # 前缀断言。",
+      "evidence": [
+        "shots/explorer/maya-390-profilefailure.png",
+        "shots/explorer/maya-320-profilefailure.png",
+        "shots/explorer/maya-1440-profilefailure.png"
+      ],
+      "comment": "资料读取失败时，Maya 的完整 BAP ID 同时以裸文本和 BAP ID 行出现两遍，Inscription Number 退回成 165 加绿色圆点 Stable，手机上还把 34 字符截成无尾缀的省略——其他状态已经收口，这里仍停在旧语法。"
+    }
+  ],
+  "summary": "公开主页与 Find 第二轮整改在主要状态基本落地：公开主页 copyFailed 在 1440/390/320 为 125/158/180px 并整行反馈，North Studio 原作者链接 67×44，样例身份 Inscription Number 有字段名且 Details 贴右缘，Find 165 结果复用共享 IdentitySummary，未核实 #165 改回 # 加勾选图标，Find 接受 4444 样例 BAP，Share 44×44、页签右对齐与顶栏同名按钮隐藏 / Back to profile 均成立。仍暴露的缺陷集中在 Find：未核实结果复制失败仍落回 44×200 窄柱（行高 248/278px，R2-EXP-01 同类回归），≤600 的 #165 行仍是桌面三列网格（copy 右缩 12px、上偏 22px），1440 顶栏页脚 1024 轴与页面 960 轴错位 32px，且从公开主页进入 Find 保留上一轮 165 查询。公开主页自身在 375–390 顶栏 Appearance 被挤到 40–42px，profile 读取失败态仍重复完整 BAP ID 且 Inscription Number 退回无 # 绿点。Details 弹层 390/320 版式与 Escape 焦点返回正常，共享 Modal 关闭按钮 40×40 属全站壳层未计入本版块 findings；整体仍达提名级，离获奖级差在失败与窄屏最后状态的一致性。",
+  "evidence_files": [
+    "shots/explorer/maya-1440-light.png",
+    "shots/explorer/maya-768-light.png",
+    "shots/explorer/maya-390-light.png",
+    "shots/explorer/maya-375-light.png",
+    "shots/explorer/maya-320-light.png",
+    "shots/explorer/maya-1440-copyfail.png",
+    "shots/explorer/maya-390-copyfail.png",
+    "shots/explorer/maya-320-copyfail.png",
+    "shots/explorer/maya-1440-zh-dark.png",
+    "shots/explorer/maya-390-zh-dark.png",
+    "shots/explorer/maya-1440-contentfailure.png",
+    "shots/explorer/maya-1440-pagination-failure.png",
+    "shots/explorer/maya-1440-profilefailure.png",
+    "shots/explorer/maya-390-profilefailure.png",
+    "shots/explorer/maya-320-profilefailure.png",
+    "shots/explorer/north-1440-light.png",
+    "shots/explorer/north-390-light.png",
+    "shots/explorer/north-320-light.png",
+    "shots/explorer/north-1440-zh-dark.png",
+    "shots/explorer/north-390-zh-dark.png",
+    "shots/explorer/sample-4444-1440-light.png",
+    "shots/explorer/sample-4444-390-light.png",
+    "shots/explorer/sample-4444-320-light.png",
+    "shots/explorer/details-1440-light.png",
+    "shots/explorer/details-390-light.png",
+    "shots/explorer/details-320-light.png",
+    "shots/explorer/find-idle-1440-light.png",
+    "shots/explorer/find-idle-390-zh-dark.png",
+    "shots/explorer/find-result-165-1440-light.png",
+    "shots/explorer/find-result-165-390-light.png",
+    "shots/explorer/find-sample-4444-1440-light.png",
+    "shots/explorer/find-sample-4444-390-light.png",
+    "shots/explorer/find-sample-4444-320-light.png",
+    "shots/explorer/find-invalid-1440-light.png",
+    "shots/explorer/find-leadingzero-320-light.png",
+    "shots/explorer/find-notfound-bap-1440-light.png",
+    "shots/explorer/find-notfound-bap-320-light.png",
+    "shots/explorer/find-error-1440-light.png",
+    "shots/explorer/find-unverified-1440-light.png",
+    "shots/explorer/find-unverified-390-light.png",
+    "shots/explorer/find-unverified-320-light.png",
+    "shots/explorer/find-unverified-1440-copyfail.png",
+    "shots/explorer/find-unverified-390-copyfail.png",
+    "shots/explorer/find-unverified-320-copyfail.png",
+    "shots/explorer/find-from-profile-1440-light.png",
+    "shots/explorer/find-from-profile-390-stale.png"
+  ]
+}

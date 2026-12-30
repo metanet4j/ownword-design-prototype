@@ -1,0 +1,88 @@
+{
+  "owner": "content",
+  "findings": [
+    {
+      "id": "R3-CNT-01",
+      "status": "fixed",
+      "summary": "media-model.js 新增无 locale 的 publicTitleFor(item, txid)（显式 publicTitle 优先，否则 Image/Video/Audio/Media · shortIdentifier）；recordFor 与 MediaPublicationDialog Review 的 Public title 预览共用该函数。Review 的 Type 行、公开媒体页 eyebrow 仍经 mediaPublicKindLabel 本地化（中文“图片”）。未改 homepage.jsx；公开页 H1 读取 record.title，因此自动与 Review/记录一致。",
+      "files": ["media-model.js", "media-library.jsx"],
+      "verification": "zh 1440：Review Public title = `Image · 330dafbc…20dae29`，Type=图片；签名发布后 OwnwordMediaModel.records().title 同值，公开页 #/content/<txid> H1 同值、eyebrow=图片；390/320 Review 公开标题仍为同一 canonical 单行值（zh 390/320 valLines=1，宽度 269/206），Type=图片。en 流程同样 Review/记录/公开页均为 Image · …；所有已发布记录均为 Image · 前缀。无 homepage.jsx 改动。截图：fix-verify/content/r3-cnt01-media-review-zh-1440.png、r3-cnt02-05-media-review-zh-390.png、r3-cnt02-05-media-review-zh-320.png。"
+    },
+    {
+      "id": "R3-CNT-02",
+      "status": "fixed",
+      "summary": "为媒体发布脚注保留专用类 `.media-publication-footnote`，并为标题说明新增 `.media-publication-title-note`；在 media-library.jsx 的 mediaLibraryCss（组件内 unlayered <style>）增加 `@media(max-width:360px)` 规则，以 `[role=dialog][data-modal-title^=media-publication-] .ownword-dialog-content >` 覆盖 app.css 的 `.ownword-dialog-content > .hint{display:none}`，使两段声明 display:block。未改 app.css。",
+      "files": ["media-library.jsx"],
+      "verification": "320 en/zh：.media-publication-footnote computed display=block，高 75px（top 312/bottom 387 en；271/346 zh），含“发布后不能覆盖文件”与“原型演示”全文；.media-publication-title-note display=block；弹窗宽 288 在 320 内、overflowX=0，滚动区 client 504 / scrollHeight 626~717 可滚，底栏按钮高 44（cancel 50×44 / sign 97×44）。390 en/zh 两段说明同样 block（footnote 高 102/77）；1440 同样可见。截图：r3-cnt02-05-media-review-en-320.png、en-390、zh-320、zh-390。"
+    },
+    {
+      "id": "R3-CNT-03",
+      "status": "fixed",
+      "summary": "压缩媒体详情右列垂直密度：.media-detail-panel gap 12→8，.media-detail-form gap 8→4，TagsField padding 12→8、gap 4，Local note textarea min-height 88→76（仍为 3 行以上多行），.media-detail-danger gap 8→2、padding-top 12→8。1440×900 首屏完整容纳 44px 删除按钮与保护说明，内容不再被裁切。",
+      "files": ["media-library.jsx"],
+      "verification": "1440×900 en：滚动区 client=scrollHeight=648（原 666/716），.media-detail-danger 643–770、Delete local media 698–742（44px）、保护句 744–770，均在滚动区 134–782 内且无裁切；Proof summary 204–257 仍位于首屏。zh light：滚动区 654/654，danger 651–777、按钮 706–750（44px）、保护句 752–777，滚动区 135–789；zh dark 同值（705/654/654）。390/320/768 的 Proof 首屏不回归：390 summary 593–651 位于滚动区 122–738；320 536–585 位于 110–639；768 629–673 位于 131–909；各宽度 overflowX=0。截图：r3-cnt03-media-detail-en-1440.png、r3-cnt03-media-detail-zh-light-1440.png、r3-cnt03-media-detail-zh-dark-1440.png。"
+    },
+    {
+      "id": "R3-CNT-04",
+      "status": "fixed",
+      "summary": "在 content.css `@media(max-width:700px)` 为移动编辑命中区补 44px：`.content-tags-group button[slot=remove]`、`.content-tags-suggestions [data-suggestion]`、`.editor-tools [data-action=editor-heading]`、`.editor-tools [data-action=editor-more]`、`.editor-tools [data-format]`、`.editor-modes .context-help-control button` 设 min-width/min-height:44px（!important 以覆盖官方按钮层），帮助图标保持 20px 级显示；桌面 1440 保持原尺寸。",
+      "files": ["content.css"],
+      "verification": "390 en：标签 Remove 44×44（2 个），建议标签 #writing 80×44 / #ownership 102×44，Heading picker 126×44，More 67×44，Bold/Italic 44×44，帮助 44×44。320 en：Remove 44×44、建议 80/102×44、标题 126×44、更多 67×44、格式 44×44、帮助 44×44；320 zh 同样全部 44×44；overflowX=0。1440 桌面未变（heading 103×40、more 64×40、help 25×25，仍为桌面非触控尺寸；范围仅 ≤700px）。截图：r3-cnt04-editor-en-320.png。"
+    },
+    {
+      "id": "R3-CNT-05",
+      "status": "fixed",
+      "summary": "≤650 公开字段表改为：Public title 首行标签在上、值整行独占（first-child 单列），其余行保持两列但 dt min 84px、gap 8、padding 6/8；.media-publication-title-value display:block + nowrap/ellipsis，12px（≤380 11px），.media-publication-bap 12/11px。390 下 Public title 单行，字段表在 584 滚动区内由约 2.5 行增至 4.5 行（+2 行）。",
+      "files": ["media-library.jsx"],
+      "verification": "390 en：Public title 单行（height 18px、clientW=scrollW=269、font 12px）；fields 500–781（原 500–846，高 281 对 346），首屏底 738 可见 Public title、Author BAP、Type、MIME type、Size 上半（4.5 行，原 2.5 行）。390 zh：fields 434–714，首屏 738 可见全部字段行（行高 52/91/34×4）；title 单行。320 en：title height 17px、11px、单行（clientW=scrollW=206）；fields 438–714；320 zh fields 397–675，title 单行；overflowX 0。1440 桌面保持原两列（title 高 22、行高 36/78）。截图：r3-cnt02-05-media-review-en-390.png、en-320、zh-390、zh-320、r3-cnt01-media-review-zh-1440.png。"
+    },
+    {
+      "id": "R3-CNT-06",
+      "status": "fixed",
+      "summary": "MediaPreview 卡片 badge 改用与 Review Type 相同的单数标签函数 `mediaPublicKindLabel`（复用既有 mediaPublicTypeImage/Video/Audio/Media 键：en Image/Video/Audio/Media，zh 图片/视频/音频/媒体）；类型筛选器与分组仍使用复数 `mediaKindLabel`（Images/Video/Audio）未改。未新增 copy 键，copy-requests/content.json 已列这些既有键最终值。",
+      "files": ["media-library.jsx", "/home/haodev/ownword/.cache/grammy-review-round3/copy-requests/content.json"],
+      "verification": "en 1440/390：媒体库 3 张卡片 .media-type-badge 均为 `Image`，发布 Review Type=Image；zh 1440/390：卡片均为 `图片`，Review Type=图片；390 页面 overflowX=0。截图：r3-cnt06-media-library-en-1440.png、r3-cnt06-media-library-en-390.png、r3-cnt06-media-library-zh-1440.png。"
+    },
+    {
+      "id": "R3-RD-02",
+      "status": "fixed",
+      "summary": "ownword-tokens.css 的 `.s2:lang(zh-CN)` 将 --s2d-font-serif 改为拉丁衬线优先并覆盖 CJK 的衬线栈（var(--s2-font-family-serif, adobe-clean-spectrum-srf-vf), adobe-clean-serif, Source Serif, Georgia, Songti SC, SimSun, serif）；content-reader.jsx 为 .reader-title、.reader-paper article、历史 h2 加内容语言的 lang 属性（contentScriptLang/contentUsesCharacters），使 `.reader-title:lang(zh)`、`.markdown-body h1:lang(zh)` 的字距归零只在内容本身含 CJK 时生效；en 内容在 zh 界面保持衬线标题/引用/版本标题与 -0.025em 字距。",
+      "files": ["ownword-tokens.css", "content-reader.jsx", "content.css"],
+      "verification": "en 内容 + zh 界面 1440/390/320：#/content/a1… .reader-title font-family=`adobe-clean-spectrum-srf-vf, adobe-clean-serif, \"Source Serif\", Georgia, \"Songti SC\", SimSun, serif, \"Songti SC\", serif`、letter-spacing=-0.6px、24px/500，blockquote 同衬线栈，lang=en、article lang=en；版本历史 #/content/a1…/history h2 同衬线栈（20px/500）。en 内容 + en 界面 1440/320：衬线栈、-0.6px 一致。zh 内容 + en 界面模拟（title/article lang=zh-CN 于 html lang=en）：:lang(zh) 匹配、letter-spacing=normal（0），字体仍衬线栈。1440 720 版心未变（H1/paper x360–1080 w720，TOC x1104–1304 w200）。截图：r3-rd02-public-en-1440.png、r3-rd02-public-zh-1440.png、r3-rd02-public-zh-320.png。"
+    },
+    {
+      "id": "R3-RD-04",
+      "status": "fixed",
+      "summary": "content.css 增加 `.content-history .task-title:focus/:focus-visible` 与 `.content-tag-results .task-title:focus/:focus-visible {outline:none}`（specificity 0,3,0 高于 `.homepage h1:focus-visible` 的 0,2,1），抑制 ContentHistory 与 Tag 结果 H1 的程序化/键盘焦点蓝框，保留 tabIndex=-1 读屏焦点语义。MediaReader 部分归 public，需联合验收。",
+      "files": ["content.css"],
+      "verification": "zh/en 1440：从公开文章键盘激活“版本历史”进入历史页后 activeElement=H1、:focus-visible=true、outlineStyle=none（outline width 3px style none），直接打开历史页 h1 outlineStyle=none；#/tag/writing h1 focus() 后 :focus-visible=true、outlineStyle=none；320 en/zh Tag 与 History 同规则 outlineStyle=none、overflowX=0。截图：r3-rd04-tag-focus-1440-en.png。"
+    },
+    {
+      "id": "R3-RD-05",
+      "status": "fixed",
+      "summary": "content.css ≤600 将 .content-reader 改为 flex column 并用 order 重排：toolbar1、feedback2、title3、byline4、version-bar5、reader-layout(正文)6、tags7、mobile TOC8、proof9、social-action-bar10、comment-list11；byline 压缩为两行内（.reader-meta nowrap、time 与 reader-history-link 12px、历史链接 min-width/padding 归零）。未改 homepage.jsx。",
+      "files": ["content.css"],
+      "verification": "320 en×568：H1 137–168；byline 184–280（高 96 = 2 行）；paper 334 起、首段 top=342（原 524/578，目标 <380），首段在 568 视口露出 226px；tags 862–900、mobile TOC 924–968、proof 968–1041、social 1053–1149、comment-list 其后；overflowX=0。390 en/zh：首段 top=342（原 450），byline 96（zh 44），overflowX=0。share 路由 320：toolbar 0–69、H1 85–116、byline 132–176、首段 top=184；app #/read/first-words 320：H1 141–172、首段 top=346。1440：DOM 顺序保持 tags→social→version-bar→layout→proof→comments，H1 149–180、paper x360–1080、firstP 448，720 版心与右侧目录不变。截图：r3-rd05-public-1440-en.png、r3-rd05-public-390-en.png、r3-rd05-public-320-en.png。"
+    },
+    {
+      "id": "R3-RD-06",
+      "status": "fixed",
+      "summary": "content-reader.jsx 的 versionUnitLabel 在 zh 界面英文正文统计中不再回退/采用旧英文占位 `word(s)`：优先取 versionWordLatin/versionWordsLatin，若仍为旧英文占位则回退中文“词”；copy-requests/content.json 给出 zh 最终值 versionWordLatin=“词”、versionWordsLatin=“词”（en 保持 word/words）。",
+      "files": ["content-reader.jsx", "/home/haodev/ownword/.cache/grammy-review-round3/copy-requests/content.json"],
+      "verification": "zh 界面 + 英文记录 #/content/a1…/history（1440/390/320）：改动行 `+27 词 · +1 图片`（首次发布行“首次发布”），不再出现 words；en 界面同一行为 `+27 words · +1 image`；版本 h2 仍为衬线栈；overflowX=0。copy.js 未合并前逻辑已输出“词”，合并 copy-requests 后从 copy 读取同值。截图：r3-rd06-history-zh-1440.png。"
+    }
+  ],
+  "checks": {
+    "build": "SWC_NATIVE_BINDING_CACHE=/home/haodev/ownword/.cache/swc SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK=1 flock -w 240 /tmp/ownword-prototype-build.lock -c 'npm run build' 成功；生成 vendor/runtime.js?v=a1d8023288。",
+    "check": "同一锁内 `npm run build && npm run check` 全部通过：build-prototype --check（官方 S2 包来源与产物一致）、146 model assertions、C01/C04/C05/C06/C07/C09/C10/T01/R01、媒体模型检查通过、copy contract 6 checks (1077 keys)、C03/R20、Artifact 13 组、Homepage/Relationship/Social 检查、组件边界检查通过（7 自测场景、5 页面 CSS）。",
+    "notes": "本轮 copy-requests/content.json 只含既有键（versionWordLatin/versionWordsLatin/mediaPublicType*），未新增 key，因此 check-copy 在合并前即通过。check 运行时工作树含其他 owner 的并发改动（app/artifact/homepage 等）；主代理合并文案与全部 owner 改动后需重跑 build+check。"
+  },
+  "openIssues": [
+    "R3-RD-04 的 MediaReader H1 聚焦框部分归 public（homepage.jsx/homepage.css）；content 的 ContentHistory/Tag 部分已修复，需与 public 完成后联合验收。",
+    "R3-RD-06 需主代理把 /home/haodev/ownword/.cache/grammy-review-round3/copy-requests/content.json 的 zh versionWordLatin/versionWordsLatin=“词”合并进 copy.js；当前源码逻辑在未合并时已输出“词”。",
+    "R3-CNT-01 未改 homepage.jsx；公开 MediaReader H1 直接读取 media-model.recordFor 生成的 record.title，已自动与 Review/记录一致。若 public 后续调整 MediaReader 标题生成，请保持读取 record.title / 不本地化公开标题前缀。",
+    "R3-RD-05 未改 homepage.jsx；移动端排序选择器依赖 SocialActionBar 根 class `.social-action-bar`、CommentList 根 `.comment-list` 与 ContentProof `[data-content-proof]`。若 public 调整这些根 class，请同步 content.css ≤600 order 规则。",
+    "R3-CNT-06 复用既有 mediaPublicTypeImage/Video/Audio/Media 键作为单数 badge/Type 文案（未新增键）；copy-requests/content.json 已附最终值，主代理合并为幂等覆盖。",
+    "R3-CNT-03 的 1440 媒体详情/Review 验证是在工作树含其他 owner 并发改动时执行的；主代理合并全部改动后请复跑 1440×900 媒体详情、Review 与 390/320 首屏回归。"
+  ]
+}
