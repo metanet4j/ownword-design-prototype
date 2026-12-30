@@ -6,6 +6,8 @@ function ContentReader({record,t,h,locale,identity,go,onExport,onHome,failCopy,r
   const history=OwnwordContentModel.versions(records,record), latest=history[0];
   const revision=drafts.find(d=>d.baseContentId===record.id && d.authorBapId===identity?.bapId);
   const heading=OwnwordContentModel.title(record.content);
+  const titleLang=contentScriptLang(heading || record.title || '');
+  const bodyLang=contentUsesCharacters(record.content) ? 'zh-CN' : 'en';
   const showVersionBar=!shareMode && ((toc.wide || !toc.items.length) || latest.id!==record.id || identity?.bapId===record.authorBapId);
   const time=contentPublishedTime(record.publishedAt,locale);
   const tocToggle=<Button variant="quiet" className="s2d-button s2d-button-quiet reader-toc-toggle" data-action="reader-toc-toggle" aria-label={t('readerContents')} title={t('readerContents')} UNSAFE_style={{width:'100%',justifyContent:'space-between'}} aria-expanded={toc.expanded} aria-controls="reader-toc-items" onClick={()=>toc.setExpanded(!toc.expanded)}>{t('readerContents')}<span className="reader-toc-expand">{t(toc.expanded ? 'readerTocCollapse' : 'readerTocExpand')}</span></Button>;
@@ -13,7 +15,7 @@ function ContentReader({record,t,h,locale,identity,go,onExport,onHome,failCopy,r
   return <section className={'content-reader'+(toc.items.length ? ' has-toc' : '')+(shareMode?' content-share':'')} data-content-screen="read" data-record-id={record.id}>
     <div className="reader-toolbar">{shareMode?<Button variant="quiet" className="reader-home" data-action="reader-home" onClick={onHome}><BrandMark/><span>ownword</span></Button>:<BackButton data-action="reader-back" onClick={onBack||(()=>returnFromPublic(()=>{if(identity)go('content');else location.hash='/find';}))}>{t(publicBackLabel(backLabel||(identity?'contentBack':'backFind')))}</BackButton>}<div className="reader-toolbar-actions"><ShareButton styles={mobileIconWidth} data-action="reader-share" onCopy={copy} onShare={share} shared={shared} feedback={feedback} label={t('share')} t={t}/>{!shareMode&&<Button styles={mobileIconWidth} iconOnly variant="quiet" data-action="reader-export" aria-label={t('markdownExport')} onClick={()=>onExport(record)}><UiIcon name="Download"/></Button>}</div></div>
     <div className="reader-copy-feedback"><p role="status" className="reader-feedback" data-reader-copy={feedback}>{shared?t('linkShared'):feedback?t(feedback==='copied'?'linkCopied':'copyManually'):''}</p>{feedback==='copyFailed'&&<code aria-label={t('readerCopyLink')}>{link}</code>}</div>
-    <h1 className="reader-title" tabIndex="-1">{heading || t('contentUntitled')}</h1>
+    <h1 className="reader-title" tabIndex="-1" lang={titleLang}>{heading || t('contentUntitled')}</h1>
     <div className="reader-byline"><IdentityHomeLink bapId={record.authorBapId} profile={record.author} size="md" className="reader-author-link" data-action="reader-author" label={t('readerViewAuthor')+' · '+record.author.name} onActivate={onAuthor}><IdentityAvatar profile={record.author} size="md"/><strong>{record.author.name}</strong></IdentityHomeLink><div className="reader-meta"><time dateTime={record.publishedAt}>{time}</time>{!shareMode&&!!toc.items.length && !toc.wide && <Button variant="quiet" className="reader-history-link" data-action="reader-history" onClick={()=>go("history",record.id)}>{t('versionHistory')} · {history.length}</Button>}</div></div>
     {!!record.tags?.length&&<div className="reader-tags"><TagChips tags={record.tags} onSelect={onTag} h={h||t} t={t} locale={locale}/></div>}
     {!!toc.items.length && !toc.wide && <nav className="reader-toc reader-toc-mobile reader-mobile-toc" ref={toc.nav} aria-label={t('readerContents')}>{tocToggle}{tocItems}</nav>}
@@ -21,7 +23,7 @@ function ContentReader({record,t,h,locale,identity,go,onExport,onHome,failCopy,r
     {showVersionBar && <div className="reader-version-bar">{(toc.wide || !toc.items.length)&&<Button variant="quiet" className="reader-version-history" data-action="reader-history" onClick={()=>go("history",record.id)}>{t('versionHistory')} · {history.length}</Button>}{latest.id!==record.id ? <><span>{t("versionHistorical")}</span><Button data-action="reader-latest" onClick={()=>go("read",latest.id)}>{t("versionLatest")}</Button></> : identity?.bapId===record.authorBapId && <Button data-action="reader-revise" onClick={()=>onRevision(record)}>{t(revision ? "revisionContinue" : "revisionCreate")}</Button>}</div>}
     <div className="reader-layout">
       {!!toc.items.length && toc.wide && <nav className="reader-toc reader-toc-desktop" ref={toc.nav} style={{top:toc.top}} aria-label={t('readerContents')}><h2>{t('readerContents')}</h2>{tocItems}</nav>}
-      <article className="reader-paper" ref={paper}><MarkdownBody source={record.content} t={t} media={allowMedia} mediaMap={mediaMap} dropTitle={!!heading}/></article>
+      <article className="reader-paper" ref={paper} lang={bodyLang}><MarkdownBody source={record.content} t={t} media={allowMedia} mediaMap={mediaMap} dropTitle={!!heading}/></article>
     </div>
     <ContentProof key={record.id} record={record} settings={settings} operations={operations} t={t} failCopy={failCopy} proofOverride={proofOverride}/>
     {afterArticle}
@@ -77,7 +79,7 @@ function ContentHistory({record,records,go,t,locale,failCopy}) {
   const items=OwnwordContentModel.versions(records,record);
   const publicRoute=OwnwordHomepageModel?.publicRoute(location.hash);
   const hrefFor=item=>publicRoute ? '#/content/'+encodeURIComponent(item.txid) : '#/read/'+encodeURIComponent(item.id);
-  return <section className="content-history" data-content-screen="history"><BackButton onClick={()=>returnFromPublic(()=>go('read',record.id))}>{t('historyBack')}</BackButton><div className="page-heading"><p className="eyebrow">{OwnwordContentModel.title(record.content) || t('contentUntitled')}</p><h1 className="task-title" tabIndex="-1">{t('versionHistory')}</h1><p>{t('versionHistoryBody')}</p></div><ol className="version-list">{items.map((item,index)=>{const title=OwnwordContentModel.title(item.content) || t('contentUntitled');const summary=contentChangeSummary(item,items[index+1],t,locale);return <li key={item.id}><div className="version-item-main"><div className="version-item-head"><div className="version-item-title"><span className="eyebrow">{t('readerVersion')} {item.revisionNo} {t('readerVersionOf')} {items.length}{index===0 ? <span className="version-status"><UiIcon name="Checkmark"/>{t('versionCurrent')}</span> : null}</span><h2><ContentRowLink className="version-title-link" data-version-link={item.id} href={hrefFor(item)} onClick={()=>go('read',item.id)}><span>{title}</span></ContentRowLink></h2></div><Button data-version-id={item.id} onClick={()=>go('read',item.id)}>{t('contentRead')}</Button></div>{summary && <p className="version-change-summary">{summary}</p>}<time dateTime={item.publishedAt}>{contentPublishedTime(item.publishedAt,locale)}</time><VersionRecord txid={item.txid} t={t} failCopy={failCopy}/></div></li>;})}</ol></section>;
+  return <section className="content-history" data-content-screen="history"><BackButton onClick={()=>returnFromPublic(()=>go('read',record.id))}>{t('historyBack')}</BackButton><div className="page-heading"><p className="eyebrow">{OwnwordContentModel.title(record.content) || t('contentUntitled')}</p><h1 className="task-title" tabIndex="-1">{t('versionHistory')}</h1><p>{t('versionHistoryBody')}</p></div><ol className="version-list">{items.map((item,index)=>{const title=OwnwordContentModel.title(item.content) || t('contentUntitled');const summary=contentChangeSummary(item,items[index+1],t,locale);return <li key={item.id}><div className="version-item-main"><div className="version-item-head"><div className="version-item-title"><span className="eyebrow">{t('readerVersion')} {item.revisionNo} {t('readerVersionOf')} {items.length}{index===0 ? <span className="version-status"><UiIcon name="Checkmark"/>{t('versionCurrent')}</span> : null}</span><h2 lang={contentScriptLang(title)}><ContentRowLink className="version-title-link" data-version-link={item.id} href={hrefFor(item)} onClick={()=>go('read',item.id)}><span>{title}</span></ContentRowLink></h2></div><Button data-version-id={item.id} onClick={()=>go('read',item.id)}>{t('contentRead')}</Button></div>{summary && <p className="version-change-summary">{summary}</p>}<time dateTime={item.publishedAt}>{contentPublishedTime(item.publishedAt,locale)}</time><VersionRecord txid={item.txid} t={t} failCopy={failCopy}/></div></li>;})}</ol></section>;
 }
 function formatTxId(value) {return String(value||'').replace(/(.{8})/g,'$1 ').trim();}
 function VersionRecord({txid,t,failCopy}) {
@@ -103,6 +105,9 @@ function contentTextParts(content) {
   const text=source.replace(/!\[[^\]]*\]\([^)]*\)|!\[[^\]]*\]\[[^\]]*\]/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/[#>*_~|]/g,' ');
   return {source,text};
 }
+function contentScriptLang(text) {
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(String(text || '')) ? 'zh-CN' : 'en';
+}
 function contentUsesCharacters(content) {
   const {text}=contentTextParts(content);
   const cjk=(text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu)||[]).length;
@@ -118,7 +123,9 @@ function versionUnitLabel(t,count,mode,locale) {
   }
   if (locale==='en') return t(one?'versionWord':'versionWords');
   const key=one?'versionWordLatin':'versionWordsLatin', value=t(key);
-  return value && value!==key ? value : (one?'word':'words');
+  // zh 界面中的拉丁正文统计使用中文单位；旧版英文占位值不再显示。
+  const localized=value && value!==key && !/^words?$/i.test(value) ? value : '';
+  return localized || '词';
 }
 function contentStats(content) {
   const {source,text}=contentTextParts(content);

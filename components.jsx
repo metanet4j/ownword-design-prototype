@@ -224,7 +224,7 @@ function ContextHelp({label,children}) {
   return <span className="context-help-control"><S2.ContextualHelp aria-label={label}><S2.Heading slot="title">{label}</S2.Heading><S2.Content>{children}</S2.Content></S2.ContextualHelp></span>;
 }
 window.ContextHelp=ContextHelp;
-function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss}) {
+function Toast({message, body, error, notice, storageError, t, onRetry, onDismiss, inline=false}) {
   const [visible, setVisible] = React.useState(true);
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
@@ -240,13 +240,13 @@ function Toast({message, body, error, notice, storageError, t, onRetry, onDismis
     return () => clearTimeout(timer);
   }, [paused, visible, persistent]);
   if (!visible) return null;
-  return <div className={`toast ${error ? 'error-block' : 'notice'} ${!error && !onRetry ? 'toast-compact' : ''}`} role={error ? 'alert' : 'status'}
+  return <div className={`toast ${error ? 'error-block' : 'notice'} ${!error && !onRetry ? 'toast-compact' : ''}${inline ? ' toast-inline' : ''}`} role={error ? 'alert' : 'status'}
     data-error={error && !storageError ? message : undefined} data-notice={notice}
     data-storage-error={storageError || undefined} data-paused={paused ? 'true' : 'false'}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={e => {if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);}}>
-    <div className="toast-copy"><strong>{t(message)}</strong>{body && <p>{t(body)}</p>}</div>
-    <div className="toast-actions">{onRetry && <Button onClick={onRetry}>{t('retry')}</Button>}<Button iconOnly variant="quiet" data-action="dismiss-toast" aria-label={t('close')} onClick={dismiss}><UiIcon name="Close"/></Button></div>
+    <div className="toast-copy"><strong>{t(message)}</strong>{' '}{body && <p>{t(body)}</p>}</div>
+    <div className="toast-actions">{onRetry && <Button onClick={onRetry} UNSAFE_style={inline ? {paddingInline:'8px',fontSize:'var(--ownword-font-label)'} : undefined}>{t('retry')}</Button>}<Button iconOnly variant="quiet" data-action="dismiss-toast" aria-label={t('close')} onClick={dismiss}><UiIcon name="Close"/></Button></div>
   </div>;
 }
 // 复制入口共享同一种 ActionButton 和反馈周期，布局不改变操作类型。
@@ -285,7 +285,7 @@ function useShareUrl(value,failCopy) {
 }
 function ShareButton({onCopy,onShare,label,t,shared=false,feedback='',...props}) {
   const canShare=typeof navigator.share==='function';
-  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44,minWidth:44,minHeight:44}} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
+  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44,minWidth:44,minHeight:44,flexShrink:0}} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
   if(!canShare)return <S2.TooltipTrigger>{React.cloneElement(trigger,{onPress:onCopy})}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
   return <S2.MenuTrigger><S2.TooltipTrigger>{trigger}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={label} onAction={key=>key==='copy'?onCopy():onShare()}><S2.MenuItem id="copy" data-action="share-copy"><S2.Text>{t('readerCopyLink')}</S2.Text></S2.MenuItem><S2.MenuItem id="system" data-action="share-system"><S2.Text>{t('shareVia')}</S2.Text></S2.MenuItem></S2.Menu></S2.MenuTrigger>;
 }

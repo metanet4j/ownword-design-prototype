@@ -30,6 +30,9 @@ function App() {
   const [accountEvent, setAccountEvent] = React.useState('none');
   const [prefs, setPrefs] = React.useState(false);
   const [menuOpen,setMenuOpen]=React.useState(false);
+  // 窄屏欢迎页把错误反馈内联在 CTA 下方，避免固定 Toast 永久盖住页脚信任文案与 Interactive prototype。
+  const [inlineToastViewport,setInlineToastViewport]=React.useState(()=>matchMedia('(max-width:920px)').matches);
+  React.useEffect(()=>{const query=matchMedia('(max-width:920px)'),sync=()=>setInlineToastViewport(query.matches);query.addEventListener('change',sync);return()=>query.removeEventListener('change',sync);},[]);
   const prefsTrigger=React.useRef(null),prefsPanel=React.useRef(null);
   function closePrefs(returnFocus=true){setPrefs(false);if(returnFocus)requestAnimationFrame(()=>prefsTrigger.current?.focus({preventScroll:true}));}
   React.useEffect(()=>{
@@ -175,7 +178,16 @@ function App() {
   function checkForm() {
     if (noChanges) return;
     const found = validate(state.draft); setValidationShown(true);
-    if (Object.values(found).some(Boolean)) {setTimeout(() => document.querySelector('[aria-invalid="true"]')?.focus(), 0); return;}
+    if (Object.values(found).some(Boolean)) {
+      // 校验失败时把焦点与完整错误说明移到底部固定动作栏上方，避免字段落在操作栏背后看不见。
+      setTimeout(() => {
+        const field = document.querySelector('[aria-invalid="true"]');
+        if (!field) return;
+        field.focus({preventScroll: true});
+        field.scrollIntoView({block: 'center', behavior: 'instant'});
+      }, 0);
+      return;
+    }
     dispatch({type: 'REVIEW'});
   }
   async function chooseFile(files) {
@@ -244,18 +256,23 @@ function App() {
     : '';
   const retryError = toastError ? () => dispatch(toastError === 'connectFailed'
     ? {type: 'CONNECT'} : toastError === 'rotationFailed' ? {type:'ROTATION_REVIEW'} : {type: 'AUTHORIZE', operation: toastError === 'createFailed' ? 'create' : 'save'}) : undefined;
-  return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${buttonMatrix?'button-matrix':state.page}${publicRoute?' public-route':''}${shareRoute?' share-route':''}`}>
+  const inlineWelcomeToast = inlineToastViewport && state.page === 'welcome' && !!toastMessage;
+  const toastElement = toastMessage ? <Toast key={toastMessage + ':' + state.epoch} message={toastMessage} body={toastBody} error={!!(toastError || storageError)} notice={!toastError && !storageError ? state.notice : undefined} storageError={!toastError && storageError} t={t} onRetry={retryError} inline={inlineWelcomeToast} onDismiss={() => {
+      if (storageError && !toastError) setStorageError(false);
+      if (!toastError && !storageError) dispatch({type: 'CLEAR_NOTICE', notice: state.notice, epoch: state.epoch});
+    }} /> : null;
+  return <S2.Provider locale={locale==='zh'?'zh-CN':'en-US'} colorScheme={theme} background="base"><div className={`app page-${buttonMatrix?'button-matrix':state.page}${publicRoute?' public-route':''}${shareRoute?' share-route':''}${findRoute?' find-route':''}`}>
     <>
     <a className="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : '跳至正文'}</a>
     {!shareRoute&&<header className="topbar"><div className="topbar-inner">
-      <Button variant="quiet" className="brand" aria-label="ownword" onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
+      <Button variant="quiet" className="brand" aria-label="ownword" UNSAFE_style={{minWidth:44,minHeight:44,flexShrink:0}} onClick={() => navigate(state.wallet ? (state.published ? 'identity' : 'setup') : 'welcome')}><BrandMark /><span className="brand-wordmark">ownword</span></Button>
       <div className="header-tools">{publicRoute?<>
-        <Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>
+        <Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44,minWidth:44,flexShrink:0}} onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>
         <ShareButton data-action="public-share" onCopy={copyPublic} onShare={sharePublic} shared={publicShareShared} feedback={publicShareFeedback} label={t('share')} t={t}/>
         <span className="sr-only" role="status" data-public-share-status={publicShareShared?'shared':publicShareFeedback}>{publicShareShared?t('linkShared'):publicShareFeedback?t(publicShareFeedback==='copied'?'linkCopied':'copyManually'):''}</span>
       </>:state.wallet?<div className="workspace-switcher">
       <S2.MenuTrigger isOpen={menuOpen} onOpenChange={open=>{setMenuOpen(open);if(open)setPrefs(false);}} align="end">
-        <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{minHeight:44,borderRadius:10}} aria-label={t('switchWorkspace')}><UiIcon name="AppsAll"/><S2.Text UNSAFE_className="workspace-toggle-label">{t(workspaceName)}</S2.Text></S2.ActionButton>
+        <S2.ActionButton isQuiet id="navigation-toggle" UNSAFE_className="workspace-toggle" UNSAFE_style={{minHeight:44,minWidth:44,flexShrink:0,borderRadius:10}} aria-label={t('switchWorkspace')}><UiIcon name="AppsAll"/><S2.Text UNSAFE_className="workspace-toggle-label">{t(workspaceName)}</S2.Text></S2.ActionButton>
         <S2.Menu UNSAFE_className="workspace-menu" aria-label={t('navigationLabel')} onAction={key=>{if(key==='identity')navigate('identity');if(key==='artifacts')openArtifacts();if(key==='content')openContent();if(key==='find')openArtifacts('find');if(key==='disconnect')disconnect();}}>
           {state.wallet&&state.published&&<S2.MenuSection aria-label={t('navigationLabel')}>
             <S2.MenuItem id="identity" data-action="nav-identity"><S2.Text>{t('myIdentity')}{activeMenuItem==='identity'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('identityNavDescription')}</S2.Text>{activeMenuItem==='identity'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
@@ -268,10 +285,10 @@ function App() {
           </S2.MenuSection>
         </S2.Menu>
       </S2.MenuTrigger>
-      </div>:<>{!findRoute&&<Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} data-action="welcome-find" onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>}</>}
+      </div>:<>{!findRoute&&<Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44,minWidth:44,flexShrink:0}} data-action="welcome-find" onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>}</>}
         {(publicRoute || state.wallet || !findRoute) && <span className="header-divider" aria-hidden="true"></span>}
         <S2.DialogTrigger isOpen={prefs} onOpenChange={open=>{setPrefs(open);if(open)setMenuOpen(false);}}>
-          <S2.ActionButton ref={prefsTrigger} isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
+          <S2.ActionButton ref={prefsTrigger} isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44,minWidth:44,minHeight:44,flexShrink:0}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
           <S2.Popover placement="bottom end" hideArrow><section ref={prefsPanel} role="dialog" aria-labelledby="ownword-preferences-heading" className="ownword-preferences" tabIndex="-1"><h2 id="ownword-preferences-heading">{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>closePrefs(true)}>{t('close')}</Button></section></S2.Popover>
         </S2.DialogTrigger>
     </div>
@@ -286,6 +303,7 @@ function App() {
         <h1 tabIndex="-1"><span>{t('headlineOne')}</span><em>{t('headlineTwo')}</em></h1>
         <p className="welcome-body">{t('welcomeDiscoveryBody')}</p>
         <div className="welcome-action"><Button variant="accent" className="welcome-action-button" data-action="connect" onClick={() => dispatch({type: 'CONNECT'})}>{t(state.error === 'connectFailed' ? 'retry' : 'connect')}</Button><Button className="btn-soft welcome-action-button" data-action="welcome-find" onClick={() => openArtifacts('find')}>{t('artifactFind')}</Button></div>
+        {inlineWelcomeToast && toastElement}
         <div className="horizon" aria-hidden="true"></div>
       </section>}
       {state.page === 'resolving' && <ResolvingIdentity t={t} heading={heading} onDisconnect={disconnect}/>}
@@ -304,7 +322,7 @@ function App() {
           <S2.RadioGroup label={t('type')} value={state.draft.type} onChange={value=>dispatch({type:'DRAFT',field:'type',value})} isRequired isInvalid={!!errors.type} errorMessage={errors.type?t(errors.type):undefined} validationBehavior="aria" orientation="horizontal" styles={fullWidth} UNSAFE_className="type-choice">{['Person','Organization'].map(type=><S2.Radio key={type} value={type}>{t(type)}</S2.Radio>)}</S2.RadioGroup>
           <Field id="profile-bio" label={`${t('bio')} · ${t('optional')}`} multiline value={state.draft.bio} onChange={value => dispatch({type: 'DRAFT', field: 'bio', value})} error={errors.bio ? t(errors.bio) : ''} errorKey={errors.bio || ''} />
           <p className="character-count">{countGraphemes(state.draft.bio)} / 1000</p>
-          <div className="form-footer"><BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton>{editing&&<span className="save-state" role="status">{t(dirty?'unsavedChanges':'noUnsavedChanges')}</span>}<Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
+          <div className="form-footer"><BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton>{editing&&<span className="save-state" role="status"><span className="save-state-full">{t(dirty?'unsavedChanges':'noUnsavedChanges')}</span><span className="save-state-short">{t(dirty?'draft-error':'saved')}</span></span>}<Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
         </form>
       </section>}
       {state.page === 'review' && <section className="workbench review-layout">
@@ -324,10 +342,7 @@ function App() {
       </section>}
       {['security','rotation-review','rotation-complete'].includes(state.page) && <IdentitySecurity state={state} dispatch={dispatch} bapId={bapId} t={t} failCopy={failCopy}/>}
     </main>}
-    {toastMessage && <Toast key={toastMessage + ':' + state.epoch} message={toastMessage} body={toastBody} error={!!(toastError || storageError)} notice={!toastError && !storageError ? state.notice : undefined} storageError={!toastError && storageError} t={t} onRetry={retryError} onDismiss={() => {
-      if (storageError && !toastError) setStorageError(false);
-      if (!toastError && !storageError) dispatch({type: 'CLEAR_NOTICE', notice: state.notice, epoch: state.epoch});
-    }} />}
+    {!inlineWelcomeToast && toastElement}
     {!shareRoute&&<footer className="footer"><p>{t('footerTrust')}</p>{(!publicRoute||demoMode)&&<div className="footer-controls">{state.page!=='resolving'&&state.wallet && <span className="wallet-connected"><S2.StatusLight variant="positive">{t('connected')}</S2.StatusLight></span>}<Button variant="quiet" data-action="prototype-settings" UNSAFE_style={{minHeight:44}} onClick={() => setLab(!lab)} aria-expanded={lab}>{t('prototype')}<span className="prototype-dot" aria-hidden="true"></span></Button></div>}</footer>}
     {lab && <section ref={labRef} className="scenario-panel" aria-label={t('scenarios')} onPointerEnter={()=>clearTimeout(labLeave.current)} onPointerLeave={e=>{if(e.pointerType==='mouse'&&e.relatedTarget&&!document.querySelector('[role=dialog][aria-modal=true]'))labLeave.current=setTimeout(()=>setLab(false),250);}}><div className="panel-title"><h2>{t('scenarios')}</h2><Button variant="quiet" onClick={() => setLab(false)}>{t('close')}</Button></div><p>{t('simulatorNote')}</p><p>{t('sampleDataNote')}</p><p>{t('artifactNoFees')}</p><p>{t('proofSimulation')}</p><p>{t('readerLocalScope')}</p><label>{t('scenario')}<select data-scenario="identity" value={scenario} onChange={e => setScenario(e.target.value)}>{['new', 'existing', 'incomplete', 'resolveFail', 'missing'].map(key => <option value={key} key={key}>{t(key)}</option>)}</select></label><p className="hint">{t('simulatorHint')}</p>
       <label>{t('nextResult')}<select data-scenario="result" value={nextResult} onChange={e => setNextResult(e.target.value)}><option value="success">{t('resultSuccess')}</option><option value="failure">{t('simulateFailure')}</option></select></label>
@@ -350,8 +365,9 @@ function App() {
   </div></S2.Provider>;
 }
 function ResolvingIdentity({t,heading,onDisconnect}) {
-  const [stage,setStage]=React.useState(0);
-  React.useEffect(()=>{const timers=[1000,1500,1900].map((delay,index)=>setTimeout(()=>setStage(index+1),delay));return()=>timers.forEach(clearTimeout);},[]);
+  const [stage,setStage]=React.useState(1);
+  // 默认解析在 850ms 内完成（slow=1 时 2400ms）：首帧即显示第一阶段，再在等待窗口内推进，阶段行不再恒为空。
+  React.useEffect(()=>{const slow=new URLSearchParams(location.search).get('slow')==='1';const delays=slow?[600,1200]:[250,500];const timers=delays.map((delay,index)=>setTimeout(()=>setStage(index+2),delay));return()=>timers.forEach(clearTimeout);},[]);
   return <section className="center-state resolving-state">{heading('resolving','resolvingBody','connected')}<LoadingMark label={t('resolving')}/><p className="resolving-stage" role="status" aria-live="polite">{stage?t(['checkingWallet','readingIdentity','openingProfile'][stage-1]):''}</p><Button onClick={onDisconnect}>{t('disconnect')}</Button></section>;
 }
 function IdentitySecurity({state,dispatch,bapId,t,failCopy}) {

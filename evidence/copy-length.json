@@ -3,7 +3,7 @@
     "en": 100,
     "zh": 40
   },
-  "longCount": 34,
+  "longCount": 35,
   "longest": [
     {
       "key": "artifactSubmissionMeaning",
@@ -60,6 +60,13 @@
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactAwaitNumberBound",
+      "en": "The inscription number is still pending confirmation. This Artifact is already set as Current; the number will appear after confirmation.",
+      "zh": "铭文编号仍在等待确认。此 Artifact 已设为 Current，编号确认后会显示。",
+      "enLength": 137,
+      "zhLength": 43
     },
     {
       "key": "artifactTransferEffect",
@@ -137,13 +144,6 @@
       "zh": "发布记录暂时无法保存，草稿与操作快照仍保留。请恢复存储后查询结果。",
       "enLength": 117,
       "zhLength": 33
-    },
-    {
-      "key": "publishStorageBefore",
-      "en": "The operation could not be saved, so signing has not started. Your draft is kept. Restore storage and review again.",
-      "zh": "本次操作暂时无法保存，尚未开始签名，草稿已保留。请恢复存储后重新检查。",
-      "enLength": 115,
-      "zhLength": 35
     }
   ],
   "long": [
@@ -202,6 +202,13 @@
       "zh": "演示内容：内置样例可分享；新发布的内容可在当前浏览器重开，未连接真实链上查询。",
       "enLength": 138,
       "zhLength": 39
+    },
+    {
+      "key": "artifactAwaitNumberBound",
+      "en": "The inscription number is still pending confirmation. This Artifact is already set as Current; the number will appear after confirmation.",
+      "zh": "铭文编号仍在等待确认。此 Artifact 已设为 Current，编号确认后会显示。",
+      "enLength": 137,
+      "zhLength": 43
     },
     {
       "key": "artifactTransferEffect",

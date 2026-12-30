@@ -50,14 +50,14 @@ const mediaLibraryCss = `
 .media-detail-preview{display:grid;gap:var(--s2-spacing-300);min-width:0}
 .media-detail-preview .media-preview.detail{border:1px solid var(--s2d-border);border-radius:var(--s2d-radius-medium);background:var(--s2-gray-75)}
 .media-detail-preview .media-facts{padding-top:var(--s2-spacing-200);border-top:1px solid var(--s2d-border)}
-.media-detail-panel{display:grid;gap:var(--s2-spacing-200);min-width:0}
+.media-detail-panel{display:grid;gap:var(--s2-spacing-100);min-width:0}
 .media-detail-status{display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-200);flex-wrap:wrap}
 .media-detail-status .hint{margin:0}
-.media-detail-form{display:grid;gap:var(--s2-spacing-100);margin:0}
-.media-detail-form .content-tags-field{margin:0;padding:var(--s2-spacing-200)}
+.media-detail-form{display:grid;gap:var(--s2-spacing-75);margin:0}
+.media-detail-form .content-tags-field{margin:0;padding:var(--s2-spacing-100);gap:var(--s2-spacing-75)}
 .media-detail-form .content-tags-footer{display:none}
 .media-detail-form .hint{font-size:min(var(--s2-font-size-75),12px);line-height:1.6}
-.media-detail-form textarea{min-height:88px}
+.media-detail-form textarea{min-height:76px}
 .media-detail-panel .media-detail-proof{padding-top:var(--s2-spacing-100);border-top:1px solid var(--s2d-border)}
 .media-detail-panel .media-detail-proof .chain-record-disclosure-summary{min-height:44px}
 .media-detail-save{display:flex;align-items:center;gap:var(--s2-spacing-200);flex-wrap:wrap}
@@ -75,7 +75,7 @@ const mediaLibraryCss = `
 .media-publication-tags{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2-spacing-100)}
 .media-publication-tags .hint{margin:0}
 .media-publication-tags .content-tag-chips{flex-wrap:wrap}
-.media-detail-danger{display:grid;gap:var(--s2-spacing-100);padding-top:var(--s2-spacing-200);border-top:1px solid var(--s2d-border)}
+.media-detail-danger{display:grid;gap:var(--s2-spacing-50);padding-top:var(--s2-spacing-100);border-top:1px solid var(--s2d-border)}
 .media-detail-preview .chain-record{padding-top:var(--s2-spacing-200);border-top:1px solid var(--s2d-border)}
 .media-detail-preview .media-preview.detail{max-height:300px}
 .media-detail-preview .media-preview.detail img{max-height:300px}
@@ -129,14 +129,24 @@ const mediaLibraryCss = `
 [role="dialog"][data-modal-title^="media-publication-"] > div:has(> .ownword-dialog-content){padding-bottom:var(--s2-spacing-200);scrollbar-width:thin;scrollbar-color:var(--s2-gray-500) transparent}
 [role="dialog"][data-modal-title^="media-publication-"] > div:last-child{padding-block:10px}
 @media(max-width:900px){.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-detail-layout{grid-template-columns:minmax(0,1fr)}.media-detail-preview .media-preview.detail{max-height:300px}}
-@media(max-width:650px){.media-grid{grid-template-columns:minmax(0,1fr)}.media-page-heading{grid-template-columns:minmax(0,1fr)}.media-page-heading-action{justify-self:start}.media-toolbar{align-items:stretch}.media-toolbar .media-search,.media-toolbar .media-type-picker{flex-basis:100%}.media-facts{grid-template-columns:minmax(86px,auto) minmax(0,1fr);gap:var(--s2-spacing-50) var(--s2-spacing-200)}.media-picker-row{grid-template-columns:48px minmax(0,1fr)}.media-picker-thumb{width:48px;height:48px}.media-picker-row>.media-state{grid-column:2}.media-detail-preview .media-preview.detail{max-height:220px}.media-detail-preview .media-preview.detail img{max-height:220px}.media-upload-item{grid-template-columns:40px minmax(0,1fr)}.media-upload-status{grid-column:2;justify-items:start;text-align:start}.media-publication-summary{grid-template-columns:44px minmax(0,1fr)}.media-publication-thumb{width:44px;height:44px}}
+@media(max-width:650px){.media-grid{grid-template-columns:minmax(0,1fr)}.media-page-heading{grid-template-columns:minmax(0,1fr)}.media-page-heading-action{justify-self:start}.media-toolbar{align-items:stretch}.media-toolbar .media-search,.media-toolbar .media-type-picker{flex-basis:100%}.media-facts{grid-template-columns:minmax(86px,auto) minmax(0,1fr);gap:var(--s2-spacing-50) var(--s2-spacing-200)}.media-picker-row{grid-template-columns:48px minmax(0,1fr)}.media-picker-thumb{width:48px;height:48px}.media-picker-row>.media-state{grid-column:2}.media-detail-preview .media-preview.detail{max-height:220px}.media-detail-preview .media-preview.detail img{max-height:220px}.media-upload-item{grid-template-columns:40px minmax(0,1fr)}.media-upload-status{grid-column:2;justify-items:start;text-align:start}.media-publication-summary{grid-template-columns:44px minmax(0,1fr)}.media-publication-thumb{width:44px;height:44px}
+.media-publication-fields>div{grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:8px;padding:6px var(--s2-spacing-100)}
+.media-publication-fields>div:first-child{grid-template-columns:minmax(0,1fr);gap:2px}
+.media-publication-fields dt{line-height:1.3}
+.media-publication-title-value{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.media-publication-bap{font-size:12px}}
 @media(max-width:380px){.media-detail-preview .media-preview.detail{min-height:160px;max-height:180px}.media-detail-preview .media-preview.detail img{max-height:160px}
 [role="dialog"][data-modal-title^="media-publication-"] > div:last-child{padding-inline:var(--s2-spacing-100)!important}
 [role="dialog"][data-modal-title^="media-publication-"] > div:last-child > div{flex-wrap:nowrap!important;gap:var(--s2-spacing-100)!important}
 [role="dialog"][data-modal-title^="media-publication-"] > div:last-child button{min-width:0!important;padding-inline:6px!important;white-space:nowrap;flex:1 1 auto}
-.media-publication-fields>div{grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:var(--s2-spacing-100);padding:6px var(--s2-spacing-100)}
+.media-publication-fields>div{grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:6px;padding:6px var(--s2-spacing-100)}
+.media-publication-fields>div:first-child{grid-template-columns:minmax(0,1fr);gap:2px}
 .media-publication-title-value,.media-publication-bap{font-size:11px}
-.media-publication-copy,.media-publication-footnote,.media-publication-fields-heading{font-size:13px}
+.media-publication-copy,.media-publication-footnote,.media-publication-title-note,.media-publication-fields-heading{font-size:13px}
+}
+@media(max-width:360px){
+[role="dialog"][data-modal-title^="media-publication-"] .ownword-dialog-content > .media-publication-footnote,
+[role="dialog"][data-modal-title^="media-publication-"] .ownword-dialog-content > .media-publication-title-note{display:block!important}
 }
 `;
 
@@ -253,7 +263,7 @@ function MediaPreview({item, src, h, t, detail = false}) {
   else if (kind === 'image') content = <img src={src} alt={title} loading="lazy" onError={() => setFailed(true)}/>;
   else if (kind === 'video') content = detail ? <video src={src} controls playsInline preload="metadata" aria-label={title} onError={() => setFailed(true)}/> : <span className="media-play-mark" aria-hidden="true"><UiIcon name="Play"/></span>;
   else content = detail ? <audio src={src} controls preload="metadata" aria-label={title} onError={() => setFailed(true)}/> : <span className="media-preview-fallback"><UiIcon name="Play"/><span>{mediaText(h, t, 'mediaAudio')}</span>{mediaDuration(item.duration) && <span>{mediaDuration(item.duration)}</span>}</span>;
-  return <div className={'media-preview' + (detail ? ' detail' : '')} data-media-preview={item.id}>{!detail && <span className="media-type-badge">{mediaKindLabel(h, t, kind)}</span>}{content}</div>;
+  return <div className={'media-preview' + (detail ? ' detail' : '')} data-media-preview={item.id}>{!detail && <span className="media-type-badge">{mediaPublicKindLabel(h, t, kind)}</span>}{content}</div>;
 }
 function MediaCard({item, src, h, t, locale, onOpen, actions, usage = 0}) {
   const M = window.OwnwordMediaModel;
@@ -678,12 +688,12 @@ function MediaPublicationDialog({actor, h, t, locale, identity, connected, onCon
   const operationTxid = operation?.txid || item.txid || '';
   const previewTxid = operationTxid || (M.previewTxid ? M.previewTxid(actor, item) : '');
   const publicKindLabel = mediaPublicKindLabel(h, t, item.kind);
-  const publicTitlePreview = publicKindLabel + ' · ' + OwnwordModel.shortIdentifier(previewTxid);
+  const publicTitlePreview = M.publicTitleFor(item, previewTxid);
   return <Modal returnFocus={returnFocus.current} title={label(titleKey)} titleKey={'media-publication-' + view} context={view === 'wallet' ? label('mediaWallet') : label('mediaTab')} closeLabel={label('close')} onCancel={onClose}>
     <MediaStyleSheet/>
     {['review', 'wallet'].includes(view) && <div className="media-publication-summary"><span className="media-publication-thumb" aria-hidden="true">{sources[item.id] && item.kind === 'image' ? <img src={sources[item.id]} alt=""/> : <UiIcon name={item.kind === 'image' ? 'FileText' : 'Play'}/>}</span><div className="media-publication-summary-copy"><span className="hint">{label('mediaLocalTitle')} · {label('mediaLocalOnlyBadge')}</span><strong title={mediaTitle(item, h, t)}>{mediaTitle(item, h, t)}</strong></div></div>}
     <p className="media-publication-copy">{label(statusKey).replace('{name}', identity?.profile?.name || '')}</p>
-    {['review', 'wallet'].includes(view) && <><p className="hint media-publication-footnote">{label('mediaPublicationImpact')} {label('publishSimulation')}</p><p className="media-publication-fields-heading">{label('mediaReviewPublicFields')}</p><dl className="media-publication-fields" data-media-public-fields><div><dt>{label('mediaPublicTitle')}</dt><dd><code className="media-publication-title-value">{publicTitlePreview}</code></dd></div><div><dt>{label('mediaPublicAuthor')}</dt><dd><span className="media-publication-author"><IdentityAvatar profile={identity?.profile || {name: ''}} size="md"/><strong>{identity?.profile?.name || ''}</strong></span><code className="media-publication-bap">{actor}</code></dd></div><div><dt>{label('mediaKind')}</dt><dd>{publicKindLabel}</dd></div><div><dt>{label('mediaMime')}</dt><dd>{item.mime}</dd></div><div><dt>{label('mediaSize')}</dt><dd>{mediaBytes(item.size, locale)}</dd></div><div><dt>{label('tags')}</dt><dd>{!!item.tags?.length ? <TagChips tags={item.tags} h={label} t={t} locale={locale}/> : '—'}</dd></div></dl><p className="hint">{label('mediaPublicTitleNote')}</p></>}
+    {['review', 'wallet'].includes(view) && <><p className="hint media-publication-footnote">{label('mediaPublicationImpact')} {label('publishSimulation')}</p><p className="media-publication-fields-heading">{label('mediaReviewPublicFields')}</p><dl className="media-publication-fields" data-media-public-fields><div><dt>{label('mediaPublicTitle')}</dt><dd><code className="media-publication-title-value">{publicTitlePreview}</code></dd></div><div><dt>{label('mediaPublicAuthor')}</dt><dd><span className="media-publication-author"><IdentityAvatar profile={identity?.profile || {name: ''}} size="md"/><strong>{identity?.profile?.name || ''}</strong></span><code className="media-publication-bap">{actor}</code></dd></div><div><dt>{label('mediaKind')}</dt><dd>{publicKindLabel}</dd></div><div><dt>{label('mediaMime')}</dt><dd>{item.mime}</dd></div><div><dt>{label('mediaSize')}</dt><dd>{mediaBytes(item.size, locale)}</dd></div><div><dt>{label('tags')}</dt><dd>{!!item.tags?.length ? <TagChips tags={item.tags} h={label} t={t} locale={locale}/> : '—'}</dd></div></dl><p className="hint media-publication-title-note">{label('mediaPublicTitleNote')}</p></>}
     {view === 'submitting' && <div className="media-publication-status"><LoadingMark small/><p role="status">{label('mediaSubmittingBody')}</p></div>}
     {view === 'uploading' && <div className="media-publication-status"><LoadingMark small/><p role="status">{label('mediaUploadingServerBody')}</p></div>}
     {view === 'published' && <div className="media-publication-links"><S2.Link variant="secondary" isStandalone href={url} target="_blank" rel="noopener noreferrer" data-action="media-publication-public">{label('mediaViewPublic')}<UiIcon name="OpenIn"/></S2.Link><Button data-action="media-publication-copy" onClick={copy}><UiIcon name={copyFeedback === 'copied' ? 'Checkmark' : 'Copy'}/>{label(copyFeedback === 'copied' ? 'mediaLinkCopied' : 'mediaCopyLink')}</Button></div>}

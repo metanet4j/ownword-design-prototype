@@ -54,5 +54,6 @@
 /* 与绑定的 S2 1.6.0 spectrum-theme.ts 的 i18nFonts 顺序一致。 */
 .s2:lang(zh-CN) {
   --s2d-font-family: adobe-clean-han-simplified-c, source-han-simplified-c, "SimSun", "Heiti SC Light", sans-serif;
-  --s2d-font-serif: var(--s2d-font-family);
+  /* 界面语言为中文时，拉丁衬线仍保持衬线栈；CJK 字符按字体回退落到宋体/SimSun。 */
+  --s2d-font-serif: var(--s2-font-family-serif, adobe-clean-spectrum-srf-vf), adobe-clean-serif, "Source Serif", Georgia, "Songti SC", SimSun, serif;
 }

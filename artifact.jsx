@@ -32,7 +32,7 @@ const ArtifactWorkspace=React.forwardRef(function ArtifactWorkspace({active,iden
   React.useEffect(()=>{const change=event=>{
     const incoming=location.hash,isArtifact=/^#\/(artifacts|artifact(?:-[a-z]+)?|find|identity-view)(\/|$)/.test(incoming);
     if(incoming==='#main')return;
-    if(!leaveHandler.current||allowHash.current){allowHash.current=false;if(isArtifact){lastHash.current=incoming;setRoute(M.parseRoute(incoming));if(incoming==='#/find'&&history.state?.ownwordFind)setFindQuery(history.state.ownwordFind);}return;}
+    if(!leaveHandler.current||allowHash.current){allowHash.current=false;if(isArtifact){lastHash.current=incoming;setRoute(M.parseRoute(incoming));if(incoming==='#/find')setFindQuery(history.state?.ownwordFind||{input:'',submitted:null});}return;}
     event.stopImmediatePropagation();history.replaceState(null,'',lastHash.current);
     leave(()=>{history.replaceState(null,'',incoming);allowHash.current=true;window.dispatchEvent(new HashChangeEvent('hashchange'));});
   };window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change);},[]);
@@ -58,13 +58,15 @@ const ArtifactWorkspace=React.forwardRef(function ArtifactWorkspace({active,iden
   const inventory=settings.list==='empty'?{...data,assets:[],bindings:[]}:data;
   const listError=settings.list==='error'||data.readFailure;
   const observed=data.assets.map(a=>a.observedAt).filter(Boolean).sort().at(-1);
+  const skeletonView=(()=>{try{return localStorage.getItem(artifactViewKey)==='list'?'list':'card'}catch{return 'card'}})();
   return <section className="artifact-page" data-artifact-screen="list">
-    <div className="artifact-heading"><div className="page-heading"><h1 className="task-title" tabIndex="-1">{t('myArtifacts')}</h1></div><Button variant="quiet" data-action="artifact-create" onClick={()=>go('artifact-create')}><UiIcon name="Add"/>{t('artifactCreate')}</Button></div>
+    <div className="artifact-heading"><div className="page-heading"><h1 className="task-title" tabIndex="-1">{t('myArtifacts')}</h1></div><Button variant="quiet" className="artifact-heading-create" data-action="artifact-create" onClick={()=>go('artifact-create')}><UiIcon name="Add"/>{t('artifactCreate')}</Button></div>
     <p className="artifact-observation">{t('artifactSource')}: {t('artifactSampleSource')} · {t('artifactCoverage')}: {t('artifactWalletCoverage')}{observed&&<> · {t('artifactLastObserved')}: {artifactTime(observed,t)}</>}</p>
-    <ArtifactAssociationNotice data={data} bapId={identity.bapId} t={t} store={store} onReplace={()=>go('artifact-select')} onRemove={id=>prepare('remove',id)}/>
-    {data.operations.filter(o=>o.bapId===identity.bapId&&M.pending(o)).map(o=><div key={o.id} className="artifact-recovery" role="status"><p>{t('artifactUnknownBody')}</p><Button onClick={()=>go('artifact-operation',o.id)}>{t('artifactQueryOperation')}</Button></div>)}
-    {listError&&<div className="artifact-inline-error" role="alert"><div><h2>{t('artifactLoadError')}</h2><p>{t('artifactLoadErrorBody')}</p></div><Button onClick={()=>{store.retryRead();setSettings(s=>({...s,list:'all'}));}}>{t('retry')}</Button></div>}
-    {loading?<div className={'artifact-skeleton '+(localStorage.getItem(artifactViewKey)==='list'?'list':'card')} role="status" aria-label={t('artifactLoading')}>{Array.from({length:localStorage.getItem(artifactViewKey)==='list'?3:2},(_,i)=><div key={i} className="artifact-skeleton-item"><span/><span/><span/></div>)}</div>:<ArtifactInventory data={inventory} identity={identity} t={t} onSelect={id=>prepare('bind',id)} onOpen={id=>go('artifact',id)} onVerify={id=>store.refreshOwnership(id)} onCreate={()=>go('artifact-create')} allowViewToggle failCopy={failCopy}/>}
+    {listError?<div className="artifact-inline-error" role="alert"><div><h2>{t('artifactLoadError')}</h2><p>{t('artifactLoadErrorBody')}</p></div><Button onClick={()=>{store.retryRead();setSettings(s=>({...s,list:'all'}));}}>{t('retry')}</Button></div>:<>
+      <ArtifactAssociationNotice data={data} bapId={identity.bapId} t={t} store={store} onReplace={()=>go('artifact-select')} onRemove={id=>prepare('remove',id)}/>
+      {data.operations.filter(o=>o.bapId===identity.bapId&&M.pending(o)).map(o=><div key={o.id} className="artifact-recovery" role="status"><p>{t('artifactUnknownBody')}</p><Button onClick={()=>go('artifact-operation',o.id)}>{t('artifactQueryOperation')}</Button></div>)}
+      {loading?<ArtifactInventorySkeleton view={skeletonView} t={t}/>:<ArtifactInventory data={inventory} identity={identity} t={t} onSelect={id=>prepare('bind',id)} onOpen={id=>go('artifact',id)} onVerify={id=>store.refreshOwnership(id)} onCreate={()=>go('artifact-create')} allowViewToggle failCopy={failCopy}/>}
+    </>}
   </section>;
 });
 Object.assign(window,{useArtifactStore,ArtifactWorkspace});

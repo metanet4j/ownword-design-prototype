@@ -135,10 +135,10 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       .comment-reply-context{margin:var(--s2-spacing-50) 0 0;color:var(--s2d-content-subdued);font-size:13px;line-height:1.5;}
       .comment-body{min-width:0;max-width:100%;margin-top:var(--s2-spacing-100);font-size:15px;}
       .comment-body>*{max-width:100%;}
-      .comment-body>:last-child{margin-bottom:0;}
+      .comment-body>:last-child,.comment-body .markdown-body>:last-child{margin-bottom:0;margin-block-end:0;}
       .comment-body h1,.comment-body h2,.comment-body h3,.comment-body h4{margin:var(--s2-spacing-100) 0;font-size:16px;line-height:1.4;font-weight:600;}
       .comment-body pre,.comment-body table{max-width:100%;}
-      .comment-actions{min-width:0;max-width:100%;margin-top:var(--s2-spacing-100);}
+      .comment-actions{min-width:0;max-width:100%;margin-top:var(--s2-spacing-50);}
       .comment-actions .social-action-bar{margin-top:0;}
       .comment-children{gap:var(--s2-spacing-200);margin-top:var(--s2-spacing-200);margin-inline-start:clamp(8px,2.5vw,20px);padding-inline-start:clamp(8px,2.5vw,16px);border-inline-start:1px solid var(--s2d-border);}
       .comment-children>.comment-item{padding-top:var(--s2-spacing-200);}

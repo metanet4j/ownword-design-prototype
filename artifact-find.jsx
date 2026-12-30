@@ -26,12 +26,13 @@ function ArtifactFind({store,resolveIdentity,t,failCopy,go,query,setQuery}) {
   const busy=result.status==='loading',invalid=result.status==='invalid';
   const origin=window.history.state?.ownwordFindOrigin,hasOrigin=window.history.state?.ownwordBack==='backPublicIdentity'||/^#\/identity\/[^/?#]+$/.test(origin||'');
   function goBackProfile(){if(window.history.state?.ownwordBack)window.history.back();else if(origin)location.hash=origin;}
+  function goHome(){location.hash='#/';}
   const ambiguous=result.status==='not-found'&&result.identityHint;
   const associationMessage=result.status==='found'&&result.associationState&&result.associationState!=='none'?t('artifactBinding-'+result.associationState):'';
   return <section className="artifact-page artifact-find" data-artifact-screen="find" data-lookup-state={result.status}>
     <header className="page-heading artifact-find-heading">
       <div className="artifact-find-title">
-        {hasOrigin&&<ArtifactBack t={t} label="backPublicIdentity" onClick={goBackProfile}/>}
+        {hasOrigin?<ArtifactBack t={t} label="backPublicIdentity" onClick={goBackProfile}/>:<ArtifactBack t={t} label="backHome" onClick={goHome}/>}
         <h1 className="task-title" tabIndex="-1">{t('artifactFindTitle')}</h1>
       </div>
       <p>{t('artifactFindIntro')}</p>

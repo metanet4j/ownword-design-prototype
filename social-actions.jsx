@@ -74,7 +74,7 @@ const socialWords = {
     socialUnknownIdentity: 'Unnamed identity',
     socialUnknownAuthor: 'Author not recorded',
     socialNoReplies: 'No replies yet.',
-    socialConnectWallet: 'Connect Wallet to like, reply or repost.',
+    socialConnectWallet: 'Connect wallet to like, reply or repost.',
     socialCompleteIdentity: 'Complete identity setup to continue.',
     socialTargetMissing: 'The target content is unavailable.',
     socialInvalid: 'The social action is invalid. Review the latest state before trying again.',
@@ -174,7 +174,7 @@ const socialWords = {
     socialUnknownIdentity: '未命名 Identity',
     socialUnknownAuthor: '作者未记录',
     socialNoReplies: '暂无回复。',
-    socialConnectWallet: '连接 Wallet 后可点赞、回复或转发。',
+    socialConnectWallet: '连接钱包后可点赞、回复或转发。',
     socialCompleteIdentity: '请先完成 Identity 设置。',
     socialTargetMissing: '目标内容暂不可用。',
     socialInvalid: '社交操作无效，请查看最新状态后重试。',
@@ -227,8 +227,10 @@ function socialTargetId(record) {
 }
 
 function socialTargetTitle(record, label) {
-  if (record?.replyTo) return label('socialReply');
-  return record?.title || OwnwordContentModel.title(record?.content || '') || label('socialUntitled');
+  const title = record?.title || OwnwordContentModel.title(record?.content || '');
+  if (title) return title;
+  if (record?.replyTo) return record.author?.name || record.authorName || record.authorBapId || label('socialReply');
+  return label('socialUntitled');
 }
 
 function socialActorName(event, label) {
@@ -253,14 +255,14 @@ const SOCIAL_ICON_PATHS = {
   likeFilled: ['M10,18c-.48877,0-.97754-.16016-1.38574-.48047h0c-1.58594-1.24414-5.20264-4.51172-6.37451-6.42871-.93262-1.52539-1.25293-3.41309-.85693-5.04883.33984-1.4043,1.16211-2.53711,2.37842-3.27832,1.37402-.83887,3.02295-.99707,4.30176-.41309.66016.30176,1.36328.82715,1.92871,1.4209.57812-.62988,1.27295-1.13965,1.96729-1.42969,1.31152-.55176,2.95264-.3877,4.28027.42188,1.21582.74121,2.03809,1.87402,2.37793,3.27832.396,1.63574.07568,3.52344-.85693,5.04883-1.16943,1.91309-4.78711,5.18262-6.37451,6.42871-.40771.32031-.89697.48047-1.38574.48047Z'],
   reply: ['m6.25,19c-.09912,0-.19873-.01953-.29346-.05957-.27686-.11816-.45654-.38965-.45654-.69043v-3.25h-.75c-2.06787,0-3.75-1.68262-3.75-3.75v-5.5c0-2.06738,1.68213-3.75,3.75-3.75h10.5c2.06787,0,3.75,1.68262,3.75,3.75v5.5c0,2.06738-1.68213,3.75-3.75,3.75h-4.54297l-3.93701,3.79004c-.14258.1377-.32959.20996-.52002.20996Zm-1.5-15.5c-1.24072,0-2.25,1.00977-2.25,2.25v5.5c0,1.24023,1.00928,2.25,2.25,2.25h1.5c.41406,0,.75.33594.75.75v2.2373l2.88477-2.77734c.13965-.13477.32617-.20996.52002-.20996h4.84521c1.24072,0,2.25-1.00977,2.25-2.25v-5.5c0-1.24023-1.00928-2.25-2.25-2.25H4.75Z'],
   repost: ['M18.20654,3.89746c-.40527-.09473-.80811.15039-.90527.55371l-.38043,1.57471c-1.39771-2.43188-4.00189-4.00439-6.92084-4.00439-3.68457,0-6.87549,2.5-7.75928,6.08008-.09961.40234.146.80859.54834.9082.40137.09961.80859-.14648.90771-.54883.71826-2.9082,3.31006-4.93945,6.30322-4.93945,2.51685,0,4.73499,1.44629,5.80896,3.63232l-2.10242-.5083c-.40332-.09375-.80762.15039-.90527.55371-.09717.40234.15039.80762.55273.90527l3.24524.78418c.12476.08862.27362.14258.43152.14258.05957,0,.12012-.00684.18018-.02148.04822-.01196.08582-.04102.12921-.06104.06952-.01855.14331-.01953.20575-.05811.16943-.10352.29102-.27051.33789-.46387l.87549-3.62402c.09717-.40234-.15039-.80762-.55273-.90527Z', 'M17.21094,11.03223c-.39697-.09668-.80811.14648-.90771.54883-.71826,2.90918-3.31006,4.94043-6.30322,4.94043-2.51703,0-4.73523-1.44653-5.80914-3.63354l2.1026.50854c.40283.0918.80811-.15039.90527-.55371.09717-.40234-.15039-.80762-.55273-.90527l-3.25494-.78662c-.17102-.11816-.38531-.17139-.60199-.11865-.0152.00391-.026.01465-.04071.01929-.10321.01318-.20392.04419-.29425.09985-.16943.10352-.29102.27051-.33789.46387l-.87549,3.62402c-.09717.40234.15039.80762.55273.90527.05957.01367.11865.02051.17676.02051.33838,0,.64551-.23047.72852-.57422l.38043-1.57471c1.39764,2.43213,4.00189,4.00537,6.92084,4.00537,3.68457,0,6.87549-2.50098,7.75928-6.08105.09961-.40234-.146-.80859-.54834-.9082Z'],
-  repostFilled: ['M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z']
+  repostFilled: ['M 2.13,8.33 A 8.05 8.05 0 0 1 16.67,5.50 L 15.26,6.45 A 6.35 6.35 0 0 0 3.79,8.68 Z M 2.11 8.50 a 0.85 0.85 0 1 1 1.70 0 a 0.85 0.85 0 1 1 -1.70 0 Z M 17.46,4.97 L 17.95,8.92 L 14.48,6.98 Z', 'M 17.87,11.67 A 8.05 8.05 0 0 1 3.33,14.50 L 4.74,13.55 A 6.35 6.35 0 0 0 16.21,11.32 Z M 16.19 11.50 a 0.85 0.85 0 1 1 1.70 0 a 0.85 0.85 0 1 1 -1.70 0 Z M 2.54,15.03 L 2.05,11.08 L 5.52,13.02 Z']
 };
 
 function SocialIcon({ name, filled = false }) {
   const key = name === 'like' && filled ? 'likeFilled' : name === 'repost' && filled ? 'repostFilled' : name;
   const paths = SOCIAL_ICON_PATHS[key] || SOCIAL_ICON_PATHS.like;
-  const viewBox = key === 'repostFilled' ? '0 0 24 24' : '0 0 20 20';
-  return <svg className="social-action-icon" viewBox={viewBox} width="20" height="20" aria-hidden="true" focusable="false">{paths.map((d, index) => <path key={index} fill="currentColor" d={d}/>)}</svg>;
+  const roundedStroke = key === 'repostFilled' ? {stroke: 'currentColor', strokeWidth: 0.9, strokeLinejoin: 'round', strokeLinecap: 'round'} : {};
+  return <svg className="social-action-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">{paths.map((d, index) => <path key={index} fill="currentColor" d={d} {...roundedStroke}/>)}</svg>;
 }
 
 function useSocialActions(actor, settings) {
@@ -331,8 +333,9 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
     closeLabel={label('socialCancel')}
     onCancel={busy ? () => {} : onCancel}
     context={review ? 'OWNWORD' : 'WALLET · PROTOTYPE'}
+    contentClassName="social-dialog"
   >
-    <p>{label(review ? 'socialReviewBody' : 'socialWalletBody')}</p>
+    <p className="social-dialog-body">{label(review ? 'socialReviewBody' : 'socialWalletBody')}</p>
     {!review && <p className="social-prototype-badge" data-social-prototype>{label('socialPrototype')}</p>}
     <div className="relationship-parties">
       <div className="relationship-party">
@@ -346,11 +349,11 @@ function SocialOperationDialog({ operation, h, t, locale, failCopy, onCancel, on
         <Identifier compact id={operation.target} label={label('socialTargetTxid')} copyLabel="copyTx" t={t} failCopy={failCopy} target="social-target"/>
       </div>
     </div>
-    <p><strong>{label('socialAction')}:</strong> {label(actionKey)}</p>
-    <p><strong>{label('socialPublicImpact')}:</strong> {label(impactKey)}</p>
-    <p className="hint">{label('socialSignatureImpact')}</p>
-    {operation.kind === 'reply' && operation.content && <div className="social-review-reply"><p className="eyebrow">{label('socialReplyPreview')}</p><MarkdownBody source={operation.content} t={t}/></div>}
-    <p className="hint">{label('socialPrototypeNote')}</p>
+    <p className="social-dialog-action"><strong>{label('socialAction')}:</strong> {label(actionKey)}</p>
+    <p className="social-dialog-impact"><strong>{label('socialPublicImpact')}:</strong> {label(impactKey)}</p>
+    <p className="hint dialog-fact social-dialog-signature">{label('socialSignatureImpact')}</p>
+    {operation.kind === 'reply' && operation.content && <div className="social-review-reply social-dialog-reply"><p className="eyebrow">{label('socialReplyPreview')}</p><MarkdownBody source={operation.content} t={t}/></div>}
+    <p className="hint dialog-fact social-dialog-prototype">{label('socialPrototypeNote')}</p>
     <div className="action-row">
       <Button data-social-dialog="cancel" disabled={busy} onClick={onCancel}>{label('socialCancel')}</Button>
       <Button variant="accent" data-social-dialog={review ? 'review' : 'approve'} disabled={busy} onClick={review ? onReview : onApprove}>{label(review ? signKey : 'socialApprove')}</Button>
@@ -482,10 +485,16 @@ function SocialActionBar({ record, h, t, locale, identity, connected, onConnect,
 
   function restoreFocus() {
     requestAnimationFrame(() => {
-      const preferred = focusReturn.current;
-      if (preferred && preferred.isConnected && !preferred.disabled) { preferred.focus({preventScroll: true}); return; }
-      const fallback = focusFallbackSelector ? document.querySelector(focusFallbackSelector) : null;
-      fallback?.focus?.({preventScroll: true});
+      const reveal = target => {
+        if (!target || !target.isConnected || target.disabled) return false;
+        const rect = target.getBoundingClientRect();
+        const inView = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+        if (!inView) target.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
+        target.focus({preventScroll: true});
+        return true;
+      };
+      if (reveal(focusReturn.current)) return;
+      reveal(focusFallbackSelector ? document.querySelector(focusFallbackSelector) : null);
     });
   }
 

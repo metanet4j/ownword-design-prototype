@@ -3,9 +3,10 @@
 .homepage-back {margin-bottom:var(--s2-spacing-100);}
 .homepage .bio {max-width:60ch;font-size:min(var(--ownword-font-body),15px);line-height:1.5;white-space:pre-line;margin:0 0 var(--s2-spacing-100);}
 /* 公开身份姓名沿用共享 IdentitySummary 角色；只有消息页与媒体页标题保留衬线字级。 */
-.homepage-message h1, .homepage-media h1 {font-family:var(--s2d-font-serif);font-size:var(--ownword-font-title);font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;}
+.homepage-message h1 {font-family:var(--s2d-font-serif);font-size:var(--ownword-font-title);font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;}
 .homepage h1:focus {outline:none;}
 .homepage h1:focus-visible {outline:2px solid var(--s2d-focus);outline-offset:4px;}
+.homepage h1[tabindex="-1"]:focus,.homepage h1[tabindex="-1"]:focus-visible {outline:none;}
 .homepage-social {display:grid;justify-items:end;gap:var(--s2-spacing-100);max-width:280px;}
 .homepage-social>.homepage-actions {padding:0;max-width:none;}
 .homepage-relations {display:flex;gap:var(--s2-spacing-100);flex-wrap:wrap;}
@@ -13,7 +14,7 @@
 .homepage .section-tabs-heading h2, .homepage .comment-list-heading h2 {font-size:var(--ownword-font-heading);line-height:1.3;margin:0;}
 .homepage-relationship-error {font-size:min(var(--s2-font-size-100),14px);line-height:1.5;}
 .homepage .section-tabs-heading {display:flex;align-items:center;justify-content:space-between;gap:var(--s2-spacing-300);border-bottom:1px solid var(--s2d-border);min-height:56px;}
-.homepage .section-tab-options {flex:0 1 auto;width:auto;max-width:60%;min-width:0;margin-left:auto;}
+.homepage .section-tab-options {flex:1 1 auto;width:auto;max-width:none;min-width:max-content;margin-left:auto;}
 .homepage .section-tab-options [role="tablist"] {justify-content:flex-end;}
 .homepage-stream article {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2-spacing-300);align-items:start;padding:var(--s2-spacing-300) 0;border-bottom:1px solid var(--s2d-border);}
 .homepage-stream article[data-has-preview="true"] {grid-template-columns:minmax(0,1fr) 160px;}
@@ -39,9 +40,7 @@
 .homepage-reader .markdown-body img {max-width:100%;height:auto;display:block;margin:24px auto;border-radius:var(--s2d-radius-medium);}
 .homepage-reader .reader-paper {max-width:760px;}
 .homepage-reader .markdown-body {overflow-wrap:anywhere;}
-.homepage-media {max-width:960px;}
-.homepage-media .reader-byline {margin-block:var(--s2-spacing-300);}
-.homepage-media h1 {margin-bottom:var(--s2-spacing-400);}
+.homepage-media {--reader-measure:720px;max-width:var(--reader-measure);margin-inline:auto;}
 .homepage-media-stage {margin-bottom:24px;}
 .homepage-media video {display:block;width:100%;max-height:560px;border-radius:var(--s2d-radius-medium);background:var(--s2d-surface-layer-1);}
 .homepage-media audio {display:block;width:min(600px,100%);margin-inline:auto;}
@@ -75,6 +74,8 @@
 }
 .homepage time {font-size:14px;color:var(--s2d-content-subdued);}
 .homepage-message {padding-block:64px;}
+.homepage-message-body {margin:var(--s2-spacing-200) 0 0;max-width:60ch;line-height:1.7;color:var(--s2d-content-subdued);}
+.homepage-message-records {margin-block:var(--s2-spacing-400);}
 .homepage-scenarios {border:1px solid var(--s2d-border);border-radius:var(--s2d-radius);padding:12px;}
 .homepage-scenarios legend {font-weight:700;}
 @media (max-width:600px) {.homepage {padding-top:12px;}.homepage-relations {gap:8px;}}
@@ -106,7 +107,7 @@
 @media (max-width:760px) {.relationship-rows article {display:block;}.relationship-rows .homepage-actions {margin-top:12px;width:100%;flex-basis:auto;}.relationship-rows .action-row {justify-content:flex-start;}.relationship-person h3 {font-size:18px;}}
 @media (max-width:600px) {
   .homepage .section-tabs-heading {display:block;padding-top:var(--s2-spacing-100);}
-  .homepage .section-tab-options {width:100%;max-width:none;margin-top:var(--s2-spacing-50);margin-left:0;}
+  .homepage .section-tab-options {width:100%;max-width:none;min-width:0;margin-top:var(--s2-spacing-50);margin-left:0;}
   .homepage .section-tab-options [role="tablist"] {justify-content:flex-start;}
   .app .homepage-tabs [role="tablist"] {gap:var(--s2-spacing-50) !important;}
   .app .homepage-tabs [role="tab"] {padding-inline:var(--s2-spacing-50);}
@@ -186,4 +187,52 @@
 @media (max-width: 600px) {
   .homepage .identity-summary-actions .homepage-social { gap: var(--s2-spacing-50) var(--s2-spacing-200); }
   .homepage .identity-record { margin-top: var(--s2-spacing-200); }
+}
+
+/* Review dialogs: on small screens the action, public impact and reply preview come before the identity rows. */
+@media (max-width: 600px) {
+  .ownword-dialog-content.social-dialog,
+  .ownword-dialog-content.relationship-dialog { gap: var(--s2-spacing-200); }
+  .ownword-dialog-content.social-dialog > .social-dialog-body { order: 1; }
+  .ownword-dialog-content.social-dialog > .social-prototype-badge { order: 1; }
+  .ownword-dialog-content.social-dialog > .social-dialog-action { order: 2; }
+  .ownword-dialog-content.social-dialog > .social-dialog-impact { order: 3; }
+  .ownword-dialog-content.social-dialog > .social-dialog-signature { order: 4; }
+  .ownword-dialog-content.social-dialog > .social-dialog-reply { order: 5; }
+  .ownword-dialog-content.social-dialog > .social-dialog-prototype { order: 6; }
+  .ownword-dialog-content.social-dialog > .relationship-parties { order: 9; }
+  .ownword-dialog-content.relationship-dialog > .relationship-dialog-action { order: 2; }
+  .ownword-dialog-content.relationship-dialog > .relationship-dialog-impact { order: 3; }
+  .ownword-dialog-content.relationship-dialog > .relationship-dialog-friend { order: 4; }
+  .ownword-dialog-content.relationship-dialog > .relationship-dialog-mock { order: 5; }
+  .ownword-dialog-content.relationship-dialog > .relationship-parties { order: 9; }
+}
+@media (max-width: 360px) {
+  /* Fact statements in Review stay visible at 320. */
+  .ownword-dialog-content > .hint.dialog-fact { display: block; }
+  /* The whole dialog fills the available height and scrolls with its footer instead of pinning Sign above scrolled content. */
+  div:has(> [role="dialog"][data-modal-title="social-review"]),
+  div:has(> [role="dialog"][data-modal-title="social-wallet"]),
+  div:has(> [role="dialog"][data-modal-title="relationship-review"]),
+  div:has(> [role="dialog"][data-modal-title="relationship-wallet"]) { max-height: calc(100dvh - 16px) !important; }
+  [role="dialog"][data-modal-title="social-review"],
+  [role="dialog"][data-modal-title="social-wallet"],
+  [role="dialog"][data-modal-title="relationship-review"],
+  [role="dialog"][data-modal-title="relationship-wallet"] { max-height: calc(100dvh - 16px) !important; overflow-y: auto !important; }
+  [role="dialog"][data-modal-title="social-review"] > div:nth-child(2),
+  [role="dialog"][data-modal-title="social-wallet"] > div:nth-child(2),
+  [role="dialog"][data-modal-title="relationship-review"] > div:nth-child(2),
+  [role="dialog"][data-modal-title="relationship-wallet"] > div:nth-child(2) { flex: 0 0 auto !important; overflow-y: visible !important; }
+  [role="dialog"][data-modal-title="social-review"] > div:last-child,
+  [role="dialog"][data-modal-title="social-wallet"] > div:last-child,
+  [role="dialog"][data-modal-title="relationship-review"] > div:last-child,
+  [role="dialog"][data-modal-title="relationship-wallet"] > div:last-child { flex: 0 0 auto !important; padding: var(--s2-spacing-200) var(--s2-spacing-300) !important; }
+  [role="dialog"][data-modal-title="social-review"] > div:last-child > div,
+  [role="dialog"][data-modal-title="social-wallet"] > div:last-child > div,
+  [role="dialog"][data-modal-title="relationship-review"] > div:last-child > div,
+  [role="dialog"][data-modal-title="relationship-wallet"] > div:last-child > div { flex-direction: row !important; flex-wrap: nowrap !important; gap: var(--s2-spacing-100) !important; justify-content: flex-end !important; }
+  [role="dialog"][data-modal-title="social-review"] > div:last-child button,
+  [role="dialog"][data-modal-title="social-wallet"] > div:last-child button,
+  [role="dialog"][data-modal-title="relationship-review"] > div:last-child button,
+  [role="dialog"][data-modal-title="relationship-wallet"] > div:last-child button { flex: 1 1 auto; min-width: 0 !important; padding-inline: var(--s2-spacing-100) !important; white-space: nowrap; }
 }

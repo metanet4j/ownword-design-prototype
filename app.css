@@ -4,6 +4,8 @@
   --ownword-task-width: 720px;
   --ownword-flow-width: 864px;
 }
+/* Find shares the public reading axis (960px page / 864px content) so topbar, footer and form align. */
+.app.find-route { --ownword-page-width: 960px; }
 .app { font-size: var(--ownword-font-body); }
 .brand-wordmark { font-size: var(--ownword-font-heading); font-weight: var(--ownword-weight-semibold); letter-spacing: var(--ownword-tracking-tight); }
 /* Layout and expressive surfaces derive from imported Spectrum 2 tokens.
@@ -163,6 +165,13 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 @media (max-width: 650px) { .toast { flex-wrap: wrap; } .toast-copy { flex-basis: 100%; } .toast-actions { margin-left: auto; } }
 .toast.toast-compact { flex-wrap: nowrap; gap: var(--s2-spacing-200); padding: var(--s2-spacing-200); }
 .toast-compact .toast-copy { flex-basis: auto; }
+/* 窄屏欢迎页把错误/通知内联在 CTA 下方：同一 role=alert 留在文档流，不再永久盖住页脚信任文案与 Interactive prototype。 */
+.toast.toast-inline { position: static; inset: auto; width: auto; max-width: min(440px, 100%); margin: var(--s2-spacing-200) auto 0; box-shadow: none; flex-wrap: nowrap; align-items: center; gap: var(--s2-spacing-200); padding: var(--s2-spacing-300); }
+.toast.toast-inline .toast-copy { flex: 1 1 auto; min-width: 0; font-size: var(--ownword-font-label); line-height: 1.55; }
+.toast.toast-inline .toast-copy strong,
+.toast.toast-inline .toast-copy p { display: inline; margin: 0; font-size: var(--ownword-font-label); line-height: 1.55; }
+.toast.toast-inline .toast-copy strong { font-weight: var(--ownword-weight-semibold); margin-inline-end: 4px; }
+.toast.toast-inline .toast-actions { flex: none; margin-left: 0; }
 .center-state { min-height: 280px; padding-block: var(--s2-spacing-300); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2-spacing-500); text-align: center; }
 .page-resolving main, .page-resolve-error main { display: flex; flex-direction: column; padding-bottom: 0; }
 .page-resolving .center-state, .page-resolve-error .center-state { flex: 1 1 auto; }
@@ -384,6 +393,26 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
   [data-screen-label="rotation-review"] .form-footer { flex-wrap: wrap; row-gap: var(--s2-spacing-100); padding-inline: 16px; }
   [data-screen-label="rotation-review"] .form-footer > button { flex: 1 1 auto; min-width: 0; padding-inline: 8px !important; }
 }
+@media (max-width: 650px) {
+  /* rotation-review pins its primary action at every phone height (including 390x844), not only short 320x568 windows. */
+  [data-screen-label="rotation-review"] .form-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; margin-bottom: 0; padding: var(--s2-spacing-200) 16px; background: var(--s2d-layer-raised); border-top: 1px solid var(--s2d-border); flex-wrap: wrap; row-gap: var(--s2-spacing-100); }
+  [data-screen-label="rotation-review"] .form-footer > button { flex: 1 1 auto; min-width: 0; padding-inline: 8px !important; }
+  .app:has([data-screen-label="rotation-review"] .form-footer) main { padding-bottom: 104px; }
+  .app:has([data-screen-label="rotation-review"] .form-footer) .footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 640px) and (max-width: 650px) {
+  html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  /* Ready step stays above the phone fold: seal, spacing and identifier padding each drop one step. */
+  .ready-state { gap: var(--s2-spacing-200); }
+  .ready-state .ready-seal { width: 48px; height: 48px; }
+  .ready-state .page-heading > p:last-child { margin-top: var(--s2-spacing-100); line-height: 1.55; }
+  .ready-state .ready-profile { gap: var(--s2-spacing-200); }
+  .ready-state .ready-profile .identifier { padding-block: 0; }
+  /* Inline welcome error keeps the whole composition and the footer trust row in the same screen. */
+  .welcome:has(.toast-inline) { padding-top: 16px; }
+  .welcome:has(.toast-inline) h1 { margin-top: var(--s2-spacing-100); }
+  .welcome:has(.toast-inline) .horizon { margin-top: var(--s2-spacing-100); }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-loading .brand-mark, .brand-loading::before { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -536,9 +565,13 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 /* R05: compact public surfaces and icon-based utilities. */
 
 .header-tools{display:flex;align-items:center;gap:var(--s2-spacing-100);min-width:0;}
-.header-tools>.public-find,.header-tools>.header-icon-button{flex-shrink:0;}
+.header-tools>.public-find,.header-tools>.header-icon-button{flex-shrink:0 !important;}
 .header-divider{width:1px;height:20px;flex-shrink:0;background:var(--s2d-border);}
-@media(max-width:360px){.brand{width:44px;min-width:44px;padding:0;justify-content:center;}.brand-wordmark{display:none;}}
+@media(max-width:360px){.brand{width:44px !important;min-width:44px !important;padding:0 !important;justify-content:center;}.brand-wordmark{display:none;}}
+/* 公开顶栏 44px 触点：官方 S2 运行时使用哈希类且位于更高的 _ 层，故对真实的公开控件加重要声明而不是压缩图标按钮。 */
+.app.public-route .public-find { font-size: 14px !important; }
+@media(max-width:650px){ .app.public-route .public-find { font-size: 12px !important; padding-inline: var(--s2-spacing-100) !important; } }
+@media(max-width:413px){ .app.public-route .header-tools { gap: var(--s2-spacing-75); } }
 
 .header-tools>.preference-anchor .preferences{position:absolute;right:0;top:calc(100% + var(--s2-spacing-200));max-height:calc(100dvh - 100px);overflow:auto;}
 .context-help{display:inline-flex;vertical-align:middle;align-items:center;}
@@ -560,6 +593,8 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 .error-symbol svg{width:32px;height:32px;}
 .resolving-stage{min-height:1.7em;margin:0;color:var(--s2d-text-muted);font-size:var(--s2-font-size-75);}
 .save-state{color:var(--s2d-text-muted);font-size:var(--s2-font-size-75);align-self:center;}
+.save-state-short{display:none;}
+@media(max-width:360px){.save-state-full{display:none;}.save-state-short{display:inline;}}
 .aside-status{margin:0;}
 .aside-status .s2d-status-light{align-items:flex-start;}
 .ready-confirmation{display:flex;justify-content:center;margin:0;}
@@ -575,7 +610,6 @@ main { position: relative; width: 100%; max-width: var(--ownword-page-width); ma
 }
 @media(max-width:650px){
   .page-identity .identity-identifiers .artifact-summary{padding-left:0;border-left:0;}
-  .save-state{flex-basis:100%;}
   .ready-profile{width:100%;}
 }
 

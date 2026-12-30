@@ -2,7 +2,7 @@
 // Verifies the bilingual dictionary stays complete and free of forbidden terms
 // (核心认知 §2.3), so copy edits cannot silently drop a string or a language.
 const assert = require('node:assert/strict');
-const {writeFileSync} = require('node:fs');
+const {writeFileSync, readFileSync} = require('node:fs');
 const {join} = require('node:path');
 const copy = require('./copy.js');
 
@@ -47,6 +47,23 @@ for (const key of en) {
   }
 }
 results.push(`${FORBIDDEN.length} forbidden terms absent from both languages`);
+
+const FORBIDDEN_CASE = ['Connect Wallet', '连接 Wallet'];
+for (const key of en) {
+  for (const locale of copy.locales) {
+    const value = copy[locale][key];
+    for (const term of FORBIDDEN_CASE) {
+      assert(!value.includes(term), `forbidden phrase "${term}" in ${locale}.${key}: ${value}`);
+    }
+  }
+}
+results.push(`${FORBIDDEN_CASE.length} case-sensitive forbidden phrases absent from both languages`);
+
+const matrixSource = readFileSync(join(__dirname, 'button-matrix.jsx'), 'utf8');
+for (const term of ['R14 ·', 'UNSAFE_style forward']) {
+  assert(!matrixSource.includes(term), `internal implementation label "${term}" visible in button-matrix.jsx`);
+}
+results.push('button matrix internal labels absent');
 
 const sentences = new Map();
 for (const locale of copy.locales) {

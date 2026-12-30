@@ -233,11 +233,18 @@
     return item;
   }
 
+  const publicTitleKinds = {image: 'Image', video: 'Video', audio: 'Audio'};
+  // 公开标题是协议记录值，不随 UI locale 变化；Review 预显示与 recordFor 共用本函数。
+  function publicTitleFor(item, txid) {
+    const explicit = typeof item?.publicTitle === 'string' ? item.publicTitle.trim() : '';
+    if (explicit) return explicit;
+    return (publicTitleKinds[item?.kind] || 'Media') + ' · ' + (identity?.shortIdentifier?.(txid || '') || '');
+  }
+
   function recordFor(item, source = 'Local upload · prototype') {
     const profile = item.publicAuthor || identity?.resolveIdentity?.(item.authorBapId)?.profile || identity?.emptyProfile?.() || {name: '', type: 'Person', bio: '', image: ''};
     const publicTitle = typeof item.publicTitle === 'string' && item.publicTitle.trim() ? item.publicTitle : '';
-    const kindLabel = {image:'Image',video:'Video',audio:'Audio'}[item.kind] || 'Media';
-    const title = publicTitle || kindLabel + ' · ' + identity?.shortIdentifier?.(item.txid || '');
+    const title = publicTitleFor(item, item.txid);
     return {
       id: item.id, rootContentId: item.id, revisionNo: 1, blobId: item.blobId,
       txid: item.txid, publicUrl: 'https://media.ownword.example/' + item.txid,
@@ -550,7 +557,7 @@
     await clearBlobs();
   }
 
-  const api = {MAX_BYTES, allowedTypes, kindOf, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
+  const api = {MAX_BYTES, allowedTypes, kindOf, publicTitleFor, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
     addItem, getSrc, releaseSrc, resolveRecords, records, reference, isReferenced, beginOperation, submitOperation, acceptOperation,
     cancelOperation, failOperation, queryOperation, loadOperations, stageItem, beginStagedOperation, submitStagedOperation,
     acceptStagedOperation, uploadAcceptedOperation, reset, previewTxid};
