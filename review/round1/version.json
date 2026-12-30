@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "prototypeVersion": "v1.0.0-r19",
+  "carrier": {
+    "version": "v1.0.0",
+    "baseline": "fbe812f",
+    "branch": "codex/prototype-v0.1.0"
+  },
+  "content": [
+    {
+      "version": "v1.0.0",
+      "doc": "v1.0.0_20261219-105000"
+    }
+  ]
+}

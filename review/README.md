@@ -15,6 +15,11 @@
 - 截图资源：[two-round-comparison/](two-round-comparison/)（与 HTML 同层，点击截图可查看原图）
 - 品牌资源：[brand/](brand/)
 
+## 第一轮评审记录
+
+- [第一轮评审页](round1/report.html)：2026-12-29 首轮格莱美级评审（起点 `bfbc9de`），7 版块 / 54 条发现 / 整体 6.6 Studio；原文件名为 `design-review-grammy-20261229-172111.html`，为统一入口重命名为 `round1/report.html`。
+- 第一轮引用资源：`round1/evidence/`、`round1/brand/`、`round1/version.json` 与 `round1/visual-review-repost-row-20261228-1400.html` 均随报告复制，102 个相对引用无缺失。
+
 ## 第二轮评审记录
 
 - [第二轮评审页](round2/report.html)：7 版块、54 条发现、整体 7.1 Nominee、引用 115 张证据截图。
@@ -38,6 +43,7 @@ python3 -m http.server 4322 --bind 127.0.0.1
 ```
 
 - 两轮前后对照：`http://127.0.0.1:4322/two-round-comparison.html`
+- 第一轮评审页：`http://127.0.0.1:4322/round1/report.html`
 - 第二轮评审页：`http://127.0.0.1:4322/round2/report.html`
 
 ## 继续评审约定
