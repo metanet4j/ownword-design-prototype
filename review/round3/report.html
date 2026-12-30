@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnWord · 格莱美最高奖项级设计评审 · 第三轮</title>
+<meta name="description" content="按格莱美最高奖项级设计标准对 OwnWord 原型 v1.0.0-r19（6b42985，第二轮 54 条整改后）做的第三轮七版块评审。">
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
+<style>
+/* OwnWord · 格莱美最高奖项级设计评审 · review dossier */
+:root {
+  --paper: #f3f0e8;
+  --paper-2: #eae6da;
+  --paper-3: #e2ddcf;
+  --ink: #16140f;
+  --ink-2: #38352d;
+  --muted: #686355;
+  --faint: #8f897a;
+  --rule: #d1cbbc;
+  --rule-strong: #a9a293;
+  --blue: #2443d8;
+  --blue-2: #1b36b6;
+  --red: #9d2a1e;
+  --red-bg: #f3ded8;
+  --amber: #7a5200;
+  --amber-bg: #f2e6cf;
+  --gray: #5d594f;
+  --gray-bg: #e7e3d8;
+  --green: #1e5a3e;
+  --night: #11100d;
+  --night-2: #1c1915;
+  --night-text: #efe9d9;
+  --night-muted: #a9a290;
+  --night-rule: rgba(239, 233, 217, 0.18);
+  --gold: #cfa95c;
+  --serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --wrap: 1320px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+::selection { background: var(--blue); color: #fff; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 99;
+  background: var(--ink); color: var(--paper); padding: 10px 14px;
+  font-size: 13px; text-decoration: none; border-radius: 4px;
+}
+.skip-link:focus { top: 12px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em; }
+.serif { font-family: var(--serif); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Cover ---------- */
+.cover {
+  position: relative;
+  background: var(--night);
+  color: var(--night-text);
+  min-height: min(94svh, 920px);
+  display: flex;
+  flex-direction: column;
+  padding-block: 26px 34px;
+  overflow: hidden;
+}
+.cover::before {
+  content: "";
+  position: absolute; inset: 16px; pointer-events: none;
+  border: 1px solid rgba(239, 233, 217, 0.14);
+}
+.cover .wrap { position: relative; display: flex; flex-direction: column; flex: 1; }
+.cover-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--night-muted);
+}
+.cover-brand { display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.05em; text-transform: lowercase; font-family: var(--sans); font-weight: 600; font-size: 16px; color: var(--night-text); }
+.cover-brand img { width: 30px; height: 30px; display: block; }
+.cover-mid { margin-block: auto; padding-block: 10vh 5vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 27%); gap: clamp(24px, 5vw, 80px); align-items: end; }
+.cover h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(40px, 6.6vw, 100px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--night-text);
+}
+.cover h1 span { display: block; }
+.cover h1 .line-2 { color: var(--gold); }
+.cover-deck { margin: 28px 0 0; max-width: 36em; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.8; color: #d4cdbb; }
+.cover-deck em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--night-text); }
+.cover-en { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(16px, 1.3vw, 20px); color: var(--night-muted); letter-spacing: 0.01em; }
+.cover-spec { border-left: 1px solid var(--night-rule); padding-left: 22px; display: grid; gap: 16px; align-self: end; }
+.cover-spec dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--night-muted); margin-bottom: 4px; }
+.cover-spec dd { margin: 0; font-size: 13.5px; line-height: 1.55; color: #d9d2c1; }
+.cover-bottom { border-top: 1px solid var(--night-rule); padding-top: 18px; display: flex; align-items: baseline; gap: clamp(20px, 4vw, 56px); flex-wrap: wrap; }
+.cover-score { display: flex; align-items: baseline; gap: 10px; }
+.cover-score .num { font-family: var(--serif); font-size: clamp(46px, 5vw, 66px); line-height: 1; letter-spacing: -0.04em; color: var(--night-text); }
+.cover-score .of { font-family: var(--mono); font-size: 12px; color: var(--night-muted); }
+.cover-verdict { display: grid; gap: 3px; }
+.cover-verdict .label { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--gold); }
+.cover-verdict .zh { font-size: 12px; color: var(--night-muted); letter-spacing: 0.08em; }
+.cover-stats { margin-left: auto; display: flex; gap: clamp(18px, 2.8vw, 40px); flex-wrap: wrap; }
+.cover-stats span { display: block; }
+.cover-stats .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--night-muted); }
+.cover-stats .v { font-family: var(--serif); font-size: 19px; line-height: 1.4; color: var(--night-text); }
+
+/* ---------- Sticky TOC bar ---------- */
+.toc-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(243, 240, 232, 0.97);
+  border-bottom: 1px solid var(--rule);
+}
+.toc-inner { display: flex; align-items: center; gap: 14px; min-height: 52px; }
+.toc-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.toc-links { display: flex; align-items: stretch; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+.toc-links::-webkit-scrollbar { display: none; }
+.toc-links a {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; min-height: 52px;
+  white-space: nowrap; text-decoration: none; font-size: 12.5px; color: var(--muted); border-bottom: 2px solid transparent;
+}
+.toc-links a .n { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.toc-links a .s { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.toc-links a:hover { color: var(--ink); }
+.toc-links a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.toc-links a[aria-current="true"] .n, .toc-links a[aria-current="true"] .s { color: var(--blue); }
+.toc-top { font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--muted); white-space: nowrap; padding: 10px 0; }
+.toc-top:hover { color: var(--blue); }
+
+/* ---------- Index ---------- */
+.index { padding-block: 72px 24px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.sec-head .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.index h2, .standard h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+.index-grid { border-top: 1px solid var(--rule-strong); }
+.index-row {
+  display: grid; grid-template-columns: 54px minmax(0, 1fr) 136px 108px; gap: 20px; align-items: center;
+  padding: 21px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit;
+  transition: background 0.2s ease, padding-left 0.25s ease;
+}
+.index-row:hover { background: rgba(36, 67, 216, 0.045); padding-left: 12px; }
+.ir-no { font-family: var(--mono); font-size: 12.5px; color: var(--blue); }
+.ir-main { min-width: 0; }
+.ir-name { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+.ir-sub { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.ir-verdict { font-family: var(--serif); font-size: 17px; text-align: right; }
+.ir-verdict small { display: block; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-top: 2px; }
+.ir-score { font-family: var(--serif); font-size: 30px; text-align: right; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ir-score small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+.v-award { color: var(--green); } .v-nominee { color: var(--amber); } .v-studio { color: var(--ink-2); } .v-draft { color: var(--red); } .v-unfinished { color: var(--red); }
+
+/* ---------- Standard ---------- */
+.standard { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 64px 72px; }
+.standard-lead { max-width: 43em; font-size: 16px; color: var(--ink-2); margin: 0 0 36px; }
+.standard-lead b { color: var(--ink); font-weight: 600; }
+.rubric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; border-top: 1px solid var(--rule-strong); }
+.rubric-item { padding: 22px 0 24px; border-bottom: 1px solid var(--rule); }
+.rubric-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.rubric-top .idx { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+.rubric-top .name { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.25; }
+.rubric-top .en { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-left: auto; }
+.rubric-item p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.scale-band { margin-top: 40px; border-top: 1px solid var(--rule-strong); padding-top: 22px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.scale-item { border-left: 2px solid var(--rule-strong); padding-left: 14px; }
+.scale-item .range { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.scale-item .tier { font-family: var(--serif); font-size: 21px; line-height: 1.2; margin-top: 4px; }
+.scale-item .cn { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+.scale-item .dd { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+.scale-item.s-award { border-left-color: var(--green); } .scale-item.s-nominee { border-left-color: var(--amber); } .scale-item.s-studio { border-left-color: var(--ink-2); } .scale-item.s-draft, .scale-item.s-unfinished { border-left-color: var(--red); }
+
+/* ---------- Chapters ---------- */
+.chapter { padding-block: 84px 12px; border-top: 1px solid var(--rule); scroll-margin-top: 64px; }
+.chapter:first-of-type { border-top: 0; }
+.chapter-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(18px, 2.6vw, 42px); align-items: start; }
+.chapter-no { font-family: var(--serif); font-weight: 500; font-size: clamp(60px, 7.2vw, 104px); line-height: 0.82; letter-spacing: -0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.chapter-title { padding-top: 8px; min-width: 0; }
+.chapter-title .sub { margin: 0 0 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); overflow-wrap: anywhere; }
+.chapter-title h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.14; letter-spacing: -0.025em; }
+.chapter-verdict { text-align: right; padding-top: 8px; }
+.chapter-verdict .v { display: block; font-family: var(--serif); font-size: 24px; line-height: 1.1; font-weight: 500; }
+.chapter-verdict .vz { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+.chapter-score { font-family: var(--serif); font-size: clamp(40px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.04em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.chapter-score small { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.covered { margin: 26px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; border-top: 1px solid var(--rule); padding-top: 12px; overflow-wrap: anywhere; }
+.covered b { color: var(--ink-2); font-weight: 500; }
+.scorecard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-top: 22px; }
+.dim { padding: 14px 14px 16px 0; }
+.dim + .dim { border-left: 1px solid var(--rule); padding-left: 14px; }
+.dim-k { display: block; font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+.dim-v { display: block; font-family: var(--serif); font-size: 25px; line-height: 1.2; margin-top: 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.meter { display: flex; align-items: flex-end; gap: 2px; margin-top: 9px; height: 12px; }
+.meter i { display: block; width: 3px; background: rgba(22, 20, 15, 0.13); height: 9px; }
+.meter i:nth-child(3n+1) { height: 12px; }
+.meter i.on { background: var(--ink); }
+.headline { margin: 34px 0 0; max-width: 43em; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
+.headline::before { content: "“"; font-size: 1.1em; color: var(--blue); margin-right: 2px; }
+.headline::after { content: "”"; font-size: 1.1em; color: var(--blue); margin-left: 2px; }
+
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 52px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+.block-head h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.25; letter-spacing: -0.01em; }
+.block-head .count { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+/* moments */
+.moment { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 3vw, 54px); padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+.moment-t { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.moment-b { min-width: 0; }
+.moment-b p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; max-width: 48em; overflow-wrap: anywhere; }
+.moment-b .ev { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.moment-b .ev a { color: var(--blue); text-decoration: none; border-bottom: 1px solid rgba(36, 67, 216, 0.35); }
+.moment-b .ev a:hover { border-bottom-color: var(--blue); }
+
+/* findings */
+.finding { padding: 34px 0 40px; border-bottom: 1px solid var(--rule); scroll-margin-top: 74px; }
+.finding:last-child { border-bottom: 0; }
+.finding-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prio { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.05em; padding: 2px 7px; border: 1px solid currentColor; border-radius: 2px; line-height: 1.5; }
+.prio-p0 { color: var(--red); background: var(--red-bg); }
+.prio-p1 { color: var(--amber); background: var(--amber-bg); }
+.prio-p2 { color: var(--gray); background: var(--gray-bg); }
+.fid { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.03em; }
+.finding-loc { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; max-width: 46%; overflow-wrap: anywhere; }
+.finding-title { margin: 13px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.32; letter-spacing: -0.015em; max-width: 36em; overflow-wrap: anywhere; }
+.finding-comment {
+  margin: 16px 0 26px; padding: 0 0 0 18px; border-left: 2px solid var(--blue);
+  font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.55; color: var(--ink); max-width: 36em; position: relative;
+}
+.finding-comment::before { content: "评论"; display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--blue); margin-bottom: 5px; }
+.finding-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.finding-grid.no-side { grid-template-columns: minmax(0, 1fr); }
+.fields { margin: 0; display: grid; gap: 15px; }
+.field { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 18px; align-items: baseline; }
+.field dt { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+.field dd { margin: 0; font-size: 15.5px; line-height: 1.78; color: var(--ink-2); overflow-wrap: anywhere; }
+.field dd code { font-family: var(--mono); font-size: 0.88em; background: rgba(22, 20, 15, 0.06); padding: 1px 4px; border-radius: 2px; }
+.side { min-width: 0; }
+.side .ev-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.evfig { margin: 0 0 14px; border: 1px solid var(--rule); background: #fff; }
+.evfig a { display: block; }
+.evfig img { display: block; width: 100%; height: auto; }
+.evfig figcaption { font-family: var(--mono); font-size: 10px; line-height: 1.5; color: var(--muted); padding: 6px 8px; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.evnotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.evnotes li { font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 6px; overflow-wrap: anywhere; }
+.evnotes a { color: var(--blue); text-decoration: none; }
+.chapter-foot { margin-top: 8px; padding: 26px 0 14px; border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(24px, 4vw, 56px); }
+.chapter-foot .lab { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.chapter-summary { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: var(--ink-2); }
+.unverified ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.unverified li { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.unverified li::before { content: "— "; color: var(--muted); }
+.chapter-back { margin-top: 24px; display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; }
+.chapter-back:hover { color: var(--blue); }
+
+/* ---------- Colophon ---------- */
+.colophon { background: var(--night); color: var(--night-text); padding-block: 54px 36px; margin-top: 12px; }
+.colophon-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; }
+.colophon h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+.colophon p { margin: 0; font-size: 14px; line-height: 1.75; color: #b8b1a0; max-width: 42em; }
+.colophon .entry { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.colophon .entry a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--night-rule); color: var(--night-text); text-decoration: none; font-size: 13px; }
+.colophon .entry a:hover { border-color: var(--gold); color: var(--gold); }
+.colophon-meta { display: grid; gap: 14px; align-content: start; border-left: 1px solid var(--night-rule); padding-left: 26px; }
+.colophon-meta dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--night-muted); }
+.colophon-meta dd { margin: 3px 0 0; font-size: 13px; line-height: 1.55; color: #d9d2c1; }
+.colophon-end { margin-top: 44px; border-top: 1px solid var(--night-rule); padding-top: 16px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--night-muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .rubric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale-band { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scorecard { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dim:nth-child(4) { border-left: 0; padding-left: 0; }
+  .dim:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .finding-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; }
+}
+@media (max-width: 860px) {
+  .cover-mid { grid-template-columns: 1fr; align-items: start; padding-block: 8vh 4vh; }
+  .cover-spec { border-left: 0; border-top: 1px solid var(--night-rule); padding-left: 0; padding-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover-stats { margin-left: 0; }
+  .chapter-head { grid-template-columns: auto minmax(0, 1fr); }
+  .chapter-verdict { grid-column: 2; text-align: left; display: flex; align-items: baseline; gap: 14px; padding-top: 0; margin-top: 12px; }
+  .chapter-score { margin-top: 0; }
+  .finding-grid { grid-template-columns: 1fr; }
+  .side { order: 2; }
+  .finding-loc { max-width: 100%; margin-left: 0; text-align: left; width: 100%; }
+  .chapter-foot { grid-template-columns: 1fr; }
+  .colophon-grid { grid-template-columns: 1fr; }
+  .colophon-meta { border-left: 0; padding-left: 0; border-top: 1px solid var(--night-rule); padding-top: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .cover { min-height: auto; padding-block: 20px 26px; }
+  .cover::before { inset: 10px; }
+  .cover-top { font-size: 10px; letter-spacing: 0.08em; }
+  .cover h1 { font-size: clamp(34px, 10.5vw, 56px); }
+  .cover-deck { font-size: 15.5px; line-height: 1.75; }
+  .cover-spec { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cover-spec dd { font-size: 12.5px; }
+  .cover-bottom { gap: 18px; padding-top: 14px; }
+  .cover-stats { gap: 18px 26px; }
+  .toc-label { display: none; }
+  .toc-links a { padding: 0 8px; font-size: 12px; }
+  .index { padding-block: 48px 8px; }
+  .index-row { grid-template-columns: 34px minmax(0, 1fr) 72px; gap: 12px; padding: 16px 0; }
+  .ir-verdict { display: none; }
+  .ir-score { font-size: 23px; }
+  .rubric-grid { grid-template-columns: 1fr; }
+  .scale-band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .chapter { padding-block: 56px 6px; }
+  .chapter-head { gap: 14px; }
+  .chapter-no { font-size: 56px; }
+  .chapter-verdict { flex-wrap: wrap; gap: 8px 14px; }
+  .chapter-verdict .v { font-size: 20px; }
+  .chapter-score { font-size: 38px; }
+  .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dim { padding-right: 10px; }
+  .dim + .dim { padding-left: 12px; }
+  .dim:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .dim:nth-child(even) { border-left: 1px solid var(--rule); }
+  .dim:nth-child(3) { border-left: 0; padding-left: 0; }
+  .dim:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .moment { grid-template-columns: 1fr; gap: 8px; }
+  .finding { padding: 26px 0 30px; }
+  .field { grid-template-columns: 1fr; gap: 3px; }
+  .field dt { font-size: 11.5px; }
+  .finding-comment { padding-left: 14px; }
+  .colophon { padding-block: 38px 26px; }
+  .colophon-meta { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+@media print {
+  .toc-bar, .chapter-back, .skip-link { display: none; }
+  body { background: #fff; font-size: 11pt; }
+  .cover { min-height: 0; padding-block: 18mm 8mm; }
+  .chapter { break-before: page; border-top: 0; padding-block: 0 6mm; }
+  .finding { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+}
+
+/* cover load choreography */
+@keyframes cover-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cover-fade { from { opacity: 0; } to { opacity: 1; } }
+.cover h1, .cover-deck, .cover-en { animation: cover-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.cover-deck { animation-delay: 0.08s; } .cover-en { animation-delay: 0.15s; }
+.cover-spec, .cover-bottom { animation: cover-fade 0.8s ease both; animation-delay: 0.22s; }
+.toc-links a, .index-row, a, .rubric-item, .dim, .finding, .moment { transition-duration: 0.2s; }
+
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="cover-brand"><img src="brand/ownword-mark.svg" alt="" aria-hidden="true">ownword</span>
+      <span>Design Review · Vol. 03 · 2026.12.30</span>
+    </div>
+    <div class="cover-mid">
+      <div>
+        <h1><span class="line-1">格莱美最高奖项级</span><span class="line-2">设计评审</span></h1>
+        <p class="cover-deck">完成第二轮 54 条整改后，重新按年度最高奖项的工艺标准审阅 OwnWord 最新原型的七个版块。只记录当前仍存在的缺口与回归，由版块评审独立完成、主代理复核汇总。</p>
+        <p class="cover-en">A jury dossier on craft, composition, and authorship.</p>
+      </div>
+      <dl class="cover-spec">
+        <div><dt>Prototype</dt><dd>ownword-prototype<br>v1.0.0-r19 · 6b42985 / HEAD f12fc34</dd></div>
+        <div><dt>Scope</dt><dd>7 个版块 · 71 个页面与状态</dd></div>
+        <div><dt>Method</dt><dd>7 位子代理独立审阅<br>主代理复核汇总</dd></div>
+        <div><dt>Date</dt><dd>2026-12-30 · Light + Dark</dd></div>
+      </dl>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-score"><span class="num">7.1</span><span class="of">/ 10 平均</span></div>
+      <div class="cover-verdict" data-verdict="Nominee"><span class="label">Nominee · 提名级</span><span class="zh">OVERALL VERDICT</span></div>
+      <div class="cover-stats">
+        <div><span class="k">Sections</span><span class="v">7</span></div>
+        <div><span class="k">Findings</span><span class="v">43 · P0 0 / P1 12 / P2 31</span></div>
+        <div><span class="k">Moments</span><span class="v">28</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="评审目录">
+  <div class="wrap toc-inner">
+    <span class="toc-label">Dossier Index</span>
+    <div class="toc-links"><a href="#sec-identity" data-sec="identity"><span class="n">01</span>欢迎与身份<span class="s">7.5</span></a><a href="#sec-content" data-sec="content"><span class="n">02</span>内容工作台与创作<span class="s">6.8</span></a><a href="#sec-artifact" data-sec="artifact"><span class="n">03</span>Artifact · 铸造、持有与转移<span class="s">6.8</span></a><a href="#sec-reading" data-sec="reading"><span class="n">04</span>阅读、公开内容与分享<span class="s">7.1</span></a><a href="#sec-explorer" data-sec="explorer"><span class="n">05</span>公开主页与查找<span class="s">7.3</span></a><a href="#sec-relationship" data-sec="relationship"><span class="n">06</span>关系与社交互动<span class="s">6.7</span></a><a href="#sec-system" data-sec="system"><span class="n">07</span>横切系统与全局壳层<span class="s">7.2</span></a></div>
+    <a class="toc-top" href="#top">↑ 顶部</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="index wrap" id="index">
+    <div class="sec-head"><span class="k">Index of sections</span><span class="k">7 sections · 43 findings</span></div>
+    <h2>评审目录</h2>
+    <div class="index-grid"><a class="index-row" href="#sec-identity">
+      <span class="ir-no">01</span>
+      <span class="ir-main"><span class="ir-name">欢迎与身份</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-nominee">Nominee<small>提名级</small></span>
+      <span class="ir-score">7.5<small>/10</small></span>
+    </a><a class="index-row" href="#sec-content">
+      <span class="ir-no">02</span>
+      <span class="ir-main"><span class="ir-name">内容工作台与创作</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-studio">Studio<small>专业制作</small></span>
+      <span class="ir-score">6.8<small>/10</small></span>
+    </a><a class="index-row" href="#sec-artifact">
+      <span class="ir-no">03</span>
+      <span class="ir-main"><span class="ir-name">Artifact · 铸造、持有与转移</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-studio">Studio<small>专业制作</small></span>
+      <span class="ir-score">6.8<small>/10</small></span>
+    </a><a class="index-row" href="#sec-reading">
+      <span class="ir-no">04</span>
+      <span class="ir-main"><span class="ir-name">阅读、公开内容与分享</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-nominee">Nominee<small>提名级</small></span>
+      <span class="ir-score">7.1<small>/10</small></span>
+    </a><a class="index-row" href="#sec-explorer">
+      <span class="ir-no">05</span>
+      <span class="ir-main"><span class="ir-name">公开主页与查找</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-nominee">Nominee<small>提名级</small></span>
+      <span class="ir-score">7.3<small>/10</small></span>
+    </a><a class="index-row" href="#sec-relationship">
+      <span class="ir-no">06</span>
+      <span class="ir-main"><span class="ir-name">关系与社交互动</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-studio">Studio<small>专业制作</small></span>
+      <span class="ir-score">6.7<small>/10</small></span>
+    </a><a class="index-row" href="#sec-system">
+      <span class="ir-no">07</span>
+      <span class="ir-main"><span class="ir-name">横切系统与全局壳层</span><span class="ir-sub"></span></span>
+      <span class="ir-verdict v-nominee">Nominee<small>提名级</small></span>
+      <span class="ir-score">7.2<small>/10</small></span>
+    </a></div>
+  </section>
+
+  <section class="standard" id="standard">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">The bar</span><span class="k">0–10 · six dimensions</span></div>
+      <h2>评审的尺子</h2>
+      <p class="standard-lead">评审把“最高奖项”拆成六个能被检验的维度。每一项 0–10 分，九分以上才配谈年度最高奖项：<b>第一眼要被记住，放大后仍然成立，并且不依赖别处借来的视觉套路</b>。</p>
+      <div class="rubric-grid"><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">A</span><span class="name">作者性与第一眼</span><span class="en">authorship</span></div>
+      <p>视觉主张与不可替代性，被记住的签名瞬间，克制里的胆量。十分是换掉品牌名就无法归给别家的作品；六分是清楚、体面，却可被很多产品替换。</p>
+    </div><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">B</span><span class="name">构图与节奏</span><span class="en">composition</span></div>
+      <p>主次、轴线、对齐、留白、密度与上下屏的推进。十分别像编曲一样有起伏，且全程受控。</p>
+    </div><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">C</span><span class="name">字体与语言</span><span class="en">typography</span></div>
+      <p>字体关系承担阅读与情绪；字号、字重、行宽、行高、字距、数字与协议标识符、中英文与文案的语气都经得起细看。</p>
+    </div><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">D</span><span class="name">色彩、表面与材质</span><span class="en">surface</span></div>
+      <p>Token 纪律、语义色、浅深色一致、表面与层级、描边与阴影。以 OwnWord 绑定的 Spectrum S2 与开放线条方向为准，不靠无依据的套路视觉。</p>
+    </div><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">E</span><span class="name">工艺与边界</span><span class="en">craft</span></div>
+      <p>像素级对齐、换行溢出与截断、44px 触点、键盘焦点、320/390/768/1440、en/zh、loading / empty / error / disabled / success，以及 reduced motion。</p>
+    </div><div class="rubric-item">
+      <div class="rubric-top"><span class="idx">F</span><span class="name">真实与叙事</span><span class="en">truth</span></div>
+      <p>身份、签名、证明与所有权是否被准确、克制地讲清楚；Proof 是否渐进披露；有没有为了好看而牺牲产品事实。</p>
+    </div></div>
+      <div class="scale-band"><div class="scale-item s-award">
+      <span class="range">09–10</span>
+      <div class="tier">Award · 最高奖项级</div>
+      <p class="dd">签名感明确，构图精确，细节经得起放大；没有可指认的阻断项。</p>
+    </div><div class="scale-item s-nominee">
+      <span class="range">07–08</span>
+      <div class="tier">Nominee · 提名级</div>
+      <p class="dd">强概念与高完成度，仍有 1–3 处明显缺口。</p>
+    </div><div class="scale-item s-studio">
+      <span class="range">05–06</span>
+      <div class="tier">Studio · 专业制作</div>
+      <p class="dd">稳固可用、少错，但偏安全，缺少作者性。</p>
+    </div><div class="scale-item s-draft">
+      <span class="range">03–04</span>
+      <div class="tier">Draft · 原型稿</div>
+      <p class="dd">层级或视觉决定有明显问题，需要重构图。</p>
+    </div><div class="scale-item s-unfinished">
+      <span class="range">00–02</span>
+      <div class="tier">Unfinished · 未完成</div>
+      <p class="dd">未完成或不可用。</p>
+    </div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="chapter" id="sec-identity" data-verdict="Nominee">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">01</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 01 · </p>
+        <h2>欢迎与身份</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-nominee">Nominee</span>
+        <span class="vz">提名级</span>
+        <div class="chapter-score">7.5<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> Welcome（1440 en 浅色、1440/390/320 zh 深色） · Connect Yours Wallet（1440/390/320 en 浅色；connectFailed Toast 1440/320；missing wallet 弹窗 1440/320；dialog 焦点循环 1440） · Resolving（1440 en 默认 850ms） · resolve-error（1440/390/320 en） · Identity setup（new 1440/390/320 zh 深色、incomplete 1440/320 en 浅色、空提交校验 320 en/zh） · Edit profile（1440/390/320 zh 深色、320 en 浅色 clean/dirty、copyFailed 1440/320） · Review identity（create 1440/320 zh 深色） · Wallet confirmation（connect 1440/390/320；create 320 en/zh；save 320 zh；rotate 1440 zh） · Ready（1440/390/320 zh 深色、320 en 浅色） · My Identity（1440 en/zh 深色、390/320 zh 深色、Copied 与 copyFailed 1440/390/320） · Identity security（1440/390/320 zh 深色） · rotation-review / processing / rotation-complete（1440/390/320 zh 深色）</p>
+    <div class="scorecard" role="group" aria-label="欢迎与身份 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">7.3</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">7.5</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">7.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.9</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">8.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮六条 identity 修复在 1440/320 已复测成立：复制失败跨列、320 确认弹窗、rotation processing 双列、320 固定底栏、Edit 返回键与 Ready 状态点都已收口；仍留在 Nominee 的是 320 固定底栏遮住校验焦点、390 轮换核对把主操作推出首屏、320 页脚状态换行与 Ready 首屏缺 CTA。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">Welcome 的 52px 衬线封面与七线穹顶继续守住 900px 首屏</h4>
+    <div class="moment-b"><p>1440 en 实测 h1 52px/57.2px 衬线 363.3×122.4、正文 448.2×28、document.scrollHeight=900 与视口一致；1440 zh 深色 h1 356.7×138、scrollHeight=900；390 zh 36px h1 宽 247、320 zh 30px h1 宽 205.8，scrollWidth 均等于视口（390/320），horizon 与页脚都收在 844/568 内。七线穹顶与静态高光分支在深色下仍成立，是带不走的签名动作。</p><p class="ev"><a href="shots/identity/welcome-1440-zh-dark.png" target="_blank" rel="noopener">证据 · welcome-1440-zh-dark.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">864px 身份中轴与 118px 开放证据行在三种宽度上都对齐</h4>
+    <div class="moment-b"><p>My Identity@1440：内容 288–1152、页面标题 20px 小于 28px 姓名，链上行 118/117px，两个复制按钮均 1108–1152；390/320 normal 行高 144/144px，短标识 2FfJxP9r…xw8bVpD 与复制按钮 330/260 不重叠。copyFailed 时行高只到 124.5/157.5/180px，反馈盒 490×22.5 / 358×22.5 / 288×45，跨列整行可读，R2-IDN-01 修复成立。</p><p class="ev"><a href="shots/identity/copy-failed-1440.png" target="_blank" rel="noopener">证据 · copy-failed-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">钱包确认弹窗与 320 紧凑布局完整收口</h4>
+    <div class="moment-b"><p>1440 zh 授权轮换弹窗 600×573，标题单行，BAP ID code 285.6×23.8 单行完整；320 en 创建弹窗 content clientHeight=scrollHeight=275，BAP ID code 168×47.6 两行完整、复制 44×44，Approve 在弹窗 55.9–512.1 内；320 zh save 弹窗 content 265/265，R2-IDN-02/R2-SYS-02 在窄屏成立。</p><p class="ev"><a href="shots/identity/create-dialog-320-en.png" target="_blank" rel="noopener">证据 · create-dialog-320-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">rotation 处理态保持双列公钥与 900px 首屏预算</h4>
+    <div class="moment-b"><p>1440 zh 点下授权后 security-keys 仍为 420px 420px（当前 288–708、新 732–1152），processing 块 y=665.4、高 40px，document.scrollHeight=900、scrollWidth=1440，正在轮换… 完整可见；随后 rotation-complete@320 底栏 已完成 32–103 与 前往我的身份 146–288 都在 320 内，R2-IDN-03/04 与 320 收口成立。</p><p class="ev"><a href="shots/identity/rotation-processing-1440-zh-dark.png" target="_blank" rel="noopener">证据 · rotation-processing-1440-zh-dark.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">05 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-idn-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-IDN-01</span>
+      <span class="finding-loc">Identity setup / Edit（320×568） / app.jsx:175-179,307；app.css:12,377-385</span>
+    </div>
+    <h3 class="finding-title">320×568 空表单提交后焦点落到固定底栏下的 Name 字段，错误提示完全不可见</h3>
+    <blockquote class="finding-comment">在 320×568 点 Review 后，焦点被设到藏在固定底栏后面的 Name 输入框（y=534–553 对底栏 499–568），scrollY 仍为 0，错误文案落在底栏下面完全看不到；这一步现在看起来像没有反应。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×568 en 浅色：空表单点 Review 后 document.activeElement=#profile-name、scrollY=0；#profile-name 输入盒 y=534.4–553.4，Name 标签 y=493.9–512.9，固定底栏 .form-footer y=499–568 盖住输入框与下方错误文案（.field-wrap 底到 594.9），截图只能看到被截断的「Name *」半行，看不到 Enter a name.。320 zh 深色同样：字段容器 y=471.6–577.1、底栏 499–568，错误文案在底栏之下。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>共有核心认知 10.5.2 要求异常说明发生了什么、影响什么、下一步做什么；这里用户点了主按钮却看不到焦点、aria-invalid 描边和错误文案，表单看起来毫无反应，craft 与 truth 同时失守。</dd></div>
+      <div class="field"><dt>方向</dt><dd>校验失败时先 focus({preventScroll:true})，再对 aria-invalid 字段执行 scrollIntoView({block:&#39;center&#39;})，并给 html 增加 scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))；或在该断点把错误摘要移到表单顶部/临时把底栏改为 sticky 让出空间，复核 320 en/zh 的错误文案与输入框完整露在底栏上方。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/identity/setup-validation-320-en-repro.png" target="_blank" rel="noopener" aria-label="查看原图：setup-validation-320-en-repro.png"><img src="shots/identity/setup-validation-320-en-repro.png" alt="320×568 空表单提交后焦点落到固定底栏下的 Name 字段，错误提示完全不可见 · 证据截图" loading="lazy"></a><figcaption>setup-validation-320-en-repro.png</figcaption></figure><figure class="evfig"><a href="shots/identity/setup-validation-320-zh-dark.png" target="_blank" rel="noopener" aria-label="查看原图：setup-validation-320-zh-dark.png"><img src="shots/identity/setup-validation-320-zh-dark.png" alt="320×568 空表单提交后焦点落到固定底栏下的 Name 字段，错误提示完全不可见 · 证据截图" loading="lazy"></a><figcaption>setup-validation-320-zh-dark.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-idn-02">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-IDN-02</span>
+      <span class="finding-loc">Identity security → rotation-review（390） / app.jsx:363-375；app.css:377-385,442-447</span>
+    </div>
+    <h3 class="finding-title">390×844 rotation-review 主操作在首屏外 64.9px，而 320×568 反而把底栏钉住（回归自 IDN-07）</h3>
+    <blockquote class="finding-comment">390×844 的 Review signing key rotation 主按钮在 y=864.9–908.9，距离 844 底部还差 64.9px；而 320×568 因为固定底栏反而能看到按钮。第二轮 IDN-07 只在 1440 和矮屏 320 修好了，390 又漏了。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390×844 zh 深色：security-keys 单列 358px，form-footer y=851.9–908.9、授权密钥轮换按钮 y=864.9–908.9，底边超出 844 视口 64.9px，document.scrollHeight=1043；1440 同页 footer y=665.4–722.4 在 900 内；320×568 因为 @media (max-height:640px) 把底栏 fixed 在 499–568、按钮 132–304 可见。320 与 390 对同一页主操作的处理相反。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>第二轮只把 1440 与 320 收进首屏，390 标准手机仍需先滚 65px 才知道可以授权；同一规则在相邻断点表现相反，是第一轮 IDN-07 在 390 的回归，影响复核签名密钥这一主操作的完整呈现（composition/craft）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把 ≤650px 的固定动作栏从「max-height:640px 且 max-width:650px」拆成独立规则，对所有 ≤650px 的 rotation-review 生效（至少覆盖 390×844），并保留 main padding-bottom:104px；若不想固定，则把 hint 与 impact 在 ≤700 压缩到使 footer 在 390×844 内结束。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/identity/rotation-review-390-zh-dark.png" target="_blank" rel="noopener" aria-label="查看原图：rotation-review-390-zh-dark.png"><img src="shots/identity/rotation-review-390-zh-dark.png" alt="390×844 rotation-review 主操作在首屏外 64.9px，而 320×568 反而把底栏钉住（回归自 IDN-07） · 证据截图" loading="lazy"></a><figcaption>rotation-review-390-zh-dark.png</figcaption></figure><figure class="evfig"><a href="shots/identity/rotation-review-320-zh-dark.png" target="_blank" rel="noopener" aria-label="查看原图：rotation-review-320-zh-dark.png"><img src="shots/identity/rotation-review-320-zh-dark.png" alt="390×844 rotation-review 主操作在首屏外 64.9px，而 320×568 反而把底栏钉住（回归自 IDN-07） · 证据截图" loading="lazy"></a><figcaption>rotation-review-320-zh-dark.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-idn-03">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-IDN-03</span>
+      <span class="finding-loc">Edit profile（320） / app.jsx:307；app.css:107-110,562,578,382</span>
+    </div>
+    <h3 class="finding-title">320×568 Edit 页脚的状态文案被挤成两行，返回键与主按钮之间只剩 73–104px</h3>
+    <blockquote class="finding-comment">320px 宽时 Edit 页脚把「No unsaved changes / 没有未保存的修改」折成 43.5px 高的两行，夹在 44px 返回箭头和 92–123px 主按钮之间；R2-IDN-05 修好了返回键位置，但中间列没有被盘点。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×568：footer 高 69px，grid 列宽在 en clean 为 44px/72.9px/123.1px、en dirty 为 44/103.8/92.2、zh clean 为 44/88/108；.save-state 盒高全部 43.5px（两行，21.75px/行）：en「No unsaved / changes」72.9×43.5、「Unsaved / changes」103.8×43.5，zh「没有未保存的 / 修改」88×43.5；app.css:578 的 .save-state{flex-basis:100%} 在 grid 容器中不起作用。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>R2-IDN-05 把返回键固定到左缘后，中间列在 320 只剩约 73–104px，状态句被折成两行并夹在 44px 返回箭头和主按钮之间；这是同一页脚在窄屏四态下的排版工艺缺口（craft/composition）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 ≤360 使用短文案（Saved/Unsaved 或「未保存」），或给 footer 定义两行 grid-template-areas：返回键与主按钮同排，save-state 独占下一行左对齐/右对齐；删除 app.css:578 已失效的 flex-basis 规则，并复核 320 en/zh 的 clean 与 dirty 四态。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/identity/edit-320-en-clean.png" target="_blank" rel="noopener" aria-label="查看原图：edit-320-en-clean.png"><img src="shots/identity/edit-320-en-clean.png" alt="320×568 Edit 页脚的状态文案被挤成两行，返回键与主按钮之间只剩 73–104px · 证据截图" loading="lazy"></a><figcaption>edit-320-en-clean.png</figcaption></figure><figure class="evfig"><a href="shots/identity/edit-320-en.png" target="_blank" rel="noopener" aria-label="查看原图：edit-320-en.png"><img src="shots/identity/edit-320-en.png" alt="320×568 Edit 页脚的状态文案被挤成两行，返回键与主按钮之间只剩 73–104px · 证据截图" loading="lazy"></a><figcaption>edit-320-en.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-idn-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-IDN-04</span>
+      <span class="finding-loc">Ready（320×568） / app.jsx:316；app.css:326,566-570</span>
+    </div>
+    <h3 class="finding-title">320×568 Ready 的 Go to My Identity 被视口裁掉：英文只露 7px 顶部，中文完全在折叠下</h3>
+    <blockquote class="finding-comment">320×568 进入 Ready 时，「Go to My Identity」按钮 y=560.9 只剩 7px 露在屏底，中文下整颗按钮从 569.2 才开始；最后一步仍要猜着往下滑。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×568 en：document.scrollHeight=789，[data-action=go-identity] y=560.9–604.9，568 视口只露出 7px；zh 深色：scrollHeight=771，按钮 y=569.2–613.2，完全在视口外。390×844 同页按钮与 footer 742.3–844 正常。R2-IDN-06 的状态点修复成立（320 文案单行居中 45.3–274.7），但主按钮仍落在首屏外。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>完成页是用户离场前的最后一屏，320 下主操作被视口裁切、390 下完整，属于窄屏收口不一致（composition/craft）；没有可滚动提示时蓝条只有 7px 容易读成渲染截断。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 max-height:640px 或 ≤360 下压缩 ready-state：seal 68→48px、收紧 .ready-seal/.page-heading/.ready-confirmation/.ready-profile 的间距（各减一档），或让 .ready-state 用 height:calc(100dvh - chrome) 居中并把按钮放进首屏；复核 en/zh 的按钮 bottom ≤ 560。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/identity/ready-320-en.png" target="_blank" rel="noopener" aria-label="查看原图：ready-320-en.png"><img src="shots/identity/ready-320-en.png" alt="320×568 Ready 的 Go to My Identity 被视口裁掉：英文只露 7px 顶部，中文完全在折叠下 · 证据截图" loading="lazy"></a><figcaption>ready-320-en.png</figcaption></figure><figure class="evfig"><a href="shots/identity/ready-320-zh-dark.png" target="_blank" rel="noopener" aria-label="查看原图：ready-320-zh-dark.png"><img src="shots/identity/ready-320-zh-dark.png" alt="320×568 Ready 的 Go to My Identity 被视口裁掉：英文只露 7px 顶部，中文完全在折叠下 · 证据截图" loading="lazy"></a><figcaption>ready-320-zh-dark.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-idn-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-IDN-05</span>
+      <span class="finding-loc">Resolving / app.jsx:79,354-355；app.css:561</span>
+    </div>
+    <h3 class="finding-title">Resolving 默认 850ms 内阶段行永远为空，三句阶段文案只在 slow=1 出现</h3>
+    <blockquote class="finding-comment">默认 Resolving 在 850ms 就结束，而阶段文案 1000ms 才出现：等待页中央永远留一条空白的 25.5px stage 行，三句进度文案只在 slow=1 演练里存在。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>默认无 slow=1 点 Approve 后 600ms：page=resolving、.resolving-stage innerText 为空串、元素仍占 min-height 25.5px；约 850ms 后 page 已切到 identity。app.jsx:79 默认超时 850ms，app.jsx:354 三阶段 setTimeout 为 1000/1500/1900ms，只有 slow=1 的 2400ms 才能触发；Checking wallet / Reading identity / Opening profile 在默认流程永远不可见。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>等待页在默认路径只留下一条 25.5px 的空白保留行，三句进度说明成为死文案；与 truth（说明当前状态）和 craft（不留无内容占位）不符，也让 Resolving 的层级像未排完。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把三阶段阈值降到默认 850ms 内（如 150/350/550ms），或首帧立即显示第一句并逐段更新；若默认路径不需要阶段文案，删除 .resolving-stage 与 min-height 占位，避免加载标志下出现空白带。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/identity/resolving-1440-en.png" target="_blank" rel="noopener" aria-label="查看原图：resolving-1440-en.png"><img src="shots/identity/resolving-1440-en.png" alt="Resolving 默认 850ms 内阶段行永远为空，三句阶段文案只在 slow=1 出现 · 证据截图" loading="lazy"></a><figcaption>resolving-1440-en.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第二轮 identity 的六条修复在 1440/390/320 上复测成立：复制失败反馈已跨列整行（行高 124.5/157.5/180），320 确认弹窗 BAP ID 两行完整且无内部滚动，rotation-review 处理态保持 420/420 双列与 900px 首屏，320 固定底栏不再裁切，Edit 返回键回到左缘，Ready 状态圆点与文案单行居中。当前残留集中在新旧断点的衔接：320×568 的固定底栏遮住校验焦点与错误文案（Setup/Edit），390×844 的 rotation-review 主按钮仍在首屏外 64.9px（IDN-07 在 390 的回归），320 Edit 页脚状态折成两行，320 Ready 的 CTA 被视口裁切；Resolving 默认 850ms 与 1000ms 阶段阈值错位，使阶段行恒为空。整体保持 Nominee 水平，补齐这几处窄屏与状态时序即可继续冲 Award。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>768 宽度下 identity 流程各页（本轮未测）</li><li>1440 浅色下的 Setup / Review / Ready / Security / rotation（本轮 1440 主体为 zh 深色，浅色 1440 抽查在 Welcome、My Identity、Confirm 弹窗、Resolving/resolve-error）</li><li>390/320 的 en 浅色组合除 Edit、Ready、Connect/Create/Missing 弹窗与校验外的部分（My Identity、Security、rotation 仅测 zh 深色）</li><li>Resolving 390/320 画面与 slow=1 的三阶段逐秒切换</li><li>rotation 失败 Toast、rotation 取消、processing 中切换账户/断开的异常态</li><li>reduced-motion 实际运行画面与完整读屏文本（仅核对 CSS 分支；键盘抽查了 Connect 弹窗初始焦点、Tab Cancel/Approve 循环与 Esc 关闭）</li><li>390 保存/轮换确认弹窗本轮未逐像素复拍（实测 1440 rotate、320 create/save 与 390 connect）</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-content" data-verdict="Studio">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">02</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 02 · </p>
+        <h2>内容工作台与创作</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-studio">Studio</span>
+        <span class="vz">专业制作</span>
+        <div class="chapter-score">6.8<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> My content — Drafts（1440 en 默认；320 en；1440 中文空态） · My content — Published（1440 en 默认/All tags；320 en；1440 中文空态；1440 中文深色 Content list failure） · My content — Media（1440 en 空态与已发布列表；390 en；1440 中文深色；1440 中文深色 Content list failure 与 Media failure） · Editor — Write（1440 中文深色；320 en/中文；390 en 命中区测量） · Review publication（1440 中文深色；320 en） · Publish — 内容钱包授权弹窗（1440 中文浅色） · Media upload / publication（1440 en Review、Wallet、Published；390 en Review；320 en Review；1440 中文深色 Review/Wallet DOM/发布后模型；中文公开媒体页 1440） · Media detail（1440 en 浅色；1440 中文浅色与深色；390 en；320 en；768 en 尺寸测量） · Content reader — Content Proof 展开（1440 中文浅色） · Version history（1440 中文浅色） · 状态：空（Drafts/Published/Media）、失败（Content list / Media list）、禁用（Save/Delete/Tags/Staged）、成功（媒体发布）</p>
+    <div class="scorecard" role="group" aria-label="内容工作台与创作 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">6.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">6.9</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">6.8</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.2</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.4</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">6.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮整改把媒体 Review 裁切、Proof 位置、页签计数、Local 分层与 Review 底栏真正做稳，但中文公开标题与签名后记录不一致、320 审核页声明被通用规则整条隐藏、1440 媒体详情首屏切掉禁用删除与保护说明，仍让版块停在 Studio 上沿。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">媒体发布 Review 的本地/公开分层与 1440 完整呈现</h4>
+    <div class="moment-b"><p>1440×900 en 实测：弹窗 y=86.2–813.8（高 727.7），滚动区 clientHeight=scrollHeight=584，无裁切；顶部摘要压成 44px 缩略图加单行标题，公开影响与原型演示合并为表格上方脚注，What will be public 六行全部可见；确定性 TxID 预显示使 en Review/Wallet/record 同为 Image · e2713d6d…b713268。Local label · Local only 与 Public title/Tags 的分层保持克制，是后续迭代不应退回的结构。</p><p class="ev"><a href="shots/content/r3-media-review-1440-en.png" target="_blank" rel="noopener">证据 · r3-media-review-1440-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">媒体详情把 Proof 摘要放进首屏，并恢复多行 Local note 与中文分层</h4>
+    <div class="moment-b"><p>1440×900 实测 Proof summary y=198.9–251.9，完整位于滚动视口 125–791 内；390×844 y=597.5–655.3 位于滚动视口 122–738 内；320×740 y=530.9–588.7；768×1024 y=684.5–737.5。Local note 保持 88px 多行（maxLength 1000），中文为“本地标题/本地备注”与“标签/公开”，与公开固定状态明确分开。</p><p class="ev"><a href="shots/content/r3-media-detail-390-en.png" target="_blank" rel="noopener">证据 · r3-media-detail-390-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Review 固定底栏只保留 Sign &amp; publish，并为全站页脚让出安全区</h4>
+    <div class="moment-b"><p>1440 中文深色实测 .review-footer 仅 1 个 content-publish 按钮（x=955–1080, y=844–888），无 review-edit；页面文本检索 Identity signature / 身份签名均为 false。全局 footer 获得 80px 底部 padding，滚到底时 Connected 与 Interactive prototype 位于固定栏 top=831 之上；320×740 底栏只有 Sign &amp; publish（x=161–304, y=684–728），滚底后 prototype y=616–660 仍在底栏 top=671 之上。</p><p class="ev"><a href="shots/content/r3-review-zh-dark-1440.png" target="_blank" rel="noopener">证据 · r3-review-zh-dark-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">内容侧 Proof 的等宽 TxID 分组与版本历史的事实统计</h4>
+    <div class="moment-b"><p>展开 1440 中文 Content Proof：TxID 按 8 组 8 位空格显示（c3c3c3c3 ×8），不再 64 位裸串折行；版本历史 zh 中同一份英文正文的改动行显示“+27 words · +1 图片”，按正文脚本而非 UI locale 统计，首次发布与最新版标签清楚。</p><p class="ev"><a href="shots/content/r3-history-zh-1440.png" target="_blank" rel="noopener">证据 · r3-history-zh-1440.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">06 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-cnt-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-CNT-01</span>
+      <span class="finding-loc">Media publication Review / Wallet / 公开媒体页 / media-library.jsx:677-680；media-model.js:236-240；homepage.jsx:243</span>
+    </div>
+    <h3 class="finding-title">中文媒体发布把公开标题写成“图片 · TxID”，签名后的记录与公开页却仍是“Image · TxID”（R2-CNT-03 回归）</h3>
+    <blockquote class="finding-comment">中文 Review 的“公开标题”是“图片 · 94fd1f33…9fd2712”，签名发布后记录和公开页却变成“Image · 94fd1f33…9fd2712”；用户确认的公开值与最终记录不是同一个值。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>zh 1440×900 深色 Review 与 Wallet 的公开标题均为“图片 · 94fd1f33…9fd2712”；完成签名与发布后 OwnwordMediaModel.records() 返回 title=“Image · 94fd1f33…9fd2712”（txid 94fd1f3393fd1da0…），公开页 #/content/94fd… 的 H1 同为“Image · 94fd1f33…9fd2712”，只有页眉写“图片”。en 流程 Review/Wallet/record 均为“Image · e2713d6d…b713268”，一致。media-library.jsx:678-680 用本地化 mediaPublicKindLabel 生成预览；media-model.js:239-240 的 recordFor 仍固定 {image:&#39;Image&#39;,video:&#39;Video&#39;,audio:&#39;Audio&#39;} 拼接公开标题。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>Review 是用户确认将公开内容的唯一位置；预览与最终记录/公开页不是同一个值，且只本地化了预览而没有本地化记录，直接违背表达准确与 truth，也违背共有核心认知 §10.5.2 Locale 只影响 UI、不改变链上事实的约束。这是 R2-CNT-03 在中文下的回归。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 Review 预显示与 recordFor 共用同一个无 locale 的公开标题函数：若 Public title 属于公开记录值，则统一使用规范前缀 Image/Video/Audio（“类型”行仍可本地化为“图片”），或把生成的公开标题作为同一函数输出并写入 record；增加 en/zh 自动断言 <code>Review Public title === record.title === 公开页 h1</code>，禁止只在预览位置本地化。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-media-review-zh-dark-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-review-zh-dark-1440.png"><img src="shots/content/r3-media-review-zh-dark-1440.png" alt="中文媒体发布把公开标题写成“图片 · TxID”，签名后的记录与公开页却仍是“Image · TxID”（R2-CNT-03 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-review-zh-dark-1440.png</figcaption></figure><figure class="evfig"><a href="shots/content/r3-media-public-zh-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-public-zh-1440.png"><img src="shots/content/r3-media-public-zh-1440.png" alt="中文媒体发布把公开标题写成“图片 · TxID”，签名后的记录与公开页却仍是“Image · TxID”（R2-CNT-03 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-public-zh-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-cnt-02">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-CNT-02</span>
+      <span class="finding-loc">Media publication Review（≤360px） / app.css:526；media-library.jsx:686</span>
+    </div>
+    <h3 class="finding-title">320 宽媒体发布 Review 把公开影响与原型声明整条隐藏（R2-CNT-01 回归）</h3>
+    <blockquote class="finding-comment">320 宽的媒体发布 Review 里，“发布后不能覆盖文件”和“原型演示不产生真实交易”整段被全局规则 display:none 隐藏，只剩公开字段表；R2 说 320 可滚动读到的脚注并没有出现。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>app.css:526 在 @media(max-width:360px) 下写 <code>.ownword-dialog-content &gt; .hint{display:none;}</code>。320×740 en 实测：.media-publication-footnote computed display=none、高度 0，DOM 文本仍为“Review the public media details before authorizing publication. The file cannot be overwritten. Prototype simulation: no real signature, transaction or fee is created.”；同一片段中直接子元素 <code>&lt;p class=&quot;hint&quot;&gt;Generated from the media type and TxID.&lt;/p&gt;</code> 同样被隐藏。滚动区 clientHeight=504、scrollHeight=510，弹窗横向 overflow=0；390×844 截图中两段说明仍可见。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>320 是必测宽度，媒体 Review 在此宽度下只剩 What will be public 表，用户看不到“发布后不能覆盖文件”和“原型演示不产生真实签名/交易”的声明；R2-CNT-01 声称 320 脚注与字段表可滚动到达，实测脚注被通用规则 display:none，属于 truth 与 craft 的回归。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 ≤360px 对媒体发布弹窗豁免该隐藏规则：为脚注和标题说明增加专用类并在 <code>[role=&quot;dialog&quot;][data-modal-title^=&quot;media-publication-&quot;] .ownword-dialog-content &gt; .media-publication-footnote</code> 等选择器上覆盖 <code>display:block</code>，或改用非 <code>.hint</code> 直接子元素；320 可压缩成一行短声明，但“不能覆盖文件”与“原型演示”必须可见；增加 320 断言检查两段文本的 computed display 与滚动可达。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-media-review-320-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-review-320-en.png"><img src="shots/content/r3-media-review-320-en.png" alt="320 宽媒体发布 Review 把公开影响与原型声明整条隐藏（R2-CNT-01 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-review-320-en.png</figcaption></figure><figure class="evfig"><a href="shots/content/r3-media-review-390-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-review-390-en.png"><img src="shots/content/r3-media-review-390-en.png" alt="320 宽媒体发布 Review 把公开影响与原型声明整条隐藏（R2-CNT-01 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-review-390-en.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-cnt-03">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-CNT-03</span>
+      <span class="finding-loc">Media detail（#/media → 已发布媒体） / media-library.jsx:60,78,501-509；实测</span>
+    </div>
+    <h3 class="finding-title">媒体详情 1440×900 首屏切掉禁用的 Delete local media 并完全隐藏保护说明（R2-CNT-08 回归）</h3>
+    <blockquote class="finding-comment">媒体详情 1440×900 首屏里“删除本地媒体”在中文下被弹窗底边切掉半行字，禁用原因“已发布媒体不能删除”完全看不到；R2-CNT-08 把删除区移到表单后，换了个位置继续被裁。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440×900 实测滚动区高 666px（en）/658px（zh）、内容高 716/722px，视口底 y=791.03。zh 浅色与深色：.media-detail-danger 起于 y=701.5，Delete local media / 删除本地媒体按钮 y=766.5–810.5（44px，下半 19.5px 被裁掉，截图字形被切半），保护句 Published media cannot be deleted. / 已发布媒体不能删除。位于 y=818.5–844.0，完全不可见。en 浅色：danger 起于 y=686.3，按钮 751.3–795.3，保护句 y=803.3–828.8 完全不可见。滚动区无可见滚动条，只能滚 50–64px。R2-CNT-08 把 danger 区块移到表单与 Save details 之后后出现。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>1440×900 是媒体详情默认首屏；禁用删除按钮的半行字和不可见的禁用原因同时出现，破坏像素级工艺、状态说明与主次；R2-CNT-02 刚把 Proof 从裁切中移出，移动 danger 又把同类裁切带到删除区，属于 craft 与 truth 的回归。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 1440×900 把右列总高再压缩 ≥60px（例如 Local note 88→72px、form gap 100→50、TagsField 内 padding 200→100），或把 View public page/Copy link 提到状态与 Proof 行、仅保留禁用删除及说明并保证其完整位于滚动区 y≤775；至少要保证 danger.bottom≤滚动区 bottom（791），让 44px 按钮与保护句默认完整可见，并在滚动容器显示滚动条或底部渐隐。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-media-detail-zh-light-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-detail-zh-light-1440.png"><img src="shots/content/r3-media-detail-zh-light-1440.png" alt="媒体详情 1440×900 首屏切掉禁用的 Delete local media 并完全隐藏保护说明（R2-CNT-08 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-detail-zh-light-1440.png</figcaption></figure><figure class="evfig"><a href="shots/content/r3-media-detail-zh-dark-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-detail-zh-dark-1440.png"><img src="shots/content/r3-media-detail-zh-dark-1440.png" alt="媒体详情 1440×900 首屏切掉禁用的 Delete local media 并完全隐藏保护说明（R2-CNT-08 回归） · 证据截图" loading="lazy"></a><figcaption>r3-media-detail-zh-dark-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-cnt-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-CNT-04</span>
+      <span class="finding-loc">Editor Write（#/write/&lt;id&gt;） / content-tags.jsx:77-79,113-120；content-editor.jsx:175,199；实测</span>
+    </div>
+    <h3 class="finding-title">编辑器 320/390 的标签删除、建议标签与格式工具栏触点低于 44px</h3>
+    <blockquote class="finding-comment">390 和 320 的编辑器里，删标签按钮只有 40×40、建议标签 30px 高、标题/更多工具栏 40px、帮助 25×25，只有 add-tag 是 44px；移动端核心编辑动作没有达到 44px 触点。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390×844 en 实测可交互元素：标签 Remove 40×40（#notes、#process）；建议标签 #writing 80×30、#ownership 102×30（S2.ActionButton size=&quot;S&quot;）；Heading 1 picker 126×40（data-action=editor-heading）；More 67×40（editor-more）；编辑器视图帮助 25×25。320×740 zh 同样测得 Remove 40×40、建议 88×30/113×30、标题 103×40、更多 64×40、帮助 25×25；只有 add-tag 为 44×44（content-tags.jsx:95）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>rubric craft 明确要求 44px 触控；移动编辑的核心动作（删除标签、点选建议标签、改标题级别、打开更多格式、打开视图帮助）都低于 44px 高，建议标签仅 30px，触屏命中面积与可达性不达标。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 ≤700px 为 .content-tags-group 的 remove 按钮和 .content-tags-suggestions 的 ActionButton 设 min-height/min-width 44px（或改用 size L）；为 editor-heading、editor-more 与格式图标按钮设 44px min-height；ContextHelp 触发器用伪元素或 padding 扩大 44×44 命中区（保持 20px 图标）；统一一个移动端命中区变量后复测 390/320。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-editor-320-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-editor-320-en.png"><img src="shots/content/r3-editor-320-en.png" alt="编辑器 320/390 的标签删除、建议标签与格式工具栏触点低于 44px · 证据截图" loading="lazy"></a><figcaption>r3-editor-320-en.png</figcaption></figure><figure class="evfig"><a href="shots/content/r3-editor-zh-dark-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-editor-zh-dark-1440.png"><img src="shots/content/r3-editor-zh-dark-1440.png" alt="编辑器 320/390 的标签删除、建议标签与格式工具栏触点低于 44px · 证据截图" loading="lazy"></a><figcaption>r3-editor-zh-dark-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-cnt-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-CNT-05</span>
+      <span class="finding-loc">Media publication Review（390×844） / media-library.jsx:68,137,686；实测</span>
+    </div>
+    <h3 class="finding-title">390 宽媒体发布 Review 的公开标题在 132px 值列里折成三行，公开字段表首屏只露出三行</h3>
+    <blockquote class="finding-comment">390 宽媒体 Review 的 Public title 在窄值列里折成“Image · / d301bbe0… / a01c6e5”三行，一个短 ID 被拆成三段；公开字段表首屏只露出三行。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390×844 en：弹窗宽 351px，.media-publication-fields 从 y=500.4 到 846.4（高 346px），滚动区 clientHeight=584、scrollHeight=746、视口底 y=737.8。Public title 值 Image · d301bbe0…a01c6e5 在约 132px 的值列（290 表宽 − 110px dt − 16px gap − 32px padding）内被折成 3 行：Image · / d301bbe0… / a01c6e5，该行高约 90px（其余字段约 44px）；首屏只看到 Public title、Author BAP 与 Type 上半行，MIME/Size/Tags/说明都在折叠区之下。320 宽因 media-publication-title-value 降到 11px 才变成 2 行。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>协议标识符在省略号处被拆成三行，视觉上像三个独立值，用户在 Review 难以核对公开标题；标题行异常高度把六行公开字段表挤出 390 首屏，属于 typography 与 craft，也是 R2-CNT-01 修复后新暴露的窄屏排版问题。</dd></div>
+      <div class="field"><dt>方向</dt><dd>≤650px 把公开字段行改为标签在上、值在下，或把 dt 最小宽度从 110px 降到 84px、gap 8px，并给 .media-publication-title-value 设 white-space:nowrap 与 12px/11px 字号使整串单行显示；保证 390 下 Public title 为一行且字段表在 584px 滚动区内多露出至少两行。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-media-review-390-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-review-390-en.png"><img src="shots/content/r3-media-review-390-en.png" alt="390 宽媒体发布 Review 的公开标题在 132px 值列里折成三行，公开字段表首屏只露出三行 · 证据截图" loading="lazy"></a><figcaption>r3-media-review-390-en.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-cnt-06">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-CNT-06</span>
+      <span class="finding-loc">Media library 卡片 / Media publication Review / media-library.jsx:202,256,686；media-model.js:239</span>
+    </div>
+    <h3 class="finding-title">同一张图片在 Media 卡片写“Images”（复数），媒体发布 Review 的 Type 却写“Image”（R2-CNT-03 残留）</h3>
+    <blockquote class="finding-comment">同一个 PNG 在媒体库卡片上标“Images”，点进发布 Review 的 Type 却写“Image”；R2-CNT-03 只改了 Review 那一处，卡片的复数写法没跟上。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>en 1440/390 媒体库卡片左上 .media-type-badge 为“Images”（r3-media-390-en 截图，左卡 r3-drafts-1440.png 同样显示 Images）；打开该图片的发布 Review 后“Type”行为“Image”、公开标题前缀也为单数 Image。R2-CNT-03 已把 Review 的 Type 改为单数 mediaPublicTypeImage，但卡片仍经 mediaKindLabel 调用 mediaImages（复数，media-library.jsx:202），MediaPreview 第 256 行直接输出。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>同一对象、同一属性在相邻两页出现复数/单数两套写法，用户会怀疑库卡片与发布对象不是同一类型；属于 typography 与表达准确，也是 R2-CNT-03 的收尾缺口。</dd></div>
+      <div class="field"><dt>方向</dt><dd>为单个媒体项提供单数 badge 标签（复用 mediaPublicTypeImage/Video/Audio 或新增 mediaItemType*），只在类型筛选器和分组统计中保留复数 Images/Videos/Audio；卡片、详情标题与原 Review 的 Type 共用同一标签函数。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/content/r3-media-390-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-390-en.png"><img src="shots/content/r3-media-390-en.png" alt="同一张图片在 Media 卡片写“Images”（复数），媒体发布 Review 的 Type 却写“Image”（R2-CNT-03 残留） · 证据截图" loading="lazy"></a><figcaption>r3-media-390-en.png</figcaption></figure><figure class="evfig"><a href="shots/content/r3-media-review-1440-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-review-1440-en.png"><img src="shots/content/r3-media-review-1440-en.png" alt="同一张图片在 Media 卡片写“Images”（复数），媒体发布 Review 的 Type 却写“Image”（R2-CNT-03 残留） · 证据截图" loading="lazy"></a><figcaption>r3-media-review-1440-en.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第二轮 8 条整改在 1440/390/320、中英与浅深色下大体真实落地：媒体发布 Review 在 1440 不再裁切，确定性 TxID 预览与 en Wallet/记录一致；媒体详情把 Proof 放进 1440/390/320/768 首屏，恢复了 88px 多行 Local note 与“本地标题/本地备注”；Review 底栏只剩 Sign &amp; publish 且不挡全站页脚；Content list/Media 失败时页签计数与内容同源；“本地标签”撞名已清除。剩余问题集中在三处：中文 Review 的公开标题“图片 · TxID”与签名后记录/公开页的“Image · TxID”不一致；320 Review 的公开影响与原型演示声明被 app.css 的通用 <code>.ownword-dialog-content &gt; .hint{display:none}</code> 整条隐藏；以及 R2-CNT-08 把 danger 移到表单后，1440 媒体详情首屏切掉禁用删除按钮并隐藏保护句。再加上移动编辑器 40/30/25px 触控、390 Review 公开标题三行折行与卡片 Images/Image 不一致，版块仍停在 Studio 上沿，尚不足以进入 Nominee。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>Review publication 的 390 与 1440 en 版本轮未重新截图（本轮复测为 1440 中文深色与 320 en）</li><li>深色主题仅复测 1440 中文的 My content/Media/Review/Media Review/Media detail/Editor；390/320 深色与 en 深色未逐页复测</li><li>768 仅实测内容列表与媒体详情尺寸，未截图编辑器、Review、媒体发布 Review 与媒体上传弹窗</li><li>完整 Tab 顺序、逐控件 focus-visible、axe 与 prefers-reduced-motion 媒体模拟未实跑（仅核对 app.css:387 的全局 reduce 规则）</li><li>媒体上传失败（0 B/超限/服务端上传失败重试）、删除确认与引用保护、草稿存储失败、发布 sign-failed/broadcast-failed/unknown、账户切换未复测</li><li>视频、音频文件与 MediaPicker 未实测，本轮只用 PNG 图片走完 staged → Review → Wallet → Published</li><li>标签上限 5、重复/过长错误与键盘移除标签未实测</li><li>版本历史 390/320 与并行版本、历史不完整状态未复测</li><li>zh 媒体 Wallet 视图仅读取 DOM 核对公开标题与 context，未单独截图；媒体公开页只测了中文</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-artifact" data-verdict="Studio">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">03</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 03 · </p>
+        <h2>Artifact · 铸造、持有与转移</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-studio">Studio</span>
+        <span class="vz">专业制作</span>
+        <div class="chapter-score">6.8<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> My Artifacts（#/artifacts）：1440/390/320/768，card/list 视图，Filter by status（All/Number pending/Current），empty/loading/error 场景，en/zh，浅/深色 · Choose from wallet（#/artifact-select）：1440 · Create Artifact（#/artifact-create）：1440/320，浅/深色，zh/dark，草稿恢复与保存状态 · Review your Artifact（#/artifact-review）：1440/390/320，授权与创建结果 · Artifact action review（#/artifact-action）：bind（pending 与 2048）1440/390/320，transfer 1440/390/320，expired 由路由直接进入间接覆盖 · Approve signatures modal：create / bind / transfer 1440 · Artifact operation result（#/artifact-operation/:id）：create accepted 1440，bind accepted 1440，transfer accepted 1440/390/320 · Artifact detail（#/artifact/&lt;id&gt;）：165 的 Content/Ownership/Proof/History 1440，Proof 390/320，Proof 深色与 zh/dark，4096（无 Current），新建 pending Artifact 的 Proof，not found · Artifact Find（#/find）：empty 390，165 found 1440/390/zh dark 320，4096 found 1440，长编号 900719925474099312345 1440/390/320，unverified(reorg) 1440/390/320，error 1440/390，not-found 编号与 BAP 1440，前导零 390，歧义长编号 390，公共主页进入的 Back to profile 1440/390/320</p>
+    <div class="scorecard" role="group" aria-label="Artifact · 铸造、持有与转移 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">7.4</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">6.4</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">6.7</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">6.9</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮的核心修复在 1440/390/320 主路径上确实成立——List 四列轨、960px Transfer/Review 单行 44 字符标识符、压缩后的 Transfer 回执、Find 未核实结果与返回入口都保住了；但 768 的 Current 概要把 Owner BAP 压成 2…、Service unavailable 错误横幅下仍展示 165 Stable 与可点击操作，加上 320 中文标题折行、永远为空的 Current 筛选与 Proof 复制列 16px 错轴，仍把这一版留在 Studio 上沿。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">List 视图四列轨把 44 字符身份重新变成可扫读的行</h4>
+    <div class="moment-b"><p>R2-ART-01 在 1440 成立：.artifact-card-content 655.3px 内是 120/142.7/178.3/178.3px 四轨，h2「The quiet horizon」完整 142.7px，Owner BAP 用 2FfJxP9r…bVpD（109.2px，code title 保留完整 44 字符），Current Outpoint 用 0000…00_0 并保留 44×44 复制钮；390 下单列堆叠后 h2 仍 114.3px 完整、两个复制钮 44×44。卡片视图保持无边框开放布局，CTA 起点 x=224 与内容轴 x=224 对齐。</p><p class="ev"><a href="shots/artifact/r3-list-view-1440.png" target="_blank" rel="noopener">证据 · r3-list-view-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Action review / Transfer review 用 960px 双列把接收方 BAP、地址与 BAP ID 放回单行</h4>
+    <div class="moment-b"><p>1440 transfer review 的 summary 宽 547.2px，三枚 Identifier 的 code 实宽 473.2px、14px mono 单行完整显示 44 字符；复制钮 44×44 固定在 x=1143，Sign &amp; transfer 在 y=791.8（48px）落于 900px 首屏内，Required signatures 两项均为 required 并用中性锁定图标；390/320 自动单列，标识符在 260/190px 宽度内折两行完整显示而不是省略号。</p><p class="ev"><a href="shots/artifact/r3-transfer-review-1440.png" target="_blank" rel="noopener">证据 · r3-transfer-review-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Transfer 回执压缩后把确认状态与唯一主操作带回 1440×900</h4>
+    <div class="moment-b"><p>accepted transfer 的 .operation-receipt 为 720×822.9px（y149→971.9），.operation-meta 为两列 114px 高（三项 44/25/44，第 3 项跨列），Confirmations「Awaiting block confirmation · 0」与 View artifact（y822.9–870.9）都在 900px 内；390 下第三项文案折两行 40.6px 时问号仍在 x305 同一行 y516.3，未再成为孤儿，收据 1012.5px 与 scrollHeight 1305 符合 R2-ART-03 记录。</p><p class="ev"><a href="shots/artifact/r3-transfer-result-1440.png" target="_blank" rel="noopener">证据 · r3-transfer-result-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Find 未核实结果与返回入口、以及 pending Ordinal 的真实边界成立</h4>
+    <div class="moment-b"><p>lookup=reorg 查 165：Last verified result 是无边框 560px 的开放容器，ChainRecord 行显示「#165 Stable」且 44×44 复制钮在 x756，与 found 165 同形；390/320 无横向溢出。从公共主页进入 Find 时 history.state 记录 ownwordBack/ownwordFindOrigin，44×44 Back to profile 与 h1 同行（1440 h1 x296 y84.8；390/320 h1 x72 y90），点击返回 #/identity/2Ff…；新建 pending Artifact 的 Proof 行显示 muted「Not resolved yet」，不再是 49.5px 空白。</p><p class="ev"><a href="shots/artifact/r3-find-unverified-1440.png" target="_blank" rel="noopener">证据 · r3-find-unverified-1440.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">08 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-art-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-ART-01</span>
+      <span class="finding-loc">My Artifacts（#/artifacts）768；artifact.css:26,280,371,385-390；artifact-components.jsx:4,39；components.jsx:294-296</span>
+    </div>
+    <h3 class="finding-title">My Artifacts 在 768 的 701–800 断带把 Current 概要挤成三列：Owner BAP 只剩 2…、Current Outpoint 只剩 00…，卡片 44 字符 ID 无中段省略</h3>
+    <blockquote class="finding-comment">768 下 Current 概要还是桌面三列，Owner BAP 显示宽度只剩 28px、中文下只有 16px 的「2…」，Current Outpoint 只剩「00…」；同一宽度卡片里的 44 字符 ID 又被裁掉尾巴，701–800 这一段断点没有任何规则照顾到。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>768×900 en light 实测：.artifact-current-overview 仍为三列 180px / 345.19px / 130.81px（32px gap），BAP ID code 显示宽度 80.9px / scrollWidth 286px（「2FfJxP9r…」截断），Owner BAP code 只有 28.1px / 286px，Current Outpoint code 30.6px / 76px；zh dark 768 下三列 180 / 338.48 / 137.52，Owner BAP code 16px / 286px 实际只剩「2…」，Outpoint 31.2px / 76px 只剩「00…」。.artifact-heading 在 701–800 反而 flex-direction:column，高度 96.4px（1440/320 为 44/82px 的一行结构）。同宽卡片视图（352px 列）Owner BAP code 189.5px / 286px 直接尾部裁切，未使用 artifactRowBapDisplay 的中段省略，而 390 因 ≤650 才切成 8+4 短值。原因是概要单列断点写在 max-width:700（artifact.css:371），而 Identifier 短值断点只在 max-width:650（components.jsx:294-296），701–800 两头都不命中。R2-ART-01 只验证了 list 视图 768，卡片与 Current 概要没有覆盖。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>768 是必测平板断点，Current 概要是 My Artifacts 第一屏主体：Owner BAP 与 outpoint 被压到 1–4 个可见字符，标题行又无谓多占 52px，直接破坏「表达准确」与「秩序清晰」，也让用户必须依赖 title/复制才能知道看的到底是哪一个资产。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把当前概要单列断点从 max-width:700 提到 max-width:800（artifact.css:371），并把 .artifact-heading 的单行规则同步到 800px；在 651–900 的卡片视图让 Owner BAP 使用 artifactRowBapDisplay 式中段缩略或在 Identifier 内部允许换行，而不是尾部裁切；在 768 en/zh、浅/深色回归三处 code 的 clientWidth 与完整值 title。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-list-768-en.png" target="_blank" rel="noopener" aria-label="查看原图：r3-list-768-en.png"><img src="shots/artifact/r3-list-768-en.png" alt="My Artifacts 在 768 的 701–800 断带把 Current 概要挤成三列：Owner BAP 只剩 2…、Current Outpoint 只剩 00…，卡片 44 字符 ID 无中段省略 · 证据截图" loading="lazy"></a><figcaption>r3-list-768-en.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-list-zh-dark-768.png" target="_blank" rel="noopener" aria-label="查看原图：r3-list-zh-dark-768.png"><img src="shots/artifact/r3-list-zh-dark-768.png" alt="My Artifacts 在 768 的 701–800 断带把 Current 概要挤成三列：Owner BAP 只剩 2…、Current Outpoint 只剩 00…，卡片 44 字符 ID 无中段省略 · 证据截图" loading="lazy"></a><figcaption>r3-list-zh-dark-768.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-02">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-ART-02</span>
+      <span class="finding-loc">My Artifacts → Service unavailable（#/artifacts，settings.list=&#39;error&#39;）；artifact.jsx:59,66-67</span>
+    </div>
+    <h3 class="finding-title">Service unavailable 场景在错误横幅下面继续展示 165 Stable、两张卡与可点击的 Review &amp; set current</h3>
+    <blockquote class="finding-comment">「暂时无法加载 Artifact」的红框下面，165 依旧以绿色 Stable 展示、两张卡的 Review &amp; set current 仍能点；失败态和新鲜数据同时出现在同一屏，用户不知道哪个可以相信。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440×900 切到 list=error 实测：.artifact-inline-error 1024×94.2px（y197，文案「Unable to load Artifacts / Your assets may still exist. Retry to check the latest information.」，Try again 109.5×44），其下 y315 起仍完整渲染 .artifact-current-overview「165 / Stable」与 2048、4096 两张卡，Review &amp; set current 按钮可点击；390 zh dark 下 scrollHeight 1839px，177.4px 错误块之后紧跟 467.7px 的 165 概要与 2 张卡，两个 .artifact-card-action 的 disabled 均为 false。320 同结构截图一致。listError 只控制横幅显示，不 gate ArtifactInventory，也没有 stale 标记或禁用动作。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>这是失败态的核心 truth 冲突：横幅承认读不到 Artifact，下面却把上次数据呈现为绿色 Stable 且允许继续发起签名操作；用户无法判断 165 是当前事实还是过期快照，会让「读取失败不等于空库存」的边界变成另一种不可信。R2-ART-08 只改了 heading 按钮的 quiet，未处理错误与库存并存。</dd></div>
+      <div class="field"><dt>方向</dt><dd>settings.list=&#39;error&#39; 时按 readFailure 的降级逻辑统一处理：要么只渲染错误态与 Retry，要么保留快照但加「Last loaded …」标注并把 Current 状态、卡片状态改为待核实且禁用所有绑定/操作按钮，直到 Retry 成功；补 390/320 与 zh/dark 断言，确认错误态不再出现可点击的 Review &amp; set current。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-error-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-error-1440.png"><img src="shots/artifact/r3-error-1440.png" alt="Service unavailable 场景在错误横幅下面继续展示 165 Stable、两张卡与可点击的 Review &amp; set current · 证据截图" loading="lazy"></a><figcaption>r3-error-1440.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-error-zh-dark-390.png" target="_blank" rel="noopener" aria-label="查看原图：r3-error-zh-dark-390.png"><img src="shots/artifact/r3-error-zh-dark-390.png" alt="Service unavailable 场景在错误横幅下面继续展示 165 Stable、两张卡与可点击的 Review &amp; set current · 证据截图" loading="lazy"></a><figcaption>r3-error-zh-dark-390.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-03">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-03</span>
+      <span class="finding-loc">My Artifacts → Filter by status（#/artifacts）；artifact-components.jsx:56,62,77</span>
+    </div>
+    <h3 class="finding-title">Filter by status 的 Current 选项结构上永远为空：165 已被从 others 排除，选中后只剩 No Artifacts match this filter</h3>
+    <blockquote class="finding-comment">Current 筛选在正常库存里永远匹配不到东西，因为当前资产已经被从 others 中排除；选它只能得到「No Artifacts match this filter.」，而 165 就挂在页面上方。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 选 Current 后 URL 正常变为 http://127.0.0.1:4321/?artifactFilter=current#/artifacts，无控制台错误，但列表区只剩 .artifact-inventory-empty「No Artifacts match this filter.」+ Clear filter（118.5×44，x224 y577.9），而上方 .artifact-current-overview 明明展示着 165。源码 line 56 的 others=held.filter(a=&gt;a.id!==current?.id) 已移除当前资产，line 62 的 matches 却用 M.binding(data,asset.id)?.bapId===identity.bapId 在 others 上判 Current；有效库存最多一个 Current，所以 Current 选项在正常状态永远匹配 0 项。R2-ART-04 加了空态 CTA，但保留了这条不可能命中的筛选项。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>这是库存唯一筛选器里的确定性死路：选择 Current 只会清空列表并提示没有匹配项，与控制反馈和「表达准确」冲突；Clear filter 只是把用户送回 All，没有解释为什么当前资产不在结果里。</dd></div>
+      <div class="field"><dt>方向</dt><dd>二选一：要么从该下拉移除 Current（「Owned by this BAP」列表本来只列非 Current），要么选择 Current 时把当前 Artifact 作为一行纳入结果并高亮「Current」，同时保留空态仅用于 pending/stable 真实 0 匹配；补种子数据下四个选项的断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-filter-current-empty-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-filter-current-empty-1440.png"><img src="shots/artifact/r3-filter-current-empty-1440.png" alt="Filter by status 的 Current 选项结构上永远为空：165 已被从 others 排除，选中后只剩 No Artifacts match this filter · 证据截图" loading="lazy"></a><figcaption>r3-filter-current-empty-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-04</span>
+      <span class="finding-loc">My Artifacts → 标题区（#/artifacts）320 zh；artifact.css:385-387,395；artifact.jsx:62</span>
+    </div>
+    <h3 class="finding-title">320 中文 My Artifacts 标题区折成两行，.s2d-button/.ui-icon 规则匹配不到真实 Button DOM</h3>
+    <blockquote class="finding-comment">320 中文标题行「我的 Artifact」和「创建 Artifact」被 5px 的超宽挤成两行，根源是 .s2d-button / .ui-icon 选择器根本没命中真实的按钮和 24px 图标，英文只是差 11px 没露馅。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×720 zh dark 实测：h1「我的 Artifact」119.7px + 创建 Artifact 按钮 165.4px + 8px gap = 293.1px &gt; 可用 288px，.artifact-heading 高度 82px（单行应为 44px），按钮掉到第二行 x16 y119；英文同宽 h1 100.3 + 按钮 168.3 + 8 = 276.6px 仅以 11px 余量勉强不折。artifact.css:386-387 的 <code>.artifact-heading&gt;.s2d-button</code> 与 <code>.s2d-button .ui-icon</code> 在 DOM 中匹配 0 个元素：真实按钮 class 是 <code>ow-control …</code>（matchS2=false），图标是 24.28×24.28px 的裸 svg 且 display:block，按钮仍为 17px / padding-inline 15px，而不是预期的 14px / 8px 和隐藏图标。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>主列表页第一行在中文 320 下断成两行，英文只是靠 11px 侥幸；被寄望于压小按钮的两条规则因为类名不匹配完全失效，属于语言×断点×组件封装的三重接缝，破坏「秩序清晰」与工艺边界。</dd></div>
+      <div class="field"><dt>方向</dt><dd>改用 S2 Button 的 size/icon 能力或对真实包装类/容器生效的最小尺寸规则（隐藏 Add 图标、字号 14、padding 8），并允许 h1 与按钮在 ≤380 各自压缩或 44px 行内不换行；在 320/390 en/zh 下断言 heading 高度为单行且按钮右缘贴 304px。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-list-zh-dark-320.png" target="_blank" rel="noopener" aria-label="查看原图：r3-list-zh-dark-320.png"><img src="shots/artifact/r3-list-zh-dark-320.png" alt="320 中文 My Artifacts 标题区折成两行，.s2d-button/.ui-icon 规则匹配不到真实 Button DOM · 证据截图" loading="lazy"></a><figcaption>r3-list-zh-dark-320.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-05</span>
+      <span class="finding-loc">Artifact detail → Proof（#/artifact/&lt;id&gt;）；artifact-detail.jsx:7,28；artifact.css:585-586,594-597,601；chain-record.css:56-64,118-120</span>
+    </div>
+    <h3 class="finding-title">Proof 四个行尾复制钮不在一条竖轴上：Inscription ID 与 Origin/Outpoint/Permanent link 桌面差 16px、390/320 差 12px</h3>
+    <blockquote class="finding-comment">Proof 四行里 Inscription ID 的复制钮在 x1156，Origin/Current Outpoint/Permanent link 的在 x1140（移动端 12px 差），第一行还比后面几行高 24px；同一功能复制钮不在一条竖线上，看起来像两套行组件拼在一起。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 实测 165 Proof：Inscription ID 的复制钮 x=1156–1200（第三列 action 72px），Origin、Current Outpoint、Permanent Artifact link 的复制钮 x=1140–1184（位于 dd 内 .artifact-copy-value 的 708px 宽度里），整列左移 16px；390 下 330–374 对 318–362（差 12px），320 下 260–304 对 248–292（差 12px）。同时各证据行高度为 93 / 50.5 / 69 / 69 / 76px：第一行因 ChainRecordCopy 保留 20px 空反馈而高 24px，后续行的 ArtifactCopyInline 隐藏空反馈。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>Proof 是横向扫读四行证据的面板，行尾动作列是唯一重复的视觉锚点；每行复制图标相差 12–16px，加上高度不齐，让 4 个相同功能的控件看起来来自两套行结构，属于放大后立刻可见的工艺与轴线问题，也是 R2 给 Origin/Outpoint/link 补复制钮后新暴露的。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 ArtifactCopyInline 与 ChainRecordCopy 共用同一个第三列（72px action column，或都把复制钮定位到行尾统一的 44px 列）；复制反馈位置与高度统一（要么都保留 20px，要么都在空时隐藏且不占行高）；回归 1440/390/320 的 button x/右缘与行高。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-detail-165-proof-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-detail-165-proof-1440.png"><img src="shots/artifact/r3-detail-165-proof-1440.png" alt="Proof 四个行尾复制钮不在一条竖轴上：Inscription ID 与 Origin/Outpoint/Permanent link 桌面差 16px、390/320 差 12px · 证据截图" loading="lazy"></a><figcaption>r3-detail-165-proof-1440.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-detail-165-proof-390.png" target="_blank" rel="noopener" aria-label="查看原图：r3-detail-165-proof-390.png"><img src="shots/artifact/r3-detail-165-proof-390.png" alt="Proof 四个行尾复制钮不在一条竖轴上：Inscription ID 与 Origin/Outpoint/Permanent link 桌面差 16px、390/320 差 12px · 证据截图" loading="lazy"></a><figcaption>r3-detail-165-proof-390.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-06">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-06</span>
+      <span class="finding-loc">Artifact operation result → accepted bind（#/artifact-operation/:id）；artifact-operations.jsx:92；copy.js:358,426,782,794</span>
+    </div>
+    <h3 class="finding-title">新建后立即 BIND 的成功回执写 You can associate this Artifact now，下一行又写 Association completed</h3>
+    <blockquote class="finding-comment">刚完成绑定，收据上一段还说「You can associate this Artifact now」，下一行就是「Association completed」；同一块里一个动作既邀请又宣告完成。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>新建 pending 编号的 Artifact 创建成功 → Continue to association → Sign &amp; Set Current → Approve 后，回执 h1「Set as current Artifact」，outcome 区依次为「Number status」、正文「Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.」、随后一行「Association completed」。前者来自 create/bind 共用的 artifactAwaitNumber（artifact-operations.jsx:92 对 create 与 bind 都渲染），后者来自 artifactAssociationComplete；绑定已经成功，页面却仍提议用户去关联。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>收据是用户记住刚刚签了什么的最后一面；同一结果块里同时说「可以现在关联」与「关联已完成」，与核心认知 6.7 的独立结果边界相反，属于 truth 文案矛盾，且只在「创建后先绑定、编号未到」这条组合状态出现。</dd></div>
+      <div class="field"><dt>方向</dt><dd>按 op.kind 分支：bind 且编号未解析时用 artifactReadyToLink 或新文案「编号待确认；关联已设为 Current，编号确认后显示」替代 artifactAwaitNumber；create 才保留「可以现在关联」的邀请；补 create→bind pending 组合回执断言与 zh 文案。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-bind-result-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-bind-result-1440.png"><img src="shots/artifact/r3-bind-result-1440.png" alt="新建后立即 BIND 的成功回执写 You can associate this Artifact now，下一行又写 Association completed · 证据截图" loading="lazy"></a><figcaption>r3-bind-result-1440.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-create-result-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-create-result-1440.png"><img src="shots/artifact/r3-create-result-1440.png" alt="新建后立即 BIND 的成功回执写 You can associate this Artifact now，下一行又写 Association completed · 证据截图" loading="lazy"></a><figcaption>r3-create-result-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-07">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-07</span>
+      <span class="finding-loc">Transfer Artifact（#/artifact-transfer/&lt;id&gt;）；artifact-transfer.jsx:10；对照 artifact-compose.jsx:60,75 与 artifact-operations.jsx:54</span>
+    </div>
+    <h3 class="finding-title">Transfer 入口缺少左上返回：heading 仍在 y=81，而 Create/Review/Action review 都是 back y=81 + heading y=149</h3>
+    <blockquote class="finding-comment">Create、Review、核对页都把 44px 返回放在左上、标题在 y149；Transfer 入口没有左上返回，只有底部紧贴 Review transfer 的一个小箭头，标题还提前到 y81，四个任务页像少了一步统一。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 实测 Transfer 入口：.artifact-page 的第一个子元素是 .page-heading（y81 x240，无 ArtifactBack），返回只剩底部 action-row 的 44×44 箭头（x240 y541，紧邻 Review transfer 按钮）；同一流程的 Create、Review、Action review 都是左上 44×44 ArtifactBack 在 y81、heading 在 y149。Transfer 页 grid 也从 y188.2 开始，整页任务标题比同套任务页提前 68px，返回入口的位置与视觉权重也不同于相邻页。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>核心流程的四个任务页（create / review / action review / transfer）共享同一任务构图，用户大部分导航动作发生在左上；Transfer 是唯一没有该返回且 heading 上移的页面，破坏「秩序清晰」与同规则跨页一致，也让从 detail 进入 Transfer 后返回路径只剩底部一个 44px 图标。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 Transfer 页 .page-heading 前补上与 Create/Review 相同的 ArtifactBack（y81，44×44），heading 统一落到 y149；底部保留 Back/Review transfer 的次要入口或改为 Cancel；验证 1440/390/320 heading y 与 back 热区一致。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-transfer-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-transfer-1440.png"><img src="shots/artifact/r3-transfer-1440.png" alt="Transfer 入口缺少左上返回：heading 仍在 y=81，而 Create/Review/Action review 都是 back y=81 + heading y=149 · 证据截图" loading="lazy"></a><figcaption>r3-transfer-1440.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-create-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-create-1440.png"><img src="shots/artifact/r3-create-1440.png" alt="Transfer 入口缺少左上返回：heading 仍在 y=81，而 Create/Review/Action review 都是 back y=81 + heading y=149 · 证据截图" loading="lazy"></a><figcaption>r3-create-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-art-08">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-ART-08</span>
+      <span class="finding-loc">My Artifacts → loading（#/artifacts）；artifact.jsx:67；artifact.css:452,505-510；artifact-components.jsx:35-37</span>
+    </div>
+    <h3 class="finding-title">加载骨架重新画出 1px 边框卡片（504×134px），与随后 301px 的无边框开放库存和 205.9px Current 概要断层</h3>
+    <blockquote class="finding-comment">加载时先出现两张带 1px 边框的 134px 小卡片，加载完却变成 205.9px 的大编号概要加 301px 的无边框卡片；骨架没有复制最终结构，第一帧就把 R1/R2 去掉的卡片外框又画回来了。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 捕获 loading 状态：.artifact-skeleton.card 渲染两项 504×134px，border 1px solid rgb(225,225,225)、border-radius 8px、y197；250ms 后变为 1024×205.9px 的 Current 概要与两张 504×301.4px 的无边框开放卡片（scrollHeight 从 900 变 979）。390 下 .artifact-skeleton.card 为单列边框块（max-width:700 更改为 1fr），而加载完成的卡片仍是没有边框、靠间距与层级分组的同一开放布局。artifact.css:452 的注释写「加载及失败保持同一窗口」，但 507 仍给 skeleton-item 画了 border/radius，且首块没有概要骨架。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>加载态是用户进入版块的第一帧；这里却先给两张小边框卡片，再跳成「大编号概要 + 页签 + 无边框 301px 卡片」的完全不同的构图，属于 surface 与 craft 上的状态接缝，与 R1/R2 已确定的无卡片外框方向相反。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 skeleton 镜像最终结构：先一条 205.9px 左右的 Current 概要开放行（标题/编号/两行元数据），再按当前 view（card/list）画同列宽、同高度的无边框骨架行，去掉 border-radius/边框；保持 aria-busy 与 reduced-motion 的 shimmer 关闭；在 1440/390/320 对比骨架与完成态高度。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/artifact/r3-loading-1440-clean.png" target="_blank" rel="noopener" aria-label="查看原图：r3-loading-1440-clean.png"><img src="shots/artifact/r3-loading-1440-clean.png" alt="加载骨架重新画出 1px 边框卡片（504×134px），与随后 301px 的无边框开放库存和 205.9px Current 概要断层 · 证据截图" loading="lazy"></a><figcaption>r3-loading-1440-clean.png</figcaption></figure><figure class="evfig"><a href="shots/artifact/r3-list-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-list-1440.png"><img src="shots/artifact/r3-list-1440.png" alt="加载骨架重新画出 1px 边框卡片（504×134px），与随后 301px 的无边框开放库存和 205.9px Current 概要断层 · 证据截图" loading="lazy"></a><figcaption>r3-list-1440.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第三轮复核确认第二轮在 1440/390/320 主路径的修复真实成立：List 四列轨可读、Transfer 入口 560px 单列与 960px 双列标识符单行、Transfer 回执压缩到 900px 内且 390 问号不孤立、Filter URL 与空态 CTA、320 工具栏单行、记录面板 16px 节距、pending Ordinal 与空库存单主按钮、Find 未核实结果与返回入口都能对上。新缺口集中在中段断点与失败态：768 的 Current 概要把 Owner BAP 压成「2…」、错误横幅下仍出现 165 Stable 与可点击绑定，加上 Current 筛选结构性永远为空、320 中文标题折行、Proof 复制列 16px 错轴、bind 回执文案自相矛盾、Transfer 入口缺左上返回与加载骨架回退边框卡片。整体仍在 Studio 上沿，修掉 768 概要与错误态两处后才有资格稳定进入 Nominee。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>768 只复核了 My Artifacts 卡片/概要（en light、zh dark）与 R2 的 list 768 记录；Create、Review、Transfer、Action review、Detail、Find、Result 的 768 未逐页复核</li><li>Upload PNG/JPEG 的真实图片预览、损坏图片、HTML/SVG 安全占位、metadata fixture 本轮未复测（沿用 R1/R2 unverified）</li><li>Remove association 流程、Transfer gate、Review expired 空态、operation failed/cancelled/unknown 与取消/查询分支本轮未重新打开（沿用 R2 记录）</li><li>Choose from wallet 只复核 1440 正常库存，未测 390/320 以及空/加载/错误态</li><li>深色只抽测 My Artifacts（含 zh）、Create、Detail Proof、empty/error、Find zh/dark；Review、Transfer 与各类 operation 回执的深色未逐页截图</li><li>中文只抽测 My Artifacts、Detail Content、Create、empty/error、Find；Review、Action review、Transfer 与回执的中文未逐页截图</li><li>list 视图在 1440 与 390、card 视图在 1440/390/320/768 已复核；list 在 768/320 本轮未单独复测</li><li>loading skeleton 只实测 1440；390/320 的 skeleton 高度与列数未实测</li><li>键盘 tab 顺序、焦点恢复、读屏语义未系统测试；仅抽测了关键按钮/复制钮 44px 热区，以及 reduced-motion 下 skeleton shimmer 为 none</li><li>operation seal 与其他动画在 reduced-motion 下的行为未复测</li><li>复制成功/失败反馈与 failClipboard 场景未系统复测</li><li>公开 Artifact 详情（未连接钱包）与 identity-view 公共包装页本轮未复核</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-reading" data-verdict="Nominee">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">04</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 04 · </p>
+        <h2>阅读、公开内容与分享</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-nominee">Nominee</span>
+        <span class="vz">提名级</span>
+        <div class="chapter-score">7.1<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> Content reader 游客/已登录 #/read/first-words：1440/390/320，en/zh，light/dark；H1 位置、720 版心、目录、版本栏、Create revision、Proof、导出按钮 · Public content #/content/c3…（v2）：1440/390/320/768，en/zh，light/dark；页首 H1、byline/tags/TOC/社交条/版本栏/正文/Proof/评论、两个 Share 的 clipboard 值、Copy 成功态、TOC 展开 · Public content #/content/a1…（v1）与版本历史 #/content/a1…/history：1440/390/320，en/zh，light/dark；Historical version / View latest、Record 展开、8 位 TxID、日期格式 · Media reader #/content/d4…（image）/ e5…（video）/ f6…（audio）：1440/390/320；missingAsset 与 unsupportedFormat、单一错误块、来源/Proof、标题与版心 · Share #/share/c3…：1440/390/320，light/dark；#/share/d4…（不存在的分享壳层检查）：1440/390；#/share/unknown-xyz：390 · Tag #/tag/writing：1440/390/320，en/zh，light/dark；content failure → Try again → 恢复；empty #/tag/nothing-here（320） · Proof 展开 TxID：1440/390/320；键盘从公开主页激活文章/图片链接、从文章激活 Version history、从 Tag failure 键盘激活 Try again 的 H1 焦点与 outline · Media 页不可用状态：image missingAsset（1440/390/320）、video unsupportedFormat（390）；audio 默认态（390）</p>
+    <div class="scorecard" role="group" aria-label="阅读、公开内容与分享 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">7.4</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">6.7</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">7.0</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.8</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">7.3</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮 reading 的 720 版心、页首标题、canonical 分享、8 位 TxID、按正文脚本统计、媒体单一错误与 Tag 重试都在 1440/390/320 成立，但文章分享壳层没有落到媒体，zh 界面抹掉英文内容的衬线标题，键盘路由的标题蓝框与移动端标题到正文的四层元数据仍是提名级缺口。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">一条 720px 版心与页边细线目录，在文章、应用内阅读与分享三入口成立</h4>
+    <div class="moment-b"><p>1440 en：#/content/c3… 的 H1、byline、tags、社交条、版本栏、正文、Proof、评论均 x360–1080（720），右侧目录 x1104–1304（200）且当前项 2px 左竖线 + 600 字重；390/320 目录收进署名之后的可展开行，320 展开 ol 为 358/288 宽且无横向溢出；#/read/first-words 与 #/share/c3… 共用同一 --reader-measure；en/zh、light/dark 的列宽与色阶稳定。</p><p class="ev"><a href="shots/reading/r3-public-v2-1440.png" target="_blank" rel="noopener">证据 · r3-public-v2-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Version history 收成一列可读记录，TxID 与 Proof 共用 8 位分组</h4>
+    <div class="moment-b"><p>#/content/a1…/history 1440：版本行与分隔线同为 820（x310–1129），Read 与标题行右侧对齐；Record 展开与 Proof 展开的 TxID 都是 8 组 8 位（c3c3c3c3 …），不再是 64 位裸串折行；日期与阅读页一致为 &#39;October 11, 2026 at 5:00 PM&#39;；zh 为 &#39;版本 2 / 2 最新&#39;，390/320 无横向溢出。</p><p class="ev"><a href="shots/reading/r3-history-1440.png" target="_blank" rel="noopener">证据 · r3-history-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">公开页头与文章工具栏的两枚 Share 复制同一条 canonical 分享链接</h4>
+    <div class="moment-b"><p>在 #/content/c3… 带查询串 ?x=sharecmp 下捕获 navigator.clipboard.writeText：页头 public-share 与正文 reader-share 都写入 &#39;http://127.0.0.1:4321/#/share/c3…&#39;，两个 role=status 都显示 &#39;Link copied&#39;；复制失败态仍保留等宽、user-select:all 的完整链接。</p><p class="ev"><a href="shots/reading/r3-share-canonical-1440.png" target="_blank" rel="noopener">证据 · r3-share-canonical-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">媒体不可用只留一条失败陈述，不再破图与说明重叠</h4>
+    <div class="moment-b"><p>390、image、missingAsset：#content/d4… 的 stage 为 358×94，img=0、video=0、audio=0，只有一个 role=alert 的 &#39;The media resource could not be loaded. The author and source are still available.&#39;；来源与作者、Proof 保持；1440 stage 864×71、320 stage 288×117.6，均无横向溢出；unsupportedFormat 同样只有一条说明。</p><p class="ev"><a href="shots/reading/r3-media-missingasset-390.png" target="_blank" rel="noopener">证据 · r3-media-missingasset-390.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">06 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-rd-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-RD-01</span>
+      <span class="finding-loc">Share 页 / 路由 #/share/&lt;media txid&gt;；app.jsx:198、250、331（shareRoute 隐藏 topbar/footer）；homepage.jsx:231（record.mime 直接返回 MediaReader，未传 shareMode）；homepage.jsx:234-243（MediaReader 没有 reader-toolbar / ShareButton）；app.jsx:203-208（公开 Share 统一生成 #/share/&lt;txid&gt;）</span>
+    </div>
+    <h3 class="finding-title">#/share/&lt;media txid&gt; 丢掉分享壳层：没有 ownword 品牌、没有 Share，只剩 y=0 的返回箭头</h3>
+    <blockquote class="finding-comment">从图片页复制出来的分享链接是 #/share/d4…，打开后没有 ownword 标志、没有 Share 按钮、也没有回首页入口，只有一枚贴在 y=0 的返回箭头；文章分享页却有完整的 ownword + Share 工具栏。媒体分享也应该落在同一个分享壳层里。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>在 #/content/d4…（image）页头 Share 实测复制 &#39;http://127.0.0.1:4321/#/share/d4…&#39;；打开该链接（1440/390，en，浅色）：.topbar=false、.footer=false、.reader-home=false、[data-action=share]=0；唯一导航是 44×44 返回按钮，盒 x=240 y=0（1440）/ x=16 y=0（390）；H1 在 y=66、x=240 w=960；而 #/share/c3… 有 ownword + Share 工具栏、H1 x=360 w=720。#/share/unknown-xyz 的缺失页反而有 [data-homepage-share-bar] 品牌栏。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>真实与叙事 + 工艺（表达准确、可执行的分享）：分享链接是外部访客的第一屏，分享页应能被再次分享并回到 ownword；媒体分享把品牌、Share 与首页归路全部剥掉，同一规则只在文章分享与坏链接上成立，图片/视频/音频三种 MediaReader 分支都会中招。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把 shareMode 传入 MediaReader（homepage.jsx:231/234）；shareMode 时渲染与 ContentReader share 相同的 .reader-toolbar（BrandMark + ownword 回首页 + ShareButton 复制 canonical #/share/&lt;txid&gt;，隐藏导出与返回箭头），并把媒体内容收进 --reader-measure（720），不要保留 960 宽容器；在 image/video/audio 的 #/share 于 1440/390/320、en/zh 复核品牌、Share、无横向溢出。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-share-media-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-share-media-1440.png"><img src="shots/reading/r3-share-media-1440.png" alt="#/share/&lt;media txid&gt; 丢掉分享壳层：没有 ownword 品牌、没有 Share，只剩 y=0 的返回箭头 · 证据截图" loading="lazy"></a><figcaption>r3-share-media-1440.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-share-media-390.png" target="_blank" rel="noopener" aria-label="查看原图：r3-share-media-390.png"><img src="shots/reading/r3-share-media-390.png" alt="#/share/&lt;media txid&gt; 丢掉分享壳层：没有 ownword 品牌、没有 Share，只剩 y=0 的返回箭头 · 证据截图" loading="lazy"></a><figcaption>r3-share-media-390.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rd-02">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-RD-02</span>
+      <span class="finding-loc">ownword-tokens.css:55-57（.s2:lang(zh-CN) 将 --s2d-font-serif 设为 --s2d-font-family）；content.css:204-205（.reader-title 用 --s2d-font-serif，:lang(zh) 将 letter-spacing 归零）；content.css:251（版本标题 h2 用 --s2d-font-serif）；content.css:127（blockquote 用衬线）；路由 #/content/&lt;txid&gt;、#/content/&lt;txid&gt;/history、#/share/&lt;txid&gt;、#/read/&lt;id&gt;</span>
+    </div>
+    <h3 class="finding-title">zh 界面把 --s2d-font-serif 直接换成无衬线，英文文章的衬线标题、引用与版本标题整体失去字体主张</h3>
+    <blockquote class="finding-comment">同一篇英文文章，界面语言是 en 时标题是衬线（adobe-clean-spectrum-srf-vf、-0.6px），切到 zh 后标题、引用和版本标题全部变成 adobe-clean-han-simplified-c 的无衬线栈，字距也被关掉。内容是英文，字体不应当跟着 UI 语言丢掉衬线。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>同一篇英文文章 &#39;Your words deserve a home&#39;，1440 en：.reader-title 为 24px/500，font-family &#39;adobe-clean-spectrum-srf-vf, adobe-clean-serif, &quot;Source Serif&quot;, Georgia, serif&#39;，letter-spacing -0.6px；切 zh（html lang=zh-CN）后同一标题为 24px/500，font-family &#39;adobe-clean-han-simplified-c, source-han-simplified-c, SimSun, &quot;Heiti SC Light&quot;, sans-serif&#39;，letter-spacing normal；版本历史标题同样从衬线变成无衬线（r3-history-zh-dark-1440.png）。正文内容仍是英文。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>字体与语言（表达准确、作者性）：阅读页的衬线标题与引用是 OwnWord 的编辑性签名；界面语言一换，英文正文的字体与字距就整体更换，等于让内容语言服从 UI 语言，zh 读者看到的是另一套字体系统，与 en/zh 共享同一篇内容的事实矛盾。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把 .s2:lang(zh-CN) 的 --s2d-font-serif 改为同时覆盖拉丁与中文的衬线栈（拉丁衬线优先，如 adobe-clean-spectrum-srf-vf, Georgia, &quot;Songti SC&quot;, SimSun, serif），至少在 .reader-title、.markdown-body、history h2 上保留；.reader-title:lang(zh) 的 letter-spacing 只在内容含 CJK 或 content lang 为 zh 时归零；在 en 内容 + zh 界面、zh 内容 + en 界面各测 computed font-family/letter-spacing 与 1440/390/320 截图。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-public-v2-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-public-v2-1440.png"><img src="shots/reading/r3-public-v2-1440.png" alt="zh 界面把 --s2d-font-serif 直接换成无衬线，英文文章的衬线标题、引用与版本标题整体失去字体主张 · 证据截图" loading="lazy"></a><figcaption>r3-public-v2-1440.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-public-v2-zh-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-public-v2-zh-1440.png"><img src="shots/reading/r3-public-v2-zh-1440.png" alt="zh 界面把 --s2d-font-serif 直接换成无衬线，英文文章的衬线标题、引用与版本标题整体失去字体主张 · 证据截图" loading="lazy"></a><figcaption>r3-public-v2-zh-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rd-03">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-RD-03</span>
+      <span class="finding-loc">homepage.jsx:243（独立 eyebrow + &lt;h1&gt; 未使用 .reader-title）；homepage.css:6、42、44（.homepage-media h1 28px/600，.homepage-media max-width:960，margin-bottom 24px）；content.css:203-205、339-340（.reader-title 24px/500，--reader-measure:720）；homepage.jsx:11（筛选页签的 image:&#39;Images&#39; 被复用为单篇 eyebrow）</span>
+    </div>
+    <h3 class="finding-title">MediaReader 没有采用文章阅读器的 720 版心与 24px/500 标题尺度：图片页 H1 28px/600、864 宽，eyebrow 还写成复数 &#39;Images&#39;</h3>
+    <blockquote class="finding-comment">同一篇公开内容，文章页 H1 是 24px/500、轴线 x360–1080（720）；图片页 H1 是 28px/600、x288–1152（864），评论和 Proof 也跟着变宽，第一行 eyebrow 还写着复数 &#39;Images&#39;。两种内容类型应该共用同一套阅读标题与版心。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 en：#/content/d4…（image）H1 为 28px/600、x288 w864，byline/meta/comments/Proof 以 x288 起、864 宽；#/content/c3…（article）H1 为 24px/500、x360 w720，byline/tags/Proof/comments 均 720。#/content/d4… 首行 eyebrow 是复数 &#39;Images&#39;（#/content/e5… 是 &#39;Video&#39;，#/content/f6… 是 &#39;Audio&#39;）；390 下图片 H1 仍 28px/600、文章 H1 24px/500；图片 byline 日期 &#39;October 10, 2026&#39;，文章 byline &#39;October 11, 2026 at 5:00 PM&#39;。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>构图与字体（同一规则在不同组件不一致、秩序清晰）：同为公开内容阅读，文章与媒体给出两套标题字号、两套左轴（360 与 288）与两套版心（720 与 864）；读者从公开主页点进不同类型内容时页面轴线跳变，首行 &#39;Images&#39; 用筛选页签复数也不准确。</dd></div>
+      <div class="field"><dt>方向</dt><dd>给 MediaReader 复用 .reader-title 与 --reader-measure（1200 以上与 article 共用 360/720 列；媒体 stage 可在 720 内保持最大宽度或用全宽容器但标题/正文/Proof/评论同轴）；eyebrow 改用单数媒体类型键（Image / Video / Audio）或统一 Category；byline 日期与 contentPublishedTime 一致（含时间）；复核 1440/390/320 与 zh-dark。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-media-image-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-image-1440.png"><img src="shots/reading/r3-media-image-1440.png" alt="MediaReader 没有采用文章阅读器的 720 版心与 24px/500 标题尺度：图片页 H1 28px/600、864 宽，eyebrow 还写成复数 &#39;Images&#39; · 证据截图" loading="lazy"></a><figcaption>r3-media-image-1440.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-public-v2-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-public-v2-1440.png"><img src="shots/reading/r3-public-v2-1440.png" alt="MediaReader 没有采用文章阅读器的 720 版心与 24px/500 标题尺度：图片页 H1 28px/600、864 宽，eyebrow 还写成复数 &#39;Images&#39; · 证据截图" loading="lazy"></a><figcaption>r3-public-v2-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rd-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-RD-04</span>
+      <span class="finding-loc">homepage.css:7-8（.homepage h1:focus-visible 2px outline）；homepage.jsx:243（MediaReader h1 无 .reader-title）；content-reader.jsx:80（ContentHistory h1.task-title）；content-tags.jsx:173（Tag h1.task-title）；content.css:206（只有 .content-reader &gt; .reader-title:focus 抑制 outline）；content.jsx:87 与 homepage.jsx:37（路由切换主动 focus h1）</span>
+    </div>
+    <h3 class="finding-title">R2-RD-02 未覆盖 MediaReader、Version history 与 Tag 的 H1：键盘或站内路由切换后标题外仍出现 2px 蓝框</h3>
+    <blockquote class="finding-comment">同样是键盘从公开主页进入内容：文章页 H1 无轮廓，图片页 H1 出现一圈 2px 蓝框；Version history 和 Tag 的 H1 也一样。R2-RD-02 的抑制规则只写在 .reader-title 上，媒体、历史、Tag 没有同步。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 en light，键盘从 Maya 公开主页激活 &#39;Colour, held in a hand&#39; 进入 #/content/d4…：activeElement=H1，:focus-visible=true，outline=&#39;rgb(75, 117, 255) solid 2px&#39;、outlineOffset=4px；从 #/content/c3… 键盘激活 Version history 进入历史页：activeElement=H1 &#39;Version history&#39;，outline 同上；Tag #/tag/writing 在 content=failure 下键盘激活 Try again：state=ready、activeElement=H1 &#39;#writing&#39;，outline 同上。对照文章 #/content/c3… 同样键盘进入：activeElement=H1.reader-title，outline:none。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>工艺（焦点与跨页一致性、R2-RD-02 回归）：第二轮只给文章 .reader-title 加了 outline:none；媒体、历史、Tag 三个路由的 H1 不是 .reader-title，仍继承 .homepage h1:focus-visible，键盘用户在每次站内跳转时看到整块标题被蓝框包住，像可操作控件；同一焦点规则在四个相邻页面不一致。</dd></div>
+      <div class="field"><dt>方向</dt><dd>统一 programmatic title focus 的抑制：对 .homepage h1[tabindex=&quot;-1&quot;]:focus-visible 或单独给 MediaReader / ContentHistory / ContentTagResults 的 h1 加 :focus:not(:focus-visible) { outline:none }，保留读屏 focus 语义；或把路由焦点放到 main/section；补测直接打开、键盘站内跳转、浏览器后退三条路径。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-media-keyboard-focus-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-media-keyboard-focus-1440.png"><img src="shots/reading/r3-media-keyboard-focus-1440.png" alt="R2-RD-02 未覆盖 MediaReader、Version history 与 Tag 的 H1：键盘或站内路由切换后标题外仍出现 2px 蓝框 · 证据截图" loading="lazy"></a><figcaption>r3-media-keyboard-focus-1440.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-history-keyboard-focus-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-history-keyboard-focus-1440.png"><img src="shots/reading/r3-history-keyboard-focus-1440.png" alt="R2-RD-02 未覆盖 MediaReader、Version history 与 Tag 的 H1：键盘或站内路由切换后标题外仍出现 2px 蓝框 · 证据截图" loading="lazy"></a><figcaption>r3-history-keyboard-focus-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rd-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-RD-05</span>
+      <span class="finding-loc">content-reader.jsx:17-24（byline → tags → mobile TOC → afterByline → version-bar → reader-layout）；content.css:209-217、228、351-353；homepage.jsx:228（afterByline={socialBar}）；路由 #/content/&lt;txid&gt;、#/share/&lt;txid&gt;、#/read/&lt;id&gt;</span>
+    </div>
+    <h3 class="finding-title">R2-RD-01 只把 H1 提到最前，390/320 标题与正文之间仍压着四层元数据，320×568 首段只露出 44px</h3>
+    <blockquote class="finding-comment">标题已经到第一行了，但 320 下标题和正文之间还有 356px：byline 118、标签 38、目录 44、互动条 96；320×568 首屏首段只露出 44px。第二轮只搬了 H1，元数据与互动条没有一起收。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320 en #/content/c3…：H1 137–168；byline 184–302（118px，含换行的 Version history 按钮）；tags 314–352；TOC 364–408；互动条 420–516（96px 两行）；.reader-paper 起 y516，首段 y524–580——在 320×568 视口只露出 44px，H1 底到首段 356px。390：H1 底 168 → byline 184–280 → tags 292–330 → TOC 342–386 → 互动条 398–442 → paper 442 → 首段 450（gap 282px）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>构图（节奏、密度适当、首屏进入理由）：标题已正确第一，但读者仍需跨过四层元数据与互动控件才进入正文；移动端首屏被 byline、标签、目录、点赞/回复占满，文章本体被推到折叠线，阅读节奏被切碎。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 ≤600 重排标题后的顺序：保留标题 + 压缩的 byline（两行内，Version history 作为行内文字链接）；把 tags、mobile TOC 折叠/移到正文开始之后，把社交互动条移到正文/Proof 之后（与评论同段）；目标 320×568 首段 y&lt;380；以 1440/390/320 bounding rect 复核。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-public-v2-390.png" target="_blank" rel="noopener" aria-label="查看原图：r3-public-v2-390.png"><img src="shots/reading/r3-public-v2-390.png" alt="R2-RD-01 只把 H1 提到最前，390/320 标题与正文之间仍压着四层元数据，320×568 首段只露出 44px · 证据截图" loading="lazy"></a><figcaption>r3-public-v2-390.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-public-v2-320.png" target="_blank" rel="noopener" aria-label="查看原图：r3-public-v2-320.png"><img src="shots/reading/r3-public-v2-320.png" alt="R2-RD-01 只把 H1 提到最前，390/320 标题与正文之间仍压着四层元数据，320×568 首段只露出 44px · 证据截图" loading="lazy"></a><figcaption>r3-public-v2-320.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rd-06">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-RD-06</span>
+      <span class="finding-loc">copy.js:884-885（zh versionWordLatin:&#39;word&#39; / versionWordsLatin:&#39;words&#39;，与 en:863-864 相同）；content-reader.jsx:119-121（locale 为 zh 时取 versionWordLatin）；路由 #/content/a1…/history</span>
+    </div>
+    <h3 class="finding-title">R2-RD-07 仍未收口：zh 界面英文正文的改动统计显示 &#39;+27 words · +1 图片&#39;，单位 words 未本地化</h3>
+    <blockquote class="finding-comment">zh 界面的版本历史现在写成 &#39;+27 words · +1 图片&#39;：数字口径按正文脚本改了，但单位键仍是英文 word(s)。同一句里中英混排，把 zh 的 versionWordLatin 改成 &#39;词&#39; 就统一了。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>同一篇英文记录 &#39;Your words deserve a home&#39;：en 界面历史行为 &#39;+27 words · +1 image&#39;；zh 界面（lang=zh-CN）同一行为 &#39;+27 words · +1 图片&#39;（数字口径已按正文脚本为 27，但单位键仍是英文 words，图片单位已本地化为 图片）；r3-history-zh-1440.png 与 r3-history-zh-dark-1440.png。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>字体与语言（表达准确、一致性）：R2-RD-07 把统计口径改成按正文脚本是对的，但单位键留成英文，zh 界面出现中英混排；同一行里 &#39;+27 words&#39; 与 &#39;+1 图片&#39; 语言不一致，读者会质疑语言切换是否完整。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把 zh 的 versionWordLatin / versionWordsLatin 改为中文单位（如 &#39;词&#39; / &#39;个词&#39; 或 &#39;单词&#39;），让 versionUnitLabel 在 zh 下对拉丁内容用中文单位而不再取英文键；保留按正文脚本选择 words/chars 的逻辑；在 en 内容 + zh 界面断言同一行 &#39;+27 词 · +1 图片&#39;。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/reading/r3-history-zh-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-history-zh-1440.png"><img src="shots/reading/r3-history-zh-1440.png" alt="R2-RD-07 仍未收口：zh 界面英文正文的改动统计显示 &#39;+27 words · +1 图片&#39;，单位 words 未本地化 · 证据截图" loading="lazy"></a><figcaption>r3-history-zh-1440.png</figcaption></figure><figure class="evfig"><a href="shots/reading/r3-history-zh-dark-1440.png" target="_blank" rel="noopener" aria-label="查看原图：r3-history-zh-dark-1440.png"><img src="shots/reading/r3-history-zh-dark-1440.png" alt="R2-RD-07 仍未收口：zh 界面英文正文的改动统计显示 &#39;+27 words · +1 图片&#39;，单位 words 未本地化 · 证据截图" loading="lazy"></a><figcaption>r3-history-zh-dark-1440.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第三轮确认 R2-RD-01..08 的主要修复在 1440/390/320、en/zh、浅/深色下基本成立：公开文章 H1 成为首屏第一层级且首次直开无焦点框，720 版心与页边目录三入口统一，两枚 Share 复制同一条 canonical 链接，Proof 与 Version history 的 TxID 按 8 位分组，版本统计按正文脚本，媒体不可用只剩一条错误陈述，Tag 失败可重试并恢复焦点。新问题集中在收口：媒体分享链接 #/share/&lt;media&gt; 不经过分享壳层（无 ownword、无 Share），MediaReader 的标题尺度、版心与 eyebrow 与文章阅读器分裂，键盘站内跳转在媒体/历史/Tag 的 H1 上重新出现 2px 蓝框（R2-RD-02 回归）。zh 界面把 --s2d-font-serif 换成无衬线栈并关掉字距，zh 历史仍把单位写成英文 words（R2-RD-07 未收口）；移动端标题与正文之间仍压着四层元数据（320×568 首段仅露出 44px）。整体 7.1，Nominee：阅读系统的主张已成立，跨入口、跨语言与跨组件的收口仍差一轮。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>真实键盘逐项 Tab 顺序与完整焦点环（本轮只做键盘激活链接/按钮、站内路由焦点与程序化 focus 对照）</li><li>prefers-reduced-motion 下的目录 jump 与 details 展开动画（只核对源码中的 matchMedia 分支与 CSS 规则，未模拟媒体查询）</li><li>Create revision / Continue revision 点击后的草稿生成与保存结果（只确认按钮在登录态出现）</li><li>导出 .md 的真实下载内容/文件名与 failClipboard 复制失败态在本轮 1440/390/320 的复测</li><li>Loading 状态截图（Homepage 180ms 与 Content 350ms 加载态、Tag loading）</li><li>video/audio 的 missingAsset、image zoom 后的横向滚动、#/share/media 的深色主题</li><li>@media print 打印样式与读屏器语义验证</li><li>纯中文（CJK）正文的版本统计与单位（本轮只测英文 fixture 在 zh/en 界面的表现）</li><li>真实移动浏览器 navigator.share 菜单路径与移动软键盘</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-explorer" data-verdict="Nominee">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">05</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 05 · </p>
+        <h2>公开主页与查找</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-nominee">Nominee</span>
+        <span class="vz">提名级</span>
+        <div class="chapter-score">7.3<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> 公开主页 — Maya Chen (#/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD)，1440 / 768 / 390 / 375 / 320，en light、zh dark；默认、复制失败、内容读取失败、分页失败、资料读取失败 · 公开主页 — North Studio (#/identity/3GkA8rRtC4a6oX9PzM2cV7mHxTqB5wEeNs)，1440 / 390 / 320 en light，390 / 1440 zh dark；R38 转发开放行与原作者链接、Published work 页签 · 样例身份公开主页 4444 (#/identity/4444…)，1440 / 390 / 320，含未关联 Inscription Number 与空作品态 · Details 弹层 1440 / 390 / 320，默认态、键盘打开、Escape 关闭与焦点返回 · Find identity #/find — 空态、165 结果、样例 BAP 4444 结果、无效输入、前导零、未找到 BAP、错误、未核实（reorg）正常态与复制失败态，1440 / 390 / 320；zh dark 空态 390 · 从公开主页进入 Find（1440 / 390）与 Find 结果进入公开主页的返回链路 · 公开顶栏 Find identity / Share / Appearance &amp; language 在 1440 / 768 / 390 / 375 / 320 与 en / zh、light / dark · Find 未核实结果 #165 复制按钮、窄屏网格与锚点对齐</p>
+    <div class="scorecard" role="group" aria-label="公开主页与查找 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">7.5</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">7.2</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">7.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.8</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">7.3</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮公开主页的复制失败、作者链接与未关联字段修复在 1440/390/320 成立，但同一 copyFailed 规则漏到 Find 未核实结果把行高撑到 248/278px，公开顶栏 Appearance 在 375–390 缩到 40–42px，Find 1440 轴线与顶栏错位 32px，仍停在提名级。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">公开主页复制失败反馈在 1440/390/320 全部整行显示且不再跳动</h4>
+    <div class="moment-b"><p>:has([data-state=copyFailed]) 把 44px 动作列展开为整行后，公开主页 BAP ID 行在 1440 为 490×23px、390 为 358×23px、320 为 288×45px 的单块提示，行高仅从 118/144/144 变为 125/158/180px，1440 页面不再被推走 180px；两行复制按钮仍收在同一条右缘 1152/374/304。</p><p class="ev"><a href="shots/explorer/maya-1440-copyfail.png" target="_blank" rel="noopener">证据 · maya-1440-copyfail.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">R38 转发开放行补回了 44px 原作者链接</h4>
+    <div class="moment-b"><p>North Studio 转发行读作“North Studio reposted Maya Chen”，作者链接在 1440 为 x437–504 67×44px、390/320 为 67×44px（上一轮仅 59×14px），仍保持开放行而非嵌套卡片，原内容标题、标签与社交计数不变。</p><p class="ev"><a href="shots/explorer/north-1440-light.png" target="_blank" rel="noopener">证据 · north-1440-light.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Find 165 结果与公开主页共用 IdentitySummary 的同一张身份脸</h4>
+    <div class="moment-b"><p>Find #165 found 结果在 1440 为 72px 头像、28px Maya Chen、BAP ID 与 #165 行 118/117px，复制按钮收在 1156–1200（390 为 330–374）；未核实 Last verified 结果复用 #165 + ChainRecordStatus 14px 勾选图标与 44px 复制，560px 容器贴 1440 内容左缘，样例 4444 也以 identity 状态返回并显示有字段名的 Inscription Number / Not linked。</p><p class="ev"><a href="shots/explorer/find-result-165-1440-light.png" target="_blank" rel="noopener">证据 · find-result-165-1440-light.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">Details 与 Find 的边界语言仍保持诚实证据语气与收敛版式</h4>
+    <div class="moment-b"><p>Details 弹层在 390 为 351×621px、320 为 288×638px 全屏内可读，Escape 关闭后焦点回到 Details 按钮；Find 无效输入只在 S2 Field 输出一次错误，前导零在 320 把 Use 165 收进 hint 行（83×44px），未找到给出完整 BAP ID 可复制与 Explore a sample profile / Clear and search again。</p><p class="ev"><a href="shots/explorer/details-390-light.png" target="_blank" rel="noopener">证据 · details-390-light.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">06 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-exp-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-EXP-01</span>
+      <span class="finding-loc">Find identity 未核实态 Last verified result / #/find：artifact-find.jsx:5、artifact-find.jsx:51；artifact.css:638（.artifact-find-number .chain-record-copy-feedback width:44px）、chain-record.css:128（copyFailed auto/max-width）；对照 app.css:650-653 的 .identity-summary :has 修复</span>
+    </div>
+    <h3 class="finding-title">Find 未核实结果复制失败仍被 44px 列折成 10 行，行高从 68/98px 撑到 248/278px（R2-EXP-01 同类问题回归，R2-EXP-04 新容器暴露）</h3>
+    <blockquote class="finding-comment">R2-EXP-01 修好了公开主页的复制失败，但 Find 未核实结果的 #165 行仍在复制失败时退化成 44×200px 的窄柱，1440 行高从 68px 涨到 248px，390/320 从 98px 涨到 278px。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>lookup=reorg 查询 165 后启用 Simulate copy failure 并点击复制：1440 实测 .chain-record-copy-feedback 为 44×200px（10 行，Copy unavail able… 逐词折行），行高由正常 68px 增至 248px；390 反馈 44×200px、行高 98→278px；320 同 44×200px、行高 98→278px；三宽度无横向溢出。正常态同行为 1440 68px、390/320 98px。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>这是 R2-EXP-01 把 .identity-summary 的 copyFailed 改为整行后遗漏的同组件兄弟：R2-EXP-04 新引入的 .artifact-find-number 容器让 #165 重新拥有复制按钮，却把失败提示压在 44px 列里。复制失败是产品明确演练的最常见边界，当前把未核实结果撑高 180px、提示断成 10 行窄柱，直接违反 craft 与秩序清晰，超出细节打磨。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 .artifact-find-number 的 copyFailed 复用 .identity-summary 的 :has([data-state=copyFailed]) 跨列规则（或把 artifact.css:638 的 44px 限制为 :not([data-state=copyFailed])，给 copyFailed 恢复 width:auto、max-width:60ch 并允许 grid 1/-1 换行），同时服务未核实与 found 的 asset 结果；为 Find 结果在 1440/390/320 增加 failCopy 行高不变量断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/find-unverified-1440-copyfail.png" target="_blank" rel="noopener" aria-label="查看原图：find-unverified-1440-copyfail.png"><img src="shots/explorer/find-unverified-1440-copyfail.png" alt="Find 未核实结果复制失败仍被 44px 列折成 10 行，行高从 68/98px 撑到 248/278px（R2-EXP-01 同类问题回归，R2-EXP-04 新容器暴露） · 证据截图" loading="lazy"></a><figcaption>find-unverified-1440-copyfail.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/find-unverified-390-copyfail.png" target="_blank" rel="noopener" aria-label="查看原图：find-unverified-390-copyfail.png"><img src="shots/explorer/find-unverified-390-copyfail.png" alt="Find 未核实结果复制失败仍被 44px 列折成 10 行，行高从 68/98px 撑到 248/278px（R2-EXP-01 同类问题回归，R2-EXP-04 新容器暴露） · 证据截图" loading="lazy"></a><figcaption>find-unverified-390-copyfail.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-exp-02">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-EXP-02</span>
+      <span class="finding-loc">公开顶栏 / #/identity/&lt;bap&gt;：app.jsx:274（Appearance S2.ActionButton 仅 width:44,height:44 无 minWidth）；app.css:538-539（header-tools 规则位于 @layer ownword，被 S2 未分层按钮样式覆盖）；homepage.css:116-120（≤650 .public-route .header-tools gap:8px）</span>
+    </div>
+    <h3 class="finding-title">公开顶栏 Appearance &amp; language 在 375–390px 被压到 40–42px，低于 44px 触点基线（R2-EXP-05 回归）</h3>
+    <blockquote class="finding-comment">公开顶栏的 Share 已经是 44×44，但旁边的 Appearance 在 390/375 被挤成 41/40px 宽，44px 基线在刚修好的 8px 间距里又漏了一枚图标按钮。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 Appearance 44×44；390 为 x333–374 宽 41px、375 为 x319–359 宽 40px、390 zh 宽 42px；360（≤360 隐藏 wordmark 后）与 320 为 44px。375 同时 brand 137→132、Find identity 112→103（均仍大于 44px），仅纯图标 Appearance 跌破 44。三宽度 scrollWidth=viewport，无横向溢出。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>R2-EXP-05 把 Share 提到 44×44、把 ≤650 header-tools gap 提到 8px 后，361–390px 顶栏只剩 0–3px 余量；S2 未分层按钮样式压过分层规则里的 flex-shrink:0，Appearance 只有 40–42px 宽，违反全站 44px 触点基线与 craft。375–390 是常见手机宽度，这一回归只在 en/zh 窄屏出现。</dd></div>
+      <div class="field"><dt>方向</dt><dd>给 app.jsx:274 的 Appearance 按钮补 UNSAFE_style 的 minWidth:44/minHeight:44（与 components.jsx:288 ShareButton 同做法，把尺寸放进未分层 inline 约束），并让 .public-route .header-tools 在 361–390 把 gap 降为 4–6px 或收紧 brand / Find 的 padding（≤380 隐藏 wordmark 亦可在 360 之上生效）；补 320/360/375/390 顶栏控件 ≥44×44 的断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/maya-390-light.png" target="_blank" rel="noopener" aria-label="查看原图：maya-390-light.png"><img src="shots/explorer/maya-390-light.png" alt="公开顶栏 Appearance &amp; language 在 375–390px 被压到 40–42px，低于 44px 触点基线（R2-EXP-05 回归） · 证据截图" loading="lazy"></a><figcaption>maya-390-light.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/maya-375-light.png" target="_blank" rel="noopener" aria-label="查看原图：maya-375-light.png"><img src="shots/explorer/maya-375-light.png" alt="公开顶栏 Appearance &amp; language 在 375–390px 被压到 40–42px，低于 44px 触点基线（R2-EXP-05 回归） · 证据截图" loading="lazy"></a><figcaption>maya-375-light.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-exp-03">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-EXP-03</span>
+      <span class="finding-loc">Find identity / #/find 1440：artifact.css:1（.artifact-page max-width:960px）、app.css:3/24/48/67（默认 --ownword-page-width:1120、topbar/footer/main 共用）、homepage.css:1（.app.public-route --ownword-page-width:960px 只作用于公开路由）</span>
+    </div>
+    <h3 class="finding-title">Find 页 1440 顶栏/页脚 1024px 轴与页面 960px 内容轴错位 32px，与公开主页 288 轴线也不相接</h3>
+    <blockquote class="finding-comment">Find 在 1440 把正文放在 960px 轴（x=240），顶栏和页脚却沿用 1024px 轴（x=208），左右各错 32px；公开主页则在 288 对齐，两个页面的品牌位置一次横移 80px。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 实测 Find：topbar brand 按钮 x=208–351，Find h1 x=240–387，页脚文案 x=208；topbar 右缘 1232、页面内容右缘 1200、页脚 Interactive prototype 右缘 1232，左右各错 32px。相邻公开主页 #/identity/Maya 的 brand 与内容同为 x=288、右缘 1152 对齐。Find 内容轴 240–1200（960px）、顶栏/页脚轴 208–1232（1024px）；从公开主页切到 Find 时品牌横移 80px。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>Find 是查找任务的第一眼区域，顶栏、页脚与 960px 内容轴不在同一轴线，且与公开主页的 288 对齐轴既不等宽也不对齐；相邻路由未共享同一页面宽度变量，削弱 composition 的轴线纪律与秩序清晰。</dd></div>
+      <div class="field"><dt>方向</dt><dd>给 Find 路由应用与公开路由相同的 --ownword-page-width:960px（在 .app.page-artifacts 且 hash 为 #/find 时加 class，或把 topbar/footer 的 max-width 绑定到 artifact-find 的 960px 容器）；若保留 1024 轴则把 Find 页面改回 1024 并同步核对核心认知的 960px 约束。补 1440 下 brand/ h1 左缘与页脚/内容右缘逐一对齐的断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/find-idle-1440-light.png" target="_blank" rel="noopener" aria-label="查看原图：find-idle-1440-light.png"><img src="shots/explorer/find-idle-1440-light.png" alt="Find 页 1440 顶栏/页脚 1024px 轴与页面 960px 内容轴错位 32px，与公开主页 288 轴线也不相接 · 证据截图" loading="lazy"></a><figcaption>find-idle-1440-light.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/maya-1440-light.png" target="_blank" rel="noopener" aria-label="查看原图：maya-1440-light.png"><img src="shots/explorer/maya-1440-light.png" alt="Find 页 1440 顶栏/页脚 1024px 轴与页面 960px 内容轴错位 32px，与公开主页 288 轴线也不相接 · 证据截图" loading="lazy"></a><figcaption>maya-1440-light.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-exp-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-EXP-04</span>
+      <span class="finding-loc">Find identity 未核实结果 #/find：artifact-find.jsx:51、artifact-find.jsx:5（ArtifactFindNumberRecord）；artifact.css:634-638（.artifact-find-number .chain-record-row 仍为 auto minmax(0,1fr) auto）；chain-record.css:188-194（≤600 .chain-record-row 改两列且 dt grid-column 1/-1）</span>
+    </div>
+    <h3 class="finding-title">Find 未核实 #165 行在 ≤600 仍套桌面三列网格：复制按钮离右缘 12px、比数值高 22px，行高 98px vs 68px（R2-EXP-04 回归）</h3>
+    <blockquote class="finding-comment">同一个 #165 在 1440 是精确的单行 68px，到 390/320 仍套着桌面三列网格：复制按钮右缩 12px 并悬在数值上方 22px，行高变成 98px。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390/320 实测 #165 行：row 16–374/304、高 98px（1440 为 560×68px）；gridTemplateColumns=&#39;101.031px 162.969px 0px&#39;，dt 走 1/-1 第一行，dd 落 col1，dd.chain-record-row-action 占 col2 宽 163px；复制按钮 x318–362（390）/248–292（320），距容器右缘 374/304 各 12px；复制按钮 y646–690 而 #165 y668–692，中心高 12px、顶边高 22px。1440 复制按钮右缘正好 800=容器右缘且同一行 68px。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>R2-EXP-04 把 unverified 结果移入 560px 开放 ChainRecord 后，未处理 chain-record 窄屏两列与 .artifact-find-number 三列选择器的优先级冲突；同一事实在 1440 精确单行，在 390/320 变成 dt 独占一行、值与操作错列错位，破坏 960 轴、44px 触点右对齐与秩序清晰。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 .artifact-find-number .chain-record-row 的模板跟随 ≤600 两列规则（加 media 覆盖 grid-template-columns:minmax(0,1fr) 44px，dt 1/-1、dd 1、action 2），或让 unverified 行复用 IdentityArtifactRecord 同款列；补 390/320 下 copy 右缘=容器右缘、copy 与 #165 垂直同中心的断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/find-unverified-390-light.png" target="_blank" rel="noopener" aria-label="查看原图：find-unverified-390-light.png"><img src="shots/explorer/find-unverified-390-light.png" alt="Find 未核实 #165 行在 ≤600 仍套桌面三列网格：复制按钮离右缘 12px、比数值高 22px，行高 98px vs 68px（R2-EXP-04 回归） · 证据截图" loading="lazy"></a><figcaption>find-unverified-390-light.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/find-unverified-320-light.png" target="_blank" rel="noopener" aria-label="查看原图：find-unverified-320-light.png"><img src="shots/explorer/find-unverified-320-light.png" alt="Find 未核实 #165 行在 ≤600 仍套桌面三列网格：复制按钮离右缘 12px、比数值高 22px，行高 98px vs 68px（R2-EXP-04 回归） · 证据截图" loading="lazy"></a><figcaption>find-unverified-320-light.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-exp-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-EXP-05</span>
+      <span class="finding-loc">Find 路由状态：artifact.jsx:20-21（findQuery 存在 workspace state 并写入 history.state）、artifact.jsx:29（go(&#39;find&#39;) 只 replaceState ownwordBack / ownwordFindOrigin，不清 query）、artifact.jsx:35（仅在 history.state.ownwordFind 存在时同步）；artifact-find.jsx:14（request 以 query.submitted 初始化）、artifact-find.jsx:27-28</span>
+    </div>
+    <h3 class="finding-title">从公开主页进入 Find 仍保留上一次查询与结果，新入口直接落在 165 / Maya Chen 的 found 态</h3>
+    <blockquote class="finding-comment">从 Maya 主页点顶栏 Find identity 进入查找，页面却原样停在上一次的 165 结果上，同时给出 Back to profile——新入口与旧结果没有区分。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390 自然流程：Find 查 165 命中 → 点 View public profile 进入 Maya 主页（history.state {ownwordBack:&#39;backFind&#39;}）→ 点公开顶栏 Find identity → hash #/find、history.state {ownwordBack:&#39;backPublicIdentity&#39;,ownwordFindOrigin:&#39;#/identity/2Ff…&#39;}，页面回到 found，输入框仍为 165，observation 仍为“Result for: 165 · …”，并同时显示 Back to profile 返回按钮。1440 同样：新入口显示 165 + Maya Chen 结果。刷新该 #/find 后才回到 idle 空输入。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>Find 是独立任务入口，ownwordFindOrigin / Back to profile 已声明这是从公开主页新进入，页面却把上一轮（可能来自别的上下文）的 165 结果当成当前状态，访客会误以为结果与刚看的身份相关；这违反表达准确，也与 history.state 按条目保存查询的设计不一致（新条目应无 ownwordFind）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 artifact.jsx go(&#39;find&#39;) 或 hashchange 检测到新入口（history.state.ownwordFind 不存在、存在 ownwordFindOrigin）时把 findQuery 重置为 {input:&#39;&#39;,submitted:null}（并确保 ArtifactFind 卸载重挂或按 query 键重置）；若产品决定保留上次查询，则显式标注 Last search 并提供 Clear。补“从公开主页进入 Find 为 idle”“同一 history 条目返回保留查询”两条断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/find-from-profile-1440-light.png" target="_blank" rel="noopener" aria-label="查看原图：find-from-profile-1440-light.png"><img src="shots/explorer/find-from-profile-1440-light.png" alt="从公开主页进入 Find 仍保留上一次查询与结果，新入口直接落在 165 / Maya Chen 的 found 态 · 证据截图" loading="lazy"></a><figcaption>find-from-profile-1440-light.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/find-from-profile-390-stale.png" target="_blank" rel="noopener" aria-label="查看原图：find-from-profile-390-stale.png"><img src="shots/explorer/find-from-profile-390-stale.png" alt="从公开主页进入 Find 仍保留上一次查询与结果，新入口直接落在 165 / Maya Chen 的 found 态 · 证据截图" loading="lazy"></a><figcaption>find-from-profile-390-stale.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-exp-06">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-EXP-06</span>
+      <span class="finding-loc">公开主页 profile 读取失败分支：homepage.jsx:46（先输出 &lt;p&gt;{route.id}&lt;/p&gt; 再 &lt;Identifier id={route.id} …/&gt; + &lt;ArtifactSummary …/&gt;）；artifact-components.jsx:26-31（ArtifactSummary 复用 legacy NumberStatus）；artifact-components.jsx:15、17-21（StatusLight + 无 # 的 strong number）；对照 components.jsx:120-125 IdentityArtifactRecord 与 chain-record.jsx:5</span>
+    </div>
+    <h3 class="finding-title">公开主页资料读取失败态仍用旧 ArtifactSummary 并把完整 BAP ID 展示两遍：165 无 #、绿色圆点 Stable、390/320 值被截断</h3>
+    <blockquote class="finding-comment">资料读取失败时，Maya 的完整 BAP ID 同时以裸文本和 BAP ID 行出现两遍，Inscription Number 退回成 165 加绿色圆点 Stable，手机上还把 34 字符截成无尾缀的省略——其他状态已经收口，这里仍停在旧语法。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390 实测 profile=failure：页面 innerText 中完整 BAP ID &#39;2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD&#39; 出现 2 次（h1 下裸文本 p y172 与 Identifier code）；Identifier 未用短形式，code clientWidth 302 / scrollWidth 326，textOverflow ellipsis，显示为 2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8…；320 cw232/sw326 截掉更多。Inscription Number 行显示 165（无 #）+ 绿色圆点 S2 StatusLight Stable + View artifact；1440 同样出现两次完整 ID 与 165 无 #（code 326/326）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>ready 状态已把身份与 #165 统一到共享 ChainRecord（# 前缀、14px 勾选图标、44px 复制），失败态却保留旧语法：同一事实重复两遍、编号丢 #、状态换回绿色圆点，且窄屏把 BAP ID 截成无意义尾部省略；这违反 truth（副本与编号语义）和跨状态一致的 craft，属于第二轮统一记录时漏掉的相邻状态。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把 homepage.jsx:46 的错误分支迁移到共享 IdentitySummary / IdentityBapRecord / IdentityArtifactRecord 的只读错误变体（去掉裸 &lt;p&gt;{route.id}&lt;/p&gt;，窄屏使用短形式），至少也要去掉重复 p 并让 artifact 摘要使用 IdentityArtifactRecord 的 #165 + ChainRecordStatus；补 failure 态 1440/390/320 的字段唯一性与 # 前缀断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/explorer/maya-390-profilefailure.png" target="_blank" rel="noopener" aria-label="查看原图：maya-390-profilefailure.png"><img src="shots/explorer/maya-390-profilefailure.png" alt="公开主页资料读取失败态仍用旧 ArtifactSummary 并把完整 BAP ID 展示两遍：165 无 #、绿色圆点 Stable、390/320 值被截断 · 证据截图" loading="lazy"></a><figcaption>maya-390-profilefailure.png</figcaption></figure><figure class="evfig"><a href="shots/explorer/maya-320-profilefailure.png" target="_blank" rel="noopener" aria-label="查看原图：maya-320-profilefailure.png"><img src="shots/explorer/maya-320-profilefailure.png" alt="公开主页资料读取失败态仍用旧 ArtifactSummary 并把完整 BAP ID 展示两遍：165 无 #、绿色圆点 Stable、390/320 值被截断 · 证据截图" loading="lazy"></a><figcaption>maya-320-profilefailure.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>公开主页与 Find 第二轮整改在主要状态基本落地：公开主页 copyFailed 在 1440/390/320 为 125/158/180px 并整行反馈，North Studio 原作者链接 67×44，样例身份 Inscription Number 有字段名且 Details 贴右缘，Find 165 结果复用共享 IdentitySummary，未核实 #165 改回 # 加勾选图标，Find 接受 4444 样例 BAP，Share 44×44、页签右对齐与顶栏同名按钮隐藏 / Back to profile 均成立。仍暴露的缺陷集中在 Find：未核实结果复制失败仍落回 44×200 窄柱（行高 248/278px，R2-EXP-01 同类回归），≤600 的 #165 行仍是桌面三列网格（copy 右缩 12px、上偏 22px），1440 顶栏页脚 1024 轴与页面 960 轴错位 32px，且从公开主页进入 Find 保留上一轮 165 查询。公开主页自身在 375–390 顶栏 Appearance 被挤到 40–42px，profile 读取失败态仍重复完整 BAP ID 且 Inscription Number 退回无 # 绿点。Details 弹层 390/320 版式与 Escape 焦点返回正常，共享 Modal 关闭按钮 40×40 属全站壳层未计入本版块 findings；整体仍达提名级，离获奖级差在失败与窄屏最后状态的一致性。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>Find 未核实结果复制失败态的深色与 zh 主题（仅 en light 实拍 1440/390/320，CSS 同源推断）</li><li>375 宽度仅实拍 en light 公开顶栏；zh 375 未单独测量</li><li>公开主页 profile 读取失败态的深色与 zh 未实拍（390/320/1440 en light 已测）</li><li>Load more 成功展开 3→5 与类型页签过滤后的分页未在本轮重测（第二轮已测；本轮仅测 pagination failure 与样例身份空态）</li><li>Details 弹层 Technical proof 展开态、深色与 zh 文案未复测；共享 Modal 关闭按钮 40×40 与对话框内容 2px scrollWidth 属壳层问题未计入本版块 findings</li><li>系统分享菜单与取消路径（headless navigator.share 为 undefined）仅实测复制链接</li><li>全站键盘 Tab 走查、axe 扫描与 reduced-motion 切换未复测；焦点仅实测 Details Escape 返回与 Appearance 焦点环，reduced-motion 仅核对 IdentityHomeLink 分支与 chain-record summary transition 源码</li><li>Following / Followers 名单页与关系分页异常归 relationship 版块，未在本轮复测</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-relationship" data-verdict="Studio">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">06</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 06 · </p>
+        <h2>关系与社交互动</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-studio">Studio</span>
+        <span class="vz">专业制作</span>
+        <div class="chapter-score">6.7<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> Public content reader #/content/c3c3…（1440/390/320，en light；注入 depth2/depth3 回复；评论读取失败 1440/390/320） · 评论回复交互：顶部 Reply→根级 composer→Cancel 焦点归还、评论 Reply→Review→Wallet→Approve 新回复、Social Review 目标与 Reply preview（390/320） · Public profile stream #/identity/2FfJ…（Maya，self 状态与 active repost 1440/390/320）与 #/identity/3GkA…（North Studio，公开流、回复行展开、转发原作者链接 1440） · Following / Followers 名单 #/identity/3GkA…/following（1440/768/390/320，已连接 self 行与未连接提示） · Relationship Review 弹窗：Follow 390/320、Add friend 320（en light）；Social Review：Unlike 320、Reply 390/320 · zh + dark：内容页评论区 390、公开名单 390</p>
+    <div class="scorecard" role="group" aria-label="关系与社交互动 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">6.9</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">6.6</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">6.7</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">6.4</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">6.7</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">第二轮修好的确认流程在 390/320 首屏失守：Review 的 Action、公开影响与回复预览滚出可视区，≤360 的 .hint{display:none} 又删掉模拟与签名声明；768/1440 名单页签塌成 40px 箭头，把关系版块从提名线拉回 Studio 6.7。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">Review 以双方完整可复制 BAP ID 为轴，动作与影响逐项可核对</h4>
+    <div class="moment-b"><p>390/1440 的 Follow、Add friend、Reply Review 依次给出 Acting identity / Target identity 的姓名与完整 BAP ID（可复制），再以独立一行 &#39;Action: Follow / Add friend / Reply&#39; 和动作专属影响说明将要公开的记录；Add friend 另有 friendImpact 说明双方须分别授权各自方向、Follow 是独立操作。这符合核心认知 10.7，是关系版块最像可核对公开记录的结构，后续修复不应拆散它。</p><p class="ev"><a href="shots/relationship/24-follow-review-390.png" target="_blank" rel="noopener">证据 · 24-follow-review-390.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">顶部 Reply 交接回 Comments 根级 composer，保留评论上下文</h4>
+    <div class="moment-b"><p>在长内容页点顶部 Reply 后，composer 不再开在题目下方，而是滚到 #comments（实测 scrollY 1209、composer top 306、Comments top 183），根级 textarea#social-reply-c3… 直接获得焦点并保留 &#39;Replying to Maya Chen&#39;；提交后 aria-live 报 &#39;Reply published.&#39;、新回复高亮并与树计数同源。这把回复目标、输入与结果放在同一屏，是最高奖项级的交互收口。</p><p class="ev"><a href="shots/relationship/04-top-reply-composer-1440.png" target="_blank" rel="noopener">证据 · 04-top-reply-composer-1440.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">三层评论展平与计数同源，320/390 评论 byline 保持单行</h4>
+    <div class="moment-b"><p>对二级回复再回复时，新回复作为第三层挂在 depth2 父节点下并显示 &#39;Replying to Maya Chen&#39;，没有伪造第四层；CommentList 标题计数与 data-comment-total 由同一棵树求和（390/320 注入 depth2+depth3 后均为 total=3、items=3），320 下三层评论 byline 实测 44px 高、作者与时间仍单行、无横向溢出。公开流回复行展开也修复为 Comments 1 / 1 条。</p><p class="ev"><a href="shots/relationship/11-comments-depth3-390.png" target="_blank" rel="noopener">证据 · 11-comments-depth3-390.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">self 行与未连接名单不再吞掉关系意图</h4>
+    <div class="moment-b"><p>Following 名单与自己的公开主页不再对 actor===target 静默返回 null，而是显示 &#39;This is you&#39; 状态标记；未连接名单在 Public connections 标题下给出 &#39;Connect Wallet to follow or add a friend.&#39; 并在每行保留 Follow / Add friend，Connect 后关系操作有可见回执。关系语义诚实，没有把浏览身份当作操作身份。</p><p class="ev"><a href="shots/relationship/07-following-connected-self-row-1440.png" target="_blank" rel="noopener">证据 · 07-following-connected-self-row-1440.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">07 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-rel-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-REL-01</span>
+      <span class="finding-loc">components.jsx:217-221（Modal 把正文放进 S2.Dialog Content）；official-layout.css:4-5（.ownword-dialog-content 无高度/滚动策略）；homepage.jsx:134（关系 Review/Wallet 正文）；social-actions.jsx:327-358（social-actions.jsx:352 Reply preview、353 模拟声明）</span>
+    </div>
+    <h3 class="finding-title">Review 弹窗在 390/320 首屏藏起 Action、公开影响与 Reply preview，签名按钮却固定可见</h3>
+    <blockquote class="finding-comment">在 390 的回复 Review 里，Reply preview 和模拟声明都被滚到弹窗内部可视区之外，底部按钮却直接可见；320 连 Action、Public impact 与 Add friend 的 friendImpact 都不在首屏，用户不看滚动就能签名。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>en light 390 回复 Review：S2 Content 容器 clientHeight 572 / scrollHeight 799，Action 在 476–509、Public impact 525–621、签名影响 637–714、Reply preview 742–842、模拟声明 870–921，均滚出首屏；截图底部在 &#39;your wallet.&#39; 处截断并出现 &#39;..&#39; 后直接是 Cancel / Sign &amp; reply（shot 29，26 同）。320 回复 Review：dialog 高 511（28–540），content 585（101–686），Action / Public impact / Reply preview 均不在首屏（shot 27）；320 Add friend Review：content 537（101–639），friendImpact 位于 523–639 首屏外（shot 28）；320 Follow Review 截图同样只见两个身份块与 Cancel / Sign &amp; follow（shot 23）。对比 390 Follow Review 738 高可完整显示（shot 24）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>truth 与 composition：Review 的存在是让用户在签名前核对动作与公开后果，但两段身份 + BAP ID 占 221px 反而排在 Action 之前；390 看不到自己将要发布的回复正文，320 连 Action、Public impact、friendImpact 都不在首屏，而固定 footer 的 Sign 按钮始终可点，确认变成盲签。</dd></div>
+      <div class="field"><dt>方向</dt><dd>调整小屏 Review 的阅读顺序为 Action → 公开影响/friendImpact → Reply preview → 身份块（身份可折叠为一行紧凑 BAP ID）；或给内容超出时明确的滚动提示/渐隐并把焦点滚到首段；≤360 让 Dialog 占满可用高度、footer 随内容滚动而非覆盖；补 390/320 断言：首次打开时 Action、Public impact、Reply preview（回复时）必须位于滚动容器可见区内或存在可见滚动提示，且 footer 不覆盖正文。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/29-reply-review-390-clipped.png" target="_blank" rel="noopener" aria-label="查看原图：29-reply-review-390-clipped.png"><img src="shots/relationship/29-reply-review-390-clipped.png" alt="Review 弹窗在 390/320 首屏藏起 Action、公开影响与 Reply preview，签名按钮却固定可见 · 证据截图" loading="lazy"></a><figcaption>29-reply-review-390-clipped.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/27-reply-review-320-clipped.png" target="_blank" rel="noopener" aria-label="查看原图：27-reply-review-320-clipped.png"><img src="shots/relationship/27-reply-review-320-clipped.png" alt="Review 弹窗在 390/320 首屏藏起 Action、公开影响与 Reply preview，签名按钮却固定可见 · 证据截图" loading="lazy"></a><figcaption>27-reply-review-320-clipped.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-02">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-REL-02</span>
+      <span class="finding-loc">homepage.css:16（.homepage .section-tab-options width:auto，R2-EXP-06 由 360px 改来）；components.jsx:379-388（SectionTabs）；homepage.jsx:202（RelationshipList SectionTabs）</span>
+    </div>
+    <h3 class="finding-title">（R2-EXP-06 回归）Following / Followers 页签在 768/1440 塌缩为 40px 箭头选择器</h3>
+    <blockquote class="finding-comment">在 1440 和 768 打开 North Studio 的名单页，标题下只剩一颗 40px 的小箭头（aria-label=Public connections），Following 4 与 Followers 2 都看不到；390/320 反而正常显示两个页签，这是 R2-EXP-06 的 width:auto 修复造成的桌面塌缩。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 与 768 实测 .section-tab-options 为 40×40，内部 1 个 button（aria-label=&#39;Public connections&#39;、无可见文字、仅 chevron），[role=tab] 数量 0，两个页签均在 data-hidden-tab/inert 中；390/320 因 ≤600 的 width:100% 恢复为 358/288 宽并显示 &#39;Following 4&#39; &#39;Followers 2&#39; 两个 tab（shot 08/09/14）；在 remount 前注入 width:360px 或 flex:1 1 auto 可恢复 tab。R2-EXP-06 的 width:auto 与 S2 Tabs 的塌缩测量叠加，在桌面端反而把整组页签藏起来。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>秩序清晰与 craft：Following/Followers 是名单页唯一的模式切换与人数入口，在 1440/768 只剩一个 40×40 无法读值的 chevron（还低于 44px 触控），当前关注/粉丝人数同时消失；同页 390/320 却正常，属于 R2-EXP-06 修复产生的跨断点回归。</dd></div>
+      <div class="field"><dt>方向</dt><dd>保留右缘对齐同时给 S2 TabList 稳定宽度：.section-tab-options 改 flex:1 1 auto 或 min-width:max-content（必要时回退固定 360px），并让 [role=tablist] 右对齐；在 check-homepage/check-social 增加断言 1440 与 768 下 [role=tab].length===2 且最后一个 tab 右缘 == 内容右缘（1152/744），同时校验未塌缩为 Picker。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/01-following-tabs-collapsed-1440.png" target="_blank" rel="noopener" aria-label="查看原图：01-following-tabs-collapsed-1440.png"><img src="shots/relationship/01-following-tabs-collapsed-1440.png" alt="（R2-EXP-06 回归）Following / Followers 页签在 768/1440 塌缩为 40px 箭头选择器 · 证据截图" loading="lazy"></a><figcaption>01-following-tabs-collapsed-1440.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/10-following-tabs-768.png" target="_blank" rel="noopener" aria-label="查看原图：10-following-tabs-768.png"><img src="shots/relationship/10-following-tabs-768.png" alt="（R2-EXP-06 回归）Following / Followers 页签在 768/1440 塌缩为 40px 箭头选择器 · 证据截图" loading="lazy"></a><figcaption>10-following-tabs-768.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-03">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-REL-03</span>
+      <span class="finding-loc">app.css:518-526（6b42985 新增的 @media(max-width:360px) 规则，526 行 .ownword-dialog-content &gt; .hint{display:none}）；social-actions.jsx:351、353（socialSignatureImpact / socialPrototypeNote 均为 .hint）；homepage.jsx:134（relationshipMock 为 .hint）</span>
+    </div>
+    <h3 class="finding-title">≤360 的 .ownword-dialog-content &gt; .hint{display:none} 把 Review 的签名与模拟声明一起删掉</h3>
+    <blockquote class="finding-comment">在 320 的社交 Review 弹窗里，“本操作会创建公开身份签名记录”和“当前钱包与交易均为演练”两句被 @media ≤360 的 .hint{display:none} 直接删掉，弹窗里没有任何模拟声明；390 还能看到。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320 en light 点击 Unlike 打开 Social Review：两条 .hint 均 display:none（文本 &#39;This action also creates a public identity signature record…&#39; 与 &#39;This wallet and transaction are simulated. No real transaction will be sent.&#39;），dialog.innerText 全文无 simulated/prototype/signature 字样（shot 25）；320 Follow Review 的 relationshipMock 同样 display:none（dialog 高 511），而 390 同一弹窗该 hint display:block、dialog 高 738 且文本包含两条声明（shot 24）。该隐藏规则只存在于 6b42985。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>truth：Review 是签名前唯一的确认屏；在 320 它看起来像真实链上动作，既不说会生成公开身份签名记录，也不说钱包与交易是模拟，直到下一步 Wallet 才出现 &#39;PROTOTYPE&#39; 徽标。为了塞进 320 弹窗而删掉事实声明，违反“不为了好看而牺牲产品事实”。</dd></div>
+      <div class="field"><dt>方向</dt><dd>移除对事实型 .hint 的无差别隐藏：用专门 class（如 .dialog-footnote）保留 socialSignatureImpact / socialPrototypeNote / relationshipMock，仅折叠纯帮助性文字；或将这两句并入可见正文；在 check-social/check-homepage 加 320 文案断言（Review 必须包含 simulated 与 signature 声明，或至少保留其可见文本）。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/25-social-review-320-hints-hidden.png" target="_blank" rel="noopener" aria-label="查看原图：25-social-review-320-hints-hidden.png"><img src="shots/relationship/25-social-review-320-hints-hidden.png" alt="≤360 的 .ownword-dialog-content &gt; .hint{display:none} 把 Review 的签名与模拟声明一起删掉 · 证据截图" loading="lazy"></a><figcaption>25-social-review-320-hints-hidden.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/24-follow-review-390.png" target="_blank" rel="noopener" aria-label="查看原图：24-follow-review-390.png"><img src="shots/relationship/24-follow-review-390.png" alt="≤360 的 .ownword-dialog-content &gt; .hint{display:none} 把 Review 的签名与模拟声明一起删掉 · 证据截图" loading="lazy"></a><figcaption>24-follow-review-390.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-REL-04</span>
+      <span class="finding-loc">comment-list.jsx:77（MarkdownBody 输出 .markdown-body）；comment-list.jsx:137-138（.comment-body&gt;:last-child{margin-bottom:0}）；comment-list.jsx:141、153（动作条 margin-top）</span>
+    </div>
+    <h3 class="finding-title">评论正文与 Reply 动作条之间固定多出 24px 空隙，.comment-body&gt;:last-child 没有命中 MarkdownBody 内层</h3>
+    <blockquote class="finding-comment">每条评论正文和下面那枚 Reply 图标之间都空出约 40–45px：原因是 .comment-body&gt;:last-child{margin-bottom:0} 没命中 MarkdownBody 里真正的最后一个 P，24px 的尾部 margin 一直留着。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 内容页 Comments：.comment-body 的最后一个 P 仍是 margin-bottom:24px；最后一行文字 bottom=1618，.comment-actions/button top=1642（相隔 24px），按钮内图标中心 y=1661，文字到图标中心 43px；390 depth3 评论 body bottom=397、actions top=422；compact 流（shot 06）comment body bottom=685 → actions top=703、图标中心约 723（文字到图标约 40px）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>composition 与 craft：.comment-body&gt;:last-child 原本想清掉 Markdown 段落尾部 margin，但 MarkdownBody 包了一层 .markdown-body，规则只命中外层 div；结果每条评论、包括 compact 展开的回复，Reply 图标都远离正文，形成稳定空带，放大三层评论的松散感。</dd></div>
+      <div class="field"><dt>方向</dt><dd>把规则写成 .comment-body &gt; :last-child, .comment-body .markdown-body &gt; :last-child{margin-bottom:0}（或直接 .comment-body .markdown-body &gt; :last-child）；实测 text-bottom 到 Reply 图标中心应 ≤24px；在 check-social 加评论正文与 actions 间距/最后子元素 margin 断言。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/05-depth2-reply-result-1440.png" target="_blank" rel="noopener" aria-label="查看原图：05-depth2-reply-result-1440.png"><img src="shots/relationship/05-depth2-reply-result-1440.png" alt="评论正文与 Reply 动作条之间固定多出 24px 空隙，.comment-body&gt;:last-child 没有命中 MarkdownBody 内层 · 证据截图" loading="lazy"></a><figcaption>05-depth2-reply-result-1440.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/06-stream-reply-expanded-1440.png" target="_blank" rel="noopener" aria-label="查看原图：06-stream-reply-expanded-1440.png"><img src="shots/relationship/06-stream-reply-expanded-1440.png" alt="评论正文与 Reply 动作条之间固定多出 24px 空隙，.comment-body&gt;:last-child 没有命中 MarkdownBody 内层 · 证据截图" loading="lazy"></a><figcaption>06-stream-reply-expanded-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-REL-05</span>
+      <span class="finding-loc">social-actions.jsx:229-232（socialTargetTitle：record.replyTo 直接 return label(&#39;socialReply&#39;)）；social-actions.jsx:343-347（Target content 渲染 targetName）</span>
+    </div>
+    <h3 class="finding-title">回复评论时的 Social Review 目标名称只显示泛词 Reply，丢掉评论标题 A small reply</h3>
+    <blockquote class="finding-comment">回复 North Studio 那条 &#39;A small reply&#39; 时，Review 弹窗的 Target content 只写 &#39;Reply&#39;；同一记录在内容页有标题 A small reply，确认时却丢了标题，只能靠 TxID 猜目标。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390 en light 对 North Studio 根评论 c4c4 点 Reply 提交，Social Review 弹窗 Target content 段落为 &#39;Target content / Reply / Content TxID / c4c4c4c4…4c4c4c4&#39;（shot 26）；同一记录在内容页标题是 &#39;A small reply&#39;、在流里也是 &#39;A small reply&#39;（shot 05）；对照 Unlike 弹窗 Target content 显示 &#39;Your words deserve a home&#39;。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>表达准确：Review 的作用是签名前核对目标；回复评论时目标名称退化成动作名 Reply，任何被回复的评论都叫 Reply，用户只能靠缩写 TxID 辨认目标，而记录本身已有可读标题。这是 R2-REL-02 修复流上下文后残留的同类目标命名缺口。</dd></div>
+      <div class="field"><dt>方向</dt><dd>socialTargetTitle 改为 record.title || OwnwordContentModel.title(record.content) || (record.replyTo ? 作者名 : label(&#39;socialUntitled&#39;))，仅当全空才用 label(&#39;socialReply&#39;)；在 check-social 断言有标题的 reply 目标名称不得等于 &#39;Reply&#39;。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/26-reply-review-target-390.png" target="_blank" rel="noopener" aria-label="查看原图：26-reply-review-target-390.png"><img src="shots/relationship/26-reply-review-target-390.png" alt="回复评论时的 Social Review 目标名称只显示泛词 Reply，丢掉评论标题 A small reply · 证据截图" loading="lazy"></a><figcaption>26-reply-review-target-390.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/05-depth2-reply-result-1440.png" target="_blank" rel="noopener" aria-label="查看原图：05-depth2-reply-result-1440.png"><img src="shots/relationship/05-depth2-reply-result-1440.png" alt="回复评论时的 Social Review 目标名称只显示泛词 Reply，丢掉评论标题 A small reply · 证据截图" loading="lazy"></a><figcaption>05-depth2-reply-result-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-06">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-REL-06</span>
+      <span class="finding-loc">social-actions.jsx:483-490（restoreFocus 用 focus({preventScroll:true})）；social-actions.jsx:717（ReplyComposer onCancel 调 restoreFocus）；homepage.jsx:228（top SocialActionBar onReplyRequest 传 returnFocus）</span>
+    </div>
+    <h3 class="finding-title">（R2-REL-04 残余）顶部 Reply 打开根级 composer 后 Cancel，焦点回到视口外 668px 的顶部 Reply</h3>
+    <blockquote class="finding-comment">从顶部 Reply 打开的 composer 点 Cancel，焦点确实回到顶部 Reply 按钮，但该按钮在 scrollY=970 时位于 y=-668，完全在视口外；R2-REL-04 的修复还差一步可见性。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 en light 已连接：点顶部 Reply（document 位置 y≈302）后根级 composer 打开并聚焦（scrollY 1209、composer y306、textarea 获焦），点 Cancel 后 activeElement 是顶栏 Reply button，但其 rect top=-668、bottom=-624（scrollY 970、viewport 900），visible=false；触发源被 returnFocus 正确保存，但 preventScroll 把焦点留在屏幕外（shot 04 为取消前的 composer 状态）。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>craft 的焦点回退：R2-REL-04 修掉了掉到 BODY，但键盘/读屏用户取消后焦点落在一个不可见按钮上，下一步 Tab 会从页面顶部继续，视觉与焦点脱节；这仍不是可用的取消结果。</dd></div>
+      <div class="field"><dt>方向</dt><dd>restoreFocus 时若 preferred 不在视口内，滚动使其可见（block &#39;nearest&#39;），或把焦点交给 Comments 标题/根级 Reply 这个仍在视口内的元素；同组件的评论 Reply 取消已能回到可见按钮；加断言：取消后 activeElement 的 rect 必须与视口相交。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/04-top-reply-composer-1440.png" target="_blank" rel="noopener" aria-label="查看原图：04-top-reply-composer-1440.png"><img src="shots/relationship/04-top-reply-composer-1440.png" alt="（R2-REL-04 残余）顶部 Reply 打开根级 composer 后 Cancel，焦点回到视口外 668px 的顶部 Reply · 证据截图" loading="lazy"></a><figcaption>04-top-reply-composer-1440.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-rel-07">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-REL-07</span>
+      <span class="finding-loc">social-actions.jsx:251-257（256 repostFilled 为 24px 网格单路径）；social-actions.jsx:259-263（SocialIcon 对 repostFilled 切 viewBox 0 0 24 24）；social-actions.jsx:698（filled={!!pressed}）</span>
+    </div>
+    <h3 class="finding-title">已转发态改用 24×24 单路径 Material 实心 repeat，和同排 20×20 开放线条图标不是同一套</h3>
+    <blockquote class="finding-comment">已转发态的填充图标换成了 24 网格、直角的实心 repeat，同排 Like/Reply/Repost 还是 20 网格的圆角开放线条；状态切换时图标形态像换了一套图标库。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>已转发 compact 按钮（1440/390/320，shot 19）实测 svg viewBox=&#39;0 0 24 24&#39;、path 数 1、d 以 &#39;M7 7h10v3l4-4-4-4v3H5v6h2V7z…&#39; 开头，是直角实心 repeat；同屏未激活 repost 为 viewBox=&#39;0 0 20 20&#39;、path 数 2 的圆角开放线条双箭头（shot 15）；同排已赞 like 仍是 20×20 的同轮廓 likeFilled（shot 15）。shot 19 中蓝色活跃图标呈方块化实心双箭头，与旁边线形图标权重明显不同。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>surface 与 craft 的 Spectrum S2 开放线条方向：R2-REL-07 为可读状态新增的填充图标换了一个图标族（24 网格、几何直角、单路径实心），与 20 网格、圆角轮廓的 like/reply/repost 不共用笔形，状态切换时图标形态突变；这属于同规则跨组件不一致。</dd></div>
+      <div class="field"><dt>方向</dt><dd>按 repost 的 20×20 轮廓重绘 repostFilled（保持圆角双箭头、单填充形状，不换 24 网格）；或在 compact active 保留原 20×20 轮廓，用 2px 加粗 + 可见 Reposted 文本作为非颜色状态；加断言：active/inactive repost 的 viewBox 相同且外部包络对齐。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/relationship/19-stream-repost-active-320.png" target="_blank" rel="noopener" aria-label="查看原图：19-stream-repost-active-320.png"><img src="shots/relationship/19-stream-repost-active-320.png" alt="已转发态改用 24×24 单路径 Material 实心 repeat，和同排 20×20 开放线条图标不是同一套 · 证据截图" loading="lazy"></a><figcaption>19-stream-repost-active-320.png</figcaption></figure><figure class="evfig"><a href="shots/relationship/15-stream-repost-active-1440.png" target="_blank" rel="noopener" aria-label="查看原图：15-stream-repost-active-1440.png"><img src="shots/relationship/15-stream-repost-active-1440.png" alt="已转发态改用 24×24 单路径 Material 实心 repeat，和同排 20×20 开放线条图标不是同一套 · 证据截图" loading="lazy"></a><figcaption>15-stream-repost-active-1440.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第三轮复核确认第二轮的关系与社交修复在 1440/390/320 中大部分仍成立：公开流回复行的 View comments 与树计数同源（Comments 1 / 1 条）、三层评论展平与 byline 单行（320 无横向溢出）、评论失败态只剩一套错误与 83×44 Retry、顶部 Reply 能滚到 Comments 并把焦点交给根级 composer、self 行显示 This is you、已转发态有可见 Reposted 与 44px 原作者链接（1440 实测 67×44）。但修复后新暴露了跨断点回归：768/1440 的 Following/Followers 页签因 R2-EXP-06 的 width:auto 塌缩成 40px 箭头选择器；390 回复 Review 的 Reply preview 与模拟声明、320 所有 Review 的 Action/公开影响与 friendImpact 都落在弹窗内部滚动区之外而 footer 固定可见；6b42985 新增的 ≤360 .ownword-dialog-content &gt; .hint{display:none} 又把签名记录与模拟声明从 320 弹窗删掉。另有评论正文到 Reply 的 24px 残留空隙、回复 Review 目标名称显示泛词 Reply、顶部 Reply 取消后焦点回到视口外、以及 R2-REL-07 填充 repost 图标的 24 网格 Material 形态不一致，综合从提名线 7.0 回落至 Studio 6.7。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>Friend 接受（REQUEST_RECEIVED→FRIENDS）、friend-details、已是好友/请求已发送弹窗未在第三轮现场触发（只核对源码）</li><li>Follow/Unfollow/Add friend 的 rejected/unknown/indexing/not-received/identity-switch/pagination failure/storage failure 演练场景未逐一现场触发</li><li>未连接点 Follow 后的 waiting 文案与 Connect 解析为 self 的回执未在第三轮重新走通（R2-REL-05/06 只核对源码与第二轮证据）</li><li>纯文本回复（无 Markdown 标题）在 1440/390/320 的上下文渲染本轮未重新构造，只核对 replyTargetLabel 回退源码</li><li>MediaReader（image/video/audio）的顶部 Reply 落点、评论空态与评论区布局未本轮实测</li><li>CommentList 的 loading 状态在当前链路未取得真实画面（social.data.loading 未见置 true）</li><li>prefers-reduced-motion 未模拟；模态内完整 Tab 顺序与 Escape 未全量走查；320/390 zh+dark 的 Review/Wallet 弹窗未逐一截图（只验证 CSS 规则）</li><li>390/320 转发原作者 44px 链接未重新量测（本轮只复测 1440：67×44）</li><li>Follow/Followers 空态、分页失败/重复页与分享 URL 未重新触发</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+<section class="chapter" id="sec-system" data-verdict="Nominee">
+    <header class="chapter-head">
+      <div class="chapter-no" aria-hidden="true">07</div>
+      <div class="chapter-title">
+        <p class="sub">SECTION 07 · </p>
+        <h2>横切系统与全局壳层</h2>
+      </div>
+      <div class="chapter-verdict">
+        <span class="v v-nominee">Nominee</span>
+        <span class="vz">提名级</span>
+        <div class="chapter-score">7.2<small> / 10</small></div>
+      </div>
+    </header>
+    <p class="covered"><b>已审页面</b> Welcome（1440×900 en light、320×568 en light、320×568 zh dark；键盘 skip link） · Preferences 弹层（1440 en light、320 en light、320 zh dark；键盘 Tab/Enter/Escape 与焦点归还） · Workspace switcher 菜单（1440 en light；320 en light；#/find 当前项；#/button-matrix 空当前项） · Connect Yours Wallet 弹窗（1440×900 / 320×568 en light） · Resolving identity 与 resolve-error（320×568 en light） · My Identity 壳层（1440 en light、320 en light、390 zh dark） · Edit profile 页脚布局（320×568 en light） · Save profile update 确认弹窗（320×568 en light） · Find identity #/find（1440 en light 已连接菜单当前项；320 en light 未连接直达） · Button matrix #/button-matrix（1440/390/320 en light，320 zh dark；已连接与未连接菜单） · Public identity #/identity/&lt;bap&gt;（1440/390/375/320 en light；顶栏宽度扫描 360–768） · Public tag #/tag/writing 与 public content #/content/&lt;txid&gt; 壳层（1440/390） · #/share/&lt;txid&gt; 壳层（隐藏顶栏/页脚） · Interactive prototype 场景面板（320 en light） · Toast（320 en light 连接失败持久态、7.5s 复测、Tab 可达、关闭） · Boot loading 与 8 秒失败兜底页（1440 en light、390 zh dark） · Reduced-motion（1440 Welcome）与 320/768 header 扫描</p>
+    <div class="scorecard" role="group" aria-label="横切系统与全局壳层 六项评分"><div class="dim">
+      <span class="dim-k">作者性</span>
+      <span class="dim-v">6.8</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">构图</span>
+      <span class="dim-v">7.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">字体</span>
+      <span class="dim-v">7.3</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">表面</span>
+      <span class="dim-v">7.5</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">工艺</span>
+      <span class="dim-v">7.1</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div><div class="dim">
+      <span class="dim-k">真实</span>
+      <span class="dim-v">7.2</span>
+      <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+    </div></div>
+    <p class="headline">R2 的 s2-adapter 构建、320 弹窗 BAP ID、偏好焦点/列宽、错误 Toast 持久化与标题/兜底语言都已落地；但 @layer ownword 低于官方 _ 层，使公开页顶栏 361–413px 把 44px 外观按钮压回 40–41.2，叠加 320 持久 Toast 盖住页脚、矩阵英文内部标签、Connect Wallet 大小写回归与 #/find 无文字返回入口，仍停在 Nominee 而非 Award。</p>
+    <div class="block-head"><h3>已达最高奖项水准的瞬间</h3><span class="count">04 MOMENTS</span></div>
+       <div class="moments"><div class="moment">
+    <h4 class="moment-t">工作区切换器与菜单当前态做成可复核的闭环</h4>
+    <div class="moment-b"><p>#navigation-toggle 固定显示工作区名（Identity / Button matrix，zh 身份 / 按钮矩阵），aria-label 固定 Switch workspace；菜单以 sr-only &#39;· Current&#39; 加右对齐 Checkmark 标出当前项。实测 1440 My Identity 与 #/find 均标当前项，320 菜单 x12–292 完整落在视口内，Escape 关闭后焦点回到 #navigation-toggle；Button matrix 菜单不再沿用上一工作区。</p><p class="ev"><a href="shots/system/workspace-menu-1440-light-en.png" target="_blank" rel="noopener">证据 · workspace-menu-1440-light-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">偏好弹层把焦点、键盘与两列宽度同时收进 S2 Popover</h4>
+    <div class="moment-b"><p>打开后 document.activeElement=SECTION.ownword-preferences（role=dialog，aria-labelledby 指向 h2），Tab 进入第一个语言按钮；未 Tab 直接 Escape 即关闭并把焦点还给外观触发按钮（1440 en light 与 320 zh dark 均复验）。两行选项 1440 为 120/120、右缘同在 1200，320 为 116/116、右缘同在 284；浅/深色一致，面板 296×378 无溢出。</p><p class="ev"><a href="shots/system/preferences-1440-light-en.png" target="_blank" rel="noopener">证据 · preferences-1440-light-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">320 保存确认弹窗把完整 BAP ID 与操作留在同屏可见区</h4>
+    <div class="moment-b"><p>320×568 save update 实测：内容区 clientHeight=scrollHeight=298（无内滚），BAP ID code 168×42 两行完整（white-space:normal、text-overflow:clip），Copy 44×44、Cancel 91.8×44、Approve 101×44 全部落在弹窗 bottom 523.7 与可视区内；不再是 R2 时只剩标签的半行。</p><p class="ev"><a href="shots/system/save-dialog-320-light-en.png" target="_blank" rel="noopener">证据 · save-dialog-320-light-en.png</a></p></div>
+  </div><div class="moment">
+    <h4 class="moment-t">场景面板与适配层真正进入构建，320 原生控件不再裁切</h4>
+    <div class="moment-b"><p>s2-adapter.css 已写入 vendor/styles.css；320×568 打开 Interactive prototype：面板 clientWidth=scrollWidth=286，内部 50 余个原生 select 全部 254×44、无横向溢出；1440 公开页 Share 44×44。R2-SYS-01 的桥接层修复在 320 与公开页均已成立，只剩 @layer 优先级对 44px 下限的残留覆盖。</p><p class="ev"><a href="shots/system/scenario-panel-320-light-en.png" target="_blank" rel="noopener">证据 · scenario-panel-320-light-en.png</a></p></div>
+  </div></div>
+    <div class="block-head"><h3>挡住最高奖项的缺口</h3><span class="count">05 FINDINGS</span></div>
+       <div class="findings"><article class="finding" id="f-r3-sys-01">
+    <div class="finding-top">
+      <span class="prio prio-p1">P1</span>
+      <span class="fid">R3-SYS-01</span>
+      <span class="finding-loc">公开主页/公开阅读/标签顶栏；build-prototype.mjs:33（@layer ownword, _）、app.css:539（.header-tools&gt;.public-find,.header-tools&gt;.header-icon-button{flex-shrink:0}）、s2-adapter.css:7（.app .s2d-button{min-width:44px}）、app.jsx:274（prefs S2.ActionButton UNSAFE_style {width:44,height:44} 无 minWidth）、homepage.css:117-118（≤650 .public-route .header-tools gap:8px / .public-find 12px）</span>
+    </div>
+    <h3 class="finding-title">公开页顶栏在 361–413px 把 44px 触点压到 40–41.2px：@layer ownword 低于官方 _ 层，R2 的 44px 规则被覆盖（回归 R2-SYS-01 / R2-EXP-05）</h3>
+    <blockquote class="finding-comment">390 的公开主页顶栏里，外观按钮只有 41.19×44，375 就掉到 40×44，Find identity 也从 117.8 缩到 103.3——app.css 和 s2-adapter 里写好的 44px / flex-shrink:0 根本没生效，因为 @layer ownword 的优先级排在官方 _ 层之前。R2 刚修好的 44px 基线在 361–413px 又破了。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390×844 #/identity/2FfJxP9rMWqeBZQ3KxL2wZsLbS7xw8bVpD 实测：顶栏三个按钮 Find identity 112.16（414 宽时 117.77）、Share 44、Appearance &amp; language 41.19×44（computed minWidth=40px、flexShrink=1，而 app.css:539 写 flex-shrink:0、s2-adapter.css:7 写 min-width:44px）。375×667：Find 103.34、Share 44、Appearance 40×44；361：Find 94、Appearance 40×44；360（wordmark display:none）恢复 117.77/44/44；414 恢复。320 的 .brand 实测 56×44，尽管 app.css:541 声明 width:44px/min-width:44px。vendor/runtime.css 的 .s2d-button 规则在 _ 层给出 min-width:calc(2.5rem*var(--s2-scale)) 与 flex-shrink:1；build-prototype.mjs:33 的 &#39;@layer ownword, _;&#39; 把 ownword 排在 _ 之前（优先级更低），层叠胜过选择器与顺序。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>44px 触点是全站无障碍/工艺基线，R2-SYS-01 刚把 s2-adapter 纳入构建、R2-EXP-05 刚把公开页 Share 从 40 提到 44×44；现在同一顶栏在 361–413px（375、390 等主流手机宽）把第三枚 44px 控件压到 40–41.2，Find identity 从 117.8 缩到 94，且在 361px 处从 360 的美观断点突然跌落。这不是单个像素，而是 OwnWord 壳层规则在层级中无声失效，会影响所有依赖 .app .s2d-button min-width 44 的直接 S2.ActionButton（craft 与秩序清晰/表达准确）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 OwnWord 壳层/触点规则真正胜过官方层：把 build-prototype.mjs:33 的层顺序改为 &#39;@layer _, ownword;&#39;（或保持组件内部官方层但单独放开壳层层），并给 s2-adapter.css:7 与 app.css:539 的 44px/flex-shrink 规则加 !important 或更高层；给 app.jsx:274 的 prefs 触发器补 minWidth:44（与 ShareButton 一致）。若 361–413px 顶栏确实放不下，减少 Find identity 的 12px 文案/隐藏 wordmark，而不是压缩 44px 控件。增加 320/360/361/375/390/414/768 的断言：顶栏每个按钮 width、height ≥44 且 computed min-width=44px、flex-shrink=0。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/system/public-identity-390-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：public-identity-390-light-en.png"><img src="shots/system/public-identity-390-light-en.png" alt="公开页顶栏在 361–413px 把 44px 触点压到 40–41.2px：@layer ownword 低于官方 _ 层，R2 的 44px 规则被覆盖（回归 R2-SYS-01 / R2-EXP-05） · 证据截图" loading="lazy"></a><figcaption>public-identity-390-light-en.png</figcaption></figure><figure class="evfig"><a href="shots/system/public-identity-375-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：public-identity-375-light-en.png"><img src="shots/system/public-identity-375-light-en.png" alt="公开页顶栏在 361–413px 把 44px 触点压到 40–41.2px：@layer ownword 低于官方 _ 层，R2 的 44px 规则被覆盖（回归 R2-SYS-01 / R2-EXP-05） · 证据截图" loading="lazy"></a><figcaption>public-identity-375-light-en.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-sys-02">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-SYS-02</span>
+      <span class="finding-loc">Welcome / 错误 Toast；app.css:157-163（.toast fixed bottom:16px；只有 :has(.form-footer) 才抬到 88px）、components.jsx:236-241（persistent=error||onRetry）、app.jsx:331（footer 内容）</span>
+    </div>
+    <h3 class="finding-title">320 错误 Toast 持久化后永久盖住页脚信任文案与 Interactive prototype（R2-SYS-03 新暴露）</h3>
+    <blockquote class="finding-comment">连接失败的错误 Toast 现在不会再 6 秒消失，但 320×568 下它从 y380 一直到 552，把从 466 开始的页脚信任文案和 Interactive prototype 按钮整块盖住——持久化的代价是永久看不见页脚。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×568 连接失败实测：toast role=alert 288×171.56，x16 y380.44 bottom 552；footer 实测 y466.25–568、高 101.75，两者重叠 85.75px，把 &#39;Your keys stay in your wallet.&#39; 与 44px 的 Interactive prototype 按钮（[data-action=prototype-settings]）完全盖住；等待 7.5s 后 toast 仍在且期间无任何避让（toast-connect-failed-after7s-320.png 与无 toast 的 welcome-320-light-en.png 对照）。7 次 Tab 后焦点才到 toast 内 Try again。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>R2-SYS-03 为保护失败原因把错误 toast 改为持久，但 320 的固定底部定位没有避让全宽页脚；在 568px 高的手机屏上，错误态从此永久遮挡页脚信任文案与唯一的 Interactive prototype 入口（同时也是复核错误态的控制台），用户只能靠关闭按钮解除，否则看不到信任信息。这是修复持久化后新暴露的密度/层级与可操作性缺口（craft、密度适当）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 ≤650 且页面存在 footer 时让 toast 避让页脚实际高度：把 footer 高度暴露为 CSS 变量或用 :has(.footer) 设定 bottom:calc(footer-height + 16px)，或把窄屏错误消息改为 main 内联在 CTA 下方的 error block（同时保留 role=alert）。补断言：320×568 与 390×844 错误态下 toast.getBoundingClientRect() 不与 footer 文本及 Interactive prototype 按钮相交，关闭按钮 44px 可达。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/system/toast-connect-failed-after7s-320.png" target="_blank" rel="noopener" aria-label="查看原图：toast-connect-failed-after7s-320.png"><img src="shots/system/toast-connect-failed-after7s-320.png" alt="320 错误 Toast 持久化后永久盖住页脚信任文案与 Interactive prototype（R2-SYS-03 新暴露） · 证据截图" loading="lazy"></a><figcaption>toast-connect-failed-after7s-320.png</figcaption></figure><figure class="evfig"><a href="shots/system/toast-connect-failed-320.png" target="_blank" rel="noopener" aria-label="查看原图：toast-connect-failed-320.png"><img src="shots/system/toast-connect-failed-320.png" alt="320 错误 Toast 持久化后永久盖住页脚信任文案与 Interactive prototype（R2-SYS-03 新暴露） · 证据截图" loading="lazy"></a><figcaption>toast-connect-failed-320.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-sys-03">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-SYS-03</span>
+      <span class="finding-loc">button-matrix.jsx:27（眉题 zh?&#39;按钮契约 · 开发页&#39;:&#39;R14 · Button contract&#39;）、33（zh?&#39;内联样式转发 48px&#39;:&#39;style forward 48px&#39;）、34（zh?&#39;内部样式转发 52px&#39;:&#39;UNSAFE_style forward 52px&#39;）</span>
+    </div>
+    <h3 class="finding-title">Button matrix 英文版仍把内部实现标签 &#39;R14 / UNSAFE_style forward 52px&#39; 当可见文案，中文版已改成开发页（R2-SYS-06 只修了 zh）</h3>
+    <blockquote class="finding-comment">同一张按钮契约矩阵，中文版写着“按钮契约 · 开发页 / 内联样式转发 48px / 内部样式转发 52px”，英文版却写着“R14 · Button contract / UNSAFE_style forward 52px”——内部 prop 名只给英文用户看。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>1440 en light 实测 body 文本含 &#39;R14 · Button contract&#39;、&#39;style forward 48px&#39;、&#39;UNSAFE_style forward 52px&#39;；320 zh dark 实测 eyebrow &#39;按钮契约 · 开发页&#39;、按钮 &#39;内联样式转发 48px&#39;、&#39;内部样式转发 52px&#39;，body 不含 R14/UNSAFE。同一组件、同一路由，两种语言的标签层级完全不同。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>同一系统页对英文用户裸露 React/S2 内部 prop 名与内部轮次号 R14，对中文用户却给出经过编辑的开发页标识；这是表达准确与跨语言一致性问题（typography/truth），也让英文矩阵页看起来像未整理的开发草稿，而 R2-SYS-06 已承诺把内部标签本地化。</dd></div>
+      <div class="field"><dt>方向</dt><dd>让 en 与 zh 同构：eyebrow 改为 &#39;Button contract · Dev page&#39;（去掉 R14），按钮文案改为 &#39;Inline style override 48px&#39; / &#39;Internal style override 52px&#39;；若 prop 名必须作为测试样本保留，则两语都明确标注 &#39;Dev page&#39; 并在页首统一说明。把 R14 / UNSAFE_style 加入可见文案的 check-copy 禁区规则。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/system/button-matrix-1440-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：button-matrix-1440-light-en.png"><img src="shots/system/button-matrix-1440-light-en.png" alt="Button matrix 英文版仍把内部实现标签 &#39;R14 / UNSAFE_style forward 52px&#39; 当可见文案，中文版已改成开发页（R2-SYS-06 只修了 zh） · 证据截图" loading="lazy"></a><figcaption>button-matrix-1440-light-en.png</figcaption></figure><figure class="evfig"><a href="shots/system/button-matrix-320-zh-dark.png" target="_blank" rel="noopener" aria-label="查看原图：button-matrix-320-zh-dark.png"><img src="shots/system/button-matrix-320-zh-dark.png" alt="Button matrix 英文版仍把内部实现标签 &#39;R14 / UNSAFE_style forward 52px&#39; 当可见文案，中文版已改成开发页（R2-SYS-06 只修了 zh） · 证据截图" loading="lazy"></a><figcaption>button-matrix-320-zh-dark.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-sys-04">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-SYS-04</span>
+      <span class="finding-loc">copy.js:871（connectRelationshipHint: &#39;Connect Wallet to follow or add a friend.&#39;）、copy.js:892（&#39;连接 Wallet 后可关注或添加好友。&#39;）、copy.js:143（mediaGateBody: &#39;Connect Wallet and prepare your identity to open the media library.&#39;）；对照 copy.js:8 connect:&#39;Connect wallet&#39;、copy.js:47 connect:&#39;连接钱包&#39;、copy.js:773 disconnectWallet:&#39;断开钱包&#39;</span>
+    </div>
+    <h3 class="finding-title">第 2 轮新增连接提示写 &#39;Connect Wallet&#39; / &#39;连接 Wallet&#39;，破坏全站句首大写与中文钱包用词（回归 SYS-08）</h3>
+    <blockquote class="finding-comment">公开主页 Follow 按钮下面写着 &#39;Connect Wallet to follow or add a friend.&#39;，但 Welcome 的主按钮是 &#39;Connect wallet&#39;，中文按钮写“连接钱包”——第二轮新加的这组提示又把刚统一的句首大写和中文用词打破了。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>390×844 公开主页未连接态原文显示 &#39;Connect Wallet to follow or add a friend.&#39;（375/320 同）；全站同一动作在 Welcome 主按钮为 &#39;Connect wallet&#39;，中文 Welcome 为 &#39;连接钱包&#39;、工作区菜单为 &#39;断开钱包&#39;，而新提示写 &#39;连接 Wallet 后可关注或添加好友。&#39;；英文 mediaGateBody 也写 &#39;Connect Wallet and prepare your identity…&#39;。这些键在 6b42985 第二轮作为新增文案写入。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>第一轮 SYS-08 已把按钮与操作文案统一为 sentence case（Connect wallet / Find identity），并让 copy check 维护契约；第二轮新增字符串重新带出大写 Connect Wallet 与中文夹入英文 Wallet，同一操作在相邻页面出现两种写法，用户和读屏无法判断是品牌术语还是普通名词（typography/truth，回归 SYS-08）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>改为 &#39;Connect wallet to follow or add a friend.&#39; / &#39;连接钱包后可关注或添加好友。&#39;，mediaGateBody 同步改为 &#39;Connect wallet…&#39; / &#39;连接钱包…&#39;；把 &#39;Connect Wallet&#39; 与 &#39;连接 Wallet&#39; 加入 check-copy 的禁用正则，若中文必须使用 Wallet 品牌词，则统一写进 copy contract 并与连接钱包/断开钱包的现有用词二选一。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/system/public-identity-390-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：public-identity-390-light-en.png"><img src="shots/system/public-identity-390-light-en.png" alt="第 2 轮新增连接提示写 &#39;Connect Wallet&#39; / &#39;连接 Wallet&#39;，破坏全站句首大写与中文钱包用词（回归 SYS-08） · 证据截图" loading="lazy"></a><figcaption>public-identity-390-light-en.png</figcaption></figure><figure class="evfig"><a href="shots/system/public-identity-375-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：public-identity-375-light-en.png"><img src="shots/system/public-identity-375-light-en.png" alt="第 2 轮新增连接提示写 &#39;Connect Wallet&#39; / &#39;连接 Wallet&#39;，破坏全站句首大写与中文钱包用词（回归 SYS-08） · 证据截图" loading="lazy"></a><figcaption>public-identity-375-light-en.png</figcaption></figure></aside>
+    </div>
+  </article><article class="finding" id="f-r3-sys-05">
+    <div class="finding-top">
+      <span class="prio prio-p2">P2</span>
+      <span class="fid">R3-SYS-05</span>
+      <span class="finding-loc">app.jsx:271-272（!findRoute 才渲染 welcome-find，且 (publicRoute||state.wallet||!findRoute) 才渲染 header-divider）、app.css:541（≤360 .brand-wordmark display:none）、artifact-find.jsx:27,34（ArtifactBack 只在 hasOrigin 时渲染；hasOrigin 需 history.state.ownwordBack===&#39;backPublicIdentity&#39; 或 origin 为 identity hash）</span>
+    </div>
+    <h3 class="finding-title">未连接直达 #/find 在 320 只剩无文字品牌图标，没有可见返回入口（R2-EXP-08 遗留未补）</h3>
+    <blockquote class="finding-comment">手机 320 直接打开 #/find，顶栏只剩一个没有文字的蓝色拱形图标和外观按钮，页内也没有任何“返回首页”；从 Welcome 的 Find identity 进来后就找不到带文字的回头路。</blockquote>
+    <div class="finding-grid">
+      
+    <dl class="fields">
+      <div class="field"><dt>观察</dt><dd>320×568 未连接直接打开 http://127.0.0.1:4321/#/find：title=&#39;Find identity · OwnWord&#39;，h1=&#39;Find identity&#39;，顶栏仅 2 个按钮：brand 56×44（wordmark computed display:none，aria-label=&#39;ownword&#39;）与 Appearance &amp; language 44×44；header-divider 0 个，[data-action=back]/[data-action=artifact-back] 0 个，history.state.ownwordBack=null，页面内只有 Find 表单与页脚。R2-EXP-08 fix-report 的 openIssues 写明“Find 页面可见返回入口由 artifact owner 在 artifact-find.jsx 补”。</dd></div>
+      <div class="field"><dt>为何未达</dt><dd>用户从 Welcome 的 Find identity 次要主操作进入或直接打开 #/find 链接时，在手机上看到一个完整表单页，却没有任何带文字的回首页/返回动作；唯一可点的 logo 只有 56×44 的无文字蓝色拱形图标。下一步不明确，也削弱壳层可恢复性（truth 表达准确、composition 秩序清晰）。</dd></div>
+      <div class="field"><dt>方向</dt><dd>在 Find 且 history.state.ownwordBack/origin 都为空的两种状态下渲染可见返回入口：如 BackButton aria-label=&#39;Back to home&#39;/&#39;返回首页&#39; → navigate(&#39;welcome&#39;)，或 quiet 文字链接 &#39;Welcome/返回首页&#39;；同时在 findRoute 的 ≤360 保留 brand wordmark 或给 logo 提供可见标签。增加断言：直接打开 #/find（320/390）存在 ≥44px 且带可访问名称的返回控件。</dd></div>
+    </dl>
+      <aside class="side"><p class="ev-label">证据截图</p><figure class="evfig"><a href="shots/system/find-320-light-en.png" target="_blank" rel="noopener" aria-label="查看原图：find-320-light-en.png"><img src="shots/system/find-320-light-en.png" alt="未连接直达 #/find 在 320 只剩无文字品牌图标，没有可见返回入口（R2-EXP-08 遗留未补） · 证据截图" loading="lazy"></a><figcaption>find-320-light-en.png</figcaption></figure></aside>
+    </div>
+  </article></div>
+    <div class="chapter-foot">
+      <div class="chapter-summary"><p class="lab">版块总结</p><p>第三轮横切系统验证显示第二轮主要修复都真正落地：s2-adapter 进入构建、场景面板 320 无裁切且原生 select 44px、320 保存确认弹窗完整露出 BAP ID 与按钮、偏好弹层焦点/列宽/首次 Escape 达成闭环、错误 Toast 不再 6 秒自毁、identity 标题与 boot 文案按语言与拼写更新，Button matrix 也带上了壳层与当前工作区状态。剩余缺口集中在跨层与边界：build-prototype.mjs 的 @layer ownword 排在官方 _ 层之前，使 44px 下限与 flex-shrink:0 在公开页 361–413px 顶栏失效，第三枚控件落到 40–41.2px；持久化错误 Toast 在 320 永久盖住页脚；Button matrix 英文仍显示 R14/UNSAFE_style 内部标签；第二轮新增连接提示把 Connect Wallet/连接 Wallet 写回退出了一轮 SYS-08 的 copy 约定；未连接 #/find 在 320 仍没有带文字的返回入口。整体维持 Nominee（7.2），这些可见裂缝使它仍不到 Award。</p></div>
+      <div class="unverified"><p class="lab">未核实</p><ul><li>forced-colors 模式未实测，仅源码核对 s2-adapter.css:36-39</li><li>NVDA/VoiceOver 实际播报未实测；Preferences role=dialog 的 aria-labelledby 与焦点仅按 activeElement 与键盘行为验证</li><li>320/390 的 create / rotate 确认弹窗本轮只复测 save，create/rotate 依赖源码审查与 R2 证据</li><li>公开阅读真实文章在 390/320 en light 下未专项重截；本轮查看的是 1440 zh-dark 正文、390 en 的缺失态与 1440 tag 页</li><li>320 公开主页在解析完成后的干净截图未重截（390/375 已重截，320 仅测量 layout 无溢出）</li><li>深色 theme 未逐页跑 axe；只做 computed 样式与截图核对（320 zh dark Welcome/Preferences/Button matrix、390 zh dark Identity、1440 zh dark 公开阅读）</li><li>外部 S2 字体 CDN 加载失败时的系统字体回退未实测</li><li>reduced-motion 只在 Welcome 实测媒体查询、scrollBehavior 与 vault-line 动画/过渡时长，未逐页穷举</li><li>失败兜底页的 Reload 链接实际点击重载未执行（只验证 href/尺寸/焦点环）</li><li>Modal 关闭后的焦点归还未逐类弹窗实测（connect/save 用合成 click 触发，activeElement 落回 body；键盘路径未覆盖）</li></ul></div>
+    </div>
+    <a class="chapter-back" href="#index">回到目录 ↑</a>
+  </section>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon-grid">
+      <div>
+        <h2>审阅入口</h2>
+        <p>本页是第三轮只读评审记录，原型源码只按发现后续整改。分数、评论与证据来自七位版块评审的独立结论，由主代理复核汇总。</p>
+        <div class="entry">
+          <a href="http://127.0.0.1:4321/">打开原型 v1.0.0-r19</a>
+          <a href="http://127.0.0.1:4321/version.json">版本清单</a>
+        </div>
+      </div>
+      <dl class="colophon-meta">
+        <div><dt>Prototype</dt><dd>ownword-prototype · v1.0.0-r19 / 6b42985 · fix/prototype-review-fixes</dd></div>
+        <div><dt>Standard</dt><dd>格莱美最高奖项级 · 六项 0–10 分尺度</dd></div>
+        <div><dt>Reviewers</dt><dd>7 个版块子代理独立审阅 · 主代理复核汇总</dd></div>
+        <div><dt>Evidence</dt><dd>shots/ 与本页所引证据截图</dd></div>
+      </dl>
+    </div>
+    <div class="colophon-end">
+      <span>OWNWORD · GRAMMY-STANDARD DESIGN REVIEW</span>
+      <span>2026-12-30 · 第三轮只读评审</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc-links a[data-sec]'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('data-sec')] = a; });
+  if (!('IntersectionObserver' in window)) return;
+  var current = null;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.id.replace(/^sec-/, '');
+      if (current === id) return;
+      current = id;
+      links.forEach(function (a) {
+        if (a === map[id]) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+  ['identity', 'content', 'artifact', 'reading', 'explorer', 'relationship', 'system'].forEach(function (id) {
+    var el = document.getElementById('sec-' + id);
+    if (el) io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

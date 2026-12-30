@@ -1,0 +1,261 @@
+{
+  "section": "artifact",
+  "name": "Artifact · 铸造、持有与转移",
+  "prototypeCommit": "6b42985",
+  "reviewedAt": "2026-12-30",
+  "pages_reviewed": [
+    "My Artifacts（#/artifacts）：1440/390/320/768，card/list 视图，Filter by status（All/Number pending/Current），empty/loading/error 场景，en/zh，浅/深色",
+    "Choose from wallet（#/artifact-select）：1440",
+    "Create Artifact（#/artifact-create）：1440/320，浅/深色，zh/dark，草稿恢复与保存状态",
+    "Review your Artifact（#/artifact-review）：1440/390/320，授权与创建结果",
+    "Artifact action review（#/artifact-action）：bind（pending 与 2048）1440/390/320，transfer 1440/390/320，expired 由路由直接进入间接覆盖",
+    "Approve signatures modal：create / bind / transfer 1440",
+    "Artifact operation result（#/artifact-operation/:id）：create accepted 1440，bind accepted 1440，transfer accepted 1440/390/320",
+    "Artifact detail（#/artifact/<id>）：165 的 Content/Ownership/Proof/History 1440，Proof 390/320，Proof 深色与 zh/dark，4096（无 Current），新建 pending Artifact 的 Proof，not found",
+    "Artifact Find（#/find）：empty 390，165 found 1440/390/zh dark 320，4096 found 1440，长编号 900719925474099312345 1440/390/320，unverified(reorg) 1440/390/320，error 1440/390，not-found 编号与 BAP 1440，前导零 390，歧义长编号 390，公共主页进入的 Back to profile 1440/390/320"
+  ],
+  "unverified": [
+    "768 只复核了 My Artifacts 卡片/概要（en light、zh dark）与 R2 的 list 768 记录；Create、Review、Transfer、Action review、Detail、Find、Result 的 768 未逐页复核",
+    "Upload PNG/JPEG 的真实图片预览、损坏图片、HTML/SVG 安全占位、metadata fixture 本轮未复测（沿用 R1/R2 unverified）",
+    "Remove association 流程、Transfer gate、Review expired 空态、operation failed/cancelled/unknown 与取消/查询分支本轮未重新打开（沿用 R2 记录）",
+    "Choose from wallet 只复核 1440 正常库存，未测 390/320 以及空/加载/错误态",
+    "深色只抽测 My Artifacts（含 zh）、Create、Detail Proof、empty/error、Find zh/dark；Review、Transfer 与各类 operation 回执的深色未逐页截图",
+    "中文只抽测 My Artifacts、Detail Content、Create、empty/error、Find；Review、Action review、Transfer 与回执的中文未逐页截图",
+    "list 视图在 1440 与 390、card 视图在 1440/390/320/768 已复核；list 在 768/320 本轮未单独复测",
+    "loading skeleton 只实测 1440；390/320 的 skeleton 高度与列数未实测",
+    "键盘 tab 顺序、焦点恢复、读屏语义未系统测试；仅抽测了关键按钮/复制钮 44px 热区，以及 reduced-motion 下 skeleton shimmer 为 none",
+    "operation seal 与其他动画在 reduced-motion 下的行为未复测",
+    "复制成功/失败反馈与 failClipboard 场景未系统复测",
+    "公开 Artifact 详情（未连接钱包）与 identity-view 公共包装页本轮未复核"
+  ],
+  "scores": {
+    "authorship": 7.4,
+    "composition": 6.4,
+    "typography": 6.7,
+    "surface": 7.1,
+    "craft": 6.1,
+    "truth": 6.9
+  },
+  "overall": 6.8,
+  "verdict": "Studio",
+  "headline": "第二轮的核心修复在 1440/390/320 主路径上确实成立——List 四列轨、960px Transfer/Review 单行 44 字符标识符、压缩后的 Transfer 回执、Find 未核实结果与返回入口都保住了；但 768 的 Current 概要把 Owner BAP 压成 2…、Service unavailable 错误横幅下仍展示 165 Stable 与可点击操作，加上 320 中文标题折行、永远为空的 Current 筛选与 Proof 复制列 16px 错轴，仍把这一版留在 Studio 上沿。",
+  "award_moments": [
+    {
+      "title": "List 视图四列轨把 44 字符身份重新变成可扫读的行",
+      "detail": "R2-ART-01 在 1440 成立：.artifact-card-content 655.3px 内是 120/142.7/178.3/178.3px 四轨，h2「The quiet horizon」完整 142.7px，Owner BAP 用 2FfJxP9r…bVpD（109.2px，code title 保留完整 44 字符），Current Outpoint 用 0000…00_0 并保留 44×44 复制钮；390 下单列堆叠后 h2 仍 114.3px 完整、两个复制钮 44×44。卡片视图保持无边框开放布局，CTA 起点 x=224 与内容轴 x=224 对齐。",
+      "evidence": "shots/artifact/r3-list-view-1440.png"
+    },
+    {
+      "title": "Action review / Transfer review 用 960px 双列把接收方 BAP、地址与 BAP ID 放回单行",
+      "detail": "1440 transfer review 的 summary 宽 547.2px，三枚 Identifier 的 code 实宽 473.2px、14px mono 单行完整显示 44 字符；复制钮 44×44 固定在 x=1143，Sign & transfer 在 y=791.8（48px）落于 900px 首屏内，Required signatures 两项均为 required 并用中性锁定图标；390/320 自动单列，标识符在 260/190px 宽度内折两行完整显示而不是省略号。",
+      "evidence": "shots/artifact/r3-transfer-review-1440.png"
+    },
+    {
+      "title": "Transfer 回执压缩后把确认状态与唯一主操作带回 1440×900",
+      "detail": "accepted transfer 的 .operation-receipt 为 720×822.9px（y149→971.9），.operation-meta 为两列 114px 高（三项 44/25/44，第 3 项跨列），Confirmations「Awaiting block confirmation · 0」与 View artifact（y822.9–870.9）都在 900px 内；390 下第三项文案折两行 40.6px 时问号仍在 x305 同一行 y516.3，未再成为孤儿，收据 1012.5px 与 scrollHeight 1305 符合 R2-ART-03 记录。",
+      "evidence": "shots/artifact/r3-transfer-result-1440.png"
+    },
+    {
+      "title": "Find 未核实结果与返回入口、以及 pending Ordinal 的真实边界成立",
+      "detail": "lookup=reorg 查 165：Last verified result 是无边框 560px 的开放容器，ChainRecord 行显示「#165 Stable」且 44×44 复制钮在 x756，与 found 165 同形；390/320 无横向溢出。从公共主页进入 Find 时 history.state 记录 ownwordBack/ownwordFindOrigin，44×44 Back to profile 与 h1 同行（1440 h1 x296 y84.8；390/320 h1 x72 y90），点击返回 #/identity/2Ff…；新建 pending Artifact 的 Proof 行显示 muted「Not resolved yet」，不再是 49.5px 空白。",
+      "evidence": "shots/artifact/r3-find-unverified-1440.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R3-ART-01",
+      "priority": "P1",
+      "title": "My Artifacts 在 768 的 701–800 断带把 Current 概要挤成三列：Owner BAP 只剩 2…、Current Outpoint 只剩 00…，卡片 44 字符 ID 无中段省略",
+      "location": "My Artifacts（#/artifacts）768；artifact.css:26,280,371,385-390；artifact-components.jsx:4,39；components.jsx:294-296",
+      "observed": "768×900 en light 实测：.artifact-current-overview 仍为三列 180px / 345.19px / 130.81px（32px gap），BAP ID code 显示宽度 80.9px / scrollWidth 286px（「2FfJxP9r…」截断），Owner BAP code 只有 28.1px / 286px，Current Outpoint code 30.6px / 76px；zh dark 768 下三列 180 / 338.48 / 137.52，Owner BAP code 16px / 286px 实际只剩「2…」，Outpoint 31.2px / 76px 只剩「00…」。.artifact-heading 在 701–800 反而 flex-direction:column，高度 96.4px（1440/320 为 44/82px 的一行结构）。同宽卡片视图（352px 列）Owner BAP code 189.5px / 286px 直接尾部裁切，未使用 artifactRowBapDisplay 的中段省略，而 390 因 ≤650 才切成 8+4 短值。原因是概要单列断点写在 max-width:700（artifact.css:371），而 Identifier 短值断点只在 max-width:650（components.jsx:294-296），701–800 两头都不命中。R2-ART-01 只验证了 list 视图 768，卡片与 Current 概要没有覆盖。",
+      "why": "768 是必测平板断点，Current 概要是 My Artifacts 第一屏主体：Owner BAP 与 outpoint 被压到 1–4 个可见字符，标题行又无谓多占 52px，直接破坏「表达准确」与「秩序清晰」，也让用户必须依赖 title/复制才能知道看的到底是哪一个资产。",
+      "direction": "把当前概要单列断点从 max-width:700 提到 max-width:800（artifact.css:371），并把 .artifact-heading 的单行规则同步到 800px；在 651–900 的卡片视图让 Owner BAP 使用 artifactRowBapDisplay 式中段缩略或在 Identifier 内部允许换行，而不是尾部裁切；在 768 en/zh、浅/深色回归三处 code 的 clientWidth 与完整值 title。",
+      "evidence": [
+        "shots/artifact/r3-list-768-en.png",
+        "shots/artifact/r3-list-zh-dark-768.png"
+      ],
+      "comment": "768 下 Current 概要还是桌面三列，Owner BAP 显示宽度只剩 28px、中文下只有 16px 的「2…」，Current Outpoint 只剩「00…」；同一宽度卡片里的 44 字符 ID 又被裁掉尾巴，701–800 这一段断点没有任何规则照顾到。"
+    },
+    {
+      "id": "R3-ART-02",
+      "priority": "P1",
+      "title": "Service unavailable 场景在错误横幅下面继续展示 165 Stable、两张卡与可点击的 Review & set current",
+      "location": "My Artifacts → Service unavailable（#/artifacts，settings.list='error'）；artifact.jsx:59,66-67",
+      "observed": "1440×900 切到 list=error 实测：.artifact-inline-error 1024×94.2px（y197，文案「Unable to load Artifacts / Your assets may still exist. Retry to check the latest information.」，Try again 109.5×44），其下 y315 起仍完整渲染 .artifact-current-overview「165 / Stable」与 2048、4096 两张卡，Review & set current 按钮可点击；390 zh dark 下 scrollHeight 1839px，177.4px 错误块之后紧跟 467.7px 的 165 概要与 2 张卡，两个 .artifact-card-action 的 disabled 均为 false。320 同结构截图一致。listError 只控制横幅显示，不 gate ArtifactInventory，也没有 stale 标记或禁用动作。",
+      "why": "这是失败态的核心 truth 冲突：横幅承认读不到 Artifact，下面却把上次数据呈现为绿色 Stable 且允许继续发起签名操作；用户无法判断 165 是当前事实还是过期快照，会让「读取失败不等于空库存」的边界变成另一种不可信。R2-ART-08 只改了 heading 按钮的 quiet，未处理错误与库存并存。",
+      "direction": "settings.list='error' 时按 readFailure 的降级逻辑统一处理：要么只渲染错误态与 Retry，要么保留快照但加「Last loaded …」标注并把 Current 状态、卡片状态改为待核实且禁用所有绑定/操作按钮，直到 Retry 成功；补 390/320 与 zh/dark 断言，确认错误态不再出现可点击的 Review & set current。",
+      "evidence": [
+        "shots/artifact/r3-error-1440.png",
+        "shots/artifact/r3-error-zh-dark-390.png",
+        "shots/artifact/r3-error-zh-dark-320.png"
+      ],
+      "comment": "「暂时无法加载 Artifact」的红框下面，165 依旧以绿色 Stable 展示、两张卡的 Review & set current 仍能点；失败态和新鲜数据同时出现在同一屏，用户不知道哪个可以相信。"
+    },
+    {
+      "id": "R3-ART-03",
+      "priority": "P2",
+      "title": "Filter by status 的 Current 选项结构上永远为空：165 已被从 others 排除，选中后只剩 No Artifacts match this filter",
+      "location": "My Artifacts → Filter by status（#/artifacts）；artifact-components.jsx:56,62,77",
+      "observed": "1440 选 Current 后 URL 正常变为 http://127.0.0.1:4321/?artifactFilter=current#/artifacts，无控制台错误，但列表区只剩 .artifact-inventory-empty「No Artifacts match this filter.」+ Clear filter（118.5×44，x224 y577.9），而上方 .artifact-current-overview 明明展示着 165。源码 line 56 的 others=held.filter(a=>a.id!==current?.id) 已移除当前资产，line 62 的 matches 却用 M.binding(data,asset.id)?.bapId===identity.bapId 在 others 上判 Current；有效库存最多一个 Current，所以 Current 选项在正常状态永远匹配 0 项。R2-ART-04 加了空态 CTA，但保留了这条不可能命中的筛选项。",
+      "why": "这是库存唯一筛选器里的确定性死路：选择 Current 只会清空列表并提示没有匹配项，与控制反馈和「表达准确」冲突；Clear filter 只是把用户送回 All，没有解释为什么当前资产不在结果里。",
+      "direction": "二选一：要么从该下拉移除 Current（「Owned by this BAP」列表本来只列非 Current），要么选择 Current 时把当前 Artifact 作为一行纳入结果并高亮「Current」，同时保留空态仅用于 pending/stable 真实 0 匹配；补种子数据下四个选项的断言。",
+      "evidence": [
+        "shots/artifact/r3-filter-current-empty-1440.png"
+      ],
+      "comment": "Current 筛选在正常库存里永远匹配不到东西，因为当前资产已经被从 others 中排除；选它只能得到「No Artifacts match this filter.」，而 165 就挂在页面上方。"
+    },
+    {
+      "id": "R3-ART-04",
+      "priority": "P2",
+      "title": "320 中文 My Artifacts 标题区折成两行，.s2d-button/.ui-icon 规则匹配不到真实 Button DOM",
+      "location": "My Artifacts → 标题区（#/artifacts）320 zh；artifact.css:385-387,395；artifact.jsx:62",
+      "observed": "320×720 zh dark 实测：h1「我的 Artifact」119.7px + 创建 Artifact 按钮 165.4px + 8px gap = 293.1px > 可用 288px，.artifact-heading 高度 82px（单行应为 44px），按钮掉到第二行 x16 y119；英文同宽 h1 100.3 + 按钮 168.3 + 8 = 276.6px 仅以 11px 余量勉强不折。artifact.css:386-387 的 `.artifact-heading>.s2d-button` 与 `.s2d-button .ui-icon` 在 DOM 中匹配 0 个元素：真实按钮 class 是 `ow-control …`（matchS2=false），图标是 24.28×24.28px 的裸 svg 且 display:block，按钮仍为 17px / padding-inline 15px，而不是预期的 14px / 8px 和隐藏图标。",
+      "why": "主列表页第一行在中文 320 下断成两行，英文只是靠 11px 侥幸；被寄望于压小按钮的两条规则因为类名不匹配完全失效，属于语言×断点×组件封装的三重接缝，破坏「秩序清晰」与工艺边界。",
+      "direction": "改用 S2 Button 的 size/icon 能力或对真实包装类/容器生效的最小尺寸规则（隐藏 Add 图标、字号 14、padding 8），并允许 h1 与按钮在 ≤380 各自压缩或 44px 行内不换行；在 320/390 en/zh 下断言 heading 高度为单行且按钮右缘贴 304px。",
+      "evidence": [
+        "shots/artifact/r3-list-zh-dark-320.png"
+      ],
+      "comment": "320 中文标题行「我的 Artifact」和「创建 Artifact」被 5px 的超宽挤成两行，根源是 .s2d-button / .ui-icon 选择器根本没命中真实的按钮和 24px 图标，英文只是差 11px 没露馅。"
+    },
+    {
+      "id": "R3-ART-05",
+      "priority": "P2",
+      "title": "Proof 四个行尾复制钮不在一条竖轴上：Inscription ID 与 Origin/Outpoint/Permanent link 桌面差 16px、390/320 差 12px",
+      "location": "Artifact detail → Proof（#/artifact/<id>）；artifact-detail.jsx:7,28；artifact.css:585-586,594-597,601；chain-record.css:56-64,118-120",
+      "observed": "1440 实测 165 Proof：Inscription ID 的复制钮 x=1156–1200（第三列 action 72px），Origin、Current Outpoint、Permanent Artifact link 的复制钮 x=1140–1184（位于 dd 内 .artifact-copy-value 的 708px 宽度里），整列左移 16px；390 下 330–374 对 318–362（差 12px），320 下 260–304 对 248–292（差 12px）。同时各证据行高度为 93 / 50.5 / 69 / 69 / 76px：第一行因 ChainRecordCopy 保留 20px 空反馈而高 24px，后续行的 ArtifactCopyInline 隐藏空反馈。",
+      "why": "Proof 是横向扫读四行证据的面板，行尾动作列是唯一重复的视觉锚点；每行复制图标相差 12–16px，加上高度不齐，让 4 个相同功能的控件看起来来自两套行结构，属于放大后立刻可见的工艺与轴线问题，也是 R2 给 Origin/Outpoint/link 补复制钮后新暴露的。",
+      "direction": "让 ArtifactCopyInline 与 ChainRecordCopy 共用同一个第三列（72px action column，或都把复制钮定位到行尾统一的 44px 列）；复制反馈位置与高度统一（要么都保留 20px，要么都在空时隐藏且不占行高）；回归 1440/390/320 的 button x/右缘与行高。",
+      "evidence": [
+        "shots/artifact/r3-detail-165-proof-1440.png",
+        "shots/artifact/r3-detail-165-proof-390.png",
+        "shots/artifact/r3-detail-165-proof-320.png"
+      ],
+      "comment": "Proof 四行里 Inscription ID 的复制钮在 x1156，Origin/Current Outpoint/Permanent link 的在 x1140（移动端 12px 差），第一行还比后面几行高 24px；同一功能复制钮不在一条竖线上，看起来像两套行组件拼在一起。"
+    },
+    {
+      "id": "R3-ART-06",
+      "priority": "P2",
+      "title": "新建后立即 BIND 的成功回执写 You can associate this Artifact now，下一行又写 Association completed",
+      "location": "Artifact operation result → accepted bind（#/artifact-operation/:id）；artifact-operations.jsx:92；copy.js:358,426,782,794",
+      "observed": "新建 pending 编号的 Artifact 创建成功 → Continue to association → Sign & Set Current → Approve 后，回执 h1「Set as current Artifact」，outcome 区依次为「Number status」、正文「Waiting for the inscription number. You can associate this Artifact now; the number will appear after confirmation.」、随后一行「Association completed」。前者来自 create/bind 共用的 artifactAwaitNumber（artifact-operations.jsx:92 对 create 与 bind 都渲染），后者来自 artifactAssociationComplete；绑定已经成功，页面却仍提议用户去关联。",
+      "why": "收据是用户记住刚刚签了什么的最后一面；同一结果块里同时说「可以现在关联」与「关联已完成」，与核心认知 6.7 的独立结果边界相反，属于 truth 文案矛盾，且只在「创建后先绑定、编号未到」这条组合状态出现。",
+      "direction": "按 op.kind 分支：bind 且编号未解析时用 artifactReadyToLink 或新文案「编号待确认；关联已设为 Current，编号确认后显示」替代 artifactAwaitNumber；create 才保留「可以现在关联」的邀请；补 create→bind pending 组合回执断言与 zh 文案。",
+      "evidence": [
+        "shots/artifact/r3-bind-result-1440.png",
+        "shots/artifact/r3-create-result-1440.png"
+      ],
+      "comment": "刚完成绑定，收据上一段还说「You can associate this Artifact now」，下一行就是「Association completed」；同一块里一个动作既邀请又宣告完成。"
+    },
+    {
+      "id": "R3-ART-07",
+      "priority": "P2",
+      "title": "Transfer 入口缺少左上返回：heading 仍在 y=81，而 Create/Review/Action review 都是 back y=81 + heading y=149",
+      "location": "Transfer Artifact（#/artifact-transfer/<id>）；artifact-transfer.jsx:10；对照 artifact-compose.jsx:60,75 与 artifact-operations.jsx:54",
+      "observed": "1440 实测 Transfer 入口：.artifact-page 的第一个子元素是 .page-heading（y81 x240，无 ArtifactBack），返回只剩底部 action-row 的 44×44 箭头（x240 y541，紧邻 Review transfer 按钮）；同一流程的 Create、Review、Action review 都是左上 44×44 ArtifactBack 在 y81、heading 在 y149。Transfer 页 grid 也从 y188.2 开始，整页任务标题比同套任务页提前 68px，返回入口的位置与视觉权重也不同于相邻页。",
+      "why": "核心流程的四个任务页（create / review / action review / transfer）共享同一任务构图，用户大部分导航动作发生在左上；Transfer 是唯一没有该返回且 heading 上移的页面，破坏「秩序清晰」与同规则跨页一致，也让从 detail 进入 Transfer 后返回路径只剩底部一个 44px 图标。",
+      "direction": "在 Transfer 页 .page-heading 前补上与 Create/Review 相同的 ArtifactBack（y81，44×44），heading 统一落到 y149；底部保留 Back/Review transfer 的次要入口或改为 Cancel；验证 1440/390/320 heading y 与 back 热区一致。",
+      "evidence": [
+        "shots/artifact/r3-transfer-1440.png",
+        "shots/artifact/r3-create-1440.png",
+        "shots/artifact/r3-transfer-review-1440.png"
+      ],
+      "comment": "Create、Review、核对页都把 44px 返回放在左上、标题在 y149；Transfer 入口没有左上返回，只有底部紧贴 Review transfer 的一个小箭头，标题还提前到 y81，四个任务页像少了一步统一。"
+    },
+    {
+      "id": "R3-ART-08",
+      "priority": "P2",
+      "title": "加载骨架重新画出 1px 边框卡片（504×134px），与随后 301px 的无边框开放库存和 205.9px Current 概要断层",
+      "location": "My Artifacts → loading（#/artifacts）；artifact.jsx:67；artifact.css:452,505-510；artifact-components.jsx:35-37",
+      "observed": "1440 捕获 loading 状态：.artifact-skeleton.card 渲染两项 504×134px，border 1px solid rgb(225,225,225)、border-radius 8px、y197；250ms 后变为 1024×205.9px 的 Current 概要与两张 504×301.4px 的无边框开放卡片（scrollHeight 从 900 变 979）。390 下 .artifact-skeleton.card 为单列边框块（max-width:700 更改为 1fr），而加载完成的卡片仍是没有边框、靠间距与层级分组的同一开放布局。artifact.css:452 的注释写「加载及失败保持同一窗口」，但 507 仍给 skeleton-item 画了 border/radius，且首块没有概要骨架。",
+      "why": "加载态是用户进入版块的第一帧；这里却先给两张小边框卡片，再跳成「大编号概要 + 页签 + 无边框 301px 卡片」的完全不同的构图，属于 surface 与 craft 上的状态接缝，与 R1/R2 已确定的无卡片外框方向相反。",
+      "direction": "让 skeleton 镜像最终结构：先一条 205.9px 左右的 Current 概要开放行（标题/编号/两行元数据），再按当前 view（card/list）画同列宽、同高度的无边框骨架行，去掉 border-radius/边框；保持 aria-busy 与 reduced-motion 的 shimmer 关闭；在 1440/390/320 对比骨架与完成态高度。",
+      "evidence": [
+        "shots/artifact/r3-loading-1440-clean.png",
+        "shots/artifact/r3-list-1440.png"
+      ],
+      "comment": "加载时先出现两张带 1px 边框的 134px 小卡片，加载完却变成 205.9px 的大编号概要加 301px 的无边框卡片；骨架没有复制最终结构，第一帧就把 R1/R2 去掉的卡片外框又画回来了。"
+    }
+  ],
+  "summary": "第三轮复核确认第二轮在 1440/390/320 主路径的修复真实成立：List 四列轨可读、Transfer 入口 560px 单列与 960px 双列标识符单行、Transfer 回执压缩到 900px 内且 390 问号不孤立、Filter URL 与空态 CTA、320 工具栏单行、记录面板 16px 节距、pending Ordinal 与空库存单主按钮、Find 未核实结果与返回入口都能对上。新缺口集中在中段断点与失败态：768 的 Current 概要把 Owner BAP 压成「2…」、错误横幅下仍出现 165 Stable 与可点击绑定，加上 Current 筛选结构性永远为空、320 中文标题折行、Proof 复制列 16px 错轴、bind 回执文案自相矛盾、Transfer 入口缺左上返回与加载骨架回退边框卡片。整体仍在 Studio 上沿，修掉 768 概要与错误态两处后才有资格稳定进入 Nominee。",
+  "evidence_files": [
+    "shots/artifact/r3-list-1440.png",
+    "shots/artifact/r3-list-view-1440.png",
+    "shots/artifact/r3-list-view-390.png",
+    "shots/artifact/r3-list-390.png",
+    "shots/artifact/r3-list-320.png",
+    "shots/artifact/r3-list-320-filter.png",
+    "shots/artifact/r3-list-dark-1440.png",
+    "shots/artifact/r3-list-zh-dark-1440.png",
+    "shots/artifact/r3-list-zh-dark-320.png",
+    "shots/artifact/r3-list-zh-dark-390.png",
+    "shots/artifact/r3-list-zh-dark-768.png",
+    "shots/artifact/r3-list-768-en.png",
+    "shots/artifact/r3-filter-current-empty-1440.png",
+    "shots/artifact/r3-empty-1440.png",
+    "shots/artifact/r3-empty-zh-dark-390.png",
+    "shots/artifact/r3-error-1440.png",
+    "shots/artifact/r3-error-zh-dark-390.png",
+    "shots/artifact/r3-error-zh-dark-320.png",
+    "shots/artifact/r3-loading-1440.png",
+    "shots/artifact/r3-loading-1440-clean.png",
+    "shots/artifact/r3-select-1440.png",
+    "shots/artifact/r3-create-1440.png",
+    "shots/artifact/r3-create-320.png",
+    "shots/artifact/r3-create-dark-1440.png",
+    "shots/artifact/r3-create-zh-dark-1440.png",
+    "shots/artifact/r3-create-authorize-1440.png",
+    "shots/artifact/r3-review-1440.png",
+    "shots/artifact/r3-review-390.png",
+    "shots/artifact/r3-review-320.png",
+    "shots/artifact/r3-create-result-1440.png",
+    "shots/artifact/r3-bind-result-1440.png",
+    "shots/artifact/r3-action-review-bind-new-1440.png",
+    "shots/artifact/r3-action-review-bind-390.png",
+    "shots/artifact/r3-action-review-bind-320.png",
+    "shots/artifact/r3-detail-165-content-1440.png",
+    "shots/artifact/r3-detail-165-ownership-1440.png",
+    "shots/artifact/r3-detail-165-proof-1440.png",
+    "shots/artifact/r3-detail-165-history-1440.png",
+    "shots/artifact/r3-detail-165-390.png",
+    "shots/artifact/r3-detail-165-proof-390.png",
+    "shots/artifact/r3-detail-165-proof-320.png",
+    "shots/artifact/r3-detail-4096-1440.png",
+    "shots/artifact/r3-detail-4096-history-1440.png",
+    "shots/artifact/r3-detail-new-pending-1440.png",
+    "shots/artifact/r3-detail-new-proof-1440.png",
+    "shots/artifact/r3-detail-notfound-1440.png",
+    "shots/artifact/r3-detail-proof-dark-1440.png",
+    "shots/artifact/r3-detail-zh-dark-1440.png",
+    "shots/artifact/r3-transfer-1440.png",
+    "shots/artifact/r3-transfer-320.png",
+    "shots/artifact/r3-transfer-filled-1440.png",
+    "shots/artifact/r3-transfer-filled-320.png",
+    "shots/artifact/r3-transfer-review-1440.png",
+    "shots/artifact/r3-transfer-review-390.png",
+    "shots/artifact/r3-transfer-review-320.png",
+    "shots/artifact/r3-transfer-result-1440.png",
+    "shots/artifact/r3-transfer-result-390.png",
+    "shots/artifact/r3-transfer-result-320.png",
+    "shots/artifact/r3-find-empty-390.png",
+    "shots/artifact/r3-find-165-1440.png",
+    "shots/artifact/r3-find-165-390.png",
+    "shots/artifact/r3-find-4096-1440.png",
+    "shots/artifact/r3-find-long-1440.png",
+    "shots/artifact/r3-find-long-390.png",
+    "shots/artifact/r3-find-long-320.png",
+    "shots/artifact/r3-find-unverified-1440.png",
+    "shots/artifact/r3-find-unverified-390.png",
+    "shots/artifact/r3-find-unverified-320.png",
+    "shots/artifact/r3-find-error-1440.png",
+    "shots/artifact/r3-find-error-390.png",
+    "shots/artifact/r3-find-notfound-1440.png",
+    "shots/artifact/r3-find-unknown-bap-1440.png",
+    "shots/artifact/r3-find-leadingzero-390.png",
+    "shots/artifact/r3-find-ambiguous-390.png",
+    "shots/artifact/r3-find-back-1440.png",
+    "shots/artifact/r3-find-back-390.png",
+    "shots/artifact/r3-find-back-320.png",
+    "shots/artifact/r3-find-zh-dark-320.png",
+    "shots/artifact/r3-find-165-zh-dark-320.png"
+  ]
+}

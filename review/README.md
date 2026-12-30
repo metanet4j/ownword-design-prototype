@@ -1,6 +1,6 @@
 # OwnWord 原型评审档案
 
-本目录是原型评审与两轮整改的唯一归档入口，后续继续评审时从这里取评分标准、评审结论与修前/修后证据。
+本目录是原型评审与各轮整改的唯一归档入口，后续继续评审时从这里取评分标准、评审结论与修前/修后证据。
 
 ## 评分标准（重要）
 
@@ -27,15 +27,25 @@
 - 评审引用截图：[round2/shots/](round2/shots/)
 - 第二轮修后记录：[round2/fix-reports/](round2/fix-reports/)（逐条状态与实测说明）
 
+## 第三轮评审记录
+
+- [第三轮评审页](round3/report.html)：2026-12-30 第三轮格莱美级评审（基线 `6b42985` / HEAD `f12fc34`），7 版块、43 条发现（P1 12 / P2 31）、28 个 award moments、整体 7.1 Nominee、引用 118 张证据截图。
+- 评审结论 JSON：[round3/sections/](round3/sections/)（identity / content / artifact / reading / explorer / relationship / system）
+- 评审引用截图：[round3/shots/](round3/shots/)
+- 任务简报：[round3/brief-20261230.md](round3/brief-20261230.md)
+- 第三轮修后记录：[round3/fix-reports/](round3/fix-reports/)（逐条状态与实测说明；43 条发现全部 fixed）
+- 第三轮整改简报：[round3/fix-brief-20261230.md](round3/fix-brief-20261230.md)（4 个责任区并行施工）
+- 第三轮修后截图：[round3/fix-verify/](round3/fix-verify/)
+
 ## 当前基线
 
-- 原型：`fix/prototype-review-fixes @ 6b42985`（v1.0.0-r19；首轮 `c0afec9` + 第二轮 `6b42985`；评审档案归档在该分支后续提交）。
+- 原型：`fix/prototype-review-fixes @ 8d13561`（v1.0.0-r20；首轮 `c0afec9` + 第二轮 `6b42985` + 第三轮 `8d13561` 整改；`a37fed3` + `f12fc34` 归档前两轮评审；第三轮评审与修后记录归档在 `review/round3/`）。
 - 前端对齐：`feature/prototype-parity-v1.0.0 @ 4896399`。
 - 任务 harness 与验收日志：`_task/develop-spaces/frontend-prototype-parity-v1.0.0/`。
 
 ## 本地预览
 
-在本目录启动静态服务即可查看两份 HTML（当前已有本地预览服务）：
+在本目录启动静态服务即可查看各轮评审页与对照页（当前已有本地预览服务）：
 
 ```bash
 cd _task/prototype-worktree/prototype-review-fixes-20261229/ownword-prototype/review
@@ -45,9 +55,10 @@ python3 -m http.server 4322 --bind 127.0.0.1
 - 两轮前后对照：`http://127.0.0.1:4322/two-round-comparison.html`
 - 第一轮评审页：`http://127.0.0.1:4322/round1/report.html`
 - 第二轮评审页：`http://127.0.0.1:4322/round2/report.html`
+- 第三轮评审页：`http://127.0.0.1:4322/round3/report.html`
 
 ## 继续评审约定
 
-- 评分标准以本目录的 `rubric-20261229-172111.md` 为准；新增评审记录请建在本目录下（例如下一轮 `round3/`），不要另起一份重复标准。
+- 评分标准以本目录的 `rubric-20261229-172111.md` 为准；新增评审记录请建在本目录下（例如下一轮 `round4/`），不要另起一份重复标准。
 - 评分必须对应具体页面、源码位置、实测数字/截图证据；修后对照保留同一视口与状态。
 - 每次归档后更新本 README 的目录索引与当前基线。
