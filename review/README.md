@@ -1,0 +1,47 @@
+# OwnWord 原型评审档案
+
+本目录是原型评审与两轮整改的唯一归档入口，后续继续评审时从这里取评分标准、评审结论与修前/修后证据。
+
+## 评分标准（重要）
+
+- [格莱美最高奖项级设计评审标准](rubric-20261229-172111.md)：六项维度（作者性 / 构图 / 字体 / 表面 / 工艺 / 真实）、0–10 分档位锚点（Award / Nominee / Studio / Draft / Unfinished）、finding 证据门槛与优先级定义。
+- [第二轮评审任务简报](brief-20261230.md)：第二轮沿用同一评分标准，并说明本轮只查新问题/回归、不复报首轮 54 条的口径。
+
+## 两轮原型前后对照
+
+- [two-round-comparison.html](two-round-comparison.html)：38 组、76 张成对截图，按两轮分组：
+  - 第一轮：`bfbc9de → c0afec9`
+  - 第二轮：`c0afec9 → 6b42985`
+- 截图资源：[two-round-comparison/](two-round-comparison/)（与 HTML 同层，点击截图可查看原图）
+- 品牌资源：[brand/](brand/)
+
+## 第二轮评审记录
+
+- [第二轮评审页](round2/report.html)：7 版块、54 条发现、整体 7.1 Nominee、引用 115 张证据截图。
+- 评审结论 JSON：[round2/sections/](round2/sections/)（identity / content / artifact / reading / explorer / relationship / system）
+- 评审引用截图：[round2/shots/](round2/shots/)
+- 第二轮修后记录：[round2/fix-reports/](round2/fix-reports/)（逐条状态与实测说明）
+
+## 当前基线
+
+- 原型：`fix/prototype-review-fixes @ 6b42985`（v1.0.0-r19；首轮 `c0afec9` + 第二轮 `6b42985`；评审档案归档在该分支后续提交）。
+- 前端对齐：`feature/prototype-parity-v1.0.0 @ 4896399`。
+- 任务 harness 与验收日志：`_task/develop-spaces/frontend-prototype-parity-v1.0.0/`。
+
+## 本地预览
+
+在本目录启动静态服务即可查看两份 HTML（当前已有本地预览服务）：
+
+```bash
+cd _task/prototype-worktree/prototype-review-fixes-20261229/ownword-prototype/review
+python3 -m http.server 4322 --bind 127.0.0.1
+```
+
+- 两轮前后对照：`http://127.0.0.1:4322/two-round-comparison.html`
+- 第二轮评审页：`http://127.0.0.1:4322/round2/report.html`
+
+## 继续评审约定
+
+- 评分标准以本目录的 `rubric-20261229-172111.md` 为准；新增评审记录请建在本目录下（例如下一轮 `round3/`），不要另起一份重复标准。
+- 评分必须对应具体页面、源码位置、实测数字/截图证据；修后对照保留同一视口与状态。
+- 每次归档后更新本 README 的目录索引与当前基线。
