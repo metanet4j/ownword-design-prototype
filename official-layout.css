@@ -22,7 +22,8 @@
 
 .ownword-preferences {padding:var(--s2-spacing-400);width:296px;max-width:calc(100vw - 32px);display:grid;gap:var(--s2-spacing-200);outline:none;}
 .ownword-preferences h2 {font-size:var(--ownword-font-heading);}
-.ownword-preferences .choice-row {display:flex;gap:var(--s2-spacing-100);}
+.ownword-preferences .choice-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2-spacing-100);}
+.ownword-preferences .choice-row .ow-control {width:100% !important;min-width:0;justify-content:center;}
 
 .artifact-card-inner>.artifact-card-overview {padding:var(--s2-spacing-300);}
 

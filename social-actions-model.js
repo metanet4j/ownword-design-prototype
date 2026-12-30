@@ -145,7 +145,9 @@
     return commentIndexes(events).byTxid.get(target) || null;
   }
   function commentTree(events, target) {
-    return commentIndexes(events).roots.get(target) || [];
+    const indexes = commentIndexes(events);
+    const context = indexes.byTxid.get(target);
+    return context ? context.children || [] : indexes.roots.get(target) || [];
   }
   function commentCount(events, target) {
     const indexes = commentIndexes(events);

@@ -26,7 +26,7 @@ const ArtifactWorkspace=React.forwardRef(function ArtifactWorkspace({active,iden
   const [loading,setLoading]=React.useState(true);
   const leaveHandler=React.useRef(null),lastHash=React.useRef(location.hash),routeRef=React.useRef(route);routeRef.current=route;
   const leave=action=>leaveHandler.current?leaveHandler.current(action):action();
-  const go=(page,id='')=>leave(()=>{if(routeRef.current.page==='artifacts')history.replaceState({...history.state,ownwordArtifactScroll:scrollY},'',location.href);if(['artifact','identity-view'].includes(page))openPublicRoute(page,id);else location.hash='/'+page+(id?'/'+encodeURIComponent(id):'');});
+  const go=(page,id='')=>leave(()=>{if(routeRef.current.page==='artifacts')history.replaceState({...history.state,ownwordArtifactScroll:scrollY},'',location.href);if(['artifact','identity-view'].includes(page))openPublicRoute(page,id);else{const originHash=/^#\/identity\/[^/?#]+/.exec(location.hash)?.[0]||'';location.hash='/'+page+(id?'/'+encodeURIComponent(id):'');if(page==='find'&&originHash)window.history.replaceState({...window.history.state,ownwordBack:'backPublicIdentity',ownwordFindOrigin:originHash},'',location.href);}});
   React.useImperativeHandle(ref,()=>({go,leave}));
   const allowHash=React.useRef(false);
   React.useEffect(()=>{const change=event=>{
@@ -56,11 +56,10 @@ const ArtifactWorkspace=React.forwardRef(function ArtifactWorkspace({active,iden
   if(route.page==='artifact')return <ArtifactDetail resolveIdentity={resolveIdentity} asset={asset} data={data} identity={identity} t={t} failCopy={failCopy} go={go} backLabel={publicBackLabel(identity?'artifactBack':'backFind',connected)} onBack={()=>returnFromPublic(()=>go(identity?'artifacts':'find'))} onConnect={onConnect} onRefresh={()=>store.refreshNumber(asset.id)} onTransfer={()=>go('artifact-transfer',asset.id)} onBind={()=>prepare('bind',asset.id)} onRemove={id=>prepare('remove',id)} onVerify={()=>store.refreshOwnership(asset.id)}><ArtifactAssociationNotice data={data} bapId={identity?.bapId} assetId={asset?.id} t={t} store={store} onReplace={()=>go('artifact-select')} onRemove={id=>prepare('remove',id)}/></ArtifactDetail>;
   if(route.page!=='artifacts')return <section className="artifact-page" data-artifact-screen={route.page}>{header('artifactCreate','artifactCreateBody')}<Button onClick={()=>go('artifacts')}>{t('artifactBack')}</Button></section>;
   const inventory=settings.list==='empty'?{...data,assets:[],bindings:[]}:data;
-  const hasInventory=Boolean(M.selectionAssets(inventory,identity.bapId).length||inventory.bindings.some(b=>b.bapId===identity.bapId));
   const listError=settings.list==='error'||data.readFailure;
   const observed=data.assets.map(a=>a.observedAt).filter(Boolean).sort().at(-1);
   return <section className="artifact-page" data-artifact-screen="list">
-    <div className="artifact-heading"><div className="page-heading"><h1 className="task-title" tabIndex="-1">{t('myArtifacts')}</h1></div><Button variant={hasInventory?'quiet':'accent'} data-action="artifact-create" onClick={()=>go('artifact-create')}><UiIcon name="Add"/>{t('artifactCreate')}</Button></div>
+    <div className="artifact-heading"><div className="page-heading"><h1 className="task-title" tabIndex="-1">{t('myArtifacts')}</h1></div><Button variant="quiet" data-action="artifact-create" onClick={()=>go('artifact-create')}><UiIcon name="Add"/>{t('artifactCreate')}</Button></div>
     <p className="artifact-observation">{t('artifactSource')}: {t('artifactSampleSource')} · {t('artifactCoverage')}: {t('artifactWalletCoverage')}{observed&&<> · {t('artifactLastObserved')}: {artifactTime(observed,t)}</>}</p>
     <ArtifactAssociationNotice data={data} bapId={identity.bapId} t={t} store={store} onReplace={()=>go('artifact-select')} onRemove={id=>prepare('remove',id)}/>
     {data.operations.filter(o=>o.bapId===identity.bapId&&M.pending(o)).map(o=><div key={o.id} className="artifact-recovery" role="status"><p>{t('artifactUnknownBody')}</p><Button onClick={()=>go('artifact-operation',o.id)}>{t('artifactQueryOperation')}</Button></div>)}

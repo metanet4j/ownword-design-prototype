@@ -849,4 +849,46 @@ if (copy) Object.assign(copy.zh,{
 });
 if (copy) Object.assign(copy.en,{brandTitle:'OwnWord',pageTitleButtonMatrix:'Button matrix',workspaceIdentity:'Identity',workspaceArtifacts:'Artifacts',workspaceContent:'Content'});
 if (copy) Object.assign(copy.zh,{brandTitle:'OwnWord',pageTitleButtonMatrix:'按钮矩阵',workspaceIdentity:'身份',workspaceArtifacts:'Artifact',workspaceContent:'内容'});
+if (copy) Object.assign(copy.en,{
+  artifactFilterEmpty: "No Artifacts match this filter.",
+  artifactFilterClear: "Clear filter",
+  mediaLocalTitle: "Local label",
+  mediaLocalNote: "Local label and note stay in this browser and are not published.",
+  mediaLocalAndTagsLockedNote: "Local label and note stay in this browser only. Public tags are fixed at publication.",
+  mediaWallet: "Yours Wallet",
+  mediaPublicTypeImage: "Image",
+  mediaPublicTypeVideo: "Video",
+  mediaPublicTypeAudio: "Audio",
+  mediaPublicTypeMedia: "Media",
+  versionWordLatin: "word",
+  versionWordsLatin: "words",
+  versionCharacter: "character",
+  versionCharacters: "characters",
+  commentViewOne: "View {count} comment",
+  thisIsYou: "This is you",
+  relationshipSelf: "You cannot follow or add yourself as a friend.",
+  relationshipCompleteSetup: "Complete identity setup to add a friend.",
+  connectRelationshipHint: "Connect Wallet to follow or add a friend."
+});
+if (copy) Object.assign(copy.zh,{
+  artifactFilterEmpty: "没有符合此筛选的 Artifact。",
+  artifactFilterClear: "清除筛选",
+  mediaLocalTitle: "本地标题",
+  mediaLocalNote: "本地标题与备注仅保存在当前浏览器，不会被发布。",
+  mediaLocalAndTagsLockedNote: "本地标题与备注仅保存在当前浏览器；公开标签在发布时固定。",
+  mediaWallet: "模拟钱包",
+  mediaPublicTypeImage: "图片",
+  mediaPublicTypeVideo: "视频",
+  mediaPublicTypeAudio: "音频",
+  mediaPublicTypeMedia: "媒体",
+  versionWordLatin: "word",
+  versionWordsLatin: "words",
+  versionCharacter: "character",
+  versionCharacters: "characters",
+  commentViewOne: "查看 {count} 条评论",
+  thisIsYou: "这是你自己",
+  relationshipSelf: "不能关注自己或添加自己为好友。",
+  relationshipCompleteSetup: "完成身份设置后即可添加好友。",
+  connectRelationshipHint: "连接 Wallet 后可关注或添加好友。"
+});
 if (copy) copy.keys = Object.keys(copy.en);

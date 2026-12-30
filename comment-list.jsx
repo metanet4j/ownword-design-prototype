@@ -6,7 +6,8 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
   const loading=!!data.loading;
   const failed=!!data.readFailure;
   const tree=loading||failed?[]:(M.commentTree(events,target)||[]);
-  const count=loading||failed?'—':(M.counts(events,target)?.replyCount??tree.reduce((sum,node)=>sum+(node.commentCount||0),0));
+  const treeCount=tree.reduce((sum,node)=>sum+1+(node.commentCount||0),0);
+  const count=loading||failed?'—':treeCount;
   const state=loading?'loading':failed?'error':tree.length?'ready':'empty';
   const formatDate=value=>{
     const date=new Date(value);
@@ -163,8 +164,8 @@ function CommentList({record,h,t,locale,identity,connected,onConnect,onIdentity,
       <h2>{h('commentTitle')}</h2>
       <span className="comment-total" data-comment-count={count}>{count}</span>
     </header>
-    {!compact&&<div className="comment-root-reply" data-comment-root-reply>
-      <SocialActionBar record={record} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} onAccountEvent={onAccountEvent} connectionCancelled={connectionCancelled} resumeIntent={resumeIntent} onResumeConsumed={onResumeConsumed} failCopy={failCopy} social={social} settings={settings} setSettings={setSettings} replyOnly hideReplyCount replySignal={replySignal}/>
+    {!compact&&(state==='ready'||state==='empty')&&<div className="comment-root-reply" data-comment-root-reply>
+      <SocialActionBar record={record} h={h} t={t} locale={locale} identity={identity} connected={connected} onConnect={onConnect} onIdentity={onIdentity} onAccountEvent={onAccountEvent} connectionCancelled={connectionCancelled} resumeIntent={resumeIntent} onResumeConsumed={onResumeConsumed} failCopy={failCopy} social={social} settings={settings} setSettings={setSettings} replyOnly hideReplyCount hideReadFailure focusFallbackSelector="[data-comment-root-reply] [data-social-action='reply']" replySignal={replySignal}/>
     </div>}
     <p className="sr-only" role="status" aria-live="polite" data-comment-live>{liveNotice}</p>
     {loading?<p className="comment-list-state" role="status" data-comment-state="loading">{h('commentLoading')}</p>

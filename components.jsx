@@ -121,7 +121,8 @@ function IdentityArtifactRecord({bapId,artifactData,t,failCopy,onManage,onOpen,o
   const M=OwnwordArtifactModel,binding=M.current(artifactData,bapId),asset=artifactData.assets.find(item=>item.id===binding?.assetId),validity=M.bindingState(artifactData,binding),state=asset?M.numberState(asset):'',known=!artifactData.readFailure&&validity==='valid'&&['assigned','stable'].includes(state);
   const status=artifactData.readFailure?{state:'unknown',label:t('artifactAssociationUnavailable')}:known?{state:state==='stable'?'stable':'accepted',label:t('artifactNumber-'+state)}:{state:'unknown',label:t(binding?(validity==='unverified'?'artifactAssociationUnverified':'artifactAssociationInvalid'):'digitalIdNotSet')};
   const action=asset&&validity==='valid'?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>onOpen(asset.id)}><UiIcon name="FileText"/>{t('artifactView')}</Button>:!artifactData.readFailure&&(asset||onManage)?<Button variant="secondary" fillStyle="outline" className="btn-soft" UNSAFE_style={{minHeight:44}} onClick={()=>asset?onOpen(asset.id):onManage()}>{t(asset?(onDetails?'artifactView':'reviewAssociation'):'chooseDigitalId')}</Button>:null;
-  return <ChainRecord variant="compact" data-homepage-digital={known?state:undefined} status={known?undefined:status} primary={known?{label:t('inscriptionNumber'),value:String(asset.number),displayValue:'#'+asset.number,kind:'number',status,copyLabel:t('artifactCopyNumber')}:undefined} actions={<div className="identity-record-actions">{action}{onDetails&&<Button variant="quiet" data-homepage-action="details" onClick={onDetails}>{t('detailsShort')}</Button>}</div>} t={t} failCopy={failCopy} target={target}/>;
+  const primary=known?{label:t('inscriptionNumber'),value:String(asset.number),displayValue:'#'+asset.number,kind:'number',status,copyLabel:t('artifactCopyNumber')}:{label:t('inscriptionNumber'),kind:'number',status};
+  return <ChainRecord variant="compact" data-homepage-digital={known?state:undefined} primary={primary} actions={<div className="identity-record-actions">{action}{onDetails&&<Button variant="quiet" data-homepage-action="details" onClick={onDetails}>{t('detailsShort')}</Button>}</div>} t={t} failCopy={failCopy} target={target}/>;
 }
 function IdentityRecord({bapId, t, failCopy, children, action, className = '', displayValue, copyStyles}) {
   return <section className={'identity-record ' + className} aria-label={t('identityIdentifiers')}>
@@ -231,11 +232,13 @@ function Toast({message, body, error, notice, storageError, t, onRetry, onDismis
   dismissRef.current = onDismiss;
   const dismiss = () => {setVisible(false); dismissRef.current?.();};
   const paused = hovered || focused;
+  // 错误与带操作的状态必须留在屏幕上，直到重试成功或用户显式关闭；非错误通知仍自动消失。
+  const persistent = error || !!onRetry;
   React.useEffect(() => {
-    if (paused || !visible) return;
+    if (paused || !visible || persistent) return;
     const timer = setTimeout(dismiss, 6000);
     return () => clearTimeout(timer);
-  }, [paused, visible]);
+  }, [paused, visible, persistent]);
   if (!visible) return null;
   return <div className={`toast ${error ? 'error-block' : 'notice'} ${!error && !onRetry ? 'toast-compact' : ''}`} role={error ? 'alert' : 'status'}
     data-error={error && !storageError ? message : undefined} data-notice={notice}
@@ -282,7 +285,7 @@ function useShareUrl(value,failCopy) {
 }
 function ShareButton({onCopy,onShare,label,t,shared=false,feedback='',...props}) {
   const canShare=typeof navigator.share==='function';
-  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
+  const trigger=<S2.ActionButton isQuiet aria-label={label} title={shared?t('linkShared'):feedback==='copied'?t('linkCopied'):label} UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44,minWidth:44,minHeight:44}} data-action="share" {...props}><UiIcon name="Share"/></S2.ActionButton>;
   if(!canShare)return <S2.TooltipTrigger>{React.cloneElement(trigger,{onPress:onCopy})}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger>;
   return <S2.MenuTrigger><S2.TooltipTrigger>{trigger}<S2.Tooltip>{label}</S2.Tooltip></S2.TooltipTrigger><S2.Menu aria-label={label} onAction={key=>key==='copy'?onCopy():onShare()}><S2.MenuItem id="copy" data-action="share-copy"><S2.Text>{t('readerCopyLink')}</S2.Text></S2.MenuItem><S2.MenuItem id="system" data-action="share-system"><S2.Text>{t('shareVia')}</S2.Text></S2.MenuItem></S2.Menu></S2.MenuTrigger>;
 }

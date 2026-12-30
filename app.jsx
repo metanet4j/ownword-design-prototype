@@ -30,6 +30,15 @@ function App() {
   const [accountEvent, setAccountEvent] = React.useState('none');
   const [prefs, setPrefs] = React.useState(false);
   const [menuOpen,setMenuOpen]=React.useState(false);
+  const prefsTrigger=React.useRef(null),prefsPanel=React.useRef(null);
+  function closePrefs(returnFocus=true){setPrefs(false);if(returnFocus)requestAnimationFrame(()=>prefsTrigger.current?.focus({preventScroll:true}));}
+  React.useEffect(()=>{
+    if(!prefs)return undefined;
+    const frame=requestAnimationFrame(()=>prefsPanel.current?.focus({preventScroll:true}));
+    const key=event=>{if(event.key!=='Escape'||document.querySelector('[role=dialog][aria-modal=true]'))return;event.preventDefault();event.stopPropagation();closePrefs(true);};
+    document.addEventListener('keydown',key,true);
+    return ()=>{cancelAnimationFrame(frame);document.removeEventListener('keydown',key,true);};
+  },[prefs]);
   const labRef=React.useRef(null),labLeave=React.useRef(0);
   useDismissable(lab,()=>setLab(false),labRef,'[data-action=prototype-settings]');
   React.useEffect(()=>()=>clearTimeout(labLeave.current),[]);
@@ -188,13 +197,20 @@ function App() {
   const publicRoute=OwnwordHomepageModel.publicRoute(navigationHash);
   const shareRoute=navigationHash.startsWith('#/share/');
   const buttonMatrix=navigationHash==='#/button-matrix';
+  const findRoute=navigationHash.startsWith('#/find');
   const demoMode=publicRoute&&new URLSearchParams(location.search).get('demo')==='1';
   React.useEffect(()=>{if(publicRoute&&!demoMode)setLab(false);},[publicRoute,demoMode]);
-  const {shared:publicShareShared,share:sharePublic,copy:copyPublic,feedback:publicShareFeedback}=useShareUrl(publicRoute?location.href:'',failCopy);
+  const publicShareUrl=React.useMemo(()=>{
+    if(!publicRoute)return '';
+    const base=location.origin+location.pathname;
+    const content=navigationHash.match(/^#\/(?:content|share)\/([^/?#]+)/);
+    return content?base+'#/share/'+content[1]:base+navigationHash;
+  },[publicRoute,navigationHash]);
+  const {shared:publicShareShared,share:sharePublic,copy:copyPublic,feedback:publicShareFeedback}=useShareUrl(publicShareUrl,failCopy);
   // 工作区触发器只显示稳定的工作区名；页面状态与错误留在 main 的 h1 与 alert 中。
   const workspacePages = ['identity','public','setup','review','ready','edit','security','rotation-review','rotation-complete','resolving','resolve-error'];
-  const workspaceName = state.page === 'content' ? 'workspaceContent' : state.page === 'artifacts' ? (navigationHash.startsWith('#/find') ? 'artifactFind' : 'workspaceArtifacts') : workspacePages.includes(state.page) ? 'workspaceIdentity' : 'workspaceIdentity';
-  const activeMenuItem = state.page === 'content' ? 'content' : state.page === 'artifacts' ? (navigationHash.startsWith('#/find') ? 'find' : 'artifacts') : workspacePages.includes(state.page) ? 'identity' : null;
+  const workspaceName = buttonMatrix ? 'pageTitleButtonMatrix' : state.page === 'content' ? 'workspaceContent' : state.page === 'artifacts' ? (navigationHash.startsWith('#/find') ? 'artifactFind' : 'workspaceArtifacts') : workspacePages.includes(state.page) ? 'workspaceIdentity' : 'workspaceIdentity';
+  const activeMenuItem = buttonMatrix ? null : state.page === 'content' ? 'content' : state.page === 'artifacts' ? (navigationHash.startsWith('#/find') ? 'find' : 'artifacts') : workspacePages.includes(state.page) ? 'identity' : null;
   let tagTitle = '';
   try { tagTitle = decodeURIComponent(navigationHash.split('/')[2] || ''); } catch { tagTitle = ''; }
   const routeTitle = (() => {
@@ -206,7 +222,7 @@ function App() {
     }
     if (buttonMatrix) return `${t('pageTitleButtonMatrix')} · ${brand}`;
     if (state.page === 'welcome') return brand;
-    if (state.page === 'identity') return `${state.profile.name || t('myIdentity')} · ${t('myIdentity')}`;
+    if (state.page === 'identity') return [state.profile.name, t('myIdentity'), brand].filter(Boolean).join(' · ');
     if (state.page === 'content') {
       if (/^#\/read\//.test(navigationHash)) return `${t('readerPublic')} · ${brand}`;
       if (/^#\/history\//.test(navigationHash)) return `${t('versionHistory')} · ${brand}`;
@@ -247,16 +263,16 @@ function App() {
             <S2.MenuItem id="content" data-action="nav-content"><S2.Text>{t('myContent')}{activeMenuItem==='content'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text><S2.Text slot="description">{t('contentNavDescription')}</S2.Text>{activeMenuItem==='content'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
           </S2.MenuSection>}
           <S2.MenuSection aria-label={t('workspaceActions')}>
-            <S2.MenuItem id="find" data-action="nav-find">{t('artifactFind')}</S2.MenuItem>
+            <S2.MenuItem id="find" data-action="nav-find"><S2.Text>{t('artifactFind')}{activeMenuItem==='find'&&<span className="sr-only"> · {t('menuCurrent')}</span>}</S2.Text>{activeMenuItem==='find'&&<S2.Text slot="value" UNSAFE_className="menu-current" aria-hidden="true"><UiIcon name="Checkmark"/></S2.Text>}</S2.MenuItem>
             {state.wallet&&<S2.MenuItem id="disconnect" data-action="disconnect">{t('disconnectWallet')}</S2.MenuItem>}
           </S2.MenuSection>
         </S2.Menu>
       </S2.MenuTrigger>
-      </div>:<Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} data-action="welcome-find" onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>}
-        <span className="header-divider" aria-hidden="true"></span>
+      </div>:<>{!findRoute&&<Button variant="quiet" className="public-find" UNSAFE_style={{minHeight:44}} data-action="welcome-find" onClick={()=>openArtifacts('find')}>{t('artifactFind')}</Button>}</>}
+        {(publicRoute || state.wallet || !findRoute) && <span className="header-divider" aria-hidden="true"></span>}
         <S2.DialogTrigger isOpen={prefs} onOpenChange={open=>{setPrefs(open);if(open)setMenuOpen(false);}}>
-          <S2.ActionButton isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
-          <S2.Popover placement="bottom end" hideArrow><section role="dialog" aria-label={t('preferences')} className="ownword-preferences" tabIndex="-1"><h2>{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>setPrefs(false)}>{t('close')}</Button></section></S2.Popover>
+          <S2.ActionButton ref={prefsTrigger} isQuiet UNSAFE_className="header-icon-button" UNSAFE_style={{width:44,height:44}} aria-label={t('appearanceLanguage')}><UiIcon name="Contrast"/></S2.ActionButton>
+          <S2.Popover placement="bottom end" hideArrow><section ref={prefsPanel} role="dialog" aria-labelledby="ownword-preferences-heading" className="ownword-preferences" tabIndex="-1"><h2 id="ownword-preferences-heading">{t('preferences')}</h2><p className="field-label">{t('language')}</p><div className="choice-row"><Button data-action="locale-en" aria-pressed={locale==='en'} onClick={()=>setLocale('en')}>English</Button><Button data-action="locale-zh" aria-pressed={locale==='zh'} onClick={()=>setLocale('zh')}>中文</Button></div><p className="field-label">{t('theme')}</p><div className="choice-row"><Button data-action="theme-light" aria-pressed={theme==='light'} onClick={()=>setTheme('light')}>{t('light')}</Button><Button data-action="theme-dark" aria-pressed={theme==='dark'} onClick={()=>setTheme('dark')}>{t('dark')}</Button></div><p className="hint">{t('preferenceHint')}</p><Button variant="quiet" onClick={()=>closePrefs(true)}>{t('close')}</Button></section></S2.Popover>
         </S2.DialogTrigger>
     </div>
     </div></header>}
@@ -288,7 +304,7 @@ function App() {
           <S2.RadioGroup label={t('type')} value={state.draft.type} onChange={value=>dispatch({type:'DRAFT',field:'type',value})} isRequired isInvalid={!!errors.type} errorMessage={errors.type?t(errors.type):undefined} validationBehavior="aria" orientation="horizontal" styles={fullWidth} UNSAFE_className="type-choice">{['Person','Organization'].map(type=><S2.Radio key={type} value={type}>{t(type)}</S2.Radio>)}</S2.RadioGroup>
           <Field id="profile-bio" label={`${t('bio')} · ${t('optional')}`} multiline value={state.draft.bio} onChange={value => dispatch({type: 'DRAFT', field: 'bio', value})} error={errors.bio ? t(errors.bio) : ''} errorKey={errors.bio || ''} />
           <p className="character-count">{countGraphemes(state.draft.bio)} / 1000</p>
-          <div className="form-footer">{editing&&<span className="save-state" role="status">{t(dirty?'unsavedChanges':'noUnsavedChanges')}</span>}<BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton><Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
+          <div className="form-footer"><BackButton data-action="back" onClick={() => navigate(state.published ? 'identity' : 'welcome')}>{t(state.published ? 'backIdentity' : 'back')}</BackButton>{editing&&<span className="save-state" role="status">{t(dirty?'unsavedChanges':'noUnsavedChanges')}</span>}<Button variant="accent" data-action="review" type="submit" disabled={noChanges}>{t(noChanges ? 'noChanges' : 'review')}</Button></div>
         </form>
       </section>}
       {state.page === 'review' && <section className="workbench review-layout">

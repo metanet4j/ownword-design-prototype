@@ -18,6 +18,24 @@
   const fail = code => { throw new Error(code); };
   const now = () => new Date().toISOString();
   const newId = prefix => prefix + '-' + (root.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
+  // 媒体发布的 TxID 由身份与媒体元数据确定性派生，Review 与签名后的记录显示同一个值。
+  function stableTxid(seed) {
+    const words = [];
+    for (let round = 0; round < 8; round++) {
+      const text = `${seed}|${round}`;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619) >>> 0;
+      }
+      words.push(hash.toString(16).padStart(8, '0'));
+    }
+    return words.join('');
+  }
+  function previewTxid(actor, item) {
+    const tags = content?.normalizeTags?.(item?.tags) || [];
+    return stableTxid([actor || '', item?.id || '', item?.originalName || '', item?.mime || '', item?.size ?? '', item?.kind || '', tags.join(',')].join('|'));
+  }
   const mediaKey = actor => mediaPrefix + actor;
   const operationKey = actor => operationPrefix + actor;
   const kindOf = mime => {
@@ -335,7 +353,7 @@
     if (item.status === 'published') return fail('mediaConflict');
     if (item.status === 'publishing' || operations.some(op => op.itemId === itemId && pendingPhases.includes(op.phase))) return fail('mediaPending');
     const id = newId('media-op');
-    const operation = {id, actor, itemId, phase: 'review', txid: id.replace(/[^a-f0-9]/gi, '').padEnd(32, '0').slice(0, 32).repeat(2),
+    const operation = {id, actor, itemId, phase: 'review', txid: previewTxid(actor, item),
       snapshot: {...item}, createdAt: now()};
     return saveOperation(storage, operation);
   }
@@ -397,7 +415,7 @@
   function beginStagedOperation(stagedItem, actor) {
     const snapshot = stagedSnapshot(stagedItem, actor);
     const id = newId('media-op');
-    const txid = id.replace(/[^a-f0-9]/gi, '').padEnd(32, '0').slice(0, 32).repeat(2);
+    const txid = previewTxid(actor, snapshot);
     return {id, actor, itemId: snapshot.id, phase: 'review', txid, snapshot, createdAt: now(),
       signaturePayload: signaturePayload(snapshot, txid)};
   }
@@ -535,7 +553,7 @@
   const api = {MAX_BYTES, allowedTypes, kindOf, validate, mediaKey, operationKey, load, saveItem, updateItem, deleteItem,
     addItem, getSrc, releaseSrc, resolveRecords, records, reference, isReferenced, beginOperation, submitOperation, acceptOperation,
     cancelOperation, failOperation, queryOperation, loadOperations, stageItem, beginStagedOperation, submitStagedOperation,
-    acceptStagedOperation, uploadAcceptedOperation, reset};
+    acceptStagedOperation, uploadAcceptedOperation, reset, previewTxid};
   if (typeof module !== 'undefined') module.exports = api;
   else root.OwnwordMediaModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

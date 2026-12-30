@@ -142,7 +142,7 @@ function TagChips({tags, onSelect, h, t, locale}) {
   </S2.TagGroup>;
 }
 
-function ContentTagResults({tag, records, h, t, locale, onOpen}) {
+function ContentTagResults({tag, records, h, t, locale, onOpen, onRetry}) {
   const failed = records instanceof Error || records?.error === true || records?.readFailure === true || records?.status === 'error';
   const loading = !failed && (records == null || records.status === 'loading');
   const source = Array.isArray(records) ? records : Array.isArray(records?.records) ? records.records : [];
@@ -159,6 +159,14 @@ function ContentTagResults({tag, records, h, t, locale, onOpen}) {
   const count = entries.length.toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US');
   const countLabel = h('tagMatchCount').replaceAll('{count}', count).replaceAll('{total}', count);
   const tagName = String(tag ?? '').trim();
+  const previousState = React.useRef(state);
+  React.useEffect(() => {
+    const was = previousState.current;
+    previousState.current = state;
+    if (was !== 'error' || state === 'error' || typeof document === 'undefined') return undefined;
+    const frame = requestAnimationFrame(() => document.querySelector('.content-tag-results-heading h1')?.focus({preventScroll: true}));
+    return () => cancelAnimationFrame(frame);
+  }, [state]);
 
   return <section className="content-tag-results" data-tag-results-state={state} aria-busy={loading ? 'true' : undefined}>
     <header className="content-tag-results-heading">
@@ -167,6 +175,7 @@ function ContentTagResults({tag, records, h, t, locale, onOpen}) {
     </header>
     {failed ? <div className="content-tag-results-error" role="alert" data-tag-results-error>
       <p>{h('tagLoadFailed')}</p>
+      {onRetry && <Button data-tag-action="retry" style={{marginTop:'var(--s2-spacing-200)'}} onClick={onRetry}>{h('retry')}</Button>}
     </div> : loading ? <div className="content-tag-results-loading"><LoadingMark small label={h('contentLoading')}/></div> : entries.length ? <ul className="content-tag-results-list" aria-label={h('tagResults')}>
       {entries.map(entry => {
         const {record, media, kind, key} = entry;
