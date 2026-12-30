@@ -24,8 +24,8 @@
 }
 /* OwnWord 页面语义别名；取值沿用绑定的官方 Token。 */
 .s2 {
-  --s2d-font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf), adobe-clean-variable, adobe-clean, ui-sans-serif, system-ui, sans-serif; /* @kind font */
-  --s2d-font-serif: var(--s2-font-family-serif, adobe-clean-spectrum-srf-vf), adobe-clean-serif, "Source Serif", Georgia, serif; /* @kind font */
+  --s2d-font-family: var(--s2-font-family-sans, adobe-clean-spectrum-vf), adobe-clean-variable, adobe-clean, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif; /* @kind font */
+  --s2d-font-serif: var(--s2-font-family-serif, adobe-clean-spectrum-srf-vf), adobe-clean-serif, "Source Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif; /* @kind font */
   --s2d-font-mono: source-code-pro, "Source Code Pro", Monaco, monospace; /* @kind font */
   --s2d-background: var(--s2-background-base-color, light-dark(rgb(255, 255, 255), rgb(17, 17, 17)));
   --s2d-layer: var(--s2-background-layer-1-color, light-dark(rgb(248, 248, 248), rgb(27, 27, 27)));
@@ -51,9 +51,5 @@
   font-size: calc(var(--s2-font-size-base, 14) * 1px);
   line-height: 1.45;
 }
-/* 与绑定的 S2 1.6.0 spectrum-theme.ts 的 i18nFonts 顺序一致。 */
-.s2:lang(zh-CN) {
-  --s2d-font-family: adobe-clean-han-simplified-c, source-han-simplified-c, "SimSun", "Heiti SC Light", sans-serif;
-  /* 界面语言为中文时，拉丁衬线仍保持衬线栈；CJK 字符按字体回退落到宋体/SimSun。 */
-  --s2d-font-serif: var(--s2-font-family-serif, adobe-clean-spectrum-srf-vf), adobe-clean-serif, "Source Serif", Georgia, "Songti SC", SimSun, serif;
-}
+/* S2 1.6.0 的 zh i18nFonts 指向未随包/本机提供的 adobe-clean-han-simplified-c。
+   OwnWord 统一为 Adobe Clean 拉丁优先 + Noto/Source Han 中文伴随字体（S2 待核实差异）。 */

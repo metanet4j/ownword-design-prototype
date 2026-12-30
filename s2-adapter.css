@@ -8,6 +8,9 @@
 /* 官方 S2 运行时输出哈希类名，DOM 中不存在 .s2d-button；对真实的 OwnWord 包装类维持 44px 触点。
    该声明必须带 !important 才能在 @layer ownword 低于官方 _ 层时压过官方按钮的 40px min-width。 */
 .app :is(.ow-control, .header-icon-button) { min-width: 44px !important; }
+/* 绑定 S2 运行时组件仍通过 .uk16/.uic16 写出官方拉丁/中文 i18n 栈；统一走 OwnWord 字体 token，
+   让 S2 组件与页面文字共享“Adobe Clean 拉丁 + Noto/Source Han 中文伴随”的单一字体体系。 */
+.s2 :is(.uk16, .uic16) { font-family: var(--s2d-font-family) !important; }
 .app .icon-button { width: max(44px, var(--s2d-control-height)); flex-shrink: 0; padding: 0; }
 /* 应用层保留鼠标聚焦方式；通用字段状态由绑定源提供。 */
 .app { --s2d-focus: var(--s2-focus-indicator-color); }

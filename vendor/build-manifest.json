@@ -2,7 +2,7 @@
   "mode": "production",
   "version": {
     "schemaVersion": 2,
-    "prototypeVersion": "v1.0.0-r20",
+    "prototypeVersion": "v1.0.0-r21",
     "carrier": {
       "version": "v1.0.0",
       "baseline": "fbe812f",
@@ -18,12 +18,12 @@
   "runtime": "official @react-spectrum/s2@1.6.0",
   "react": "19.3.0",
   "inputs": {
-    "package.json": "3819609e81089f5ba44a005c818b8788bb80fe799186d85786739a11014eac0f",
+    "package.json": "9f131e75c9f6d4eca92575e8a1a62093d70fef72ef1a6f1a227a4d809e9ee2db",
     "package-lock.json": "4547d446e3f659afbc49e97959c322c45428258c1046d753549cc2974387d577",
     "build-prototype.mjs": "1466786f5266c98a4f3d326198c33348ae61b4150c311170bb3b50bfe6a5e08a",
-    "version.json": "f5865530abf477ba7b7334f10dfad04cf637e435cfd651c76dd10dd8a33badb8",
+    "version.json": "88b0acaf69949724f5ccd5a315b0ec45e707b73dae3c00daf69c3fdea9678441",
     "official-s2.jsx": "37a8379261d7348aa2de644b219eadc9a2862df2d3c23565bf4957139489fa3d",
-    "index.template.html": "432b768aed5e5043427d147cf00e302781862086b994e19df6eb908a14e6a3e4",
+    "index.template.html": "198f5a44b79aa991bdbb2574f55c0e13b86e2ca793b6b6f928b9d778e1925dc7",
     "editor-tools.js": "1cb211ea1ac2e77a002d881eed0b58735b5d436979b479ca660868a28f699ef8",
     "markdown-tools.mjs": "96a10f72f28ee480532c662e61ffde98141d17a922c411ab2d8daae5afb88105",
     "visual-editor.js": "36cbf65b581163e2dbf588424fce8981e7778af2fa23618a58dc912504dbca37",
@@ -57,8 +57,8 @@
     "button-matrix.jsx": "e8912a117cd67e5d78da01dee0ea80379826789bb8f882e7da179473dd26dc58",
     "app.jsx": "75dbbd5f614f6787eaa98d5945f218dad16c113fd2e7b950accb7b2230bfd692",
     "_ds/react-spectrum-s2/tokens/semantic.css": "dc79eb95039e3f091bcbf36289458b2b736a9d153d0551edf2d5b9a13153833f",
-    "ownword-tokens.css": "1070543839996d68d8b540ac4ba8d1af73045067a33c9dcdd0c8df9c0deb84f2",
-    "s2-adapter.css": "380339e675f336e82704be968a9756a8473a11494c1c3bb9566772129058b30d",
+    "ownword-tokens.css": "fbd3038aeb87c88b2af811d1f57e3fdd6a3acf6396b24bc6c2b8b06a42f17e3d",
+    "s2-adapter.css": "57befc2c7469c091b2cff5b1a6cd52daf99157b0319350527df66e073cc5b182",
     "app.css": "9abd806e5c4eeac8991056d0333ad3c4d59a9f3212391c23fa502f5ec634cd94",
     "chain-record.css": "a1d0a3133b924c9618fd834a93d57bb1ffe87d537cfb0b391ce8972b3ce91b4d",
     "content.css": "974b7d8cab99cf8007b4a49f95fd4dafbf4905935aa6529de517267d4bea0675",
@@ -70,10 +70,10 @@
   "outputs": {
     "vendor/runtime.js": "fe49ac7ae11f7d08269b3729494a34e5fbc286c627523ee855bafc0c9722858d",
     "vendor/runtime.css": "d961e35a250fee2097b1b011db7effa2a9316b571984b60b05cdd7efd99ea720",
-    "vendor/styles.css": "ed4ff0dcde1c7d05cfd2a5147ec89357a50c27733e170bc9aa6659187676ed79",
+    "vendor/styles.css": "4055e6fdf9f97fe7935d793074f1dfdaf6f9c0f0f9bc54a72c67fd9d2c964736",
     "vendor/markdown-tools.js": "ef8d3e3e8894546d36437edfcc4c8b807d5c1e86478828cd937b20c523e6c29a",
     "vendor/editor-tools.js": "0e3b482f938ebe95c870e2b940b7be268a0e020852cefcff5a62fe211dbb9253",
-    "index.html": "8e1423369a8e57a92b90dde80af92e5ee8b94800321cfa6657c44fcf2a5e7ca1"
+    "index.html": "972a0533364d731cc49c2bdb3026979c76a22e6716e2d9f3708bea6336ee1943"
   },
   "officialInputs": [
     "node_modules/@react-spectrum/s2/dist/private/Provider.css",
