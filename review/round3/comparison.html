@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnWord · 第三轮原型前后对照 · v1.0.0-r20</title>
+<meta name="description" content="OwnWord 原型第三轮格莱美级整改的前后截图对照：6b42985 → 8d13561（v1.0.0-r20）。">
+<link rel="icon" href="brand/ownword-small.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper:#f3f0e8;--paper-2:#eae6da;--ink:#16140f;--ink-2:#38352d;--muted:#686355;--faint:#8f897a;
+  --rule:#d1cbbc;--rule-strong:#a9a293;--blue:#2443d8;--green:#1e5a3e;--night:#11100d;
+  --night-text:#efe9d9;--night-muted:#a9a290;--night-rule:rgba(239,233,217,.18);--gold:#cfa95c;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","DejaVu Sans Mono",ui-monospace,monospace;
+  --wrap:1320px;--gutter:clamp(20px,4.4vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 14px;font-size:13px;text-decoration:none;border-radius:4px}
+.skip-link:focus{top:12px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.cover{background:var(--night);color:var(--night-text);position:relative;padding:26px 0 36px;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:16px;border:1px solid rgba(239,233,217,.14);pointer-events:none}
+.cover .wrap{position:relative}
+.cover-top{display:flex;justify-content:space-between;gap:8px 16px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--night-muted)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-transform:none;letter-spacing:.02em;color:var(--night-text);font-family:var(--sans);font-weight:600;font-size:16px}
+.brand img{width:30px;height:30px;display:block}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,86px);line-height:1.04;letter-spacing:-.03em;margin:12vh 0 0;max-width:12em}
+.cover h1 em{display:block;color:var(--gold);font-style:normal}
+.cover-deck{margin:24px 0 0;max-width:48em;color:#d4cdbb;font-size:clamp(15px,1.3vw,18px)}
+.cover-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cover-stats span{border:1px solid var(--night-rule);padding:8px 12px;border-radius:3px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:#d9d2c1}
+.cover-stats strong{color:var(--gold);font-weight:500}
+.round-nav{position:sticky;top:0;z-index:50;background:rgba(243,240,232,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.round-nav .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.round-nav .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.round-nav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;padding:7px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--paper)}
+.round-nav a:hover{border-color:var(--ink)}
+.round-nav a .n{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.round-nav a small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+main{padding-bottom:80px}
+.round{padding-top:68px;scroll-margin-top:72px}
+.round-head{display:flex;gap:24px;align-items:flex-start;padding-bottom:26px;border-bottom:1px solid var(--rule-strong)}
+.round-no{font-family:var(--serif);font-size:52px;line-height:.9;color:var(--rule-strong);letter-spacing:-.04em}
+.round-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.round-deck{max-width:52em;margin:14px 0 0;color:var(--ink-2)}
+.pairs{display:grid;gap:30px;margin-top:30px}
+.pair{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:2px;padding:22px;transition:border-color .2s}
+.pair:hover{border-color:var(--ink)}
+.pair-head{display:flex;gap:14px;align-items:flex-start}
+.pair-no{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:5px}
+.pair-meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.pair-meta span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:3px 7px;border-radius:999px}
+.pair h3{font-family:var(--serif);font-size:clamp(21px,2.3vw,28px);line-height:1.2;letter-spacing:-.01em;font-weight:500;margin:0}
+.pair-desc{margin:12px 0 18px;max-width:62em;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shot{margin:0;min-width:0}
+.shot figcaption{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.side{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:2px}
+.side.before{background:#e7e3d8;color:#5d594f}
+.side.after{background:#dfeadf;color:var(--green)}
+.frame{display:flex;align-items:flex-start;justify-content:center;background:#e5e0d3;border:1px solid var(--rule);padding:8px;min-height:140px;text-decoration:none;overflow:hidden}
+.frame:hover{border-color:var(--ink)}
+.frame img{display:block;width:auto;height:auto;max-width:100%;max-height:560px;box-shadow:0 10px 26px rgba(22,20,15,.13)}
+.note{margin-top:34px;padding:18px 20px;border-left:3px solid var(--gold);background:var(--paper-2);color:var(--ink-2);font-size:13px}
+.colophon{margin-top:54px;padding-top:20px;border-top:1px solid var(--rule-strong);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+@media (max-width:900px){
+  .pair-grid{grid-template-columns:1fr}
+  .round-head{display:block}
+  .round-no{margin-bottom:14px}
+}
+@media (max-width:480px){
+  .cover h1{font-size:36px;margin-top:16vh}
+  .round-no{font-size:40px}
+  .pair{padding:16px}
+  .round-nav .label{width:100%}
+  .frame img{max-height:460px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pair{transition:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="brand"><img src="brand/ownword-mark.svg" alt="" aria-hidden="true">ownword</span>
+      <span>Prototype · Round 3 Before / After · 2026.12.30</span>
+    </div>
+    <h1>第三轮原型<em>前后对照</em></h1>
+    <p class="cover-deck">第三轮格莱美级评审 43 条发现全部修复：修前为评审快照 6b42985（HEAD f12fc34），修后为 v1.0.0-r20（8d13561）；同一页面、同一状态、同一视口并排对照，点击截图可查看原图。</p>
+    <div class="cover-stats">
+      <span><strong>5</strong> 个版块组</span>
+      <span><strong>39</strong> 组对照</span>
+      <span>6b42985 → 8d13561</span>
+      <span>v1.0.0-r20 · 1440 / 768 / 390 / 320 · en / zh · light / dark</span>
+    </div>
+  </div>
+</header>
+<nav class="round-nav" aria-label="对照分组">
+  <div class="wrap">
+    <span class="label">Groups</span>
+    <a href="#group-shell"><span>01</span>身份与壳层<small>9 组</small></a><a href="#group-content"><span>02</span>内容与媒体<small>6 组</small></a><a href="#group-reading"><span>03</span>阅读与公开内容<small>5 组</small></a><a href="#group-public"><span>04</span>公开主页与关系<small>9 组</small></a><a href="#group-artifact"><span>05</span>Artifact 与 Find<small>10 组</small></a>
+  </div>
+</nav>
+<main id="main" class="wrap">
+  <section class="round" id="group-shell">
+  <div class="round-head">
+    <div class="round-no">01</div>
+    <div>
+      <p class="eyebrow">BEFORE / AFTER · 6b42985 → 8d13561</p>
+      <h2>身份、壳层与全局：首屏、焦点与 44px 触点</h2>
+      <p class="round-deck">欢迎与身份流程、Resolving 时序、公开顶栏 44px、持久 Toast、Button matrix 结构与 Find 轴线。</p>
+    </div>
+  </div>
+  <div class="pairs"><article class="pair" id="r3-idn01-validation-320" data-section="Identity" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">01</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-IDN-01</span><span>Identity</span><span>320×568</span></p>
+      <h3>320 空表单校验：焦点与错误回到可见区</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320×568 提交空表单后，焦点落在固定底栏后的 Name 字段，错误文案被底栏完全遮住；修后 focus + scrollIntoView + scroll-padding-bottom 让 aria-invalid 字段与 Enter a name. 同屏位于底栏上方。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn01-validation-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 空表单校验：焦点与错误回到可见区">
+        <img src="comparison/r3-shell-idn01-validation-320-before.png" alt="320 空表单校验：焦点与错误回到可见区 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn01-validation-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 空表单校验：焦点与错误回到可见区">
+        <img src="comparison/r3-shell-idn01-validation-320-after.png" alt="320 空表单校验：焦点与错误回到可见区 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-idn02-rotation-390" data-section="Identity" data-viewport="390×844 · zh dark">
+  <header class="pair-head">
+    <div class="pair-no">02</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-IDN-02</span><span>Identity</span><span>390×844 · zh dark</span></p>
+      <h3>390 rotation-review：主操作进入首屏</h3>
+    </div>
+  </header>
+  <p class="pair-desc">390×844 rotation-review 主操作在首屏外 64.9px，而 320 因固定底栏反而可见；修后固定动作栏覆盖所有 ≤650px（含 390），授权密钥轮换按钮回到 844 内。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn02-rotation-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：390 rotation-review：主操作进入首屏">
+        <img src="comparison/r3-shell-idn02-rotation-390-before.png" alt="390 rotation-review：主操作进入首屏 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn02-rotation-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：390 rotation-review：主操作进入首屏">
+        <img src="comparison/r3-shell-idn02-rotation-390-after.png" alt="390 rotation-review：主操作进入首屏 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-idn03-edit-320" data-section="Identity" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">03</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-IDN-03</span><span>Identity</span><span>320×568</span></p>
+      <h3>320 Edit 页脚：状态不再压成两行</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320 Edit 页脚把 No unsaved changes / Unsaved changes 挤成 43.5px 两行；修后 ≤360 使用短状态文案（saved / draft-error），返回键与主按钮之间不再被状态句挤压。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn03-edit-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 Edit 页脚：状态不再压成两行">
+        <img src="comparison/r3-shell-idn03-edit-320-before.png" alt="320 Edit 页脚：状态不再压成两行 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn03-edit-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 Edit 页脚：状态不再压成两行">
+        <img src="comparison/r3-shell-idn03-edit-320-after.png" alt="320 Edit 页脚：状态不再压成两行 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-idn04-ready-320" data-section="Identity" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">04</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-IDN-04</span><span>Identity</span><span>320×568</span></p>
+      <h3>320 Ready：主按钮回到首屏</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320×568 Ready 的 Go to My Identity 英文只露 7px、中文完全在折叠下；修后压缩 seal 与区块间距，主按钮底边回到 560 以内。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn04-ready-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 Ready：主按钮回到首屏">
+        <img src="comparison/r3-shell-idn04-ready-320-before.png" alt="320 Ready：主按钮回到首屏 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn04-ready-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 Ready：主按钮回到首屏">
+        <img src="comparison/r3-shell-idn04-ready-320-after.png" alt="320 Ready：主按钮回到首屏 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-idn05-resolving-1440" data-section="Identity" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">05</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-IDN-05</span><span>Identity</span><span>1440×900</span></p>
+      <h3>Resolving：阶段说明首帧可见</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Resolving 默认 850ms 就结束，而阶段文案 1000/1500/1900ms 才出现，中央永远留空白 stage 行；修后首帧即显示第一阶段并按等待窗推进。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn05-resolving-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Resolving：阶段说明首帧可见">
+        <img src="comparison/r3-shell-idn05-resolving-1440-before.png" alt="Resolving：阶段说明首帧可见 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-idn05-resolving-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Resolving：阶段说明首帧可见">
+        <img src="comparison/r3-shell-idn05-resolving-1440-after.png" alt="Resolving：阶段说明首帧可见 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-sys01-public-390" data-section="System / Explorer" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">06</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-SYS-01 · R3-EXP-02</span><span>System / Explorer</span><span>390×844</span></p>
+      <h3>公开顶栏：44px 触点不被 361–413 断带压扁</h3>
+    </div>
+  </header>
+  <p class="pair-desc">公开顶栏在 361–413px 把 Appearance 压到 40–42px（375/390），Find identity 从 117.8 缩到 94；修后给真实包装类补 44px / minWidth / flex-shrink 约束，三枚顶栏控件均 ≥44×44 且无横向溢出。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys01-public-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：公开顶栏：44px 触点不被 361–413 断带压扁">
+        <img src="comparison/r3-shell-sys01-public-390-before.png" alt="公开顶栏：44px 触点不被 361–413 断带压扁 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys01-public-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：公开顶栏：44px 触点不被 361–413 断带压扁">
+        <img src="comparison/r3-shell-sys01-public-390-after.png" alt="公开顶栏：44px 触点不被 361–413 断带压扁 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-sys02-toast-320" data-section="System" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">07</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-SYS-02</span><span>System</span><span>320×568</span></p>
+      <h3>320 错误 Toast：不遮挡页脚与原型入口</h3>
+    </div>
+  </header>
+  <p class="pair-desc">错误 Toast 持久化后，320×568 的 288×171.56 Toast 盖住 footer 信任文案与 Interactive prototype 85.75px；修后欢迎页窄屏把同一 Toast 改为主区底部避让，保留 role=alert 与 Retry。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys02-toast-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 错误 Toast：不遮挡页脚与原型入口">
+        <img src="comparison/r3-shell-sys02-toast-320-before.png" alt="320 错误 Toast：不遮挡页脚与原型入口 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys02-toast-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 错误 Toast：不遮挡页脚与原型入口">
+        <img src="comparison/r3-shell-sys02-toast-320-after.png" alt="320 错误 Toast：不遮挡页脚与原型入口 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-sys03-matrix-1440" data-section="System" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">08</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-SYS-03</span><span>System</span><span>1440×900</span></p>
+      <h3>Button matrix：英文内部标签清理</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Button matrix 英文版仍显示 R14 · Button contract / UNSAFE_style forward 52px；修后英文与中文同构为开发页 / Inline style override / Internal style override，并纳入 check-copy 防回归。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys03-matrix-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Button matrix：英文内部标签清理">
+        <img src="comparison/r3-shell-sys03-matrix-1440-before.png" alt="Button matrix：英文内部标签清理 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-sys03-matrix-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Button matrix：英文内部标签清理">
+        <img src="comparison/r3-shell-sys03-matrix-1440-after.png" alt="Button matrix：英文内部标签清理 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-exp03-find-axis-1440" data-section="Explorer" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">09</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-EXP-03</span><span>Explorer</span><span>1440×900</span></p>
+      <h3>Find 1440：顶栏/页脚与 960 内容轴对齐</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Find 1440 顶栏/页脚沿用 1024px 轴（x=208），正文 960px 轴（x=240），与公开主页 288 轴都不相接；修后 Find 路由共用 960px 轴，顶栏/页脚与内容同宽对齐。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-exp03-find-axis-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Find 1440：顶栏/页脚与 960 内容轴对齐">
+        <img src="comparison/r3-shell-exp03-find-axis-1440-before.png" alt="Find 1440：顶栏/页脚与 960 内容轴对齐 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-shell-exp03-find-axis-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Find 1440：顶栏/页脚与 960 内容轴对齐">
+        <img src="comparison/r3-shell-exp03-find-axis-1440-after.png" alt="Find 1440：顶栏/页脚与 960 内容轴对齐 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article></div>
+</section>
+<section class="round" id="group-content">
+  <div class="round-head">
+    <div class="round-no">02</div>
+    <div>
+      <p class="eyebrow">BEFORE / AFTER · 6b42985 → 8d13561</p>
+      <h2>内容、媒体与编辑器：裁切、真值与移动触点</h2>
+      <p class="round-deck">公开标题与签名后记录一致、320 弹窗声明不再被隐藏、1440 媒体详情删除区完整可持续、移动编辑器 44px 触点与卡片单复数统一。</p>
+    </div>
+  </div>
+  <div class="pairs"><article class="pair" id="r3-cnt01-zh-review-1440" data-section="Content / Media" data-viewport="1440×900 · zh（修前深色 / 修后浅色）">
+  <header class="pair-head">
+    <div class="pair-no">01</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-01</span><span>Content / Media</span><span>1440×900 · zh（修前深色 / 修后浅色）</span></p>
+      <h3>中文媒体 Review：公开标题与签名后记录一致</h3>
+    </div>
+  </header>
+  <p class="pair-desc">中文 Review 的公开标题是“图片 · TxID”，签名后的记录与公开页却仍是“Image · TxID”（仅预览本地化）；修后 Review 预显示与 recordFor 共用同一无 locale 公开标题函数，zh 界面使用 Image · 同短 ID。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt01-zh-review-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：中文媒体 Review：公开标题与签名后记录一致">
+        <img src="comparison/r3-content-cnt01-zh-review-1440-before.png" alt="中文媒体 Review：公开标题与签名后记录一致 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt01-zh-review-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：中文媒体 Review：公开标题与签名后记录一致">
+        <img src="comparison/r3-content-cnt01-zh-review-1440-after.png" alt="中文媒体 Review：公开标题与签名后记录一致 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-cnt02-review-320" data-section="Content / Media" data-viewport="320×740">
+  <header class="pair-head">
+    <div class="pair-no">02</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-02</span><span>Content / Media</span><span>320×740</span></p>
+      <h3>320 媒体 Review：公开影响与演练声明恢复可见</h3>
+    </div>
+  </header>
+  <p class="pair-desc">≤360 的 .ownword-dialog-content &gt; .hint{display:none} 把 320 媒体 Review 的“不可覆盖”与“原型演示”说明整条删掉；修后事实脚注使用专用类并在 320 保持 display:block、可滚动。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt02-review-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 媒体 Review：公开影响与演练声明恢复可见">
+        <img src="comparison/r3-content-cnt02-review-320-before.png" alt="320 媒体 Review：公开影响与演练声明恢复可见 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt02-review-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 媒体 Review：公开影响与演练声明恢复可见">
+        <img src="comparison/r3-content-cnt02-review-320-after.png" alt="320 媒体 Review：公开影响与演练声明恢复可见 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-cnt05-review-390" data-section="Content / Media" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">03</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-05</span><span>Content / Media</span><span>390×844</span></p>
+      <h3>390 媒体 Review：公开标题单行、字段表可读</h3>
+    </div>
+  </header>
+  <p class="pair-desc">390 媒体 Review 的公开标题在 132px 值列折成 3 行（Image · / d301bbe0… / a01c6e5），字段表首屏只露三行；修后 ≤650 Public title 独占整行单行显示，字段表更多可见。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt05-review-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：390 媒体 Review：公开标题单行、字段表可读">
+        <img src="comparison/r3-content-cnt05-review-390-before.png" alt="390 媒体 Review：公开标题单行、字段表可读 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt05-review-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：390 媒体 Review：公开标题单行、字段表可读">
+        <img src="comparison/r3-content-cnt05-review-390-after.png" alt="390 媒体 Review：公开标题单行、字段表可读 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-cnt03-detail-1440" data-section="Content / Media" data-viewport="1440×900 · zh dark">
+  <header class="pair-head">
+    <div class="pair-no">04</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-03</span><span>Content / Media</span><span>1440×900 · zh dark</span></p>
+      <h3>媒体详情：禁用删除与保护说明回到首屏</h3>
+    </div>
+  </header>
+  <p class="pair-desc">R2-CNT-08 把 danger 移到表单后，1440×900 媒体详情把禁用 Delete local media 切掉半行并完全隐藏保护说明；修后压缩右列密度，44px 删除按钮与保护句完整回到滚动视口内。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt03-detail-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：媒体详情：禁用删除与保护说明回到首屏">
+        <img src="comparison/r3-content-cnt03-detail-1440-before.png" alt="媒体详情：禁用删除与保护说明回到首屏 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt03-detail-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：媒体详情：禁用删除与保护说明回到首屏">
+        <img src="comparison/r3-content-cnt03-detail-1440-after.png" alt="媒体详情：禁用删除与保护说明回到首屏 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-cnt04-editor-320" data-section="Content / Editor" data-viewport="320×740">
+  <header class="pair-head">
+    <div class="pair-no">05</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-04</span><span>Content / Editor</span><span>320×740</span></p>
+      <h3>移动编辑器：标签与工具栏达到 44px 触点</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320/390 编辑器的标签删除 40×40、建议标签 30px、格式工具栏 40px、帮助 25×25；修后移动端统一 min-height / min-width 44px，保持原有布局与排版。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt04-editor-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：移动编辑器：标签与工具栏达到 44px 触点">
+        <img src="comparison/r3-content-cnt04-editor-320-before.png" alt="移动编辑器：标签与工具栏达到 44px 触点 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt04-editor-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：移动编辑器：标签与工具栏达到 44px 触点">
+        <img src="comparison/r3-content-cnt04-editor-320-after.png" alt="移动编辑器：标签与工具栏达到 44px 触点 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-cnt06-media-390" data-section="Content / Media" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">06</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-CNT-06</span><span>Content / Media</span><span>390×844</span></p>
+      <h3>Media 卡片：单数类型与 Review 对齐</h3>
+    </div>
+  </header>
+  <p class="pair-desc">同一张图片在 Media 卡片写复数 Images、Review Type 却写单数 Image；修后卡片 badge 与 Review Type 共用单数 mediaPublicType* 标签。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt06-media-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Media 卡片：单数类型与 Review 对齐">
+        <img src="comparison/r3-content-cnt06-media-390-before.png" alt="Media 卡片：单数类型与 Review 对齐 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-content-cnt06-media-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Media 卡片：单数类型与 Review 对齐">
+        <img src="comparison/r3-content-cnt06-media-390-after.png" alt="Media 卡片：单数类型与 Review 对齐 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article></div>
+</section>
+<section class="round" id="group-reading">
+  <div class="round-head">
+    <div class="round-no">03</div>
+    <div>
+      <p class="eyebrow">BEFORE / AFTER · 6b42985 → 8d13561</p>
+      <h2>阅读、分享与版本：壳层、字体与焦点</h2>
+      <p class="round-deck">媒体分享壳层、MediaReader 版心与标题尺度、zh 衬线字体与版本单位、Tag / History / Media 的 H1 焦点一致性。</p>
+    </div>
+  </div>
+  <div class="pairs"><article class="pair" id="r3-rd01-share-media-1440" data-section="Reading / Share" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">01</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-RD-01</span><span>Reading / Share</span><span>1440×900</span></p>
+      <h3>媒体分享页：恢复 ownword + Share 壳层</h3>
+    </div>
+  </header>
+  <p class="pair-desc">#/share/&lt;media txid&gt; 丢掉分享壳层：无 ownword、无 Share，只剩 y=0 返回箭头；修后 MediaReader 接收 shareMode，渲染与文章一致的 reader-toolbar（BrandMark、Home、44px Share canonical）并采用 720 版心。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd01-share-media-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：媒体分享页：恢复 ownword + Share 壳层">
+        <img src="comparison/r3-reading-rd01-share-media-1440-before.png" alt="媒体分享页：恢复 ownword + Share 壳层 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd01-share-media-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：媒体分享页：恢复 ownword + Share 壳层">
+        <img src="comparison/r3-reading-rd01-share-media-1440-after.png" alt="媒体分享页：恢复 ownword + Share 壳层 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rd03-media-reader-1440" data-section="Reading / Media" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">02</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-RD-03</span><span>Reading / Media</span><span>1440×900</span></p>
+      <h3>MediaReader：720 版心与 24px 标题尺度</h3>
+    </div>
+  </header>
+  <p class="pair-desc">MediaReader H1 28px/600、864 宽，eyebrow 写复数 Images；修后复用 24px/500 .reader-title 与 720px 版心，eyebrow 改单数 Image / Video / Audio。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd03-media-reader-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：MediaReader：720 版心与 24px 标题尺度">
+        <img src="comparison/r3-reading-rd03-media-reader-1440-before.png" alt="MediaReader：720 版心与 24px 标题尺度 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd03-media-reader-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：MediaReader：720 版心与 24px 标题尺度">
+        <img src="comparison/r3-reading-rd03-media-reader-1440-after.png" alt="MediaReader：720 版心与 24px 标题尺度 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rd02-serif-zh-1440" data-section="Reading" data-viewport="1440×900 · zh">
+  <header class="pair-head">
+    <div class="pair-no">03</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-RD-02</span><span>Reading</span><span>1440×900 · zh</span></p>
+      <h3>zh 界面：英文文章保留衬线标题与字距</h3>
+    </div>
+  </header>
+  <p class="pair-desc">zh 界面把 --s2d-font-serif 直接设为无衬线，使英文文章的衬线标题、引用与版本标题失去字体主张；修后 zh 保留拉丁衬线优先的 serif 栈与 reader 字距。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd02-serif-zh-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：zh 界面：英文文章保留衬线标题与字距">
+        <img src="comparison/r3-reading-rd02-serif-zh-1440-before.png" alt="zh 界面：英文文章保留衬线标题与字距 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd02-serif-zh-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：zh 界面：英文文章保留衬线标题与字距">
+        <img src="comparison/r3-reading-rd02-serif-zh-1440-after.png" alt="zh 界面：英文文章保留衬线标题与字距 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rd06-history-zh-1440" data-section="Reading / History" data-viewport="1440×900 · zh">
+  <header class="pair-head">
+    <div class="pair-no">04</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-RD-06</span><span>Reading / History</span><span>1440×900 · zh</span></p>
+      <h3>版本历史 · zh：单位改为“词”</h3>
+    </div>
+  </header>
+  <p class="pair-desc">zh 界面英文正文版本统计显示 +27 words · +1 图片，单位 words 未本地化；修后 zh 的 versionWordLatin / versionWordsLatin 为“词”，同一行成为 +27 词 · +1 图片。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd06-history-zh-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：版本历史 · zh：单位改为“词”">
+        <img src="comparison/r3-reading-rd06-history-zh-1440-before.png" alt="版本历史 · zh：单位改为“词” · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd06-history-zh-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：版本历史 · zh：单位改为“词”">
+        <img src="comparison/r3-reading-rd06-history-zh-1440-after.png" alt="版本历史 · zh：单位改为“词” · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rd04-tag-focus-1440" data-section="Reading / Tag" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">05</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-RD-04</span><span>Reading / Tag</span><span>1440×900</span></p>
+      <h3>Tag 路由 H1：站内跳转不出现蓝框</h3>
+    </div>
+  </header>
+  <p class="pair-desc">R2-RD-02 的 H1 焦点抑制只覆盖文章 .reader-title；MediaReader、Version history、Tag 的 H1 在键盘/站内路由后仍出现 2px 蓝框；修后统一覆盖这些 H1，保留读屏焦点语义。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd04-tag-focus-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Tag 路由 H1：站内跳转不出现蓝框">
+        <img src="comparison/r3-reading-rd04-tag-focus-1440-before.png" alt="Tag 路由 H1：站内跳转不出现蓝框 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-reading-rd04-tag-focus-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Tag 路由 H1：站内跳转不出现蓝框">
+        <img src="comparison/r3-reading-rd04-tag-focus-1440-after.png" alt="Tag 路由 H1：站内跳转不出现蓝框 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article></div>
+</section>
+<section class="round" id="group-public">
+  <div class="round-head">
+    <div class="round-no">04</div>
+    <div>
+      <p class="eyebrow">BEFORE / AFTER · 6b42985 → 8d13561</p>
+      <h2>公开主页、查找与关系：跨断点的一致性与真值</h2>
+      <p class="round-deck">连接提示大小写、资料失败态去重、Find 入口状态、页签塌缩、Review 小屏顺序与事实声明、评论/回复目标与转发图标。</p>
+    </div>
+  </div>
+  <div class="pairs"><article class="pair" id="r3-sys04-connect-hint-390" data-section="Public / System" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">01</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-SYS-04</span><span>Public / System</span><span>390×844</span></p>
+      <h3>公开主页连接提示：Connect wallet / 连接钱包</h3>
+    </div>
+  </header>
+  <p class="pair-desc">第二轮新增提示写 Connect Wallet / 连接 Wallet；修后 homepageWords 与 copy.js 统一为 Connect wallet / 连接钱包（句首大写与中文用词一致），并由 check-copy 守卫。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-sys04-connect-hint-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：公开主页连接提示：Connect wallet / 连接钱包">
+        <img src="comparison/r3-public-sys04-connect-hint-390-before.png" alt="公开主页连接提示：Connect wallet / 连接钱包 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-sys04-connect-hint-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：公开主页连接提示：Connect wallet / 连接钱包">
+        <img src="comparison/r3-public-sys04-connect-hint-390-after.png" alt="公开主页连接提示：Connect wallet / 连接钱包 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-exp06-profile-failure-390" data-section="Explorer" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">02</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-EXP-06</span><span>Explorer</span><span>390×844</span></p>
+      <h3>公开主页读取失败：BAP ID 只出现一次、编号统一 #165</h3>
+    </div>
+  </header>
+  <p class="pair-desc">公开主页资料读取失败态把完整 BAP ID 展示两遍、Inscription Number 165 无 #、绿色圆点 Stable，390/320 ID 被截断；修后迁移共享 IdentitySummary / 记录组件，字段唯一、编号带 # 前缀、窄屏使用短值。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-exp06-profile-failure-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：公开主页读取失败：BAP ID 只出现一次、编号统一 #165">
+        <img src="comparison/r3-public-exp06-profile-failure-390-before.png" alt="公开主页读取失败：BAP ID 只出现一次、编号统一 #165 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-exp06-profile-failure-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：公开主页读取失败：BAP ID 只出现一次、编号统一 #165">
+        <img src="comparison/r3-public-exp06-profile-failure-390-after.png" alt="公开主页读取失败：BAP ID 只出现一次、编号统一 #165 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-exp05-find-reset-390" data-section="Explorer" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">03</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-EXP-05</span><span>Explorer</span><span>390×844</span></p>
+      <h3>从公开主页进入 Find：新入口回到干净查询态</h3>
+    </div>
+  </header>
+  <p class="pair-desc">从公开主页进入 Find 仍保留上一次 165 查询与 Maya 结果并同时给 Back to profile；修后新入口无 ownwordFind 时重置为 idle，同一 history 条目返回仍保留查询。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-exp05-find-reset-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：从公开主页进入 Find：新入口回到干净查询态">
+        <img src="comparison/r3-public-exp05-find-reset-390-before.png" alt="从公开主页进入 Find：新入口回到干净查询态 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-exp05-find-reset-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：从公开主页进入 Find：新入口回到干净查询态">
+        <img src="comparison/r3-public-exp05-find-reset-390-after.png" alt="从公开主页进入 Find：新入口回到干净查询态 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-sys05-find-back-320" data-section="System / Find" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">04</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-SYS-05</span><span>System / Find</span><span>320×568</span></p>
+      <h3>320 直达 Find：44px Back to home</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320 未连接直达 #/find 只剩无文字品牌图标，页内无返回入口；修后 Find 在无 origin 时渲染 44×44 Back to home，带可访问名称且不溢出。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-sys05-find-back-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 直达 Find：44px Back to home">
+        <img src="comparison/r3-public-sys05-find-back-320-before.png" alt="320 直达 Find：44px Back to home · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-sys05-find-back-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 直达 Find：44px Back to home">
+        <img src="comparison/r3-public-sys05-find-back-320-after.png" alt="320 直达 Find：44px Back to home · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rel02-tabs-1440" data-section="Relationship" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">05</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-REL-02</span><span>Relationship</span><span>1440×900</span></p>
+      <h3>名单页签：恢复 Following / Followers 两个 tab</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Following/Followers 在 768/1440 塌缩为 40×40 箭头选择器，人数同时消失；修后保留右缘对齐并恢复两个可读 tab（Following 4 / Followers 2），1440/768 验证。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel02-tabs-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：名单页签：恢复 Following / Followers 两个 tab">
+        <img src="comparison/r3-public-rel02-tabs-1440-before.png" alt="名单页签：恢复 Following / Followers 两个 tab · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel02-tabs-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：名单页签：恢复 Following / Followers 两个 tab">
+        <img src="comparison/r3-public-rel02-tabs-1440-after.png" alt="名单页签：恢复 Following / Followers 两个 tab · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rel01-review-320" data-section="Relationship" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">06</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-REL-01</span><span>Relationship</span><span>320×568</span></p>
+      <h3>320 回复 Review：先看到 Action、影响与预览</h3>
+    </div>
+  </header>
+  <p class="pair-desc">390/320 Review 首屏藏起 Action、公开影响与 Reply preview，签名按钮却固定可见；修后小屏 Review 按 Action → 公开影响 → Reply preview → 紧凑身份顺序呈现，390/320 关键确认内容进入首屏。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel01-review-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 回复 Review：先看到 Action、影响与预览">
+        <img src="comparison/r3-public-rel01-review-320-before.png" alt="320 回复 Review：先看到 Action、影响与预览 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel01-review-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 回复 Review：先看到 Action、影响与预览">
+        <img src="comparison/r3-public-rel01-review-320-after.png" alt="320 回复 Review：先看到 Action、影响与预览 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rel03-hints-320" data-section="Relationship" data-viewport="320×568">
+  <header class="pair-head">
+    <div class="pair-no">07</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-REL-03</span><span>Relationship</span><span>320×568</span></p>
+      <h3>320 社交 Review：恢复签名与演练声明</h3>
+    </div>
+  </header>
+  <p class="pair-desc">≤360 .ownword-dialog-content &gt; .hint{display:none} 把社交 Review 的签名记录与原型演练声明一起删掉；修后事实声明改用 .dialog-fact 并在 320 display:block。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel03-hints-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 社交 Review：恢复签名与演练声明">
+        <img src="comparison/r3-public-rel03-hints-320-before.png" alt="320 社交 Review：恢复签名与演练声明 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel03-hints-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 社交 Review：恢复签名与演练声明">
+        <img src="comparison/r3-public-rel03-hints-320-after.png" alt="320 社交 Review：恢复签名与演练声明 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rel05-reply-target-390" data-section="Relationship" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">08</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-REL-05</span><span>Relationship</span><span>390×844</span></p>
+      <h3>回复 Review：目标内容显示评论标题</h3>
+    </div>
+  </header>
+  <p class="pair-desc">回复评论 Review 的 Target content 只显示泛词 Reply，丢掉评论标题；修后 socialTargetTitle 优先 record.title / 内容标题，390 显示 A small reply。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel05-reply-target-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：回复 Review：目标内容显示评论标题">
+        <img src="comparison/r3-public-rel05-reply-target-390-before.png" alt="回复 Review：目标内容显示评论标题 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel05-reply-target-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：回复 Review：目标内容显示评论标题">
+        <img src="comparison/r3-public-rel05-reply-target-390-after.png" alt="回复 Review：目标内容显示评论标题 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-rel07-repost-1440" data-section="Relationship" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">09</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-REL-07</span><span>Relationship</span><span>1440×900</span></p>
+      <h3>已转发图标：回到 20×20 开放线条</h3>
+    </div>
+  </header>
+  <p class="pair-desc">已转发态填充图标是 24×24 单路径 Material repeat，与同排 20×20 开放线条不一致；修后按 20×20 网格重绘圆角填充 repeat。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel07-repost-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：已转发图标：回到 20×20 开放线条">
+        <img src="comparison/r3-public-rel07-repost-1440-before.png" alt="已转发图标：回到 20×20 开放线条 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-public-rel07-repost-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：已转发图标：回到 20×20 开放线条">
+        <img src="comparison/r3-public-rel07-repost-1440-after.png" alt="已转发图标：回到 20×20 开放线条 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article></div>
+</section>
+<section class="round" id="group-artifact">
+  <div class="round-head">
+    <div class="round-no">05</div>
+    <div>
+      <p class="eyebrow">BEFORE / AFTER · 6b42985 → 8d13561</p>
+      <h2>Artifact 与 Find：断点、错误态与回执</h2>
+      <p class="round-deck">768 概要断带、Service unavailable 真实冲突、Current 筛选死路、320 中文标题、Proof 复制轴、BIND 回执、Transfer 构图、加载骨架与 Find 复制/网格。</p>
+    </div>
+  </div>
+  <div class="pairs"><article class="pair" id="r3-art01-768-overview" data-section="Artifact" data-viewport="768×900">
+  <header class="pair-head">
+    <div class="pair-no">01</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-01</span><span>Artifact</span><span>768×900</span></p>
+      <h3>768 Current 概要：Owner BAP / Outpoint 完整可读</h3>
+    </div>
+  </header>
+  <p class="pair-desc">768 的 701–800 断带 Current 概要仍三列，Owner BAP 只剩 2…、Outpoint 00…，卡片 BAP 尾部裁切；修后概要单列断点提到 800，651–900 卡片 Owner BAP 中段省略 / 换行。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art01-768-overview-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：768 Current 概要：Owner BAP / Outpoint 完整可读">
+        <img src="comparison/r3-artifact-art01-768-overview-before.png" alt="768 Current 概要：Owner BAP / Outpoint 完整可读 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art01-768-overview-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：768 Current 概要：Owner BAP / Outpoint 完整可读">
+        <img src="comparison/r3-artifact-art01-768-overview-after.png" alt="768 Current 概要：Owner BAP / Outpoint 完整可读 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art02-error-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">02</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-02</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>Service unavailable：错误态不再同时呈现可点击库存</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Service unavailable 错误横幅下仍展示 165 Stable、两张卡与可点击 Review &amp; set current；修后错误态只显示错误 / Retry（或标注快照并禁用操作），不再让旧数据可操作。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art02-error-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Service unavailable：错误态不再同时呈现可点击库存">
+        <img src="comparison/r3-artifact-art02-error-1440-before.png" alt="Service unavailable：错误态不再同时呈现可点击库存 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art02-error-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Service unavailable：错误态不再同时呈现可点击库存">
+        <img src="comparison/r3-artifact-art02-error-1440-after.png" alt="Service unavailable：错误态不再同时呈现可点击库存 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art03-current-filter-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">03</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-03</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>Current 筛选：不再得到结构性空结果</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Filter by status 的 Current 选项结构性永远为空（current 已从 others 排除）；修后 Current 将当前资产作为高亮 Current 一行纳入结果，待确认 / 稳定空态才用于真实 0 匹配。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art03-current-filter-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Current 筛选：不再得到结构性空结果">
+        <img src="comparison/r3-artifact-art03-current-filter-1440-before.png" alt="Current 筛选：不再得到结构性空结果 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art03-current-filter-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Current 筛选：不再得到结构性空结果">
+        <img src="comparison/r3-artifact-art03-current-filter-1440-after.png" alt="Current 筛选：不再得到结构性空结果 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art04-heading-320" data-section="Artifact" data-viewport="320×740 · zh dark">
+  <header class="pair-head">
+    <div class="pair-no">04</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-04</span><span>Artifact</span><span>320×740 · zh dark</span></p>
+      <h3>320 中文 My Artifacts：标题行回到单行</h3>
+    </div>
+  </header>
+  <p class="pair-desc">320 中文 My Artifacts 标题区折成两行，.s2d-button / .ui-icon 规则匹配不到真实 Button DOM；修后对真实包装类 / 语义类补最小尺寸规则，320/390 en/zh 标题单行、按钮右缘对齐。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art04-heading-320-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：320 中文 My Artifacts：标题行回到单行">
+        <img src="comparison/r3-artifact-art04-heading-320-before.png" alt="320 中文 My Artifacts：标题行回到单行 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art04-heading-320-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：320 中文 My Artifacts：标题行回到单行">
+        <img src="comparison/r3-artifact-art04-heading-320-after.png" alt="320 中文 My Artifacts：标题行回到单行 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art05-proof-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">05</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-05</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>Artifact Proof：四行复制钮对齐同一竖轴</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Proof 四行复制钮不在同一竖轴（桌面差 16px、390/320 差 12px）；修后统一 72px 右侧 action 列与 20px 反馈高度（Permanent link 长 URL 仍两行，行高见 openIssues）。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art05-proof-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Artifact Proof：四行复制钮对齐同一竖轴">
+        <img src="comparison/r3-artifact-art05-proof-1440-before.png" alt="Artifact Proof：四行复制钮对齐同一竖轴 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art05-proof-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Artifact Proof：四行复制钮对齐同一竖轴">
+        <img src="comparison/r3-artifact-art05-proof-1440-after.png" alt="Artifact Proof：四行复制钮对齐同一竖轴 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art06-bind-receipt-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">06</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-06</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>Bind 回执：移除矛盾的“可以关联”文案</h3>
+    </div>
+  </header>
+  <p class="pair-desc">新建后立即 BIND 的成功回执同时写 You can associate this Artifact now 与 Association completed；修后按 op.kind 分支，bind 编号待确认使用 artifactAwaitNumberBound 新文案。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art06-bind-receipt-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Bind 回执：移除矛盾的“可以关联”文案">
+        <img src="comparison/r3-artifact-art06-bind-receipt-1440-before.png" alt="Bind 回执：移除矛盾的“可以关联”文案 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art06-bind-receipt-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Bind 回执：移除矛盾的“可以关联”文案">
+        <img src="comparison/r3-artifact-art06-bind-receipt-1440-after.png" alt="Bind 回执：移除矛盾的“可以关联”文案 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art07-transfer-back-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">07</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-07</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>Transfer 入口：补回左上 44px 返回与统一标题轴</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Transfer 入口缺左上 44px 返回、heading 在 y=81，而 Create/Review/Action review 都是 back y=81 + heading y=149；修后补上 ArtifactBack 并统一构图。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art07-transfer-back-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Transfer 入口：补回左上 44px 返回与统一标题轴">
+        <img src="comparison/r3-artifact-art07-transfer-back-1440-before.png" alt="Transfer 入口：补回左上 44px 返回与统一标题轴 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art07-transfer-back-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Transfer 入口：补回左上 44px 返回与统一标题轴">
+        <img src="comparison/r3-artifact-art07-transfer-back-1440-after.png" alt="Transfer 入口：补回左上 44px 返回与统一标题轴 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-art08-loading-1440" data-section="Artifact" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">08</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-ART-08</span><span>Artifact</span><span>1440×900</span></p>
+      <h3>加载骨架：镜像无边框开放库存</h3>
+    </div>
+  </header>
+  <p class="pair-desc">加载骨架画 1px 边框 504×134px 卡片，随后跳成无边框 205.9px 概要 + 301px 卡片；修后骨架镜像最终开放结构，去掉边框与圆角。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art08-loading-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：加载骨架：镜像无边框开放库存">
+        <img src="comparison/r3-artifact-art08-loading-1440-before.png" alt="加载骨架：镜像无边框开放库存 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-art08-loading-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：加载骨架：镜像无边框开放库存">
+        <img src="comparison/r3-artifact-art08-loading-1440-after.png" alt="加载骨架：镜像无边框开放库存 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-exp01-find-copyfail-1440" data-section="Artifact / Find" data-viewport="1440×900">
+  <header class="pair-head">
+    <div class="pair-no">09</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-EXP-01</span><span>Artifact / Find</span><span>1440×900</span></p>
+      <h3>Find 未核实复制失败：恢复整行反馈</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Find 未核实结果复制失败被 44px 列折成 10 行，行高 68/98→248/278px；修后 copyFailed 跨整行 / 换行，三宽度恢复紧凑行高。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-exp01-find-copyfail-1440-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Find 未核实复制失败：恢复整行反馈">
+        <img src="comparison/r3-artifact-exp01-find-copyfail-1440-before.png" alt="Find 未核实复制失败：恢复整行反馈 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-exp01-find-copyfail-1440-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Find 未核实复制失败：恢复整行反馈">
+        <img src="comparison/r3-artifact-exp01-find-copyfail-1440-after.png" alt="Find 未核实复制失败：恢复整行反馈 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article>
+<article class="pair" id="r3-exp04-find-unverified-390" data-section="Artifact / Find" data-viewport="390×844">
+  <header class="pair-head">
+    <div class="pair-no">10</div>
+    <div class="pair-title">
+      <p class="pair-meta"><span>R3-EXP-04</span><span>Artifact / Find</span><span>390×844</span></p>
+      <h3>Find 未核实 390：两列网格与 44px 复制对齐</h3>
+    </div>
+  </header>
+  <p class="pair-desc">Find 未核实 #165 行 ≤600 仍套桌面三列网格，复制按钮右缩 12px、上偏 22px、行高 98 vs 68；修后跟随 ≤600 两列规则，复制钮贴右缘并与数值同中心。</p>
+  <div class="pair-grid">
+    <figure class="shot">
+      <figcaption><span class="side before">修前</span><code>6b42985</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-exp04-find-unverified-390-before.png" target="_blank" rel="noopener" aria-label="查看修前原图：Find 未核实 390：两列网格与 44px 复制对齐">
+        <img src="comparison/r3-artifact-exp04-find-unverified-390-before.png" alt="Find 未核实 390：两列网格与 44px 复制对齐 · 6b42985 修前" loading="lazy">
+      </a>
+    </figure>
+    <figure class="shot">
+      <figcaption><span class="side after">修后</span><code>8d13561</code></figcaption>
+      <a class="frame" href="comparison/r3-artifact-exp04-find-unverified-390-after.png" target="_blank" rel="noopener" aria-label="查看修后原图：Find 未核实 390：两列网格与 44px 复制对齐">
+        <img src="comparison/r3-artifact-exp04-find-unverified-390-after.png" alt="Find 未核实 390：两列网格与 44px 复制对齐 · 8d13561 修后" loading="lazy">
+      </a>
+    </figure>
+  </div>
+</article></div>
+</section>
+  <p class="note">说明：本页是 2026-12-30 第三轮格莱美评审整改（v1.0.0-r20）的前后截图对照；修前取自 <code>review/round3/shots/</code>（评审基线 6b42985），修后取自 <code>review/round3/fix-verify/</code>（提交 8d13561）。完整 43 条发现、实测数字与未验证项见 <code>review/round3/report.html</code> 与 <code>review/round3/fix-reports/</code>。</p>
+  <footer class="colophon">
+    <span>OWNWORD · PROTOTYPE ROUND 3 BEFORE / AFTER</span>
+    <span>6b42985 → 8d13561 · v1.0.0-r20 · 2026-12-30</span>
+  </footer>
+</main>
+</body>
+</html>

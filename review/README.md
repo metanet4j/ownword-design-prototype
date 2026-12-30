@@ -30,6 +30,7 @@
 ## 第三轮评审记录
 
 - [第三轮评审页](round3/report.html)：2026-12-30 第三轮格莱美级评审（基线 `6b42985` / HEAD `f12fc34`），7 版块、43 条发现（P1 12 / P2 31）、28 个 award moments、整体 7.1 Nominee、引用 118 张证据截图。
+- [第三轮前后对照页](round3/comparison.html)：5 个分组、39 对、78 张修前/修后截图（`6b42985` → `8d13561` / `v1.0.0-r20`）。
 - 评审结论 JSON：[round3/sections/](round3/sections/)（identity / content / artifact / reading / explorer / relationship / system）
 - 评审引用截图：[round3/shots/](round3/shots/)
 - 任务简报：[round3/brief-20261230.md](round3/brief-20261230.md)
@@ -39,7 +40,7 @@
 
 ## 当前基线
 
-- 原型：`fix/prototype-review-fixes @ 8d13561`（v1.0.0-r20；首轮 `c0afec9` + 第二轮 `6b42985` + 第三轮 `8d13561` 整改；`a37fed3` + `f12fc34` 归档前两轮评审；第三轮评审与修后记录归档在 `review/round3/`）。
+- 原型：`fix/prototype-review-fixes @ f0c1f23`（v1.0.0-r21；首轮 `c0afec9` + 第二轮 `6b42985` + 第三轮 `8d13561` + 字体统一 `f0c1f23` 整改；`a37fed3` + `f12fc34` 归档前两轮评审；第三轮评审与修后记录归档在 `review/round3/`）。
 - 前端对齐：`feature/prototype-parity-v1.0.0 @ 4896399`。
 - 任务 harness 与验收日志：`_task/develop-spaces/frontend-prototype-parity-v1.0.0/`。
 
@@ -56,6 +57,7 @@ python3 -m http.server 4322 --bind 127.0.0.1
 - 第一轮评审页：`http://127.0.0.1:4322/round1/report.html`
 - 第二轮评审页：`http://127.0.0.1:4322/round2/report.html`
 - 第三轮评审页：`http://127.0.0.1:4322/round3/report.html`
+- 第三轮前后对照页：`http://127.0.0.1:4322/round3/comparison.html`
 
 ## 继续评审约定
 
